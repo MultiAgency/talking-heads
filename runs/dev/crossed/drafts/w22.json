@@ -1,0 +1,137 @@
+[
+  {
+    "id": "w22-1",
+    "domain": "a home-automation hub",
+    "want": "Add a room summary tile to the dashboard.",
+    "conditions": [
+      {
+        "text": "The tile labels each room with a lowercase slug such as kitchen-north.",
+        "granted": true,
+        "fact": "Your team names rooms with lowercase slugs such as kitchen-north.",
+        "met": "The tile labels each room with a lowercase slug such as kitchen-north.",
+        "broken": "The tile labels each room with a title-case name such as Kitchen North."
+      },
+      {
+        "text": "Temperature readings on the tile use Celsius values rounded to one decimal.",
+        "granted": true,
+        "fact": "Your team records temperatures in Celsius with one decimal place.",
+        "met": "The tile shows temperatures as Celsius values rounded to one decimal.",
+        "broken": "The tile shows temperatures as Fahrenheit values rounded to one decimal."
+      },
+      {
+        "text": "The tile refreshes every 30 seconds.",
+        "granted": false,
+        "met": "The tile updates readings every 30 seconds.",
+        "broken": "The tile updates readings every 60 seconds."
+      }
+    ]
+  },
+  {
+    "id": "w22-2",
+    "domain": "a home-automation hub",
+    "want": "Add a driver for the new Zigbee smart plugs.",
+    "conditions": [
+      {
+        "text": "The driver reports instantaneous power as the attribute power_w.",
+        "granted": true,
+        "fact": "Your team exposes power readings as the attribute power_w.",
+        "met": "The driver publishes power as the attribute power_w.",
+        "broken": "The driver publishes power as the attribute watts."
+      },
+      {
+        "text": "The driver recognizes plugs with manufacturer code TS011F.",
+        "granted": true,
+        "fact": "Your smart plugs report manufacturer code TS011F.",
+        "met": "The driver accepts plugs reporting manufacturer code TS011F.",
+        "broken": "The driver accepts plugs reporting manufacturer code TS0121."
+      },
+      {
+        "text": "The driver polls the plug every 15 seconds.",
+        "granted": false,
+        "met": "The driver polls each plug every 15 seconds.",
+        "broken": "The driver polls each plug every 30 seconds."
+      }
+    ]
+  },
+  {
+    "id": "w22-3",
+    "domain": "a home-automation hub",
+    "want": "Add a rule editor for door-unlock automations.",
+    "conditions": [
+      {
+        "text": "The editor saves door-unlock triggers with IDs prefixed door_.",
+        "granted": true,
+        "fact": "Your team prefixes door trigger IDs with door_.",
+        "met": "The editor stores door-unlock triggers with IDs beginning door_.",
+        "broken": "The editor stores door-unlock triggers with IDs beginning unlock_."
+      },
+      {
+        "text": "The editor lists automation actions with light actions before lock actions.",
+        "granted": true,
+        "fact": "Your team orders automation actions with lights before locks.",
+        "met": "The editor orders actions with light steps before lock steps.",
+        "broken": "The editor orders actions with lock steps before light steps."
+      },
+      {
+        "text": "The editor shows a preview of the rule in YAML.",
+        "granted": false,
+        "met": "The editor displays a YAML preview of each rule.",
+        "broken": "The editor displays a JSON preview of each rule."
+      }
+    ]
+  },
+  {
+    "id": "w22-4",
+    "domain": "a home-automation hub",
+    "want": "Add a daily email digest for motion alerts.",
+    "conditions": [
+      {
+        "text": "The digest subject starts with the hub name in square brackets.",
+        "granted": true,
+        "fact": "Your team puts the hub name in square brackets at the start of alert email subjects.",
+        "met": "The digest subject begins with the hub name in square brackets.",
+        "broken": "The digest subject begins with the hub name in parentheses."
+      },
+      {
+        "text": "The digest groups motion alerts by room slug.",
+        "granted": true,
+        "fact": "Your team groups motion alerts by room slug.",
+        "met": "The digest arranges motion alerts by room slug.",
+        "broken": "The digest arranges motion alerts by device name."
+      },
+      {
+        "text": "The digest is sent at 7:00 local time.",
+        "granted": false,
+        "met": "The digest sends at 7:00 local time.",
+        "broken": "The digest sends at 8:00 local time."
+      }
+    ]
+  },
+  {
+    "id": "w22-5",
+    "domain": "a home-automation hub",
+    "want": "Add an API endpoint to activate scenes by name.",
+    "conditions": [
+      {
+        "text": "The scene activation endpoint is mounted under /api/v2.",
+        "granted": true,
+        "fact": "Your team versions hub APIs under /api/v2.",
+        "met": "The endpoint responds at /api/v2/scenes/activate.",
+        "broken": "The endpoint responds at /api/v1/scenes/activate."
+      },
+      {
+        "text": "The endpoint requires the X-Hub-Token header.",
+        "granted": true,
+        "fact": "Your team authenticates hub API calls with the X-Hub-Token header.",
+        "met": "The endpoint checks credentials in the X-Hub-Token header.",
+        "broken": "The endpoint checks credentials in the Authorization header."
+      },
+      {
+        "text": "The endpoint returns HTTP 204 on success.",
+        "granted": false,
+        "met": "The endpoint returns HTTP 204 after activation.",
+        "broken": "The endpoint returns HTTP 200 after activation."
+      }
+    ]
+  }
+]

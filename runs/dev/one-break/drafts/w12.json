@@ -1,0 +1,162 @@
+[
+  {
+    "id": "w12-1",
+    "domain": "a newsletter platform",
+    "want": "Add a CSV subscriber import tool to the admin.",
+    "conditions": [
+      {
+        "text": "The importer maps a CSV `joined_at` column to the subscriber's signup timestamp.",
+        "granted": true,
+        "fact": "Your subscriber exports use `joined_at` for signup time."
+      },
+      {
+        "text": "Rows without an `email` value are written to the existing `import_skips` table with the source filename.",
+        "granted": true,
+        "fact": "Your ops team reviews skipped import rows in the `import_skips` table."
+      },
+      {
+        "text": "The import screen shows a preview of the first five parsed rows before committing.",
+        "granted": false
+      },
+      {
+        "text": "Imports larger than 25,000 rows run as a background job and notify the admin when complete.",
+        "granted": false
+      }
+    ],
+    "target": "The admin CSV importer accepts subscriber files, parses rows, and maps the `joined_at` column to signup time. Rows missing an email are recorded in `import_skips` with the source filename. The screen previews the first five parsed rows before commit, and files over 25,000 rows run as a background job with an admin notification on completion.",
+    "misses": [
+      "The admin CSV importer accepts subscriber files, parses rows, and maps the `joined_at` column to subscriber record creation time. Rows missing an email are recorded in `import_skips` with the source filename. The screen previews the first five parsed rows before commit, and files over 25,000 rows run as a background job with an admin notification on completion.",
+      "The admin CSV importer accepts subscriber files, parses rows, and maps the `joined_at` column to signup time. Rows missing an email are recorded in a local import log with the source filename. The screen previews the first five parsed rows before commit, and files over 25,000 rows run as a background job with an admin notification on completion.",
+      "The admin CSV importer accepts subscriber files, parses rows, and maps the `joined_at` column to signup time. Rows missing an email are recorded in `import_skips` with the source filename. The screen previews the first ten parsed rows before commit, and files over 25,000 rows run as a background job with an admin notification on completion.",
+      "The admin CSV importer accepts subscriber files, parses rows, and maps the `joined_at` column to signup time. Rows missing an email are recorded in `import_skips` with the source filename. The screen previews the first five parsed rows before commit, and files over 25,000 rows run in the same request with a completion message on the import screen."
+    ]
+  },
+  {
+    "id": "w12-2",
+    "domain": "a newsletter platform",
+    "want": "Add scheduling for newsletter issue sends.",
+    "conditions": [
+      {
+        "text": "Scheduled send times are stored in UTC and displayed in the team’s `America/New_York` timezone.",
+        "granted": true,
+        "fact": "Your editorial team works in the America/New_York timezone."
+      },
+      {
+        "text": "The schedule picker offers the team's existing issue slots: Tuesday 6:00 a.m. and Thursday 6:00 a.m. Eastern.",
+        "granted": true,
+        "fact": "Your newsletter issues go out at 6:00 a.m. Eastern on Tuesdays and Thursdays."
+      },
+      {
+        "text": "Publishing can be canceled up to 15 minutes before the scheduled send.",
+        "granted": false
+      },
+      {
+        "text": "The send confirmation names the issue and the exact local send time.",
+        "granted": false
+      }
+    ],
+    "target": "The issue scheduler stores send times in UTC and shows them in America/New_York. The picker offers Tuesday and Thursday at 6:00 a.m. Eastern, matching the existing issue slots. Publishing can be canceled up to 15 minutes before send, and the confirmation names the issue and the exact local send time.",
+    "misses": [
+      "The issue scheduler stores send times in UTC and shows them in UTC. The picker offers Tuesday and Thursday at 6:00 a.m. Eastern, matching the existing issue slots. Publishing can be canceled up to 15 minutes before send, and the confirmation names the issue and the exact local send time.",
+      "The issue scheduler stores send times in UTC and shows them in America/New_York. The picker offers every day at 9:00 a.m. Eastern. Publishing can be canceled up to 15 minutes before send, and the confirmation names the issue and the exact local send time.",
+      "The issue scheduler stores send times in UTC and shows them in America/New_York. The picker offers Tuesday and Thursday at 6:00 a.m. Eastern, matching the existing issue slots. Publishing can be canceled up to 30 minutes before send, and the confirmation names the issue and the exact local send time.",
+      "The issue scheduler stores send times in UTC and shows them in America/New_York. The picker offers Tuesday and Thursday at 6:00 a.m. Eastern, matching the existing issue slots. Publishing can be canceled up to 15 minutes before send, and the confirmation names the issue and shows the send date."
+    ]
+  },
+  {
+    "id": "w12-3",
+    "domain": "a newsletter platform",
+    "want": "Build a segment builder for subscribers.",
+    "conditions": [
+      {
+        "text": "Segments use the existing `subscriber_tags` table and treat tag names case-insensitively.",
+        "granted": true,
+        "fact": "Your subscriber tags are stored in the `subscriber_tags` table and are matched case-insensitively across the product."
+      },
+      {
+        "text": "The segment preview counts only subscribers whose status is `active` or `trial`.",
+        "granted": true,
+        "fact": "Your subscriber statuses `active` and `trial` are the ones counted in audience previews."
+      },
+      {
+        "text": "Segment rules can be combined with AND/OR groups.",
+        "granted": false
+      },
+      {
+        "text": "Saving a segment requires a name and shows a live count before save.",
+        "granted": false
+      }
+    ],
+    "target": "The segment builder reads tags from `subscriber_tags` and matches tag names case-insensitively. Previews count subscribers with status `active` or `trial`. Rules can be combined in AND/OR groups, and saving requires a name with a live count shown before save.",
+    "misses": [
+      "The segment builder reads tags from `subscriber_tags` and matches tag names case-sensitively. Previews count subscribers with status `active` or `trial`. Rules can be combined in AND/OR groups, and saving requires a name with a live count shown before save.",
+      "The segment builder reads tags from `subscriber_tags` and matches tag names case-insensitively. Previews count subscribers with status `active`, `trial`, or `paused`. Rules can be combined in AND/OR groups, and saving requires a name with a live count shown before save.",
+      "The segment builder reads tags from `subscriber_tags` and matches tag names case-insensitively. Previews count subscribers with status `active` or `trial`. Rules are combined in a single AND list, and saving requires a name with a live count shown before save.",
+      "The segment builder reads tags from `subscriber_tags` and matches tag names case-insensitively. Previews count subscribers with status `active` or `trial`. Rules can be combined in AND/OR groups, and saving requires a name with a count shown after save."
+    ]
+  },
+  {
+    "id": "w12-4",
+    "domain": "a newsletter platform",
+    "want": "Add a public web archive of past issues.",
+    "conditions": [
+      {
+        "text": "The archive lists issues by their existing `issue_number` descending, using the publication date shown in the issue metadata.",
+        "granted": true,
+        "fact": "Your issues are numbered with `issue_number` and the archive order follows that number."
+      },
+      {
+        "text": "Issue links use the existing `/read/{slug}` path.",
+        "granted": true,
+        "fact": "Your public issue pages are served at `/read/{slug}`."
+      },
+      {
+        "text": "The archive is paginated at 20 issues per page.",
+        "granted": false
+      },
+      {
+        "text": "Each issue card shows title, publication date, and a short excerpt.",
+        "granted": false
+      }
+    ],
+    "target": "The archive lists issues by `issue_number` descending and uses the publication date from issue metadata. Each issue links to `/read/{slug}`. The page is paginated at 20 issues, and each card shows title, publication date, and a short excerpt.",
+    "misses": [
+      "The archive lists issues by publication date descending and uses the publication date from issue metadata. Each issue links to `/read/{slug}`. The page is paginated at 20 issues, and each card shows title, publication date, and a short excerpt.",
+      "The archive lists issues by `issue_number` descending and uses the publication date from issue metadata. Each issue links to `/issues/{slug}`. The page is paginated at 20 issues, and each card shows title, publication date, and a short excerpt.",
+      "The archive lists issues by `issue_number` descending and uses the publication date from issue metadata. Each issue links to `/read/{slug}`. The page is paginated at 50 issues, and each card shows title, publication date, and a short excerpt.",
+      "The archive lists issues by `issue_number` descending and uses the publication date from issue metadata. Each issue links to `/read/{slug}`. The page is paginated at 20 issues, and each card shows title, publication date, and author name."
+    ]
+  },
+  {
+    "id": "w12-5",
+    "domain": "a newsletter platform",
+    "want": "Add a click analytics dashboard for newsletter links.",
+    "conditions": [
+      {
+        "text": "Click counts exclude opens from the internal QA list identified by the `qa` tag.",
+        "granted": true,
+        "fact": "Your QA list is the subscriber segment tagged `qa`."
+      },
+      {
+        "text": "The dashboard reports link clicks grouped by the issue's `section` field.",
+        "granted": true,
+        "fact": "Your issues store section names in the `section` field."
+      },
+      {
+        "text": "The dashboard can filter by date range and by issue.",
+        "granted": false
+      },
+      {
+        "text": "The table sorts by click count descending by default.",
+        "granted": false
+      }
+    ],
+    "target": "The click dashboard counts link clicks while excluding subscribers tagged `qa`. It groups results by each issue’s `section` field. The view filters by date range and issue, and the table sorts by click count descending by default.",
+    "misses": [
+      "The click dashboard counts link clicks including subscribers tagged `qa`. It groups results by each issue’s `section` field. The view filters by date range and issue, and the table sorts by click count descending by default.",
+      "The click dashboard counts link clicks while excluding subscribers tagged `qa`. It groups results by link host. The view filters by date range and issue, and the table sorts by click count descending by default.",
+      "The click dashboard counts link clicks while excluding subscribers tagged `qa`. It groups results by each issue’s `section` field. The view filters by date range, and the table sorts by click count descending by default.",
+      "The click dashboard counts link clicks while excluding subscribers tagged `qa`. It groups results by each issue’s `section` field. The view filters by date range and issue, and the table sorts by link URL ascending by default."
+    ]
+  }
+]

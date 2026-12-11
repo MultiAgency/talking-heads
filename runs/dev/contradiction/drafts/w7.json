@@ -1,0 +1,262 @@
+[
+  {
+    "id": "w7-1",
+    "domain": "an online bookshop",
+    "want": "Add a staff picks section to the home page.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Staff picks are sorted by title.",
+            "fact": "Your staff-picks shelf is maintained in title order.",
+            "result": "Staff picks appear sorted by title."
+          },
+          {
+            "text": "Staff picks are sorted by author.",
+            "fact": "Your staff-picks shelf is maintained in author order.",
+            "result": "Staff picks appear sorted by author."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Prices include sales tax.",
+            "fact": "Your storefront displays prices with sales tax included.",
+            "result": "Each price label includes sales tax."
+          },
+          {
+            "text": "Prices exclude sales tax.",
+            "fact": "Your storefront displays prices with sales tax excluded.",
+            "result": "Each price label excludes sales tax."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Out-of-stock staff picks are shown.",
+            "fact": "Your merchandising shelves show out-of-stock titles.",
+            "result": "Out-of-stock titles are shown on the staff-picks shelf."
+          },
+          {
+            "text": "Out-of-stock staff picks are hidden.",
+            "fact": "Your merchandising shelves hide out-of-stock titles.",
+            "result": "Out-of-stock titles are hidden from the staff-picks shelf."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w7-2",
+    "domain": "an online bookshop",
+    "want": "Add a gift-wrapping choice to checkout.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Gift wrapping costs $4.50.",
+            "fact": "Your store charges $4.50 for gift wrapping.",
+            "result": "The gift-wrap option adds $4.50 to the order total."
+          },
+          {
+            "text": "Gift wrapping costs $5.00.",
+            "fact": "Your store charges $5.00 for gift wrapping.",
+            "result": "The gift-wrap option adds $5.00 to the order total."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Gift messages are limited to 200 characters.",
+            "fact": "Your gift messages are limited to 200 characters.",
+            "result": "The gift message field accepts up to 200 characters."
+          },
+          {
+            "text": "Gift messages are limited to 250 characters.",
+            "fact": "Your gift messages are limited to 250 characters.",
+            "result": "The gift message field accepts up to 250 characters."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Gift wrapping is available for standard-delivery orders.",
+            "fact": "Your gift wrapping is limited to standard-delivery orders.",
+            "result": "The gift-wrap option appears for standard-delivery orders."
+          },
+          {
+            "text": "Gift wrapping is available for express-delivery orders.",
+            "fact": "Your gift wrapping is limited to express-delivery orders.",
+            "result": "The gift-wrap option appears for express-delivery orders."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w7-3",
+    "domain": "an online bookshop",
+    "want": "Send an email when a preordered title is released.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Release emails are sent at 8:00 a.m. Eastern Time.",
+            "fact": "Your notification jobs run at 8:00 a.m. Eastern Time.",
+            "result": "Release emails are sent at 8:00 a.m. Eastern Time."
+          },
+          {
+            "text": "Release emails are sent at 8:00 a.m. Pacific Time.",
+            "fact": "Your notification jobs run at 8:00 a.m. Pacific Time.",
+            "result": "Release emails are sent at 8:00 a.m. Pacific Time."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Release emails link to the order details page.",
+            "fact": "Your transactional emails link to the order details page.",
+            "result": "Each release email includes a button to the order details page."
+          },
+          {
+            "text": "Release emails link to the book details page.",
+            "fact": "Your transactional emails link to the book details page.",
+            "result": "Each release email includes a button to the book details page."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Release emails use the branded email template.",
+            "fact": "Your transactional emails use the branded email template.",
+            "result": "Release emails use the branded email template."
+          },
+          {
+            "text": "Release emails use the plain-text email template.",
+            "fact": "Your transactional emails use the plain-text email template.",
+            "result": "Release emails use the plain-text email template."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w7-4",
+    "domain": "an online bookshop",
+    "want": "Add a reading-level filter to the children's books category.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "The filter uses age-range labels.",
+            "fact": "Your children's catalog is tagged with age ranges.",
+            "result": "The filter shows age-range labels."
+          },
+          {
+            "text": "The filter uses reader-stage labels.",
+            "fact": "Your children's catalog is tagged with reader stages.",
+            "result": "The filter shows reader-stage labels."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "The filter appears in the left sidebar.",
+            "fact": "Your category pages place filters in the left sidebar.",
+            "result": "The reading-level filter appears in the left sidebar."
+          },
+          {
+            "text": "The filter appears in the top bar.",
+            "fact": "Your category pages place filters in the top bar.",
+            "result": "The reading-level filter appears in the top bar."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "The filter uses multi-select checkboxes.",
+            "fact": "Your existing catalog filters use multi-select checkboxes.",
+            "result": "The reading-level filter uses multi-select checkboxes."
+          },
+          {
+            "text": "The filter uses a single-select dropdown.",
+            "fact": "Your existing catalog filters use single-select dropdowns.",
+            "result": "The reading-level filter uses a single-select dropdown."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w7-5",
+    "domain": "an online bookshop",
+    "want": "Add a store-pickup availability indicator to book pages.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "The indicator shows the pickup store name.",
+            "fact": "Your pickup system identifies stores by name.",
+            "result": "The indicator displays the pickup store name."
+          },
+          {
+            "text": "The indicator shows the pickup store address.",
+            "fact": "Your pickup system identifies stores by address.",
+            "result": "The indicator displays the pickup store address."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Pickup availability refreshes every 15 minutes.",
+            "fact": "Your inventory feed refreshes every 15 minutes.",
+            "result": "Pickup availability refreshes every 15 minutes."
+          },
+          {
+            "text": "Pickup availability refreshes every 30 minutes.",
+            "fact": "Your inventory feed refreshes every 30 minutes.",
+            "result": "Pickup availability refreshes every 30 minutes."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Pickup is offered at downtown stores.",
+            "fact": "Your pickup service runs at downtown stores.",
+            "result": "The pickup indicator lists downtown stores."
+          },
+          {
+            "text": "Pickup is offered at suburban stores.",
+            "fact": "Your pickup service runs at suburban stores.",
+            "result": "The pickup indicator lists suburban stores."
+          }
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,167 @@
+[
+  {
+    "id": "w3-1",
+    "domain": "a mobile fitness tracker",
+    "want": "Build a weekly workout summary screen for the mobile fitness tracker.",
+    "conditions": [
+      {
+        "text": "Weekly summaries start on Monday.",
+        "granted": true,
+        "fact": "Your team's week starts on Monday."
+      },
+      {
+        "text": "Distances in the summary are shown in kilometers.",
+        "granted": true,
+        "fact": "Your team records all workout distances in kilometers."
+      },
+      {
+        "text": "The summary reads from the device's local workout cache and opens without a network connection.",
+        "granted": true,
+        "fact": "Your app stores workout history in a local cache on the device."
+      },
+      {
+        "text": "The summary includes activity-type filters.",
+        "granted": false
+      }
+    ],
+    "target": "The weekly summary screen groups workouts into Monday-to-Sunday weeks. Distances are shown in kilometers. Activity-type filters sit above the list, and the screen reads from the device's local workout cache so it opens without a network connection.",
+    "misses": [
+      "The weekly summary screen groups workouts into Sunday-to-Saturday weeks. Distances are shown in kilometers. Activity-type filters sit above the list, and the screen reads from the device's local workout cache so it opens without a network connection.",
+      "The weekly summary screen groups workouts into Monday-to-Sunday weeks. Distances are shown in miles. Activity-type filters sit above the list, and the screen reads from the device's local workout cache so it opens without a network connection.",
+      "The weekly summary screen groups workouts into Monday-to-Sunday weeks. Distances are shown in kilometers. Activity-type filters sit above the list, and the screen requests workout history from the server when opened.",
+      "The weekly summary screen groups workouts into Monday-to-Sunday weeks. Distances are shown in kilometers. The screen lists all workout entries in one chronological list and reads from the device's local workout cache so it opens without a network connection."
+    ]
+  },
+  {
+    "id": "w3-2",
+    "domain": "a mobile fitness tracker",
+    "want": "Add an interval timer to the running workout flow.",
+    "conditions": [
+      {
+        "text": "New interval timers begin with the team's 30-second warm-up segment.",
+        "granted": true,
+        "fact": "Your running plans all begin with a 30-second warm-up."
+      },
+      {
+        "text": "Timer cues play through the app's existing voice-coach audio channel.",
+        "granted": true,
+        "fact": "The app routes workout audio cues through its voice-coach channel."
+      },
+      {
+        "text": "Users can save custom interval presets.",
+        "granted": false
+      },
+      {
+        "text": "The timer keeps counting while the phone screen is locked.",
+        "granted": true,
+        "fact": "Your app already keeps active workout timers running while the screen is locked."
+      }
+    ],
+    "target": "The running interval timer starts with a 30-second warm-up. Its cues play through the existing voice-coach audio channel. Users can save custom interval presets, and the timer keeps counting while the phone screen is locked.",
+    "misses": [
+      "The running interval timer starts with a 5-second warm-up. Its cues play through the existing voice-coach audio channel. Users can save custom interval presets, and the timer keeps counting while the phone screen is locked.",
+      "The running interval timer starts with a 30-second warm-up. Its cues play as system notification sounds. Users can save custom interval presets, and the timer keeps counting while the phone screen is locked.",
+      "The running interval timer starts with a 30-second warm-up. Its cues play through the existing voice-coach audio channel. The timer runs a single interval sequence, and it keeps counting while the phone screen is locked.",
+      "The running interval timer starts with a 30-second warm-up. Its cues play through the existing voice-coach audio channel. Users can save custom interval presets, and the timer pauses when the phone screen locks."
+    ]
+  },
+  {
+    "id": "w3-3",
+    "domain": "a mobile fitness tracker",
+    "want": "Create a CSV export of workout history.",
+    "conditions": [
+      {
+        "text": "Export filenames include the local date.",
+        "granted": true,
+        "fact": "Your support team names exported files with the local date."
+      },
+      {
+        "text": "CSV files use semicolon separators.",
+        "granted": true,
+        "fact": "Your customer base opens exports in European Excel, which expects semicolon-separated files."
+      },
+      {
+        "text": "The export includes heart-rate samples.",
+        "granted": false
+      },
+      {
+        "text": "Deleted workouts are omitted from the export.",
+        "granted": true,
+        "fact": "Your app keeps deleted workouts in the local database with a deleted flag."
+      }
+    ],
+    "target": "Each CSV export is named with the local date. The file uses semicolon separators. Heart-rate samples are included in the export, and the export lists only workouts that are not marked as deleted in the local database.",
+    "misses": [
+      "Each CSV export is named with a fixed export timestamp. The file uses semicolon separators. Heart-rate samples are included in the export, and the export lists only workouts that are not marked as deleted in the local database.",
+      "Each CSV export is named with the local date. The file uses comma separators. Heart-rate samples are included in the export, and the export lists only workouts that are not marked as deleted in the local database.",
+      "Each CSV export is named with the local date. The file uses semicolon separators. The export contains workout summary rows only, and it lists only workouts that are not marked as deleted in the local database.",
+      "Each CSV export is named with the local date. The file uses semicolon separators. Heart-rate samples are included in the export, and the export lists all workouts in the local database, including those marked as deleted."
+    ]
+  },
+  {
+    "id": "w3-4",
+    "domain": "a mobile fitness tracker",
+    "want": "Add a home-screen step-goal widget.",
+    "conditions": [
+      {
+        "text": "Step counts on the widget use one decimal in thousands.",
+        "granted": true,
+        "fact": "Your design system formats step counts with one decimal in thousands."
+      },
+      {
+        "text": "The widget refreshes every 15 minutes.",
+        "granted": true,
+        "fact": "Your app's background refresh budget is set to fifteen minutes."
+      },
+      {
+        "text": "The widget is available in small and medium sizes.",
+        "granted": false
+      },
+      {
+        "text": "The widget uses the app's mint accent color.",
+        "granted": true,
+        "fact": "Your app's accent color is mint."
+      }
+    ],
+    "target": "The home-screen widget shows step counts in thousands with one decimal. It refreshes every 15 minutes. It is available in small and medium sizes, and it uses the app's mint accent color.",
+    "misses": [
+      "The home-screen widget shows step counts as whole numbers. It refreshes every 15 minutes. It is available in small and medium sizes, and it uses the app's mint accent color.",
+      "The home-screen widget shows step counts in thousands with one decimal. It refreshes every 30 minutes. It is available in small and medium sizes, and it uses the app's mint accent color.",
+      "The home-screen widget shows step counts in thousands with one decimal. It refreshes every 15 minutes. It is available in a single medium size, and it uses the app's mint accent color.",
+      "The home-screen widget shows step counts in thousands with one decimal. It refreshes every 15 minutes. It is available in small and medium sizes, and it uses the system default blue accent color."
+    ]
+  },
+  {
+    "id": "w3-5",
+    "domain": "a mobile fitness tracker",
+    "want": "Add a post-workout heart-rate zone breakdown.",
+    "conditions": [
+      {
+        "text": "Zones use the age and resting heart rate already stored in the user profile.",
+        "granted": true,
+        "fact": "User profiles already store age and resting heart rate."
+      },
+      {
+        "text": "The breakdown uses the team's five-zone scheme with Zone 1 at 50–60% of max heart rate.",
+        "granted": true,
+        "fact": "Your team uses a five-zone heart-rate scheme with Zone 1 at 50–60% of max."
+      },
+      {
+        "text": "The breakdown shows time spent in each zone.",
+        "granted": false
+      },
+      {
+        "text": "Zone colors match the app's existing chart palette.",
+        "granted": true,
+        "fact": "Your charts use a fixed five-color palette for zones."
+      }
+    ],
+    "target": "The post-workout breakdown calculates zones from the age and resting heart rate stored in the user profile. It uses the team's five-zone scheme with Zone 1 at 50–60% of max heart rate. It shows time spent in each zone, and zone colors match the app's existing chart palette.",
+    "misses": [
+      "The post-workout breakdown calculates zones from a manually entered max heart rate. It uses the team's five-zone scheme with Zone 1 at 50–60% of max heart rate. It shows time spent in each zone, and zone colors match the app's existing chart palette.",
+      "The post-workout breakdown calculates zones from the age and resting heart rate stored in the user profile. It uses a three-zone scheme with Zone 1 at 60–70% of max heart rate. It shows time spent in each zone, and zone colors match the app's existing chart palette.",
+      "The post-workout breakdown calculates zones from the age and resting heart rate stored in the user profile. It uses the team's five-zone scheme with Zone 1 at 50–60% of max heart rate. It marks the peak zone reached during the workout, and zone colors match the app's existing chart palette.",
+      "The post-workout breakdown calculates zones from the age and resting heart rate stored in the user profile. It uses the team's five-zone scheme with Zone 1 at 50–60% of max heart rate. It shows time spent in each zone, and zone colors use a red-to-purple gradient."
+    ]
+  }
+]

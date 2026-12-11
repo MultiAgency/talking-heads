@@ -1,0 +1,137 @@
+[
+  {
+    "id": "w21-1",
+    "domain": "a recruiting pipeline",
+    "want": "Build a CSV import screen for the recruiting pipeline that creates candidate records.",
+    "conditions": [
+      {
+        "text": "Imported stage values map to the pipeline's existing stage labels Screen, Team Review, and Offer.",
+        "granted": true,
+        "fact": "Your recruiting pipeline uses the stage labels Screen, Team Review, and Offer.",
+        "met": "The import screen maps the CSV Stage column to the labels Screen, Team Review, and Offer.",
+        "broken": "The import screen maps the CSV Stage column to the labels Applied, Interview, and Hired."
+      },
+      {
+        "text": "Imported email addresses are lowercased and duplicate checks match against the existing candidate list by email.",
+        "granted": true,
+        "fact": "Your candidate email addresses are stored in lowercase, and the pipeline already contains candidates from earlier roles.",
+        "met": "The import screen lowercases the Email column and flags rows with an address matching a stored candidate.",
+        "broken": "The import screen preserves the Email column and flags rows with a name matching a stored candidate."
+      },
+      {
+        "text": "The import screen shows a preview count of rows to be created before committing.",
+        "granted": false,
+        "met": "The import screen displays the number of rows ready to create before the import runs.",
+        "broken": "The import screen displays the number of columns detected before the import runs."
+      }
+    ]
+  },
+  {
+    "id": "w21-2",
+    "domain": "a recruiting pipeline",
+    "want": "Add automated email reminders for upcoming candidate interviews.",
+    "conditions": [
+      {
+        "text": "Reminder emails are sent two business days and one business day before the interview.",
+        "granted": true,
+        "fact": "Your recruiting team sends interview reminders two business days and one business day before each interview.",
+        "met": "The reminder job sends emails two business days and one business day before each interview.",
+        "broken": "The reminder job sends emails three business days and one business day before each interview."
+      },
+      {
+        "text": "Reminder emails list interview start times in Pacific Time.",
+        "granted": true,
+        "fact": "Your interviewing team works in Pacific Time.",
+        "met": "The reminder email lists interview start times in Pacific Time.",
+        "broken": "The reminder email lists interview start times in Eastern Time."
+      },
+      {
+        "text": "Reminder emails include a link for the candidate to reschedule.",
+        "granted": false,
+        "met": "The reminder email includes a reschedule link for the candidate.",
+        "broken": "The reminder email includes a cancellation link for the candidate."
+      }
+    ]
+  },
+  {
+    "id": "w21-3",
+    "domain": "a recruiting pipeline",
+    "want": "Build an interview scorecard form that interviewers submit after each candidate session.",
+    "conditions": [
+      {
+        "text": "Scorecards use the rating scale 1 to 4 with labels No, Some, Strong, and Exceptional.",
+        "granted": true,
+        "fact": "Your interview scorecards use a 1-to-4 rating scale labeled No, Some, Strong, and Exceptional.",
+        "met": "The scorecard form offers ratings 1 through 4 labeled No, Some, Strong, and Exceptional.",
+        "broken": "The scorecard form offers ratings 1 through 4 labeled Poor, Fair, Good, and Excellent."
+      },
+      {
+        "text": "Scorecards record the interviewer's panel role as recruiter, hiring manager, or peer.",
+        "granted": true,
+        "fact": "Your interview panels assign each interviewer one of three roles: recruiter, hiring manager, or peer.",
+        "met": "The scorecard form records the interviewer's panel role as recruiter, hiring manager, or peer.",
+        "broken": "The scorecard form records the interviewer's panel role as phone screen, onsite, or reference."
+      },
+      {
+        "text": "The scorecard form requires a written recommendation before submission.",
+        "granted": false,
+        "met": "The scorecard form requires a written recommendation before the submit button is enabled.",
+        "broken": "The scorecard form requires a written summary before the submit button is enabled."
+      }
+    ]
+  },
+  {
+    "id": "w21-4",
+    "domain": "a recruiting pipeline",
+    "want": "Create a rejection email step for the recruiting pipeline.",
+    "conditions": [
+      {
+        "text": "Rejection emails use the subject line 'Update on your application at Northstar Labs'.",
+        "granted": true,
+        "fact": "Your rejection emails use the subject line 'Update on your application at Northstar Labs'.",
+        "met": "The rejection email uses the subject line 'Update on your application at Northstar Labs'.",
+        "broken": "The rejection email uses the subject line 'Your application status at Northstar Labs'."
+      },
+      {
+        "text": "Rejection emails are sent from recruiting@northstarlabs.com.",
+        "granted": true,
+        "fact": "Your recruiting team sends candidate email from recruiting@northstarlabs.com.",
+        "met": "The rejection email is sent from recruiting@northstarlabs.com.",
+        "broken": "The rejection email is sent from careers@northstarlabs.com."
+      },
+      {
+        "text": "Rejection emails are sent when a candidate moves to the Rejected stage.",
+        "granted": false,
+        "met": "The rejection step sends the email when a candidate moves to the Rejected stage.",
+        "broken": "The rejection step sends the email when a candidate moves to the Offer stage."
+      }
+    ]
+  },
+  {
+    "id": "w21-5",
+    "domain": "a recruiting pipeline",
+    "want": "Add an approval step to job requisitions in the recruiting pipeline.",
+    "conditions": [
+      {
+        "text": "Requisitions require department head approval followed by finance director approval.",
+        "granted": true,
+        "fact": "Your job requisitions require department head approval followed by finance director approval.",
+        "met": "The approval step routes each requisition first to the department head and then to the finance director.",
+        "broken": "The approval step routes each requisition first to the finance director and then to the department head."
+      },
+      {
+        "text": "Approved requisitions are tagged with the cost center code from the requisition form.",
+        "granted": true,
+        "fact": "Your requisition form includes a cost center code for the hiring team.",
+        "met": "The approval step tags approved requisitions with the cost center code from the requisition form.",
+        "broken": "The approval step tags approved requisitions with the department code from the requisition form."
+      },
+      {
+        "text": "Approvers receive an email notification when a requisition is waiting for them.",
+        "granted": false,
+        "met": "The approval step sends an email to an approver when a requisition reaches that approver.",
+        "broken": "The approval step sends a chat message to an approver when a requisition reaches that approver."
+      }
+    ]
+  }
+]

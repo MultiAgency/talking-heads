@@ -1,0 +1,162 @@
+[
+  {
+    "id": "w1-1",
+    "domain": "an invoicing app",
+    "want": "Add a PDF export for each invoice.",
+    "conditions": [
+      {
+        "text": "The invoice number printed on the PDF follows the INV-YYYY-#### format.",
+        "granted": true,
+        "fact": "Your invoices are numbered in the INV-YYYY-#### format."
+      },
+      {
+        "text": "The PDF footer shows the GBP account ending 8842.",
+        "granted": true,
+        "fact": "Your invoices include a footer with the GBP account ending 8842."
+      },
+      {
+        "text": "The downloaded PDF filename is invoice-{invoice number}.pdf.",
+        "granted": false
+      },
+      {
+        "text": "The PDF includes a line-item table with quantity, unit price, and VAT.",
+        "granted": false
+      }
+    ],
+    "target": "A PDF export is available for each invoice. It prints the invoice number in the INV-YYYY-#### format and shows the GBP account ending 8842 in the footer. The downloaded file is named invoice-{invoice number}.pdf and includes a line-item table with quantity, unit price, and VAT.",
+    "misses": [
+      "A PDF export is available for each invoice. It prints the invoice number as a plain sequential number and shows the GBP account ending 8842 in the footer. The downloaded file is named invoice-{invoice number}.pdf and includes a line-item table with quantity, unit price, and VAT.",
+      "A PDF export is available for each invoice. It prints the invoice number in the INV-YYYY-#### format and shows the EUR account ending 1201 in the footer. The downloaded file is named invoice-{invoice number}.pdf and includes a line-item table with quantity, unit price, and VAT.",
+      "A PDF export is available for each invoice. It prints the invoice number in the INV-YYYY-#### format and shows the GBP account ending 8842 in the footer. The downloaded file is named export.pdf and includes a line-item table with quantity, unit price, and VAT.",
+      "A PDF export is available for each invoice. It prints the invoice number in the INV-YYYY-#### format and shows the GBP account ending 8842 in the footer. The downloaded file is named invoice-{invoice number}.pdf and includes a summary total block and a one-line description of the charges."
+    ]
+  },
+  {
+    "id": "w1-2",
+    "domain": "an invoicing app",
+    "want": "Add recurring invoices that generate automatically.",
+    "conditions": [
+      {
+        "text": "Recurring invoices are generated on the 1st of each month at 02:00 UTC.",
+        "granted": true,
+        "fact": "Your billing run is scheduled for 02:00 UTC on the 1st."
+      },
+      {
+        "text": "Generated invoices keep the Net 30 payment term, calculated from the invoice date.",
+        "granted": true,
+        "fact": "Your standard payment term is Net 30, calculated from the invoice date."
+      },
+      {
+        "text": "Generated invoices start in draft status and require manual approval before sending.",
+        "granted": false
+      },
+      {
+        "text": "The recurring schedule can be paused and resumed.",
+        "granted": false
+      }
+    ],
+    "target": "Monthly recurring invoices generate on the 1st at 02:00 UTC. Each generated invoice keeps the Net 30 payment term, calculated from the invoice date. Generated invoices start in draft status and require manual approval before sending. The recurring schedule can be paused and resumed.",
+    "misses": [
+      "Monthly recurring invoices generate on the 1st at 09:00 UTC. Each generated invoice keeps the Net 30 payment term, calculated from the invoice date. Generated invoices start in draft status and require manual approval before sending. The recurring schedule can be paused and resumed.",
+      "Monthly recurring invoices generate on the 1st at 02:00 UTC. Each generated invoice uses the payment term Due on receipt. Generated invoices start in draft status and require manual approval before sending. The recurring schedule can be paused and resumed.",
+      "Monthly recurring invoices generate on the 1st at 02:00 UTC. Each generated invoice keeps the Net 30 payment term, calculated from the invoice date. Generated invoices are sent immediately upon generation. The recurring schedule can be paused and resumed.",
+      "Monthly recurring invoices generate on the 1st at 02:00 UTC. Each generated invoice keeps the Net 30 payment term, calculated from the invoice date. Generated invoices start in draft status and require manual approval before sending. The recurring schedule runs continuously once created."
+    ]
+  },
+  {
+    "id": "w1-3",
+    "domain": "an invoicing app",
+    "want": "Add VAT calculation to invoice line items.",
+    "conditions": [
+      {
+        "text": "VAT is calculated per line item at the 20% default rate, and zero-rated lines remain at 0%.",
+        "granted": true,
+        "fact": "Your default VAT rate is 20%, and your client set includes zero-rated supplies."
+      },
+      {
+        "text": "VAT totals are rounded to two decimal places using half-up rounding.",
+        "granted": true,
+        "fact": "Your finance team rounds VAT totals half-up to two decimal places."
+      },
+      {
+        "text": "The invoice totals show a VAT breakdown grouped by rate.",
+        "granted": false
+      },
+      {
+        "text": "Line items can override the VAT rate.",
+        "granted": false
+      }
+    ],
+    "target": "VAT is calculated on each line item at the 20% default rate, and zero-rated lines remain at 0%. VAT totals are rounded half-up to two decimal places. The invoice totals show a VAT breakdown grouped by rate. Line items can override the VAT rate.",
+    "misses": [
+      "VAT is calculated on each line item at the 20% default rate, and zero-rated lines use the 20% rate. VAT totals are rounded half-up to two decimal places. The invoice totals show a VAT breakdown grouped by rate. Line items can override the VAT rate.",
+      "VAT is calculated on each line item at the 20% default rate, and zero-rated lines remain at 0%. VAT totals are rounded to two decimal places using bankers' rounding. The invoice totals show a VAT breakdown grouped by rate. Line items can override the VAT rate.",
+      "VAT is calculated on each line item at the 20% default rate, and zero-rated lines remain at 0%. VAT totals are rounded half-up to two decimal places. The invoice totals show one combined VAT total. Line items can override the VAT rate.",
+      "VAT is calculated on each line item at the 20% default rate, and zero-rated lines remain at 0%. VAT totals are rounded half-up to two decimal places. The invoice totals show a VAT breakdown grouped by rate. Line items use the invoice-level VAT rate."
+    ]
+  },
+  {
+    "id": "w1-4",
+    "domain": "an invoicing app",
+    "want": "Add automatic payment reminders for overdue invoices.",
+    "conditions": [
+      {
+        "text": "Reminders are sent only on weekdays at 10:00 London time.",
+        "granted": true,
+        "fact": "Your accounts team works London business hours and does not send reminders on weekends."
+      },
+      {
+        "text": "The first reminder goes out 7 days after the due date, then every 14 days.",
+        "granted": true,
+        "fact": "Your collections policy uses a 7-day first reminder and 14-day repeat cadence."
+      },
+      {
+        "text": "The reminder email includes a payment link.",
+        "granted": false
+      },
+      {
+        "text": "Reminders stop when the invoice is marked paid.",
+        "granted": false
+      }
+    ],
+    "target": "Reminders are sent on weekdays at 10:00 London time. The first reminder goes out 7 days after the due date, then every 14 days. The reminder email includes a payment link. Reminders stop when the invoice is marked paid.",
+    "misses": [
+      "Reminders are sent every day at 10:00 London time. The first reminder goes out 7 days after the due date, then every 14 days. The reminder email includes a payment link. Reminders stop when the invoice is marked paid.",
+      "Reminders are sent on weekdays at 10:00 London time. The first reminder goes out 3 days after the due date, then every 7 days. The reminder email includes a payment link. Reminders stop when the invoice is marked paid.",
+      "Reminders are sent on weekdays at 10:00 London time. The first reminder goes out 7 days after the due date, then every 14 days. The reminder email includes the invoice number and amount due. Reminders stop when the invoice is marked paid.",
+      "Reminders are sent on weekdays at 10:00 London time. The first reminder goes out 7 days after the due date, then every 14 days. The reminder email includes a payment link. Reminders continue after the invoice is marked paid."
+    ]
+  },
+  {
+    "id": "w1-5",
+    "domain": "an invoicing app",
+    "want": "Add CSV export of invoices for accounting.",
+    "conditions": [
+      {
+        "text": "CSV files use semicolon separators and a UTF-8 BOM.",
+        "granted": true,
+        "fact": "Your accounting system imports semicolon-separated CSV files with a UTF-8 BOM."
+      },
+      {
+        "text": "Invoice dates are exported in DD/MM/YYYY format.",
+        "granted": true,
+        "fact": "Your finance team records invoice dates as DD/MM/YYYY."
+      },
+      {
+        "text": "The export includes customer reference and invoice total columns.",
+        "granted": false
+      },
+      {
+        "text": "The export can be filtered by issue date range.",
+        "granted": false
+      }
+    ],
+    "target": "The CSV export writes semicolon-separated files with a UTF-8 BOM. Invoice dates appear in DD/MM/YYYY format. The file includes customer reference and invoice total columns. The export can be filtered by issue date range.",
+    "misses": [
+      "The CSV export writes comma-separated files in plain UTF-8. Invoice dates appear in DD/MM/YYYY format. The file includes customer reference and invoice total columns. The export can be filtered by issue date range.",
+      "The CSV export writes semicolon-separated files with a UTF-8 BOM. Invoice dates appear in MM/DD/YYYY format. The file includes customer reference and invoice total columns. The export can be filtered by issue date range.",
+      "The CSV export writes semicolon-separated files with a UTF-8 BOM. Invoice dates appear in DD/MM/YYYY format. The file includes invoice number and invoice total columns. The export can be filtered by issue date range.",
+      "The CSV export writes semicolon-separated files with a UTF-8 BOM. Invoice dates appear in DD/MM/YYYY format. The file includes customer reference and invoice total columns. The export includes all invoices in the account."
+    ]
+  }
+]

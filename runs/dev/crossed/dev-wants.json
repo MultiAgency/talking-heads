@@ -1,0 +1,272 @@
+[
+  {
+    "id": "w1-1",
+    "domain": "a team's wiki",
+    "want": "Create a reusable release-notes page template for the team wiki.",
+    "conditions": [
+      {
+        "text": "The template places the top-level sections in the order Fixes, Customer impact, Known issues.",
+        "granted": true,
+        "fact": "Your team orders release-note sections as Fixes, Customer impact, Known issues.",
+        "met": "The page template presents Fixes, then Customer impact, then Known issues as the top-level sections.",
+        "broken": "The page template presents Fixes, then Known issues, then Customer impact as the top-level sections."
+      },
+      {
+        "text": "The template's main heading uses the Release Notes — YYYY.MM format.",
+        "granted": true,
+        "fact": "Your team names release notes with a year and two-digit month after a dash.",
+        "met": "The template's main heading reads Release Notes — 2024.07 with the year and two-digit month.",
+        "broken": "The template's main heading reads Release Notes — July 2024 with the month name and year."
+      },
+      {
+        "text": "The template includes a table of contents directly under the main heading.",
+        "granted": false,
+        "met": "A table of contents appears directly under the main heading.",
+        "broken": "A list of related pages appears directly under the main heading."
+      }
+    ]
+  },
+  {
+    "id": "w1-2",
+    "domain": "a team's wiki",
+    "want": "Build a decision-record callout block that authors can insert into wiki pages.",
+    "conditions": [
+      {
+        "text": "The callout shows its status as one of Proposed, Accepted, or Superseded.",
+        "granted": true,
+        "fact": "Your team classifies decisions as Proposed, Accepted, or Superseded.",
+        "met": "The callout displays the status label Proposed, Accepted, or Superseded in its header.",
+        "broken": "The callout displays the status label Draft, Approved, or Retired in its header."
+      },
+      {
+        "text": "The callout includes a Deciders line with names separated by semicolons.",
+        "granted": true,
+        "fact": "Your team lists decision makers in a Deciders line with semicolon-separated names.",
+        "met": "The callout has a Deciders line with names separated by semicolons.",
+        "broken": "The callout has a Deciders line with names separated by commas."
+      },
+      {
+        "text": "The callout renders in PDF exports with its colored left border and header label.",
+        "granted": false,
+        "met": "When exported to PDF, the callout keeps its colored left border and header label.",
+        "broken": "When exported to PDF, the callout keeps a gray top border and places the status label in a footer."
+      }
+    ]
+  },
+  {
+    "id": "w1-3",
+    "domain": "a team's wiki",
+    "want": "Create a team glossary page with term entries.",
+    "conditions": [
+      {
+        "text": "Each glossary entry has an Avoid line listing non-preferred synonyms.",
+        "granted": true,
+        "fact": "Your team's glossary entries include an Avoid line for non-preferred synonyms.",
+        "met": "Each glossary entry has an Avoid line listing non-preferred synonyms.",
+        "broken": "Each glossary entry has an Also known as line listing alternate names."
+      },
+      {
+        "text": "The glossary groups terms under the headings Product, Platform, and Process.",
+        "granted": true,
+        "fact": "Your team groups glossary terms under Product, Platform, and Process.",
+        "met": "The glossary lists terms under the headings Product, Platform, and Process.",
+        "broken": "The glossary lists terms under the headings Customer, Engineering, and Operations."
+      },
+      {
+        "text": "A search field above the glossary filters terms as characters are typed.",
+        "granted": false,
+        "met": "A search field above the glossary filters terms as characters are typed.",
+        "broken": "A letter index above the glossary jumps to terms starting with the selected letter."
+      }
+    ]
+  },
+  {
+    "id": "w1-4",
+    "domain": "a team's wiki",
+    "want": "Add a meeting-notes page template to the wiki.",
+    "conditions": [
+      {
+        "text": "The action-items table has columns Action, Owner, and Due in that order.",
+        "granted": true,
+        "fact": "Your team tracks meeting action items in Action, Owner, Due order.",
+        "met": "The action-items table has columns Action, Owner, and Due in that order.",
+        "broken": "The action-items table has columns Owner, Action, and Due in that order."
+      },
+      {
+        "text": "The Attendees section lists each person as a name followed by a team in parentheses.",
+        "granted": true,
+        "fact": "Your team writes meeting attendees as a name followed by a team in parentheses.",
+        "met": "The Attendees section lists each person as a name followed by a team in parentheses.",
+        "broken": "The Attendees section lists each person as a team followed by a name in parentheses."
+      },
+      {
+        "text": "The template has a Next meeting field at the top.",
+        "granted": false,
+        "met": "A Next meeting field appears at the top of the template.",
+        "broken": "A Previous meeting field appears at the top of the template."
+      }
+    ]
+  },
+  {
+    "id": "w1-5",
+    "domain": "a team's wiki",
+    "want": "Add an archive action for wiki pages.",
+    "conditions": [
+      {
+        "text": "The archive action prefixes the page title with ARCHIVED –.",
+        "granted": true,
+        "fact": "Your team prefixes archived page titles with ARCHIVED –.",
+        "met": "The page title is changed to ARCHIVED – followed by the original title.",
+        "broken": "The page title is changed to OLD – followed by the original title."
+      },
+      {
+        "text": "The archive action moves the page into an Archive-YYYY space by archive year.",
+        "granted": true,
+        "fact": "Your team keeps archived pages in spaces named Archive-YYYY.",
+        "met": "The page is moved into a space named Archive-2024 based on the archive year.",
+        "broken": "The page is moved into a space named Retired-2024 based on the archive year."
+      },
+      {
+        "text": "The archive action shows a confirmation dialog with Cancel and Archive buttons.",
+        "granted": false,
+        "met": "A confirmation dialog appears with Cancel and Archive buttons before the page is archived.",
+        "broken": "A confirmation dialog appears with Cancel and Move buttons before the page is archived."
+      }
+    ]
+  },
+  {
+    "id": "w2-1",
+    "domain": "a shop's returns process",
+    "want": "Build a web form customers use to start a return.",
+    "conditions": [
+      {
+        "text": "The return form asks for the web order number as the required identifier, rather than the store receipt number.",
+        "granted": true,
+        "fact": "Your online orders use order numbers while in-store purchases use receipt numbers.",
+        "met": "The return form asks for the web order number as the required identifier.",
+        "broken": "The return form asks for the store receipt number as the required identifier."
+      },
+      {
+        "text": "The return method defaults to mail for online orders.",
+        "granted": true,
+        "fact": "Most online returns from your shop are sent by mail.",
+        "met": "The return method section shows 'Mail' preselected and lists 'Drop off at store' as the other option.",
+        "broken": "The return method section shows 'Drop off at store' preselected and lists 'Mail' as the other option."
+      },
+      {
+        "text": "The form displays the 30-day return window before the submit button.",
+        "granted": false,
+        "met": "The form displays '30-day return window' before the submit button.",
+        "broken": "The form displays '14-day return window' before the submit button."
+      }
+    ]
+  },
+  {
+    "id": "w2-2",
+    "domain": "a shop's returns process",
+    "want": "Create a printable return shipping label for customers who mail items back.",
+    "conditions": [
+      {
+        "text": "The return label uses the shop's prepaid Sendle account.",
+        "granted": true,
+        "fact": "Your shop's return labels are prepaid through Sendle.",
+        "met": "The return label shows a Sendle barcode and the shop's prepaid account number.",
+        "broken": "The return label shows an Australia Post barcode and a pay-at-counter label number."
+      },
+      {
+        "text": "The return label's destination is the west warehouse.",
+        "granted": true,
+        "fact": "Online returns are processed at your west warehouse, not at the retail store.",
+        "met": "The return label's destination address is the west warehouse on 14 Foundry Road.",
+        "broken": "The return label's destination address is the retail store on 88 Market Street."
+      },
+      {
+        "text": "The return label shows the RMA number in 18-point bold type at the top.",
+        "granted": false,
+        "met": "The return label shows the RMA number in 18-point bold type at the top.",
+        "broken": "The return label shows the RMA number in 10-point regular type at the bottom."
+      }
+    ]
+  },
+  {
+    "id": "w2-3",
+    "domain": "a shop's returns process",
+    "want": "Calculate the refund amount for a returned order.",
+    "conditions": [
+      {
+        "text": "The refund calculation waives the restocking fee when the order has a loyalty account number.",
+        "granted": true,
+        "fact": "Your loyalty members get restocking fees waived on returns.",
+        "met": "The refund line shows a $0 restocking fee for orders with a loyalty account number.",
+        "broken": "The refund line shows a 15% restocking fee for orders with a loyalty account number."
+      },
+      {
+        "text": "The refund amount uses the discounted line price stored on the order.",
+        "granted": true,
+        "fact": "Your shop records the actual discounted price on each order line.",
+        "met": "The refund amount uses the discounted line price stored on the order.",
+        "broken": "The refund amount uses the item's original list price stored in the catalog."
+      },
+      {
+        "text": "The refund summary lists sales tax as a separate line.",
+        "granted": false,
+        "met": "The refund summary lists sales tax as a separate line.",
+        "broken": "The refund summary lists sales tax inside the item subtotal."
+      }
+    ]
+  },
+  {
+    "id": "w2-4",
+    "domain": "a shop's returns process",
+    "want": "Build a staff dashboard that lists current returns.",
+    "conditions": [
+      {
+        "text": "The dashboard has separate columns for 'Awaiting inspection' and 'Refund issued'.",
+        "granted": true,
+        "fact": "Your staff inspect returned items before issuing refunds.",
+        "met": "The dashboard has two columns labeled 'Awaiting inspection' and 'Refund issued'.",
+        "broken": "The dashboard has two columns labeled 'Received at warehouse' and 'Store credit applied'."
+      },
+      {
+        "text": "Each return row shows the customer's loyalty tier.",
+        "granted": true,
+        "fact": "Your returns team checks loyalty tier when deciding whether to waive fees.",
+        "met": "Each return row shows the customer's loyalty tier as Gold, Silver, or Bronze.",
+        "broken": "Each return row shows the customer's order channel as Web or Store."
+      },
+      {
+        "text": "The dashboard lists returns with the newest submission date first.",
+        "granted": false,
+        "met": "The dashboard sorts the return list by submission date with the newest at the top.",
+        "broken": "The dashboard sorts the return list by submission date with the oldest at the top."
+      }
+    ]
+  },
+  {
+    "id": "w2-5",
+    "domain": "a shop's returns process",
+    "want": "Send a confirmation email to customers when their return is processed.",
+    "conditions": [
+      {
+        "text": "The return confirmation email is sent from returns@shopname.com.",
+        "granted": true,
+        "fact": "Your shop sends return-related email from returns@yourdomain.",
+        "met": "The return confirmation email has the sender address returns@shopname.com.",
+        "broken": "The return confirmation email has the sender address support@shopname.com."
+      },
+      {
+        "text": "The email includes a link to the customer's account return history.",
+        "granted": true,
+        "fact": "Your customers can view return history in their account portal.",
+        "met": "The email includes a link labeled 'View return history' that opens the customer's account return page.",
+        "broken": "The email includes a link labeled 'Contact support' that opens the shop's contact page."
+      },
+      {
+        "text": "The email states the refund amount in the body.",
+        "granted": false,
+        "met": "The email body states the refund amount as a dollar figure.",
+        "broken": "The email body states the original order total as a dollar figure."
+      }
+    ]
+  }
+]

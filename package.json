@@ -1,0 +1,28 @@
+{
+  "name": "talking-heads",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=26"
+  },
+  "packageManager": "pnpm@10.24.0",
+  "scripts": {
+    "check": "spec check",
+    "gen": "spec gen",
+    "accept": "spec accept",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run",
+    "postinstall": "vibestack link",
+    "game": "node --env-file-if-exists=.env src/run.ts"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^26.6.6",
+    "eslint": "^10.14.0",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.72.2",
+    "vibestack": "https://github.com/lalalune/vibestack/releases/download/v0.4.2/vibestack-0.4.2.tgz",
+    "vitest": "5.1.0"
+  }
+}

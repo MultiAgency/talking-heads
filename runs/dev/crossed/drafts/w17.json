@@ -1,0 +1,137 @@
+[
+  {
+    "id": "w17-1",
+    "domain": "a game studio's build tooling",
+    "want": "Add a dashboard that lists nightly PC builds with their current status.",
+    "conditions": [
+      {
+        "text": "Nightly PC build rows are grouped by the milestone codename at the end of the branch name.",
+        "granted": true,
+        "fact": "Your build branches end with the milestone codename.",
+        "met": "Each nightly PC build is listed under the milestone codename taken from the end of the branch name.",
+        "broken": "Each nightly PC build is listed under the build date taken from the build start time."
+      },
+      {
+        "text": "Rows show the Perforce changelist number in a column labeled CL.",
+        "granted": true,
+        "fact": "Your team refers to Perforce changelist numbers as CL.",
+        "met": "Each build row shows the Perforce changelist number in a column labeled CL.",
+        "broken": "Each build row shows the Perforce changelist number in a column labeled Change."
+      },
+      {
+        "text": "The dashboard refreshes every five minutes.",
+        "granted": false,
+        "met": "The dashboard refreshes every five minutes.",
+        "broken": "The dashboard refreshes every fifteen minutes."
+      }
+    ]
+  },
+  {
+    "id": "w17-2",
+    "domain": "a game studio's build tooling",
+    "want": "Add automatic symbol upload for console builds to the symbol server.",
+    "conditions": [
+      {
+        "text": "Console symbols are uploaded to the namespace matching their target platform.",
+        "granted": true,
+        "fact": "Your symbol server keeps each console platform in its own namespace.",
+        "met": "Console symbols are uploaded to the namespace matching their target platform.",
+        "broken": "Console symbols are uploaded to the namespace named after the game."
+      },
+      {
+        "text": "Symbol uploads from certification branches are stored in a cert-only namespace.",
+        "granted": true,
+        "fact": "Your certification branches produce binaries with the same names as public branches.",
+        "met": "Symbols from certification builds are stored under a cert-only namespace.",
+        "broken": "Symbols from certification builds are stored under the public namespace."
+      },
+      {
+        "text": "Symbol uploads run after the smoke-test stage succeeds.",
+        "granted": false,
+        "met": "Symbol uploads run after the smoke-test stage succeeds.",
+        "broken": "Symbol uploads run before the smoke-test stage starts."
+      }
+    ]
+  },
+  {
+    "id": "w17-3",
+    "domain": "a game studio's build tooling",
+    "want": "Parallelize the asset cook step across content folders.",
+    "conditions": [
+      {
+        "text": "Asset cook jobs are split by the region folder names in the content tree.",
+        "granted": true,
+        "fact": "Your content team splits assets into folders named after game regions.",
+        "met": "Asset cook jobs are split by the region folder names in the content tree.",
+        "broken": "Asset cook jobs are split by the asset type folder names in the content tree."
+      },
+      {
+        "text": "Each parallel cook worker is limited to 8 GB of memory.",
+        "granted": true,
+        "fact": "Your build agents have 64 GB of RAM.",
+        "met": "Each parallel cook worker is capped at 8 GB of memory.",
+        "broken": "Each parallel cook worker is capped at 16 GB of memory."
+      },
+      {
+        "text": "Cook logs are attached to the build as one artifact per content folder.",
+        "granted": false,
+        "met": "Cook logs are attached to the build as one artifact per content folder.",
+        "broken": "Cook logs are attached to the build as one artifact per build agent."
+      }
+    ]
+  },
+  {
+    "id": "w17-4",
+    "domain": "a game studio's build tooling",
+    "want": "Add version stamping to client builds.",
+    "conditions": [
+      {
+        "text": "The build version string is the marketing version followed by a dot and the Perforce changelist number.",
+        "granted": true,
+        "fact": "Your release version strings pair the marketing version with the Perforce changelist.",
+        "met": "The build version string is the marketing version followed by a dot and the changelist number.",
+        "broken": "The build version string is the marketing version followed by a dash and the build agent name."
+      },
+      {
+        "text": "Internal build version strings append the branch name after the changelist number.",
+        "granted": true,
+        "fact": "Your internal playtest builds are labeled with the branch name.",
+        "met": "Internal build version strings append the branch name after the changelist number.",
+        "broken": "Internal build version strings append the build agent name after the changelist number."
+      },
+      {
+        "text": "The version string is displayed on the main menu.",
+        "granted": false,
+        "met": "The version string is displayed on the main menu.",
+        "broken": "The version string is displayed on the loading screen."
+      }
+    ]
+  },
+  {
+    "id": "w17-5",
+    "domain": "a game studio's build tooling",
+    "want": "Create a build promotion command that moves a build from QA to the release depot.",
+    "conditions": [
+      {
+        "text": "Promotion copies files from the QA depot path for the target platform.",
+        "granted": true,
+        "fact": "Your QA builds are stored under //game/qa/<platform>.",
+        "met": "Promotion copies files from the QA depot path for the target platform.",
+        "broken": "Promotion copies files from the staging depot path for the target platform."
+      },
+      {
+        "text": "Promotion writes a signed release_manifest.xml at the release depot root.",
+        "granted": true,
+        "fact": "Your release depot expects a signed manifest named release_manifest.xml.",
+        "met": "Promotion writes a signed release_manifest.xml at the release depot root.",
+        "broken": "Promotion writes a signed build_manifest.xml at the release depot root."
+      },
+      {
+        "text": "Promotion asks for confirmation before copying files.",
+        "granted": false,
+        "met": "Promotion asks for confirmation before copying files.",
+        "broken": "Promotion asks for a promotion label before copying files."
+      }
+    ]
+  }
+]

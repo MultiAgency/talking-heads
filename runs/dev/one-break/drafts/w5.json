@@ -1,0 +1,137 @@
+[
+  {
+    "id": "w5-1",
+    "domain": "an internal HR tool",
+    "want": "Build a search screen for the employee directory that lets HR staff find people by name, department, and location.",
+    "conditions": [
+      {
+        "text": "Employee ID search accepts values formatted as EMP- followed by five digits.",
+        "granted": true,
+        "fact": "Employee IDs in the HRIS are formatted as EMP- followed by five digits."
+      },
+      {
+        "text": "Department appears in results as its two-letter finance code.",
+        "granted": true,
+        "fact": "Departments in the HRIS are paired with two-letter finance codes."
+      },
+      {
+        "text": "Results are ordered alphabetically by last name.",
+        "granted": false
+      }
+    ],
+    "target": "Directory search screen filters by name, department, and location. Employee ID search accepts EMP-##### values, and each result row shows the two-letter finance code for department. Results are ordered alphabetically by last name.",
+    "misses": [
+      "Directory search screen filters by name, department, and location. Employee ID search accepts free-text values, and each result row shows the two-letter finance code for department. Results are ordered alphabetically by last name.",
+      "Directory search screen filters by name, department, and location. Employee ID search accepts EMP-##### values, and each result row shows the full department name. Results are ordered alphabetically by last name.",
+      "Directory search screen filters by name, department, and location. Employee ID search accepts EMP-##### values, and each result row shows the two-letter finance code for department. Results are ordered alphabetically by first name."
+    ]
+  },
+  {
+    "id": "w5-2",
+    "domain": "an internal HR tool",
+    "want": "Build a leave request screen with a manager approval queue.",
+    "conditions": [
+      {
+        "text": "Leave requests from HR department employees require HR business partner approval after the direct manager.",
+        "granted": true,
+        "fact": "HR business partners approve leave for employees in the HR department after the direct manager."
+      },
+      {
+        "text": "Leave dates are shown in DD/MM/YYYY format.",
+        "granted": true,
+        "fact": "The HR team uses DD/MM/YYYY for displayed dates."
+      },
+      {
+        "text": "Leave type is selected from a dropdown list.",
+        "granted": false
+      }
+    ],
+    "target": "Leave request screen collects dates and leave type. Dates render as DD/MM/YYYY. Leave type is selected from a dropdown. Requests from HR department employees go to the direct manager and then to an HR business partner; all other requests go to the direct manager.",
+    "misses": [
+      "Leave request screen collects dates and leave type. Dates render as DD/MM/YYYY. Leave type is selected from a dropdown. Requests go to the direct manager only.",
+      "Leave request screen collects dates and leave type. Dates render as MM/DD/YYYY. Leave type is selected from a dropdown. Requests from HR department employees go to the direct manager and then to an HR business partner; all other requests go to the direct manager.",
+      "Leave request screen collects dates and leave type. Dates render as DD/MM/YYYY. Leave type is entered as free text. Requests from HR department employees go to the direct manager and then to an HR business partner; all other requests go to the direct manager."
+    ]
+  },
+  {
+    "id": "w5-3",
+    "domain": "an internal HR tool",
+    "want": "Build onboarding checklist assignment for new hires.",
+    "conditions": [
+      {
+        "text": "Onboarding checklists are created only for employees present in the nightly HRIS sync.",
+        "granted": true,
+        "fact": "New hire records arrive in the HR tool from a nightly HRIS sync."
+      },
+      {
+        "text": "Onboarding tasks are assigned to the shared People Ops group queue.",
+        "granted": true,
+        "fact": "The People Ops team uses a shared group queue for onboarding tasks."
+      },
+      {
+        "text": "Each task carries a due date.",
+        "granted": false
+      }
+    ],
+    "target": "New hire onboarding checklists are generated only from records delivered by the nightly HRIS sync. Tasks appear in the shared People Ops group queue, and each task carries a due date.",
+    "misses": [
+      "New hire onboarding checklists are generated from records delivered by the nightly HRIS sync and from manually entered new hire records. Tasks appear in the shared People Ops group queue, and each task carries a due date.",
+      "New hire onboarding checklists are generated only from records delivered by the nightly HRIS sync. Tasks appear in a named HR coordinator's queue, and each task carries a due date.",
+      "New hire onboarding checklists are generated only from records delivered by the nightly HRIS sync. Tasks appear in the shared People Ops group queue, and task rows show title, owner, and status."
+    ]
+  },
+  {
+    "id": "w5-4",
+    "domain": "an internal HR tool",
+    "want": "Build an org chart view for managers.",
+    "conditions": [
+      {
+        "text": "Org chart shows reporting lines through four levels below the selected manager.",
+        "granted": true,
+        "fact": "Managers in the HR tool are organized into reporting trees up to four levels deep."
+      },
+      {
+        "text": "Org chart nodes display preferred names.",
+        "granted": true,
+        "fact": "Employee profiles store preferred name separately from legal name, and the directory uses preferred name."
+      },
+      {
+        "text": "Each node shows job title.",
+        "granted": false
+      }
+    ],
+    "target": "Org chart opens on a selected manager and renders reporting lines through four levels below. Each node shows preferred name and job title.",
+    "misses": [
+      "Org chart opens on a selected manager and renders reporting lines to direct reports only. Each node shows preferred name and job title.",
+      "Org chart opens on a selected manager and renders reporting lines through four levels below. Each node shows legal name and job title.",
+      "Org chart opens on a selected manager and renders reporting lines through four levels below. Each node shows preferred name."
+    ]
+  },
+  {
+    "id": "w5-5",
+    "domain": "an internal HR tool",
+    "want": "Build a headcount export for the HR dashboard.",
+    "conditions": [
+      {
+        "text": "Headcount totals include only employees with status code A.",
+        "granted": true,
+        "fact": "Employee status is stored as a one-letter code, with A for active."
+      },
+      {
+        "text": "Export groups headcount by four-digit cost center code.",
+        "granted": true,
+        "fact": "Each department maps to a four-digit finance cost center."
+      },
+      {
+        "text": "The export is written as a CSV file.",
+        "granted": false
+      }
+    ],
+    "target": "Headcount export includes only employees whose status code is A. It groups them by four-digit cost center and writes a CSV file.",
+    "misses": [
+      "Headcount export includes employees regardless of status code. It groups them by four-digit cost center and writes a CSV file.",
+      "Headcount export includes only employees whose status code is A. It groups them by department name and writes a CSV file.",
+      "Headcount export includes only employees whose status code is A. It groups them by four-digit cost center and writes a PDF file."
+    ]
+  }
+]

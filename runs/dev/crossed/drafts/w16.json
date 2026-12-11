@@ -1,0 +1,137 @@
+[
+  {
+    "id": "w16-1",
+    "domain": "a booking system for a clinic",
+    "want": "Build a web form where patients can request a first appointment at the clinic.",
+    "conditions": [
+      {
+        "text": "The preferred-language choices are English, Spanish, and Vietnamese.",
+        "granted": true,
+        "fact": "The clinic's patient intake records preferred language as English, Spanish, or Vietnamese.",
+        "met": "The form offers English, Spanish, and Vietnamese as the preferred-language choices.",
+        "broken": "The form offers English, French, and Mandarin as the preferred-language choices."
+      },
+      {
+        "text": "Submitted requests are placed in the Front Desk Triage queue.",
+        "granted": true,
+        "fact": "The front desk team triages new appointment requests in a queue called Front Desk Triage.",
+        "met": "Submitted requests appear in a queue labeled Front Desk Triage.",
+        "broken": "Submitted requests appear in a queue labeled New Patient Intake."
+      },
+      {
+        "text": "The confirmation screen shows a reference number for the request.",
+        "granted": false,
+        "met": "The confirmation screen shows a numeric reference number for the request.",
+        "broken": "The confirmation screen shows the clinic's phone number for the request."
+      }
+    ]
+  },
+  {
+    "id": "w16-2",
+    "domain": "a booking system for a clinic",
+    "want": "Create a daily schedule view for the clinic's nurses to see booked appointments.",
+    "conditions": [
+      {
+        "text": "The schedule view uses Monday through Saturday as the working days.",
+        "granted": true,
+        "fact": "The clinic is open Monday through Saturday and closed on Sunday.",
+        "met": "The schedule view shows Monday through Saturday as the working days.",
+        "broken": "The schedule view shows Sunday through Friday as the working days."
+      },
+      {
+        "text": "Morning appointments use 20-minute slots and afternoon appointments use 30-minute slots.",
+        "granted": true,
+        "fact": "Nurses see 20-minute morning slots and 30-minute afternoon slots.",
+        "met": "The schedule view divides morning appointments into 20-minute slots and afternoon appointments into 30-minute slots.",
+        "broken": "The schedule view divides morning appointments into 30-minute slots and afternoon appointments into 20-minute slots."
+      },
+      {
+        "text": "Appointment types are color-coded.",
+        "granted": false,
+        "met": "Appointment types appear with distinct background colors.",
+        "broken": "Appointment types appear with distinct icons and a single gray background."
+      }
+    ]
+  },
+  {
+    "id": "w16-3",
+    "domain": "a booking system for a clinic",
+    "want": "Build an SMS reminder for patients with upcoming appointments.",
+    "conditions": [
+      {
+        "text": "The SMS reminder is sent two days before the appointment.",
+        "granted": false,
+        "met": "The SMS reminder sends two days before the appointment.",
+        "broken": "The SMS reminder sends three days before the appointment."
+      },
+      {
+        "text": "The SMS reminder tells patients to call 555-0142 to reschedule.",
+        "granted": true,
+        "fact": "The clinic's scheduling line is 555-0142.",
+        "met": "The SMS reminder says to call 555-0142 to reschedule.",
+        "broken": "The SMS reminder says to call 555-0199 to reschedule."
+      },
+      {
+        "text": "The SMS reminder is scheduled to send at 10:00 a.m. Central Time.",
+        "granted": true,
+        "fact": "The clinic sends patient messages at 10:00 a.m. Central Time.",
+        "met": "The SMS reminder is scheduled to send at 10:00 a.m. Central Time.",
+        "broken": "The SMS reminder is scheduled to send at 8:00 a.m. Central Time."
+      }
+    ]
+  },
+  {
+    "id": "w16-4",
+    "domain": "a booking system for a clinic",
+    "want": "Add a feature for patients to book a series of recurring physical therapy appointments.",
+    "conditions": [
+      {
+        "text": "A recurring physical therapy series is capped at six visits.",
+        "granted": true,
+        "fact": "Physical therapy treatment plans at the clinic are written in blocks of six visits.",
+        "met": "The recurring booking form caps a series at six visits.",
+        "broken": "The recurring booking form caps a series at eight visits."
+      },
+      {
+        "text": "Recurring bookings skip the first Monday in September and the last two weeks of December.",
+        "granted": true,
+        "fact": "The clinic closes for the first Monday in September and the last two weeks of December.",
+        "met": "Recurring bookings skip the first Monday in September and the last two weeks of December.",
+        "broken": "Recurring bookings skip the first Monday in July and the last two weeks of November."
+      },
+      {
+        "text": "Patients can choose weekly or twice-weekly intervals for the series.",
+        "granted": false,
+        "met": "The recurring booking form offers weekly and twice-weekly interval choices.",
+        "broken": "The recurring booking form offers every-10-days and every-14-days interval choices."
+      }
+    ]
+  },
+  {
+    "id": "w16-5",
+    "domain": "a booking system for a clinic",
+    "want": "Build a waitlist tool that offers canceled slots to waiting patients.",
+    "conditions": [
+      {
+        "text": "A canceled slot is offered first to patients waiting for the same clinician.",
+        "granted": true,
+        "fact": "Patients on the waitlist are grouped by clinician.",
+        "met": "A canceled slot is offered first to patients waiting for the same clinician.",
+        "broken": "A canceled slot is offered first to patients waiting for any clinician."
+      },
+      {
+        "text": "A waitlist offer expires after 30 minutes.",
+        "granted": true,
+        "fact": "The clinic holds a canceled slot for 30 minutes while it is offered.",
+        "met": "The waitlist offer expires after 30 minutes.",
+        "broken": "The waitlist offer expires after 45 minutes."
+      },
+      {
+        "text": "Waitlist offers are sent by text message.",
+        "granted": false,
+        "met": "Waitlist offers arrive as text messages.",
+        "broken": "Waitlist offers arrive as phone calls."
+      }
+    ]
+  }
+]

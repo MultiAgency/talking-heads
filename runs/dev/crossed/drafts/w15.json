@@ -1,0 +1,137 @@
+[
+  {
+    "id": "w15-1",
+    "domain": "an open-source library's documentation",
+    "want": "Write a getting-started page that takes a new user from installation to a first successful call.",
+    "conditions": [
+      {
+        "text": "Show the install command as `pip install acme-client`.",
+        "granted": true,
+        "fact": "The project publishes the package on PyPI as `acme-client`.",
+        "met": "The install step shows `pip install acme-client`.",
+        "broken": "The install step shows `pip install acme`."
+      },
+      {
+        "text": "Declare Python 3.9 as the minimum version in the first code sample.",
+        "granted": true,
+        "fact": "The project's minimum supported Python version is 3.9.",
+        "met": "The first code sample declares Python 3.9 as the minimum version.",
+        "broken": "The first code sample declares Python 3.10 as the minimum version."
+      },
+      {
+        "text": "Include a link to the full API reference at the end.",
+        "granted": false,
+        "met": "The page ends with a link to the full API reference.",
+        "broken": "The page ends with a link to the changelog."
+      }
+    ]
+  },
+  {
+    "id": "w15-2",
+    "domain": "an open-source library's documentation",
+    "want": "Document the configuration file options for the authentication module.",
+    "conditions": [
+      {
+        "text": "Present options in a table with Option, Type, Default, and Description columns.",
+        "granted": true,
+        "fact": "The project's configuration reference tables use Option, Type, Default, and Description columns.",
+        "met": "The options appear in a table with Option, Type, Default, and Description columns.",
+        "broken": "The options appear in a table with Name, Type, Default, and Notes columns."
+      },
+      {
+        "text": "Use TOML syntax in configuration examples.",
+        "granted": true,
+        "fact": "The library reads configuration from TOML files.",
+        "met": "Configuration examples use TOML syntax.",
+        "broken": "Configuration examples use YAML syntax."
+      },
+      {
+        "text": "Explain the precedence order of configuration sources.",
+        "granted": false,
+        "met": "The precedence list places CLI flags above environment variables above configuration files.",
+        "broken": "The precedence list places environment variables above CLI flags above configuration files."
+      }
+    ]
+  },
+  {
+    "id": "w15-3",
+    "domain": "an open-source library's documentation",
+    "want": "Add an API reference page for the `Client` class.",
+    "conditions": [
+      {
+        "text": "List methods in alphabetical order.",
+        "granted": true,
+        "fact": "The API reference pages list methods alphabetically.",
+        "met": "The `Client` methods are listed in alphabetical order.",
+        "broken": "The `Client` methods are listed in source-code order."
+      },
+      {
+        "text": "Include a runnable Python code block for each method.",
+        "granted": true,
+        "fact": "The project's API docs include runnable Python code blocks for every public method.",
+        "met": "Each method entry includes a runnable Python code block.",
+        "broken": "Each method entry includes a runnable shell command block."
+      },
+      {
+        "text": "Mark methods added in version 2.0 with a 'New in 2.0' badge.",
+        "granted": false,
+        "met": "Methods added in version 2.0 carry a 'New in 2.0' badge.",
+        "broken": "Methods added in version 2.0 carry a 'Since 2.0' badge."
+      }
+    ]
+  },
+  {
+    "id": "w15-4",
+    "domain": "an open-source library's documentation",
+    "want": "Write a migration guide from version 1 to version 2.",
+    "conditions": [
+      {
+        "text": "Show each change in side-by-side code blocks labeled 'Before' and 'After'.",
+        "granted": true,
+        "fact": "The project's migration guides use side-by-side 'Before' and 'After' code blocks.",
+        "met": "Each change shows side-by-side code blocks labeled 'Before' and 'After'.",
+        "broken": "Each change shows side-by-side code blocks labeled 'Old' and 'New'."
+      },
+      {
+        "text": "Call the version 1 package `acme.legacy` in examples.",
+        "granted": true,
+        "fact": "Version 1 imports the package as `acme.legacy`.",
+        "met": "Version 1 imports are shown as `acme.legacy`.",
+        "broken": "Version 1 imports are shown as `acme.v1`."
+      },
+      {
+        "text": "List removed methods in a table under the heading 'Removed methods'.",
+        "granted": false,
+        "met": "Removed methods appear in a table under the heading 'Removed methods'.",
+        "broken": "Removed methods appear in a list under the heading 'Removed methods'."
+      }
+    ]
+  },
+  {
+    "id": "w15-5",
+    "domain": "an open-source library's documentation",
+    "want": "Add a search page to the documentation site.",
+    "conditions": [
+      {
+        "text": "Use the existing Algolia DocSearch index.",
+        "granted": true,
+        "fact": "The documentation site uses Algolia DocSearch for search.",
+        "met": "The search box uses the Algolia DocSearch index.",
+        "broken": "The search box uses a local Lunr index."
+      },
+      {
+        "text": "Open search results at `docs.acme.dev`.",
+        "granted": true,
+        "fact": "The documentation site is served from `docs.acme.dev`.",
+        "met": "Search results open at `docs.acme.dev`.",
+        "broken": "Search results open at `acme.dev/docs`."
+      },
+      {
+        "text": "Show five results per query.",
+        "granted": false,
+        "met": "The page shows five results per query.",
+        "broken": "The page shows ten results per query."
+      }
+    ]
+  }
+]

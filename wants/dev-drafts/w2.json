@@ -1,0 +1,252 @@
+[
+  {
+    "id": "w2-1",
+    "domain": "a shop's returns process",
+    "want": "Build the customer-facing form that shoppers use to start a return on the storefront.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Return reasons use US sizing terms.",
+            "fact": "Your catalog lists apparel in US sizes.",
+            "result": "The return reason menu shows US sizing terms."
+          },
+          {
+            "text": "Return reasons use UK sizing terms.",
+            "fact": "Your catalog lists apparel in UK sizes.",
+            "result": "The return reason menu shows UK sizing terms."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Eligibility is calculated from the delivery date.",
+            "fact": "Your orders are tracked by delivery date.",
+            "result": "The form calculates return eligibility from the delivery date."
+          },
+          {
+            "text": "Eligibility is calculated from the shipment date.",
+            "fact": "Your orders are tracked by shipment date.",
+            "result": "The form calculates return eligibility from the shipment date."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "Shoppers look up an order with order number and email address.",
+            "result": "The order lookup form asks for an order number and email address."
+          },
+          {
+            "text": "Shoppers look up an order with order number and ZIP code.",
+            "result": "The order lookup form asks for an order number and ZIP code."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w2-2",
+    "domain": "a shop's returns process",
+    "want": "Build the staff dashboard where support agents review and approve incoming return requests.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "The queue lists requests oldest first.",
+            "fact": "Your support team works returns in the order they arrive.",
+            "result": "The queue lists return requests oldest first."
+          },
+          {
+            "text": "The queue lists requests newest first.",
+            "fact": "Your support team triages returns newest first.",
+            "result": "The queue lists return requests newest first."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Approved returns are refunded to the original payment method.",
+            "fact": "Your returns are refunded to the original payment method.",
+            "result": "Approved returns are refunded to the original payment method."
+          },
+          {
+            "text": "Approved returns are refunded as store credit.",
+            "fact": "Your returns are refunded as store credit.",
+            "result": "Approved returns are refunded as store credit."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "Agents select a rejection reason from a fixed list.",
+            "result": "The decline action offers a fixed list of rejection reasons."
+          },
+          {
+            "text": "Agents enter a rejection reason as free text.",
+            "result": "The decline action offers a free-text rejection reason field."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w2-3",
+    "domain": "a shop's returns process",
+    "want": "Build the service that generates and emails return shipping labels after a return is approved.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Return labels are issued through USPS.",
+            "fact": "Your return labels are issued through USPS.",
+            "result": "The return label is a USPS label."
+          },
+          {
+            "text": "Return labels are issued through UPS.",
+            "fact": "Your return labels are issued through UPS.",
+            "result": "The return label is a UPS label."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Labels are generated as PDF files.",
+            "fact": "Your warehouse printers accept PDF files.",
+            "result": "The return label is generated as a PDF file."
+          },
+          {
+            "text": "Labels are generated as PNG files.",
+            "fact": "Your warehouse printers accept PNG files.",
+            "result": "The return label is generated as a PNG file."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "The label email includes a QR code for drop-off.",
+            "result": "The label email includes a QR code for drop-off."
+          },
+          {
+            "text": "The label email includes a barcode for drop-off.",
+            "result": "The label email includes a barcode for drop-off."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w2-4",
+    "domain": "a shop's returns process",
+    "want": "Build the rules service that decides whether an order is eligible for return.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Orders are eligible for return within 30 days.",
+            "fact": "Your standard return window is 30 days.",
+            "result": "The eligibility check allows returns within 30 days."
+          },
+          {
+            "text": "Orders are eligible for return within 45 days.",
+            "fact": "Your standard return window is 45 days.",
+            "result": "The eligibility check allows returns within 45 days."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Final-sale items are excluded from return eligibility.",
+            "fact": "Your final-sale items are marked non-returnable.",
+            "result": "The eligibility check excludes final-sale items."
+          },
+          {
+            "text": "Final-sale items are eligible for store-credit returns.",
+            "fact": "Your final-sale items are marked store-credit returnable.",
+            "result": "The eligibility check allows final-sale items for store credit."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "Eligibility rules are applied at the SKU level.",
+            "result": "The eligibility check applies rules at the SKU level."
+          },
+          {
+            "text": "Eligibility rules are applied at the product-category level.",
+            "result": "The eligibility check applies rules at the product-category level."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w2-5",
+    "domain": "a shop's returns process",
+    "want": "Build the returns report that summarizes return volume and refunds for the operations team.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Return totals are grouped by week starting Monday.",
+            "fact": "Your operations calendar runs Monday through Sunday.",
+            "result": "The report groups return totals by week starting Monday."
+          },
+          {
+            "text": "Return totals are grouped by week starting Sunday.",
+            "fact": "Your operations calendar runs Sunday through Saturday.",
+            "result": "The report groups return totals by week starting Sunday."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Refund totals are shown in USD.",
+            "fact": "Your shop records refunds in USD.",
+            "result": "The report shows refund totals in USD."
+          },
+          {
+            "text": "Refund totals are shown in CAD.",
+            "fact": "Your shop records refunds in CAD.",
+            "result": "The report shows refund totals in CAD."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "The report ranks the top return reasons.",
+            "result": "The report ranks the top return reasons."
+          },
+          {
+            "text": "The report ranks the top returned SKUs.",
+            "result": "The report ranks the top returned SKUs."
+          }
+        ]
+      }
+    ]
+  }
+]

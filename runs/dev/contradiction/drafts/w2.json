@@ -1,0 +1,252 @@
+[
+  {
+    "id": "w2-1",
+    "domain": "a company's marketing site",
+    "want": "Add a pricing comparison section to the marketing site that lets visitors compare the three subscription plans side by side.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Plan names are shown in title case.",
+            "fact": "Your brand guidelines use title case for plan names.",
+            "result": "Plan names appear in title case."
+          },
+          {
+            "text": "Plan names are shown in sentence case.",
+            "fact": "Your brand guidelines use sentence case for plan names.",
+            "result": "Plan names appear in sentence case."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Prices are displayed in US dollars.",
+            "fact": "Your company bills all subscription plans in US dollars.",
+            "result": "Prices appear with USD currency labels."
+          },
+          {
+            "text": "Prices are displayed in Canadian dollars.",
+            "fact": "Your company bills all subscription plans in Canadian dollars.",
+            "result": "Prices appear with CAD currency labels."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "Features are listed in rows.",
+            "result": "Features appear as row labels in the comparison table."
+          },
+          {
+            "text": "Features are listed in columns.",
+            "result": "Features appear as column headers in the comparison table."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w2-2",
+    "domain": "a company's marketing site",
+    "want": "Build a customer testimonial carousel for the marketing homepage that rotates through five approved quotes.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Testimonial attributions show the speaker's full name and company.",
+            "fact": "Your approved testimonial releases include speakers' full names.",
+            "result": "Each quote is attributed with a full name and company."
+          },
+          {
+            "text": "Testimonial attributions show the speaker's first name and company.",
+            "fact": "Your approved testimonial releases include speakers' first names only.",
+            "result": "Each quote is attributed with a first name and company."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Slides advance every six seconds.",
+            "fact": "Your homepage carousel timing standard is six seconds per slide.",
+            "result": "Slides advance every six seconds."
+          },
+          {
+            "text": "Slides advance every eight seconds.",
+            "fact": "Your homepage carousel timing standard is eight seconds per slide.",
+            "result": "Slides advance every eight seconds."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "The carousel uses dot navigation.",
+            "result": "Dot indicators appear below the carousel."
+          },
+          {
+            "text": "The carousel uses numbered navigation.",
+            "result": "Numbered indicators appear below the carousel."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w2-3",
+    "domain": "a company's marketing site",
+    "want": "Add a newsletter signup form to the marketing site footer that collects visitor email addresses for the monthly product update.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "The signup form includes a checkbox labeled 'Send me product updates.'",
+            "fact": "Your legal team uses 'Send me product updates' as the consent label for marketing emails.",
+            "result": "The form includes a checkbox labeled 'Send me product updates.'"
+          },
+          {
+            "text": "The signup form includes a checkbox labeled 'Email me product news.'",
+            "fact": "Your legal team uses 'Email me product news' as the consent label for marketing emails.",
+            "result": "The form includes a checkbox labeled 'Email me product news.'"
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "After submission, the form shows 'Thanks—check your inbox to confirm.'",
+            "fact": "Your onboarding emails use the phrase 'check your inbox to confirm.'",
+            "result": "The form shows a confirmation message reading 'Thanks—check your inbox to confirm.'"
+          },
+          {
+            "text": "After submission, the form shows 'Thanks—check your email to confirm.'",
+            "fact": "Your onboarding emails use the phrase 'check your email to confirm.'",
+            "result": "The form shows a confirmation message reading 'Thanks—check your email to confirm.'"
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "The email field placeholder reads 'Work email address.'",
+            "result": "The email field shows the placeholder 'Work email address.'"
+          },
+          {
+            "text": "The email field placeholder reads 'Personal email address.'",
+            "result": "The email field shows the placeholder 'Personal email address.'"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w2-4",
+    "domain": "a company's marketing site",
+    "want": "Create a product feature page for the analytics suite that explains its reporting and dashboard capabilities.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "The product name appears as 'Insight Suite'.",
+            "fact": "Your product marketing name is 'Insight Suite'.",
+            "result": "The product name appears as 'Insight Suite' throughout the page."
+          },
+          {
+            "text": "The product name appears as 'Insights Suite'.",
+            "fact": "Your product marketing name is 'Insights Suite'.",
+            "result": "The product name appears as 'Insights Suite' throughout the page."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "The primary call-to-action button links to a demo request form.",
+            "fact": "Your sales team routes analytics prospects to a demo request form.",
+            "result": "The primary call-to-action button opens a demo request form."
+          },
+          {
+            "text": "The primary call-to-action button links to a trial signup form.",
+            "fact": "Your sales team routes analytics prospects to a trial signup form.",
+            "result": "The primary call-to-action button opens a trial signup form."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "Feature screenshots are shown in light mode.",
+            "result": "Feature screenshots display in light mode."
+          },
+          {
+            "text": "Feature screenshots are shown in dark mode.",
+            "result": "Feature screenshots display in dark mode."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w2-5",
+    "domain": "a company's marketing site",
+    "want": "Build a landing page for the marketing site's upcoming customer conference that lets visitors register and view the agenda.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "The event is called 'Scale Summit'.",
+            "fact": "Your team refers to the event as 'Scale Summit'.",
+            "result": "The page uses the event name 'Scale Summit'."
+          },
+          {
+            "text": "The event is called 'Scale Conference'.",
+            "fact": "Your team refers to the event as 'Scale Conference'.",
+            "result": "The page uses the event name 'Scale Conference'."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Event dates are shown as October 14–16, 2025.",
+            "fact": "Your marketing calendar uses US date format for event dates.",
+            "result": "The event dates appear as October 14–16, 2025."
+          },
+          {
+            "text": "Event dates are shown as 14–16 October 2025.",
+            "fact": "Your marketing calendar uses UK date format for event dates.",
+            "result": "The event dates appear as 14–16 October 2025."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "The registration form collects company name.",
+            "result": "The registration form includes a company name field."
+          },
+          {
+            "text": "The registration form collects job title.",
+            "result": "The registration form includes a job title field."
+          }
+        ]
+      }
+    ]
+  }
+]

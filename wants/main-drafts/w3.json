@@ -1,0 +1,252 @@
+[
+  {
+    "id": "w3-1",
+    "domain": "a mobile fitness tracker",
+    "want": "Add a weekly activity summary screen to the mobile fitness tracker.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Distances in the weekly summary are shown in miles.",
+            "fact": "Your team's existing activity screens display distances in miles.",
+            "result": "The weekly summary shows distances in miles."
+          },
+          {
+            "text": "Distances in the weekly summary are shown in kilometers.",
+            "fact": "Your team's existing activity screens display distances in kilometers.",
+            "result": "The weekly summary shows distances in kilometers."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "The weekly summary covers Monday through Sunday.",
+            "fact": "Your product calendar treats Monday as the first day of the week.",
+            "result": "The weekly summary groups activity from Monday through Sunday."
+          },
+          {
+            "text": "The weekly summary covers Sunday through Saturday.",
+            "fact": "Your product calendar treats Sunday as the first day of the week.",
+            "result": "The weekly summary groups activity from Sunday through Saturday."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "The summary's calorie tile counts active calories only.",
+            "result": "The calorie tile reports active calories."
+          },
+          {
+            "text": "The summary's calorie tile counts total calories including basal.",
+            "result": "The calorie tile reports total calories including basal."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w3-2",
+    "domain": "a mobile fitness tracker",
+    "want": "Add a heart-rate zone chart to the workout detail screen.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Heart-rate zones are calculated from the maximum heart rate stored in the user profile.",
+            "fact": "Your app stores a user-entered maximum heart rate in the profile.",
+            "result": "Heart-rate zone bands are calculated from the profile maximum heart rate."
+          },
+          {
+            "text": "Heart-rate zones are calculated from the 220-minus-age maximum heart rate estimate.",
+            "fact": "Your app stores birth dates and estimates maximum heart rate from age.",
+            "result": "Heart-rate zone bands are calculated from the 220-minus-age estimate."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "The zone chart uses red, yellow, and green for intensity levels.",
+            "fact": "Your app's chart palette uses red, yellow, and green for intensity levels.",
+            "result": "Zone bars use red, yellow, and green for intensity levels."
+          },
+          {
+            "text": "The zone chart uses blue, purple, and orange for intensity levels.",
+            "fact": "Your app's chart palette uses blue, purple, and orange for intensity levels.",
+            "result": "Zone bars use blue, purple, and orange for intensity levels."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "Zone time is displayed as a duration.",
+            "result": "Each zone row shows time spent as a duration."
+          },
+          {
+            "text": "Zone time is displayed as a percentage.",
+            "result": "Each zone row shows time spent as a percentage."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w3-3",
+    "domain": "a mobile fitness tracker",
+    "want": "Add reminder notifications for scheduled workouts.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "New workout reminders default to 7:00 AM.",
+            "fact": "Your team's existing reminder default is 7:00 AM.",
+            "result": "New reminders are pre-filled with 7:00 AM."
+          },
+          {
+            "text": "New workout reminders default to 6:30 PM.",
+            "fact": "Your team's existing reminder default is 6:30 PM.",
+            "result": "New reminders are pre-filled with 6:30 PM."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "The notification permission prompt appears after the first saved workout.",
+            "fact": "Your app asks for notification permission after the first saved workout.",
+            "result": "The notification permission prompt appears after the first workout is saved."
+          },
+          {
+            "text": "The notification permission prompt appears at app launch.",
+            "fact": "Your app asks for notification permission at app launch.",
+            "result": "The notification permission prompt appears when the app launches."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "Reminders repeat on weekdays only.",
+            "result": "Reminders repeat on weekdays only."
+          },
+          {
+            "text": "Reminders repeat every day of the week.",
+            "result": "Reminders repeat every day of the week."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w3-4",
+    "domain": "a mobile fitness tracker",
+    "want": "Add a workout history export feature to the app.",
+    "conditions": [
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "Workout history exports as a CSV file.",
+            "result": "The export downloads as a CSV file."
+          },
+          {
+            "text": "Workout history exports as a JSON file.",
+            "result": "The export downloads as a JSON file."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Timestamps in the export use UTC in ISO 8601 format.",
+            "fact": "Your export pipeline records timestamps in UTC using ISO 8601.",
+            "result": "Timestamps in the export are written in UTC using ISO 8601."
+          },
+          {
+            "text": "Timestamps in the export use device local time.",
+            "fact": "Your export pipeline records timestamps in the device's local time.",
+            "result": "Timestamps in the export are written in device local time."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Duration values in the export are written as whole seconds.",
+            "fact": "Your analytics schema stores workout durations as whole seconds.",
+            "result": "Duration values in the export appear as whole seconds."
+          },
+          {
+            "text": "Duration values in the export are written as HH:MM:SS.",
+            "fact": "Your analytics schema stores workout durations as HH:MM:SS strings.",
+            "result": "Duration values in the export appear as HH:MM:SS."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w3-5",
+    "domain": "a mobile fitness tracker",
+    "want": "Add a personal-record badge for the fastest run over a fixed distance.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "The personal-record time is calculated from moving time.",
+            "fact": "Your workout stats calculate pace and speed from moving time.",
+            "result": "The personal-record time is calculated from moving time."
+          },
+          {
+            "text": "The personal-record time is calculated from elapsed time.",
+            "fact": "Your workout stats calculate pace and speed from elapsed time.",
+            "result": "The personal-record time is calculated from elapsed time."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "The badge label uses '5K' for the distance.",
+            "fact": "Your app's distance labels use '5K' for five kilometers.",
+            "result": "The badge label reads '5K Personal Record'."
+          },
+          {
+            "text": "The badge label uses '5 km' for the distance.",
+            "fact": "Your app's distance labels use '5 km' for five kilometers.",
+            "result": "The badge label reads '5 km Personal Record'."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "The personal-record badge appears on the run summary screen.",
+            "result": "The personal-record badge appears on the run summary screen."
+          },
+          {
+            "text": "The personal-record badge appears on the profile screen.",
+            "result": "The personal-record badge appears on the profile screen."
+          }
+        ]
+      }
+    ]
+  }
+]

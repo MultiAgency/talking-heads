@@ -1,0 +1,252 @@
+[
+  {
+    "id": "w14-1",
+    "domain": "a small charity's donation page",
+    "want": "Add a monthly donation option to the donation form.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Repeat gifts are labeled 'Monthly'.",
+            "fact": "The charity's appeals use 'Monthly' for repeat gifts.",
+            "result": "The frequency selector shows 'Monthly' as the repeat-giving label."
+          },
+          {
+            "text": "Repeat gifts are labeled 'Recurring'.",
+            "fact": "The charity's appeals use 'Recurring' for repeat gifts.",
+            "result": "The frequency selector shows 'Recurring' as the repeat-giving label."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Monthly gifts are charged on the 15th.",
+            "fact": "The charity processes monthly gifts on the 15th.",
+            "result": "The monthly gift schedule charges on the 15th."
+          },
+          {
+            "text": "Monthly gifts are charged on the 1st.",
+            "fact": "The charity processes monthly gifts on the 1st.",
+            "result": "The monthly gift schedule charges on the 1st."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "The minimum monthly gift is $5.",
+            "result": "The monthly amount field accepts gifts from $5."
+          },
+          {
+            "text": "The minimum monthly gift is $10.",
+            "result": "The monthly amount field accepts gifts from $10."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w14-2",
+    "domain": "a small charity's donation page",
+    "want": "Add an optional fee-cover checkbox to the donation form.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "The fee-cover checkbox is labeled 'Cover fees'.",
+            "fact": "The charity calls transaction costs 'fees'.",
+            "result": "The optional checkbox is labeled 'Cover fees'."
+          },
+          {
+            "text": "The fee-cover checkbox is labeled 'Cover costs'.",
+            "fact": "The charity calls transaction costs 'costs'.",
+            "result": "The optional checkbox is labeled 'Cover costs'."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "The fee-cover checkbox is checked by default.",
+            "fact": "The charity's current donation form has fee coverage pre-selected.",
+            "result": "The fee-cover checkbox appears checked when the form loads."
+          },
+          {
+            "text": "The fee-cover checkbox is unchecked by default.",
+            "fact": "The charity's current donation form leaves fee coverage unselected.",
+            "result": "The fee-cover checkbox appears unchecked when the form loads."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "The calculated fee is shown as a dollar amount.",
+            "result": "The fee-cover line displays a dollar amount."
+          },
+          {
+            "text": "The calculated fee is shown as a percentage.",
+            "result": "The fee-cover line displays a percentage."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w14-3",
+    "domain": "a small charity's donation page",
+    "want": "Add tribute gift fields to the donation form for honoree name and notification email.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "The recipient field is labeled 'Honoree'.",
+            "fact": "The charity uses 'honoree' for tribute recipients.",
+            "result": "The tribute form labels the recipient field 'Honoree'."
+          },
+          {
+            "text": "The recipient field is labeled 'Honored person'.",
+            "fact": "The charity uses 'honored person' for tribute recipients.",
+            "result": "The tribute form labels the recipient field 'Honored person'."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Tribute notifications are sent from donations@charity.org.",
+            "fact": "The charity's donor emails come from donations@charity.org.",
+            "result": "Tribute notification emails are sent from donations@charity.org."
+          },
+          {
+            "text": "Tribute notifications are sent from tributes@charity.org.",
+            "fact": "The charity's donor emails come from tributes@charity.org.",
+            "result": "Tribute notification emails are sent from tributes@charity.org."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "Tribute notifications are sent immediately after the donation.",
+            "result": "Tribute notification emails are sent immediately after the gift is completed."
+          },
+          {
+            "text": "Tribute notifications are sent the next business day.",
+            "result": "Tribute notification emails are sent the next business day after the gift is completed."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w14-4",
+    "domain": "a small charity's donation page",
+    "want": "Add a campaign progress thermometer to the donation page.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "The progress goal is $50,000.",
+            "fact": "The current campaign goal is $50,000.",
+            "result": "The progress display uses a $50,000 goal."
+          },
+          {
+            "text": "The progress goal is $75,000.",
+            "fact": "The current campaign goal is $75,000.",
+            "result": "The progress display uses a $75,000 goal."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Progress totals include offline cash gifts.",
+            "fact": "The campaign total combines online gifts with offline cash gifts.",
+            "result": "The progress total includes offline cash gifts."
+          },
+          {
+            "text": "Progress totals include offline pledged gifts.",
+            "fact": "The campaign total combines online gifts with offline pledged gifts.",
+            "result": "The progress total includes offline pledged gifts."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "The progress total is labeled 'Raised'.",
+            "result": "The progress display labels the total 'Raised'."
+          },
+          {
+            "text": "The progress total is labeled 'Donated'.",
+            "result": "The progress display labels the total 'Donated'."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w14-5",
+    "domain": "a small charity's donation page",
+    "want": "Add an emailed donation receipt after a gift is completed.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "The receipt sender name is 'Charity Donations'.",
+            "fact": "Donation receipts come from the sender name 'Charity Donations'.",
+            "result": "Receipt emails show 'Charity Donations' as the sender name."
+          },
+          {
+            "text": "The receipt sender name is 'Charity Finance'.",
+            "fact": "Donation receipts come from the sender name 'Charity Finance'.",
+            "result": "Receipt emails show 'Charity Finance' as the sender name."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Receipt includes a tax ID line.",
+            "fact": "The charity is registered with tax ID 12-3456789.",
+            "result": "Receipt emails include a tax ID line."
+          },
+          {
+            "text": "Receipt includes a registered charity number line.",
+            "fact": "The charity is registered with charity number 1234567.",
+            "result": "Receipt emails include a registered charity number line."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "Receipts are sent immediately after payment.",
+            "result": "Receipt emails are sent immediately after payment."
+          },
+          {
+            "text": "Receipts are sent when the daily batch is processed at 5 p.m.",
+            "result": "Receipt emails are sent when the daily batch is processed at 5 p.m."
+          }
+        ]
+      }
+    ]
+  }
+]

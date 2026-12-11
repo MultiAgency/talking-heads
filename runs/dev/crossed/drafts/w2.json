@@ -1,0 +1,137 @@
+[
+  {
+    "id": "w2-1",
+    "domain": "a company's marketing site",
+    "want": "Build a pricing page that compares our plans and lets visitors switch between monthly and annual billing.",
+    "conditions": [
+      {
+        "text": "The plan cards use the names Starter, Growth, and Scale.",
+        "granted": true,
+        "fact": "Our three product plans are named Starter, Growth, and Scale.",
+        "met": "The plan cards are labelled Starter, Growth, and Scale.",
+        "broken": "The plan cards are labelled Basic, Pro, and Enterprise."
+      },
+      {
+        "text": "All prices are in US dollars.",
+        "granted": true,
+        "fact": "Our sales team quotes all prices in US dollars.",
+        "met": "Every plan price is shown with a US dollar sign and no currency selector.",
+        "broken": "Every plan price is shown with a euro sign and no currency selector."
+      },
+      {
+        "text": "The annual option displays a 'Save 20%' badge.",
+        "granted": false,
+        "met": "The annual option carries a 'Save 20%' badge.",
+        "broken": "The annual option carries a 'Save 15%' badge."
+      }
+    ]
+  },
+  {
+    "id": "w2-2",
+    "domain": "a company's marketing site",
+    "want": "Add a customer testimonial carousel to the homepage.",
+    "conditions": [
+      {
+        "text": "Testimonial headshots are cropped to circles with a two-pixel slate border.",
+        "granted": true,
+        "fact": "Our brand guidelines crop all people photos to circles with a two-pixel slate border.",
+        "met": "Each testimonial headshot is cropped to a circle with a two-pixel slate border.",
+        "broken": "Each testimonial headshot is cropped to a square with a two-pixel slate border."
+      },
+      {
+        "text": "Each quote is attributed with the speaker's job title and company name.",
+        "granted": true,
+        "fact": "Our approved testimonials list each speaker's job title and company.",
+        "met": "Each quote is followed by the speaker's job title and company name.",
+        "broken": "Each quote is followed by the speaker's first name and company name."
+      },
+      {
+        "text": "The carousel advances automatically every eight seconds.",
+        "granted": false,
+        "met": "The carousel moves to the next quote every eight seconds.",
+        "broken": "The carousel moves to the next quote every twelve seconds."
+      }
+    ]
+  },
+  {
+    "id": "w2-3",
+    "domain": "a company's marketing site",
+    "want": "Create a blog index page with category filters.",
+    "conditions": [
+      {
+        "text": "The filter buttons use the labels Product Updates, Engineering, and Company News.",
+        "granted": true,
+        "fact": "Our blog posts are tagged Product Updates, Engineering, and Company News.",
+        "met": "The filter buttons are labelled Product Updates, Engineering, and Company News.",
+        "broken": "The filter buttons are labelled Releases, Technology, and About Us."
+      },
+      {
+        "text": "Each article card includes the author avatar and a reading-time estimate.",
+        "granted": true,
+        "fact": "Our editorial template includes an author avatar and reading time for every post.",
+        "met": "Each article card includes the author avatar and a reading-time estimate.",
+        "broken": "Each article card includes the author avatar and a word count."
+      },
+      {
+        "text": "The index shows nine posts per page.",
+        "granted": false,
+        "met": "The index lists nine posts per page with numbered pagination.",
+        "broken": "The index lists twelve posts per page with numbered pagination."
+      }
+    ]
+  },
+  {
+    "id": "w2-4",
+    "domain": "a company's marketing site",
+    "want": "Build a contact sales form for the marketing site.",
+    "conditions": [
+      {
+        "text": "The form submission includes the HubSpot campaign ID 'web-contact-sales'.",
+        "granted": true,
+        "fact": "Our marketing forms post to HubSpot with campaign ID 'web-contact-sales'.",
+        "met": "The form submission includes the HubSpot campaign ID 'web-contact-sales'.",
+        "broken": "The form submission includes the HubSpot campaign ID 'web-demo-request'."
+      },
+      {
+        "text": "The phone number field is optional.",
+        "granted": true,
+        "fact": "Our sales team calls only leads who provide a phone number.",
+        "met": "The phone number field is marked optional.",
+        "broken": "The phone number field is marked required."
+      },
+      {
+        "text": "Submitting the form redirects to /thank-you-sales.",
+        "granted": false,
+        "met": "A successful submission redirects to /thank-you-sales.",
+        "broken": "A successful submission redirects to /request-received."
+      }
+    ]
+  },
+  {
+    "id": "w2-5",
+    "domain": "a company's marketing site",
+    "want": "Add a careers page that lists open roles.",
+    "conditions": [
+      {
+        "text": "The page pulls role listings from Lever.",
+        "granted": true,
+        "fact": "Our open roles are managed in Lever.",
+        "met": "The role list is populated from Lever in real time.",
+        "broken": "The role list is populated from Greenhouse in real time."
+      },
+      {
+        "text": "US-remote roles are labelled 'Remote (US)'.",
+        "granted": true,
+        "fact": "Our hiring team labels US-remote roles as 'Remote (US)'.",
+        "met": "US-remote roles are labelled 'Remote (US)'.",
+        "broken": "US-remote roles are labelled 'Remote - United States'."
+      },
+      {
+        "text": "Each role card shows the employment type.",
+        "granted": false,
+        "met": "Each role card includes the employment type.",
+        "broken": "Each role card includes the team name."
+      }
+    ]
+  }
+]

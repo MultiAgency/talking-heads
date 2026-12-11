@@ -1,0 +1,164 @@
+[
+  {
+    "id": "w15-1",
+    "domain": "an open-source library's documentation",
+    "want": "Write a quickstart tutorial page for new users of the library.",
+    "conditions": [
+      {
+        "text": "Every installation command in the tutorial includes the `[full]` install extra.",
+        "granted": true,
+        "fact": "The project's documentation CI runs quickstart snippets with the `full` install extra."
+      },
+      {
+        "text": "Async code samples wrap calls in `asyncio.run` rather than using top-level await.",
+        "granted": true,
+        "fact": "The library's public examples call async APIs inside `asyncio.run`."
+      },
+      {
+        "text": "The page is saved as `docs/quickstart.md`.",
+        "granted": true,
+        "fact": "Quickstart content lives at `docs/quickstart.md` in the docs tree."
+      },
+      {
+        "text": "The page ends with a Next steps section linking to the API reference and examples.",
+        "granted": false
+      }
+    ],
+    "target": "A new `docs/quickstart.md` page starts with `pip install library[full]` and then shows an async client created inside `asyncio.run`. It walks through a first request and ends with a Next steps section linking to the API reference and examples.",
+    "misses": [
+      "A new `docs/quickstart.md` page starts with `pip install library` and then shows an async client created inside `asyncio.run`. It walks through a first request and ends with a Next steps section linking to the API reference and examples.",
+      "A new `docs/quickstart.md` page starts with `pip install library[full]` and then shows an async client created with top-level await in a code block. It walks through a first request and ends with a Next steps section linking to the API reference and examples.",
+      "A new `docs/getting-started.md` page starts with `pip install library[full]` and then shows an async client created inside `asyncio.run`. It walks through a first request and ends with a Next steps section linking to the API reference and examples.",
+      "A new `docs/quickstart.md` page starts with `pip install library[full]` and then shows an async client created inside `asyncio.run`. It walks through a first request and closes with a short paragraph about support channels."
+    ]
+  },
+  {
+    "id": "w15-2",
+    "domain": "an open-source library's documentation",
+    "want": "Add an API reference page for the `Client` class.",
+    "conditions": [
+      {
+        "text": "The page uses the Sphinx autodoc directive `.. autoclass:: library.Client`.",
+        "granted": true,
+        "fact": "The docs use Sphinx autodoc for API reference pages."
+      },
+      {
+        "text": "The class description includes `.. versionadded:: 2.4`.",
+        "granted": true,
+        "fact": "`Client` was introduced in version 2.4."
+      },
+      {
+        "text": "Every public method and parameter is documented.",
+        "granted": false
+      },
+      {
+        "text": "The page links to the async guide at `../guides/async.html`.",
+        "granted": true,
+        "fact": "API pages link to guides with relative `.html` paths."
+      }
+    ],
+    "target": "A Sphinx API page for `library.Client` uses `.. autoclass:: library.Client` and includes `.. versionadded:: 2.4` above the class description. It documents every public method and parameter, and links to the async guide at `../guides/async.html`.",
+    "misses": [
+      "A Sphinx API page for `library.Client` presents the class signature in a hand-written code block and includes `.. versionadded:: 2.4` above the class description. It documents every public method and parameter, and links to the async guide at `../guides/async.html`.",
+      "A Sphinx API page for `library.Client` uses `.. autoclass:: library.Client` and includes `.. versionadded:: 2.3` above the class description. It documents every public method and parameter, and links to the async guide at `../guides/async.html`.",
+      "A Sphinx API page for `library.Client` uses `.. autoclass:: library.Client` and includes `.. versionadded:: 2.4` above the class description. It documents the constructor and `send` method, and links to the async guide at `../guides/async.html`.",
+      "A Sphinx API page for `library.Client` uses `.. autoclass:: library.Client` and includes `.. versionadded:: 2.4` above the class description. It documents every public method and parameter, and links to the async guide at `https://docs.example.com/guides/async.html`."
+    ]
+  },
+  {
+    "id": "w15-3",
+    "domain": "an open-source library's documentation",
+    "want": "Write a migration guide for upgrading the library from v2 to v3.",
+    "conditions": [
+      {
+        "text": "Each changed code snippet is shown in code tabs labeled Before and After.",
+        "granted": true,
+        "fact": "Migration guides use `before` and `after` code-tab labels."
+      },
+      {
+        "text": "The Removed section includes an entry for `LegacySession`.",
+        "granted": true,
+        "fact": "Version 3 removes `LegacySession`."
+      },
+      {
+        "text": "The guide opens with a checklist of upgrade steps.",
+        "granted": false
+      },
+      {
+        "text": "The guide tells readers to pin to v2 if they are not ready to migrate.",
+        "granted": false
+      }
+    ],
+    "target": "A v2-to-v3 migration guide shows each changed snippet in Before and After code tabs. Its Removed section includes `LegacySession`, and the page opens with a checklist of upgrade steps. It also tells readers to pin to v2 if they are not ready to migrate.",
+    "misses": [
+      "A v2-to-v3 migration guide shows each changed snippet in a single code block. Its Removed section includes `LegacySession`, and the page opens with a checklist of upgrade steps. It also tells readers to pin to v2 if they are not ready to migrate.",
+      "A v2-to-v3 migration guide shows each changed snippet in Before and After code tabs. Its Removed section includes `LegacyCache`, and the page opens with a checklist of upgrade steps. It also tells readers to pin to v2 if they are not ready to migrate.",
+      "A v2-to-v3 migration guide shows each changed snippet in Before and After code tabs. Its Removed section includes `LegacySession`, and the page opens with a short overview paragraph. It also tells readers to pin to v2 if they are not ready to migrate.",
+      "A v2-to-v3 migration guide shows each changed snippet in Before and After code tabs. Its Removed section includes `LegacySession`, and the page opens with a checklist of upgrade steps. It also points readers to the release notes for support options."
+    ]
+  },
+  {
+    "id": "w15-4",
+    "domain": "an open-source library's documentation",
+    "want": "Update the contributing guide for documentation changes.",
+    "conditions": [
+      {
+        "text": "The build instructions say to run `tox -e docs`.",
+        "granted": true,
+        "fact": "Contributors build docs with `tox -e docs`."
+      },
+      {
+        "text": "The pre-PR steps include running `codespell` on Markdown files.",
+        "granted": true,
+        "fact": "The docs CI runs `codespell` on Markdown files."
+      },
+      {
+        "text": "The guide explains how to sign off commits with DCO.",
+        "granted": false
+      },
+      {
+        "text": "The guide links to the Code of Conduct.",
+        "granted": false
+      }
+    ],
+    "target": "The contributing guide's documentation section tells contributors to build with `tox -e docs` and to run `codespell` on Markdown files before opening a PR. It explains how to sign off commits with DCO and links to the Code of Conduct.",
+    "misses": [
+      "The contributing guide's documentation section tells contributors to build with `make html` and to run `codespell` on Markdown files before opening a PR. It explains how to sign off commits with DCO and links to the Code of Conduct.",
+      "The contributing guide's documentation section tells contributors to build with `tox -e docs` and to run the link checker before opening a PR. It explains how to sign off commits with DCO and links to the Code of Conduct.",
+      "The contributing guide's documentation section tells contributors to build with `tox -e docs` and to run `codespell` on Markdown files before opening a PR. It explains how to format commit messages with a subject line and links to the Code of Conduct.",
+      "The contributing guide's documentation section tells contributors to build with `tox -e docs` and to run `codespell` on Markdown files before opening a PR. It explains how to sign off commits with DCO and links to the maintainer roster."
+    ]
+  },
+  {
+    "id": "w15-5",
+    "domain": "an open-source library's documentation",
+    "want": "Create a troubleshooting page for common library errors.",
+    "conditions": [
+      {
+        "text": "The timeout entry names the error class `LibraryTimeoutError` and code `E_TIMEOUT`.",
+        "granted": true,
+        "fact": "The library raises `LibraryTimeoutError` with code `E_TIMEOUT`."
+      },
+      {
+        "text": "Entries appear in the order timeout, authentication, then connection.",
+        "granted": true,
+        "fact": "Support issues most often report timeout, then authentication, then connection errors."
+      },
+      {
+        "text": "Each entry includes a code snippet showing the fix.",
+        "granted": false
+      },
+      {
+        "text": "Each entry links to the relevant API reference page.",
+        "granted": false
+      }
+    ],
+    "target": "A troubleshooting page has entries for timeout, authentication, and connection errors in that order. The timeout entry names `LibraryTimeoutError` and `E_TIMEOUT`; each entry includes a code snippet showing the fix and links to the relevant API reference page.",
+    "misses": [
+      "A troubleshooting page has entries for timeout, authentication, and connection errors in that order. The timeout entry names `TimeoutError` and `E_TIMEOUT`; each entry includes a code snippet showing the fix and links to the relevant API reference page.",
+      "A troubleshooting page has entries for authentication, connection, and timeout errors in that order. The timeout entry names `LibraryTimeoutError` and `E_TIMEOUT`; each entry includes a code snippet showing the fix and links to the relevant API reference page.",
+      "A troubleshooting page has entries for timeout, authentication, and connection errors in that order. The timeout entry names `LibraryTimeoutError` and `E_TIMEOUT`; each entry includes a short explanation of the cause and links to the relevant API reference page.",
+      "A troubleshooting page has entries for timeout, authentication, and connection errors in that order. The timeout entry names `LibraryTimeoutError` and `E_TIMEOUT`; each entry includes a code snippet showing the fix and links to the support forum."
+    ]
+  }
+]

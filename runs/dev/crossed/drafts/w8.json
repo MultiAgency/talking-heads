@@ -1,0 +1,137 @@
+[
+  {
+    "id": "w8-1",
+    "domain": "a school's timetable system",
+    "want": "Add a page where a teacher can see their own weekly timetable.",
+    "conditions": [
+      {
+        "text": "The page displays a toggle for Week A and Week B.",
+        "granted": true,
+        "fact": "Your school runs a two-week timetable cycle labeled Week A and Week B.",
+        "met": "The page shows a Week A and Week B toggle.",
+        "broken": "The page shows a Week 1 and Week 2 toggle."
+      },
+      {
+        "text": "Each period block shows a 55-minute duration.",
+        "granted": true,
+        "fact": "Your school day has seven 55-minute periods.",
+        "met": "Each period block displays a 55-minute duration.",
+        "broken": "Each period block displays a 50-minute duration."
+      },
+      {
+        "text": "The teacher's full name appears at the top of the page.",
+        "granted": false,
+        "met": "The teacher's full name is shown at the top of the page.",
+        "broken": "The teacher's staff ID is shown at the top of the page."
+      }
+    ]
+  },
+  {
+    "id": "w8-2",
+    "domain": "a school's timetable system",
+    "want": "Export the full school timetable to a PDF file.",
+    "conditions": [
+      {
+        "text": "The PDF uses navy and gold for headers and accents.",
+        "granted": true,
+        "fact": "Your school's official colors are navy and gold.",
+        "met": "The PDF uses navy and gold for headers and accents.",
+        "broken": "The PDF uses maroon and gray for headers and accents."
+      },
+      {
+        "text": "The PDF places a shield-with-book-and-torch logo in the top left corner.",
+        "granted": true,
+        "fact": "Your school's logo is a shield with a book and torch.",
+        "met": "The PDF places a shield-with-book-and-torch logo in the top left corner.",
+        "broken": "The PDF places a circular crest logo in the top left corner."
+      },
+      {
+        "text": "The PDF pages are in landscape orientation.",
+        "granted": false,
+        "met": "The PDF pages are in landscape orientation.",
+        "broken": "The PDF pages are in portrait orientation."
+      }
+    ]
+  },
+  {
+    "id": "w8-3",
+    "domain": "a school's timetable system",
+    "want": "Add a feature for assigning substitute teachers to absent staff.",
+    "conditions": [
+      {
+        "text": "Substitute assignments display two-letter initials.",
+        "granted": true,
+        "fact": "Your school refers to substitute teachers by two-letter initials in all scheduling records.",
+        "met": "Substitute assignments display two-letter initials.",
+        "broken": "Substitute assignments display full first and last names."
+      },
+      {
+        "text": "The substitute's schedule shows the absent teacher's room number.",
+        "granted": true,
+        "fact": "Your school policy requires substitutes to use the absent teacher's assigned room.",
+        "met": "The substitute's schedule shows the absent teacher's room number.",
+        "broken": "The substitute's schedule shows a designated substitute room number."
+      },
+      {
+        "text": "An email notification is sent to the substitute's school address.",
+        "granted": false,
+        "met": "An email notification is sent to the substitute's school address.",
+        "broken": "A text message notification is sent to the substitute's mobile number."
+      }
+    ]
+  },
+  {
+    "id": "w8-4",
+    "domain": "a school's timetable system",
+    "want": "Create a parent portal page showing each child's daily timetable.",
+    "conditions": [
+      {
+        "text": "The daily timetable includes the student's bus route number.",
+        "granted": true,
+        "fact": "Your school assigns each student a bus route number that appears on their schedule.",
+        "met": "The daily timetable includes the student's bus route number.",
+        "broken": "The daily timetable includes the student's locker number."
+      },
+      {
+        "text": "The timetable lists subject names without teacher names.",
+        "granted": true,
+        "fact": "Your school's parent portal policy hides teacher names from parents.",
+        "met": "The timetable lists subject names without teacher names.",
+        "broken": "The timetable lists subject names with teacher names."
+      },
+      {
+        "text": "The page layout adapts to mobile screen widths.",
+        "granted": false,
+        "met": "The page layout adapts to mobile screen widths.",
+        "broken": "The page layout is fixed for desktop screen widths."
+      }
+    ]
+  },
+  {
+    "id": "w8-5",
+    "domain": "a school's timetable system",
+    "want": "Integrate the timetable with the school's Google Calendar.",
+    "conditions": [
+      {
+        "text": "Each calendar event title includes the room's building code prefix.",
+        "granted": true,
+        "fact": "Your school's room numbers start with a building code like 'A' or 'B'.",
+        "met": "Each calendar event title includes the room's building code prefix.",
+        "broken": "Each calendar event title includes the room's floor number."
+      },
+      {
+        "text": "The integration creates events for both Week A and Week B in one operation.",
+        "granted": true,
+        "fact": "Your school's timetable repeats on a two-week cycle.",
+        "met": "The integration creates events for both Week A and Week B in one operation.",
+        "broken": "The integration creates events for only the current week."
+      },
+      {
+        "text": "Calendar events update automatically every hour.",
+        "granted": false,
+        "met": "Calendar events update automatically every hour.",
+        "broken": "Calendar events update automatically every day."
+      }
+    ]
+  }
+]

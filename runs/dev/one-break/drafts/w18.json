@@ -1,0 +1,162 @@
+[
+  {
+    "id": "w18-1",
+    "domain": "a personal finance dashboard",
+    "want": "Build the transaction CSV import screen for our household dashboard so I can pull in monthly bank exports.",
+    "conditions": [
+      {
+        "text": "Imported amounts are stored with spending negative and income positive.",
+        "granted": true,
+        "fact": "Your current spreadsheet records spending as negative amounts and income as positive."
+      },
+      {
+        "text": "The Memo column in the bank export maps to the dashboard note field.",
+        "granted": true,
+        "fact": "Your bank export has a Memo column that holds the note you use for each transaction."
+      },
+      {
+        "text": "The import screen shows a 10-row preview before saving.",
+        "granted": false
+      },
+      {
+        "text": "Rows with unrecognized categories are placed in Uncategorized for later reassignment.",
+        "granted": false
+      }
+    ],
+    "target": "The import screen accepts a CSV, maps Memo to notes, and stores spending as negative and income as positive. It shows a 10-row preview before saving and puts unrecognized categories into Uncategorized for later reassignment.",
+    "misses": [
+      "The import screen accepts a CSV, maps Memo to notes, and stores the Amount column values directly, so purchases remain positive and deposits negative. It shows a 10-row preview before saving and puts unrecognized categories into Uncategorized for later reassignment.",
+      "The import screen accepts a CSV, maps the Description column to notes, and stores spending as negative and income as positive. It shows a 10-row preview before saving and puts unrecognized categories into Uncategorized for later reassignment.",
+      "The import screen accepts a CSV, maps Memo to notes, and stores spending as negative and income as positive. It saves the file after column selection, then lists the imported transactions. Unrecognized categories go into Uncategorized for later reassignment.",
+      "The import screen accepts a CSV, maps Memo to notes, and stores spending as negative and income as positive. It shows a 10-row preview before saving. Rows with unrecognized categories are assigned to Misc."
+    ]
+  },
+  {
+    "id": "w18-2",
+    "domain": "a personal finance dashboard",
+    "want": "Add recurring transaction detection to the dashboard.",
+    "conditions": [
+      {
+        "text": "Recurring detection uses merchant names with trailing four-digit store numbers removed.",
+        "granted": true,
+        "fact": "Your bank descriptions append a four-digit store number to merchant names."
+      },
+      {
+        "text": "Next-due dates are calculated from the last transaction date using calendar-month steps.",
+        "granted": true,
+        "fact": "Your subscriptions renew on the same calendar day each month."
+      },
+      {
+        "text": "The detection list includes a 'not recurring' action that hides a candidate.",
+        "granted": false
+      },
+      {
+        "text": "Recurring items show the account nickname they were charged to.",
+        "granted": false
+      }
+    ],
+    "target": "Recurring detection strips trailing four-digit store numbers from merchant names, sets next due dates by calendar-month steps from the last charge, and shows each candidate's account nickname. The candidate list includes a 'not recurring' hide action.",
+    "misses": [
+      "Recurring detection uses the full bank description as the merchant name, sets next due dates by calendar-month steps from the last charge, and shows each candidate's account nickname. The candidate list includes a 'not recurring' hide action.",
+      "Recurring detection strips trailing four-digit store numbers from merchant names, sets next due dates by adding 30 days to the last charge, and shows each candidate's account nickname. The candidate list includes a 'not recurring' hide action.",
+      "Recurring detection strips trailing four-digit store numbers from merchant names, sets next due dates by calendar-month steps from the last charge, and shows each candidate's account nickname. The candidate list shows amount, merchant, and next due date, and every candidate stays in the list.",
+      "Recurring detection strips trailing four-digit store numbers from merchant names, sets next due dates by calendar-month steps from the last charge, and shows the masked account number for each candidate. The candidate list includes a 'not recurring' hide action."
+    ]
+  },
+  {
+    "id": "w18-3",
+    "domain": "a personal finance dashboard",
+    "want": "Create the monthly budget rollover logic for the dashboard.",
+    "conditions": [
+      {
+        "text": "Budget categories match the Plan tab labels exactly, including slashes and capitalization.",
+        "granted": true,
+        "fact": "Your budget categories live in the Plan tab with labels like 'Food/Home', 'Car', and 'Kids'."
+      },
+      {
+        "text": "Each budget month runs from the 25th through the 24th.",
+        "granted": true,
+        "fact": "Your household pays bills on a 25th-to-24th budget cycle."
+      },
+      {
+        "text": "Unspent amounts roll over only for categories with a rollover flag.",
+        "granted": false
+      },
+      {
+        "text": "Negative rollover carries into the next month as a deduction.",
+        "granted": false
+      }
+    ],
+    "target": "The rollover uses the Plan tab category labels as written, computes each budget month from the 25th through the 24th, and carries unspent amounts forward only for categories with a rollover flag. A negative balance carries into the next month as a deduction.",
+    "misses": [
+      "The rollover lowercases category labels and removes slashes when reading the Plan tab, computes each budget month from the 25th through the 24th, and carries unspent amounts forward only for categories with a rollover flag. A negative balance carries into the next month as a deduction.",
+      "The rollover uses the Plan tab category labels as written, computes each budget month as a calendar month, and carries unspent amounts forward only for categories with a rollover flag. A negative balance carries into the next month as a deduction.",
+      "The rollover uses the Plan tab category labels as written, computes each budget month from the 25th through the 24th, and carries unspent amounts forward for every category. A negative balance carries into the next month as a deduction.",
+      "The rollover uses the Plan tab category labels as written, computes each budget month from the 25th through the 24th, and carries unspent amounts forward only for categories with a rollover flag. A negative balance is set to zero at month end."
+    ]
+  },
+  {
+    "id": "w18-4",
+    "domain": "a personal finance dashboard",
+    "want": "Add a shared household view for two people with separate logins.",
+    "conditions": [
+      {
+        "text": "The Mine filter matches transactions by the profile display name exactly, including spaces and capitalization.",
+        "granted": true,
+        "fact": "Your profile display names are 'Alex R.' and 'Sam T.', with the period and capital letters."
+      },
+      {
+        "text": "The default landing tab after login is Household.",
+        "granted": true,
+        "fact": "Your current dashboard opens on the Household tab after login."
+      },
+      {
+        "text": "Settings include an activity log of edits with user name and timestamp.",
+        "granted": false
+      },
+      {
+        "text": "The Household tab shows a per-user subtotal for the current month.",
+        "granted": false
+      }
+    ],
+    "target": "Both logins land on the Household tab, which shows combined transactions and a per-user current-month subtotal. The Mine filter matches the profile display name exactly. Settings include an activity log with user name and timestamp for each edit.",
+    "misses": [
+      "Both logins land on the Household tab, which shows combined transactions and a per-user current-month subtotal. The Mine filter matches the profile display name case-insensitively and ignores punctuation. Settings include an activity log with user name and timestamp for each edit.",
+      "Both logins land on the Mine tab, which shows combined transactions and a per-user current-month subtotal. The Mine filter matches the profile display name exactly. Settings include an activity log with user name and timestamp for each edit.",
+      "Both logins land on the Household tab, which shows combined transactions and a per-user current-month subtotal. The Mine filter matches the profile display name exactly. Settings show each transaction's last-edited timestamp.",
+      "Both logins land on the Household tab, which shows combined transactions and a combined current-month subtotal. The Mine filter matches the profile display name exactly. Settings include an activity log with user name and timestamp for each edit."
+    ]
+  },
+  {
+    "id": "w18-5",
+    "domain": "a personal finance dashboard",
+    "want": "Create the dashboard's spending-by-category chart for the last 12 months.",
+    "conditions": [
+      {
+        "text": "The chart groups transactions by the existing category hierarchy, with subcategories rolling into parents unless a drill-down is open.",
+        "granted": true,
+        "fact": "Your category list has parent categories such as Home with subcategories Utilities and Rent."
+      },
+      {
+        "text": "The 12-month window ends on the last completed budget cycle, not the current date.",
+        "granted": true,
+        "fact": "Your budget cycle closes on the 24th, and the dashboard reports completed cycles."
+      },
+      {
+        "text": "Hovering a bar shows the top five merchants in that category and month.",
+        "granted": false
+      },
+      {
+        "text": "The chart has a toggle between amounts and percent of monthly spending.",
+        "granted": false
+      }
+    ],
+    "target": "The chart uses the existing parent/subcategory hierarchy, rolls subcategories into parents unless a drill-down is open, and covers the 12 completed budget cycles ending on the 24th. Hovering a bar lists the top five merchants for that category and month, and a toggle switches between amounts and percent of monthly spending.",
+    "misses": [
+      "The chart groups transactions by subcategory only and covers the 12 completed budget cycles ending on the 24th. Hovering a bar lists the top five merchants for that category and month, and a toggle switches between amounts and percent of monthly spending.",
+      "The chart uses the existing parent/subcategory hierarchy, rolls subcategories into parents unless a drill-down is open, and covers the 12 months ending on the current date. Hovering a bar lists the top five merchants for that category and month, and a toggle switches between amounts and percent of monthly spending.",
+      "The chart uses the existing parent/subcategory hierarchy, rolls subcategories into parents unless a drill-down is open, and covers the 12 completed budget cycles ending on the 24th. Hovering a bar shows the category and month total. A toggle switches between amounts and percent of monthly spending.",
+      "The chart uses the existing parent/subcategory hierarchy, rolls subcategories into parents unless a drill-down is open, and covers the 12 completed budget cycles ending on the 24th. Hovering a bar lists the top five merchants for that category and month. The chart displays amounts only."
+    ]
+  }
+]

@@ -1,0 +1,137 @@
+[
+  {
+    "id": "w5-1",
+    "domain": "an internal HR tool",
+    "want": "Export the employee directory to a CSV file for payroll reconciliation.",
+    "conditions": [
+      {
+        "text": "Employee IDs appear as six-digit numbers with leading zeros.",
+        "granted": true,
+        "fact": "Your employee IDs are six digits with leading zeros.",
+        "met": "Employee IDs are written as six-digit strings with leading zeros.",
+        "broken": "Employee IDs are written as integers without leading zeros."
+      },
+      {
+        "text": "The CSV includes a Cost Center column with values formatted as CC followed by three digits.",
+        "granted": true,
+        "fact": "Your finance system assigns cost center codes like CC-101.",
+        "met": "A Cost Center column contains values formatted as CC followed by three digits.",
+        "broken": "A Cost Center column contains department names spelled out in full."
+      },
+      {
+        "text": "The CSV has a header row.",
+        "granted": false,
+        "met": "The first row contains column headers.",
+        "broken": "The first row contains employee data with no column headers."
+      }
+    ]
+  },
+  {
+    "id": "w5-2",
+    "domain": "an internal HR tool",
+    "want": "Add a manager field to the onboarding checklist view.",
+    "conditions": [
+      {
+        "text": "Manager names appear in Last, First order.",
+        "granted": true,
+        "fact": "Your HR team refers to managers as Last, First.",
+        "met": "The manager field displays names in Last, First order.",
+        "broken": "The manager field displays names in First Last order."
+      },
+      {
+        "text": "Tasks are grouped under the headings Before Day 1, Day 1, and Week 1.",
+        "granted": true,
+        "fact": "Your onboarding checklist uses the headings Before Day 1, Day 1, and Week 1.",
+        "met": "Tasks are grouped under the headings Before Day 1, Day 1, and Week 1.",
+        "broken": "Tasks are grouped under the headings Preboarding, First Day, and First Week."
+      },
+      {
+        "text": "The manager field is editable inline.",
+        "granted": false,
+        "met": "The manager field can be edited directly in the checklist view.",
+        "broken": "The manager field opens a separate modal for editing."
+      }
+    ]
+  },
+  {
+    "id": "w5-3",
+    "domain": "an internal HR tool",
+    "want": "Bulk update office location for employees who moved.",
+    "conditions": [
+      {
+        "text": "Office locations are listed by city code NYC, SFO, and AUS.",
+        "granted": true,
+        "fact": "Your HR team uses city codes NYC, SFO, and AUS for office locations.",
+        "met": "The location dropdown lists NYC, SFO, and AUS.",
+        "broken": "The location dropdown lists New York, San Francisco, and Austin."
+      },
+      {
+        "text": "Each update is logged in the People Ops Change Log.",
+        "granted": true,
+        "fact": "Your team records HR data changes in the People Ops Change Log.",
+        "met": "Each bulk update writes an entry to the People Ops Change Log.",
+        "broken": "Each bulk update writes an entry to the HR Audit Trail."
+      },
+      {
+        "text": "The bulk update supports selecting multiple employees via checkboxes.",
+        "granted": false,
+        "met": "Employees are selected with checkboxes in a list.",
+        "broken": "Employees are selected one at a time from a dropdown."
+      }
+    ]
+  },
+  {
+    "id": "w5-4",
+    "domain": "an internal HR tool",
+    "want": "Send leave request approval notifications to a Slack channel.",
+    "conditions": [
+      {
+        "text": "Notifications are posted to the #people-ops-approvals channel.",
+        "granted": true,
+        "fact": "Your team uses the #people-ops-approvals Slack channel for approvals.",
+        "met": "Notifications are posted to the #people-ops-approvals channel.",
+        "broken": "Notifications are posted to the #hr-general channel."
+      },
+      {
+        "text": "The notification shows leave type using the codes PTO, SICK, and BEREAVE.",
+        "granted": true,
+        "fact": "Your leave system uses the codes PTO, SICK, and BEREAVE.",
+        "met": "The notification includes leave type as PTO, SICK, or BEREAVE.",
+        "broken": "The notification includes leave type as Paid Time Off, Sick Leave, or Bereavement."
+      },
+      {
+        "text": "The notification includes the requester's name.",
+        "granted": false,
+        "met": "The notification displays the requester's full name.",
+        "broken": "The notification displays only the requester's employee ID."
+      }
+    ]
+  },
+  {
+    "id": "w5-5",
+    "domain": "an internal HR tool",
+    "want": "Send performance review cycle reminder emails on a schedule.",
+    "conditions": [
+      {
+        "text": "Reminders are sent at 9:00 AM Pacific Time on the 1st and 15th of each month.",
+        "granted": true,
+        "fact": "Your team schedules HR communications for 9:00 AM Pacific Time on the 1st and 15th.",
+        "met": "Reminder emails are sent at 9:00 AM Pacific Time on the 1st and 15th of each month.",
+        "broken": "Reminder emails are sent at 9:00 AM Eastern Time on the 1st and 15th of each month."
+      },
+      {
+        "text": "The email subject line begins with [People Ops].",
+        "granted": true,
+        "fact": "Your team prefixes HR emails with [People Ops] in the subject line.",
+        "met": "The email subject line begins with [People Ops].",
+        "broken": "The email subject line begins with [HR]."
+      },
+      {
+        "text": "The email includes a link to the performance review form.",
+        "granted": false,
+        "met": "The email body contains a hyperlink to the performance review form.",
+        "broken": "The email body contains the review form as an attachment."
+      }
+    ]
+  }
+]

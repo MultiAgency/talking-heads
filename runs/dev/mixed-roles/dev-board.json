@@ -1,0 +1,11 @@
+{
+  "project": "a team's wiki",
+  "issues": [
+    "Batch notification emails are still being sent to users who have opted out of marketing communications, even though their transactional alert preferences remain active. The opt-out flag is not being checked at the point where the batch list is assembled.",
+    "Notification retry logic sometimes double-sends a message when the initial delivery attempt times out after 30 seconds. The retry fires before the first attempt is marked as failed, so both copies reach the user.",
+    "High-priority security alerts are currently held in the notification queue until the next batch window opens, which can add up to 15 minutes of delay. These alerts should bypass the rate limiter and be delivered within 5 seconds of being queued.",
+    "Stale notification records remain in the pending state indefinitely when the downstream email provider returns a permanent bounce code. These records need to be transitioned to a failed state and removed from the active queue after a set number of retries.",
+    "Users currently cannot choose which notification channels they receive for each alert category. Account settings need a new section where users can toggle email, push, and SMS independently per category.",
+    "The daily notification digest incorrectly groups real-time security alerts into the summary email instead of sending them immediately. The grouping logic does not respect the priority flag when deciding whether to include an alert in the digest batch."
+  ]
+}

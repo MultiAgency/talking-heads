@@ -1,0 +1,3252 @@
+[
+  {
+    "id": "w1-1",
+    "domain": "an invoicing app",
+    "want": "Build a PDF export for each invoice.",
+    "conditions": [
+      {
+        "text": "The exported PDF uses A4 page size.",
+        "granted": true,
+        "fact": "Your office prints invoices on A4 paper.",
+        "met": "The exported PDF is laid out on A4 pages.",
+        "broken": "The exported PDF is laid out on Letter pages."
+      },
+      {
+        "text": "The exported PDF shows the invoice number in the INV-YYYY-#### format.",
+        "granted": true,
+        "fact": "Your invoice numbers follow the INV-YYYY-#### pattern.",
+        "met": "The exported PDF shows an invoice identifier such as INV-2024-0042.",
+        "broken": "The exported PDF shows an invoice identifier such as 2024-0042."
+      },
+      {
+        "text": "The exported PDF shows totals with the CAD currency code.",
+        "granted": true,
+        "fact": "Your customers are billed in Canadian dollars.",
+        "met": "The exported PDF shows totals with the CAD currency code.",
+        "broken": "The exported PDF shows totals with the USD currency code."
+      }
+    ]
+  },
+  {
+    "id": "w1-2",
+    "domain": "an invoicing app",
+    "want": "Add recurring invoice schedules to the invoicing app.",
+    "conditions": [
+      {
+        "text": "Scheduled invoices are created on the 15th day of each month.",
+        "granted": true,
+        "fact": "Your retainer invoices are issued on the 15th of each month.",
+        "met": "Scheduled invoices appear with issue dates on the 15th of each month.",
+        "broken": "Scheduled invoices appear with issue dates on the 1st of each month."
+      },
+      {
+        "text": "Scheduled invoices carry a due date 30 days after the issue date.",
+        "granted": true,
+        "fact": "Your payment terms are Net 30.",
+        "met": "Scheduled invoices list due dates 30 days after issue dates.",
+        "broken": "Scheduled invoices list due dates 14 days after issue dates."
+      },
+      {
+        "text": "Scheduled invoices use the RET- prefix in their invoice numbers.",
+        "granted": true,
+        "fact": "Your retainer invoices use RET- prefixed numbers.",
+        "met": "Scheduled invoices carry numbers such as RET-2024-018.",
+        "broken": "Scheduled invoices carry numbers such as FEE-2024-018."
+      }
+    ]
+  },
+  {
+    "id": "w1-3",
+    "domain": "an invoicing app",
+    "want": "Add a CSV export for invoice line items.",
+    "conditions": [
+      {
+        "text": "The CSV lists columns in the order Invoice Number, Client, Date, Description, Quantity, Unit Price, Tax, Total.",
+        "granted": true,
+        "fact": "Your bookkeeper imports CSV files in that column order.",
+        "met": "The CSV file has columns ordered Invoice Number, Client, Date, Description, Quantity, Unit Price, Tax, Total.",
+        "broken": "The CSV file has columns ordered Client, Invoice Number, Date, Description, Quantity, Unit Price, Tax, Total."
+      },
+      {
+        "text": "The CSV writes amounts as plain decimals with two decimal places.",
+        "granted": true,
+        "fact": "Your accounting import expects plain decimal amounts.",
+        "met": "The CSV writes amounts as 1234.50.",
+        "broken": "The CSV writes amounts as 1234,50."
+      },
+      {
+        "text": "The export file is named AR-YYYYMMDD.csv.",
+        "granted": true,
+        "fact": "Your bookkeeper files exports as AR-YYYYMMDD.csv.",
+        "met": "The export file is named AR-20240615.csv.",
+        "broken": "The export file is named GL-20240615.csv."
+      }
+    ]
+  },
+  {
+    "id": "w1-4",
+    "domain": "an invoicing app",
+    "want": "Add tax calculation to invoices.",
+    "conditions": [
+      {
+        "text": "The invoice applies 13% HST to taxable line items.",
+        "granted": true,
+        "fact": "Your Ontario clients are charged 13% HST.",
+        "met": "The invoice adds 13% HST to taxable line items.",
+        "broken": "The invoice adds 5% GST to taxable line items."
+      },
+      {
+        "text": "The invoice shows tax amounts for each line item and in the invoice summary.",
+        "granted": true,
+        "fact": "Your bookkeeper reconciles tax per line item.",
+        "met": "The invoice shows a tax amount beside each line item and a tax total in the summary.",
+        "broken": "The invoice shows a tax amount beside each tax code and a tax total in the summary."
+      },
+      {
+        "text": "Tax is rounded to the nearest cent on each line item.",
+        "granted": true,
+        "fact": "Your accounting policy rounds tax on each line item.",
+        "met": "Tax is rounded to the nearest cent on each line item.",
+        "broken": "Tax is rounded to the nearest cent on the invoice subtotal."
+      }
+    ]
+  },
+  {
+    "id": "w1-5",
+    "domain": "an invoicing app",
+    "want": "Build a client-facing payment page for invoices.",
+    "conditions": [
+      {
+        "text": "The payment page offers Interac e-Transfer as a payment option.",
+        "granted": true,
+        "fact": "Your clients pay by Interac e-Transfer.",
+        "met": "The payment page lists Interac e-Transfer among payment options.",
+        "broken": "The payment page lists PayPal among payment options."
+      },
+      {
+        "text": "The payment page displays invoice labels in French.",
+        "granted": true,
+        "fact": "Your Quebec clients receive French invoices.",
+        "met": "The payment page shows invoice labels in French.",
+        "broken": "The payment page shows invoice labels in Spanish."
+      },
+      {
+        "text": "The payment page styles the pay button with the color #0B5FFF.",
+        "granted": true,
+        "fact": "Your website buttons use #0B5FFF.",
+        "met": "The payment page colors the pay button #0B5FFF.",
+        "broken": "The payment page colors the pay button #FF7A00."
+      }
+    ]
+  },
+  {
+    "id": "w2-1",
+    "domain": "a company's marketing site",
+    "want": "Build a pricing page that compares our plans and lets visitors switch between monthly and annual billing.",
+    "conditions": [
+      {
+        "text": "The plan cards use the names Starter, Growth, and Scale.",
+        "granted": true,
+        "fact": "Our three product plans are named Starter, Growth, and Scale.",
+        "met": "The plan cards are labelled Starter, Growth, and Scale.",
+        "broken": "The plan cards are labelled Basic, Pro, and Enterprise."
+      },
+      {
+        "text": "All prices are in US dollars.",
+        "granted": true,
+        "fact": "Our sales team quotes all prices in US dollars.",
+        "met": "Every plan price is shown with a US dollar sign and no currency selector.",
+        "broken": "Every plan price is shown with a euro sign and no currency selector."
+      },
+      {
+        "text": "The annual option displays a 'Save 20%' badge.",
+        "granted": false,
+        "met": "The annual option carries a 'Save 20%' badge.",
+        "broken": "The annual option carries a 'Save 15%' badge."
+      }
+    ]
+  },
+  {
+    "id": "w2-2",
+    "domain": "a company's marketing site",
+    "want": "Add a customer testimonial carousel to the homepage.",
+    "conditions": [
+      {
+        "text": "Testimonial headshots are cropped to circles with a two-pixel slate border.",
+        "granted": true,
+        "fact": "Our brand guidelines crop all people photos to circles with a two-pixel slate border.",
+        "met": "Each testimonial headshot is cropped to a circle with a two-pixel slate border.",
+        "broken": "Each testimonial headshot is cropped to a square with a two-pixel slate border."
+      },
+      {
+        "text": "Each quote is attributed with the speaker's job title and company name.",
+        "granted": true,
+        "fact": "Our approved testimonials list each speaker's job title and company.",
+        "met": "Each quote is followed by the speaker's job title and company name.",
+        "broken": "Each quote is followed by the speaker's first name and company name."
+      },
+      {
+        "text": "The carousel advances automatically every eight seconds.",
+        "granted": false,
+        "met": "The carousel moves to the next quote every eight seconds.",
+        "broken": "The carousel moves to the next quote every twelve seconds."
+      }
+    ]
+  },
+  {
+    "id": "w2-3",
+    "domain": "a company's marketing site",
+    "want": "Create a blog index page with category filters.",
+    "conditions": [
+      {
+        "text": "The filter buttons use the labels Product Updates, Engineering, and Company News.",
+        "granted": true,
+        "fact": "Our blog posts are tagged Product Updates, Engineering, and Company News.",
+        "met": "The filter buttons are labelled Product Updates, Engineering, and Company News.",
+        "broken": "The filter buttons are labelled Releases, Technology, and About Us."
+      },
+      {
+        "text": "Each article card includes the author avatar and a reading-time estimate.",
+        "granted": true,
+        "fact": "Our editorial template includes an author avatar and reading time for every post.",
+        "met": "Each article card includes the author avatar and a reading-time estimate.",
+        "broken": "Each article card includes the author avatar and a word count."
+      },
+      {
+        "text": "The index shows nine posts per page.",
+        "granted": false,
+        "met": "The index lists nine posts per page with numbered pagination.",
+        "broken": "The index lists twelve posts per page with numbered pagination."
+      }
+    ]
+  },
+  {
+    "id": "w2-4",
+    "domain": "a company's marketing site",
+    "want": "Build a contact sales form for the marketing site.",
+    "conditions": [
+      {
+        "text": "The form submission includes the HubSpot campaign ID 'web-contact-sales'.",
+        "granted": true,
+        "fact": "Our marketing forms post to HubSpot with campaign ID 'web-contact-sales'.",
+        "met": "The form submission includes the HubSpot campaign ID 'web-contact-sales'.",
+        "broken": "The form submission includes the HubSpot campaign ID 'web-demo-request'."
+      },
+      {
+        "text": "The phone number field is optional.",
+        "granted": true,
+        "fact": "Our sales team calls only leads who provide a phone number.",
+        "met": "The phone number field is marked optional.",
+        "broken": "The phone number field is marked required."
+      },
+      {
+        "text": "Submitting the form redirects to /thank-you-sales.",
+        "granted": false,
+        "met": "A successful submission redirects to /thank-you-sales.",
+        "broken": "A successful submission redirects to /request-received."
+      }
+    ]
+  },
+  {
+    "id": "w2-5",
+    "domain": "a company's marketing site",
+    "want": "Add a careers page that lists open roles.",
+    "conditions": [
+      {
+        "text": "The page pulls role listings from Lever.",
+        "granted": true,
+        "fact": "Our open roles are managed in Lever.",
+        "met": "The role list is populated from Lever in real time.",
+        "broken": "The role list is populated from Greenhouse in real time."
+      },
+      {
+        "text": "US-remote roles are labelled 'Remote (US)'.",
+        "granted": true,
+        "fact": "Our hiring team labels US-remote roles as 'Remote (US)'.",
+        "met": "US-remote roles are labelled 'Remote (US)'.",
+        "broken": "US-remote roles are labelled 'Remote - United States'."
+      },
+      {
+        "text": "Each role card shows the employment type.",
+        "granted": false,
+        "met": "Each role card includes the employment type.",
+        "broken": "Each role card includes the team name."
+      }
+    ]
+  },
+  {
+    "id": "w3-1",
+    "domain": "a mobile fitness tracker",
+    "want": "Add a weekly activity summary screen to the app.",
+    "conditions": [
+      {
+        "text": "The weekly summary labels Monday as the first day of the week.",
+        "granted": true,
+        "fact": "Your team's reporting weeks start on Monday.",
+        "met": "The weekly summary labels Monday as the first day of the week.",
+        "broken": "The weekly summary labels Sunday as the first day of the week."
+      },
+      {
+        "text": "The weekly summary shows distance totals in kilometers.",
+        "granted": true,
+        "fact": "Your users' distance records are stored and displayed in kilometers.",
+        "met": "The weekly summary shows distance totals in kilometers.",
+        "broken": "The weekly summary shows distance totals in miles."
+      },
+      {
+        "text": "The weekly summary compares active minutes with the previous week.",
+        "granted": false,
+        "met": "The weekly summary compares active minutes with the previous week.",
+        "broken": "The weekly summary compares active minutes with the previous month."
+      }
+    ]
+  },
+  {
+    "id": "w3-2",
+    "domain": "a mobile fitness tracker",
+    "want": "Add push notifications when a user reaches the daily step goal.",
+    "conditions": [
+      {
+        "text": "The step-goal notification is held until 7 a.m. when the goal is reached at night.",
+        "granted": true,
+        "fact": "Your team silences member-facing notifications until 7 a.m. local time.",
+        "met": "The step-goal notification is held until 7 a.m. when the goal is reached at night.",
+        "broken": "The step-goal notification is held until 6 a.m. when the goal is reached at night."
+      },
+      {
+        "text": "The step-goal notification says 'move goal reached' in the title.",
+        "granted": true,
+        "fact": "Your product calls the daily step target the move goal.",
+        "met": "The step-goal notification says 'move goal reached' in the title.",
+        "broken": "The step-goal notification says 'step goal reached' in the title."
+      },
+      {
+        "text": "Tapping the step-goal notification opens the Today tab.",
+        "granted": false,
+        "met": "Tapping the step-goal notification opens the Today tab.",
+        "broken": "Tapping the step-goal notification opens the History tab."
+      }
+    ]
+  },
+  {
+    "id": "w3-3",
+    "domain": "a mobile fitness tracker",
+    "want": "Build CSV export for completed workouts.",
+    "conditions": [
+      {
+        "text": "The workout CSV lists start times in UTC.",
+        "granted": true,
+        "fact": "Your workout database stores start times in UTC.",
+        "met": "The workout CSV lists start times in UTC.",
+        "broken": "The workout CSV lists start times in local time."
+      },
+      {
+        "text": "The workout CSV places the HR Zone column after Duration.",
+        "granted": true,
+        "fact": "Your analytics tables place the HR Zone column after Duration.",
+        "met": "The workout CSV places the HR Zone column after Duration.",
+        "broken": "The workout CSV places the HR Zone column before Duration."
+      },
+      {
+        "text": "The workout CSV covers the last 30 days of workouts.",
+        "granted": false,
+        "met": "The workout CSV covers the last 30 days of workouts.",
+        "broken": "The workout CSV covers the last 90 days of workouts."
+      }
+    ]
+  },
+  {
+    "id": "w3-4",
+    "domain": "a mobile fitness tracker",
+    "want": "Add a route map to the workout detail screen.",
+    "conditions": [
+      {
+        "text": "The workout map uses the Trailhead map style.",
+        "granted": true,
+        "fact": "Your app's maps use the Mapbox style named Trailhead.",
+        "met": "The workout map uses the Trailhead map style.",
+        "broken": "The workout map uses the Outdoors map style."
+      },
+      {
+        "text": "The workout route line is drawn in orange.",
+        "granted": true,
+        "fact": "Your design system uses orange for active route lines.",
+        "met": "The workout route line is drawn in orange.",
+        "broken": "The workout route line is drawn in teal."
+      },
+      {
+        "text": "The workout map marks the route start and finish points.",
+        "granted": false,
+        "met": "The workout map marks the route start and finish points.",
+        "broken": "The workout map marks each mile split point."
+      }
+    ]
+  },
+  {
+    "id": "w3-5",
+    "domain": "a mobile fitness tracker",
+    "want": "Add a friend challenge leaderboard for weekly steps.",
+    "conditions": [
+      {
+        "text": "The leaderboard ranks tied step totals by earlier daily goal time.",
+        "granted": true,
+        "fact": "Your challenges break step ties by the earlier daily goal time.",
+        "met": "The leaderboard ranks tied step totals by earlier daily goal time.",
+        "broken": "The leaderboard ranks tied step totals by alphabetical display name."
+      },
+      {
+        "text": "The leaderboard lists members by first name and last initial.",
+        "granted": true,
+        "fact": "Your member profiles display first name plus last initial.",
+        "met": "The leaderboard lists members by first name and last initial.",
+        "broken": "The leaderboard lists members by full first and last name."
+      },
+      {
+        "text": "The challenge leaderboard refreshes every 15 minutes.",
+        "granted": false,
+        "met": "The challenge leaderboard refreshes every 15 minutes.",
+        "broken": "The challenge leaderboard refreshes every 60 minutes."
+      }
+    ]
+  },
+  {
+    "id": "w4-1",
+    "domain": "a data pipeline for sales reports",
+    "want": "Create a daily sales summary CSV that combines orders and returns for the sales team.",
+    "conditions": [
+      {
+        "text": "Amounts use whole euros with dot thousands separators and comma decimals.",
+        "granted": true,
+        "fact": "Your finance team reports sales amounts in euros with dot thousands separators and comma decimals.",
+        "met": "Amounts appear in whole euros with dot thousands separators and comma decimals.",
+        "broken": "Amounts appear in whole dollars with comma thousands separators and dot decimals."
+      },
+      {
+        "text": "Day labels use English three-letter weekday abbreviations.",
+        "granted": true,
+        "fact": "Your sales team labels report days with English three-letter weekday abbreviations.",
+        "met": "Day labels appear as English three-letter weekday abbreviations.",
+        "broken": "Day labels appear as English spelled-out weekday names."
+      },
+      {
+        "text": "Net sales are included after returns.",
+        "granted": false,
+        "met": "The summary includes a net sales column after returns.",
+        "broken": "The summary includes a gross sales column before returns."
+      }
+    ]
+  },
+  {
+    "id": "w4-2",
+    "domain": "a data pipeline for sales reports",
+    "want": "Add a weekly channel performance report that reads the cleaned sales table.",
+    "conditions": [
+      {
+        "text": "Channel rows use the names Direct, Distributor, and Marketplace.",
+        "granted": true,
+        "fact": "Your sales channels are named Direct, Distributor, and Marketplace.",
+        "met": "Channel rows are labeled Direct, Distributor, and Marketplace.",
+        "broken": "Channel rows are labeled Online, Partner, and Retail."
+      },
+      {
+        "text": "Week numbers follow the 4-4-5 retail calendar.",
+        "granted": true,
+        "fact": "Your company reports sales on a 4-4-5 retail calendar.",
+        "met": "Week numbers follow the 4-4-5 retail calendar.",
+        "broken": "Week numbers follow the ISO calendar week numbering."
+      },
+      {
+        "text": "The report shows revenue and order count by channel.",
+        "granted": false,
+        "met": "The report shows revenue and order count by channel.",
+        "broken": "The report shows revenue and average order value by channel."
+      }
+    ]
+  },
+  {
+    "id": "w4-3",
+    "domain": "a data pipeline for sales reports",
+    "want": "Build a daily refresh job that loads Salesforce opportunities into the sales fact table.",
+    "conditions": [
+      {
+        "text": "Stage values use Prospecting, Proposal, Negotiation, Closed Won, and Closed Lost.",
+        "granted": true,
+        "fact": "Your Salesforce opportunity stages use Prospecting, Proposal, Negotiation, Closed Won, and Closed Lost.",
+        "met": "Stage values appear as Prospecting, Proposal, Negotiation, Closed Won, and Closed Lost.",
+        "broken": "Stage values appear as Lead, Qualified, Committed, Won, and Lost."
+      },
+      {
+        "text": "The refresh completes before the daily huddle at 6:00 a.m. Central Time.",
+        "granted": true,
+        "fact": "Your sales operations team starts its daily huddle at 6:00 a.m. Central Time.",
+        "met": "The fact table is refreshed before 6:00 a.m. Central Time.",
+        "broken": "The fact table is refreshed before 7:00 a.m. Central Time."
+      },
+      {
+        "text": "Records are matched on opportunity ID.",
+        "granted": false,
+        "met": "Records are matched on opportunity ID.",
+        "broken": "Records are matched on account ID."
+      }
+    ]
+  },
+  {
+    "id": "w4-4",
+    "domain": "a data pipeline for sales reports",
+    "want": "Create a returns adjustment model for the sales fact table.",
+    "conditions": [
+      {
+        "text": "Returns land in the original order's sales month.",
+        "granted": true,
+        "fact": "Your finance team closes each sales month against returns from orders booked in that month.",
+        "met": "Returns are assigned to the original order's sales month.",
+        "broken": "Returns are assigned to the return's processing month."
+      },
+      {
+        "text": "Return reason values use Damaged, Wrong Item, and Changed Mind.",
+        "granted": true,
+        "fact": "Your returns team records return reasons as Damaged, Wrong Item, and Changed Mind.",
+        "met": "Return reason values appear as Damaged, Wrong Item, and Changed Mind.",
+        "broken": "Return reason values appear as Defective, Incorrect Item, and Customer Remorse."
+      },
+      {
+        "text": "The adjustment table includes a signed return quantity.",
+        "granted": false,
+        "met": "The adjustment table includes a signed return quantity.",
+        "broken": "The adjustment table includes an absolute return quantity."
+      }
+    ]
+  },
+  {
+    "id": "w4-5",
+    "domain": "a data pipeline for sales reports",
+    "want": "Add an email delivery step that sends the weekly sales PDF to regional managers.",
+    "conditions": [
+      {
+        "text": "The PDF filename contains the three-letter region code.",
+        "granted": true,
+        "fact": "Your regional managers use three-letter region codes in report filenames.",
+        "met": "The PDF filename contains the three-letter region code.",
+        "broken": "The PDF filename contains the full region name."
+      },
+      {
+        "text": "The email subject line starts with 'Weekly Sales'.",
+        "granted": true,
+        "fact": "Your regional managers filter weekly sales emails by a subject line starting with 'Weekly Sales'.",
+        "met": "The email subject line starts with 'Weekly Sales'.",
+        "broken": "The email subject line starts with 'Sales Weekly'."
+      },
+      {
+        "text": "The email is sent every Monday at 8:00 a.m. local time.",
+        "granted": false,
+        "met": "The email is sent every Monday at 8:00 a.m. local time.",
+        "broken": "The email is sent every Friday at 8:00 a.m. local time."
+      }
+    ]
+  },
+  {
+    "id": "w5-1",
+    "domain": "an internal HR tool",
+    "want": "Export the employee directory to a CSV file for payroll reconciliation.",
+    "conditions": [
+      {
+        "text": "Employee IDs appear as six-digit numbers with leading zeros.",
+        "granted": true,
+        "fact": "Your employee IDs are six digits with leading zeros.",
+        "met": "Employee IDs are written as six-digit strings with leading zeros.",
+        "broken": "Employee IDs are written as integers without leading zeros."
+      },
+      {
+        "text": "The CSV includes a Cost Center column with values formatted as CC followed by three digits.",
+        "granted": true,
+        "fact": "Your finance system assigns cost center codes like CC-101.",
+        "met": "A Cost Center column contains values formatted as CC followed by three digits.",
+        "broken": "A Cost Center column contains department names spelled out in full."
+      },
+      {
+        "text": "The CSV has a header row.",
+        "granted": false,
+        "met": "The first row contains column headers.",
+        "broken": "The first row contains employee data with no column headers."
+      }
+    ]
+  },
+  {
+    "id": "w5-2",
+    "domain": "an internal HR tool",
+    "want": "Add a manager field to the onboarding checklist view.",
+    "conditions": [
+      {
+        "text": "Manager names appear in Last, First order.",
+        "granted": true,
+        "fact": "Your HR team refers to managers as Last, First.",
+        "met": "The manager field displays names in Last, First order.",
+        "broken": "The manager field displays names in First Last order."
+      },
+      {
+        "text": "Tasks are grouped under the headings Before Day 1, Day 1, and Week 1.",
+        "granted": true,
+        "fact": "Your onboarding checklist uses the headings Before Day 1, Day 1, and Week 1.",
+        "met": "Tasks are grouped under the headings Before Day 1, Day 1, and Week 1.",
+        "broken": "Tasks are grouped under the headings Preboarding, First Day, and First Week."
+      },
+      {
+        "text": "The manager field is editable inline.",
+        "granted": false,
+        "met": "The manager field can be edited directly in the checklist view.",
+        "broken": "The manager field opens a separate modal for editing."
+      }
+    ]
+  },
+  {
+    "id": "w5-3",
+    "domain": "an internal HR tool",
+    "want": "Bulk update office location for employees who moved.",
+    "conditions": [
+      {
+        "text": "Office locations are listed by city code NYC, SFO, and AUS.",
+        "granted": true,
+        "fact": "Your HR team uses city codes NYC, SFO, and AUS for office locations.",
+        "met": "The location dropdown lists NYC, SFO, and AUS.",
+        "broken": "The location dropdown lists New York, San Francisco, and Austin."
+      },
+      {
+        "text": "Each update is logged in the People Ops Change Log.",
+        "granted": true,
+        "fact": "Your team records HR data changes in the People Ops Change Log.",
+        "met": "Each bulk update writes an entry to the People Ops Change Log.",
+        "broken": "Each bulk update writes an entry to the HR Audit Trail."
+      },
+      {
+        "text": "The bulk update supports selecting multiple employees via checkboxes.",
+        "granted": false,
+        "met": "Employees are selected with checkboxes in a list.",
+        "broken": "Employees are selected one at a time from a dropdown."
+      }
+    ]
+  },
+  {
+    "id": "w5-4",
+    "domain": "an internal HR tool",
+    "want": "Send leave request approval notifications to a Slack channel.",
+    "conditions": [
+      {
+        "text": "Notifications are posted to the #people-ops-approvals channel.",
+        "granted": true,
+        "fact": "Your team uses the #people-ops-approvals Slack channel for approvals.",
+        "met": "Notifications are posted to the #people-ops-approvals channel.",
+        "broken": "Notifications are posted to the #hr-general channel."
+      },
+      {
+        "text": "The notification shows leave type using the codes PTO, SICK, and BEREAVE.",
+        "granted": true,
+        "fact": "Your leave system uses the codes PTO, SICK, and BEREAVE.",
+        "met": "The notification includes leave type as PTO, SICK, or BEREAVE.",
+        "broken": "The notification includes leave type as Paid Time Off, Sick Leave, or Bereavement."
+      },
+      {
+        "text": "The notification includes the requester's name.",
+        "granted": false,
+        "met": "The notification displays the requester's full name.",
+        "broken": "The notification displays only the requester's employee ID."
+      }
+    ]
+  },
+  {
+    "id": "w5-5",
+    "domain": "an internal HR tool",
+    "want": "Send performance review cycle reminder emails on a schedule.",
+    "conditions": [
+      {
+        "text": "Reminders are sent at 9:00 AM Pacific Time on the 1st and 15th of each month.",
+        "granted": true,
+        "fact": "Your team schedules HR communications for 9:00 AM Pacific Time on the 1st and 15th.",
+        "met": "Reminder emails are sent at 9:00 AM Pacific Time on the 1st and 15th of each month.",
+        "broken": "Reminder emails are sent at 9:00 AM Eastern Time on the 1st and 15th of each month."
+      },
+      {
+        "text": "The email subject line begins with [People Ops].",
+        "granted": true,
+        "fact": "Your team prefixes HR emails with [People Ops] in the subject line.",
+        "met": "The email subject line begins with [People Ops].",
+        "broken": "The email subject line begins with [HR]."
+      },
+      {
+        "text": "The email includes a link to the performance review form.",
+        "granted": false,
+        "met": "The email body contains a hyperlink to the performance review form.",
+        "broken": "The email body contains the review form as an attachment."
+      }
+    ]
+  },
+  {
+    "id": "w6-1",
+    "domain": "a command-line tool for developers",
+    "want": "Add a subcommand to the developer CLI that checks project configuration files.",
+    "conditions": [
+      {
+        "text": "The subcommand is registered as `check-config`.",
+        "granted": true,
+        "fact": "The team's CLI commands use kebab-case names with the verb first.",
+        "met": "The subcommand is registered as `check-config`.",
+        "broken": "The subcommand is registered as `config-check`."
+      },
+      {
+        "text": "A validation failure exits with status code 2.",
+        "granted": true,
+        "fact": "The team reserves exit code 2 for validation failures.",
+        "met": "A validation failure exits with status code 2.",
+        "broken": "A validation failure exits with status code 1."
+      },
+      {
+        "text": "The validation report is written to stdout.",
+        "granted": false,
+        "met": "The validation report is written to stdout.",
+        "broken": "The validation report is written to `validation-report.txt`."
+      }
+    ]
+  },
+  {
+    "id": "w6-2",
+    "domain": "a command-line tool for developers",
+    "want": "Add time-range filtering to the CLI's log command.",
+    "conditions": [
+      {
+        "text": "The command accepts the range through `--from` and `--to` flags.",
+        "granted": true,
+        "fact": "The team's CLI range options are named `--from` and `--to`.",
+        "met": "The command accepts the range through `--from` and `--to` flags.",
+        "broken": "The command accepts the range through `--since` and `--until` flags."
+      },
+      {
+        "text": "The time range includes records at both the start and end timestamps.",
+        "granted": true,
+        "fact": "The team's incident reviews treat time ranges as inclusive of both endpoints.",
+        "met": "The time range includes records at both the start and end timestamps.",
+        "broken": "The time range excludes records at both the start and end timestamps."
+      },
+      {
+        "text": "Filtered log lines are printed in the order they appear in the input.",
+        "granted": false,
+        "met": "Filtered log lines are printed in the order they appear in the input.",
+        "broken": "Filtered log lines are printed sorted by timestamp."
+      }
+    ]
+  },
+  {
+    "id": "w6-3",
+    "domain": "a command-line tool for developers",
+    "want": "Add shell completion generation to the developer CLI.",
+    "conditions": [
+      {
+        "text": "Completion scripts are generated for Bash and Zsh.",
+        "granted": true,
+        "fact": "The team's developer machines run Bash and Zsh.",
+        "met": "Completion scripts are generated for Bash and Zsh.",
+        "broken": "Completion scripts are generated for Fish and PowerShell."
+      },
+      {
+        "text": "Completion generation is exposed as a top-level `completion` subcommand.",
+        "granted": true,
+        "fact": "The team's CLI exposes auxiliary actions as top-level subcommands.",
+        "met": "Completion generation is exposed as a top-level `completion` subcommand.",
+        "broken": "Completion generation is exposed as a flag on the root command."
+      },
+      {
+        "text": "The generated completion script is printed to stdout.",
+        "granted": false,
+        "met": "The generated completion script is printed to stdout.",
+        "broken": "The generated completion script is written to `completion.sh`."
+      }
+    ]
+  },
+  {
+    "id": "w6-4",
+    "domain": "a command-line tool for developers",
+    "want": "Add a JSON output mode to the CLI's status command.",
+    "conditions": [
+      {
+        "text": "JSON output uses snake_case keys.",
+        "granted": true,
+        "fact": "The team's API responses use snake_case field names.",
+        "met": "JSON output uses snake_case keys.",
+        "broken": "JSON output uses camelCase keys."
+      },
+      {
+        "text": "Timestamps in JSON output use RFC 3339 format with millisecond precision.",
+        "granted": true,
+        "fact": "The team's services emit timestamps in RFC 3339 format with millisecond precision.",
+        "met": "Timestamps in JSON output use RFC 3339 format with millisecond precision.",
+        "broken": "Timestamps in JSON output use Unix epoch seconds."
+      },
+      {
+        "text": "JSON output is enabled by a `--json` flag.",
+        "granted": false,
+        "met": "JSON output is enabled by a `--json` flag.",
+        "broken": "JSON output is enabled by a `--format=json` flag."
+      }
+    ]
+  },
+  {
+    "id": "w6-5",
+    "domain": "a command-line tool for developers",
+    "want": "Add retry handling to the CLI's HTTP requests.",
+    "conditions": [
+      {
+        "text": "Failed HTTP requests are retried three times with exponential backoff.",
+        "granted": true,
+        "fact": "The team's service clients retry failed HTTP requests three times with exponential backoff.",
+        "met": "Failed HTTP requests are retried three times with exponential backoff.",
+        "broken": "Failed HTTP requests are retried two times with fixed one-second delays."
+      },
+      {
+        "text": "Only 5xx and 429 responses are retried.",
+        "granted": true,
+        "fact": "The team treats 5xx and 429 responses as retryable.",
+        "met": "Only 5xx and 429 responses are retried.",
+        "broken": "Only 408 and 429 responses are retried."
+      },
+      {
+        "text": "Retry notices are written to stderr.",
+        "granted": false,
+        "met": "Retry notices are written to stderr.",
+        "broken": "Retry notices are written to stdout."
+      }
+    ]
+  },
+  {
+    "id": "w7-1",
+    "domain": "an online bookshop",
+    "want": "Add a gift note field to checkout for physical book orders.",
+    "conditions": [
+      {
+        "text": "The gift note input accepts at most 120 characters.",
+        "granted": true,
+        "fact": "Your order slip printer prints 120 characters per gift-note line.",
+        "met": "The gift note field accepts up to 120 characters.",
+        "broken": "The gift note field accepts up to 80 characters."
+      },
+      {
+        "text": "The gift note prints on the packing slip beneath a From line.",
+        "granted": true,
+        "fact": "Your packing slips have a From line above the gift message area.",
+        "met": "The packing slip shows the gift note below a From line.",
+        "broken": "The packing slip shows the gift note below a To line."
+      },
+      {
+        "text": "Gift-order packing slips omit item prices.",
+        "granted": false,
+        "met": "Gift-order packing slips list item titles without prices.",
+        "broken": "Gift-order packing slips list item titles with prices."
+      }
+    ]
+  },
+  {
+    "id": "w7-2",
+    "domain": "an online bookshop",
+    "want": "Add a staff pick badge to book cards on the homepage.",
+    "conditions": [
+      {
+        "text": "Books tagged shelf-favorite show a staff pick badge on homepage cards.",
+        "granted": true,
+        "fact": "Your catalog marks staff picks with the tag shelf-favorite.",
+        "met": "Homepage cards show a Staff Pick badge on books tagged shelf-favorite.",
+        "broken": "Homepage cards show a Staff Pick badge on books tagged editor-choice."
+      },
+      {
+        "text": "The staff pick badge appears in the top-left corner of homepage cards.",
+        "granted": true,
+        "fact": "Your design system places staff-pick markers in the top-left corner of product cards.",
+        "met": "Homepage cards place the staff pick badge in the top-left corner.",
+        "broken": "Homepage cards place the staff pick badge in the bottom-right corner."
+      },
+      {
+        "text": "The staff pick badge links to the staff picks collection page.",
+        "granted": false,
+        "met": "The staff pick badge links to the staff picks collection page.",
+        "broken": "The staff pick badge links to the book detail page."
+      }
+    ]
+  },
+  {
+    "id": "w7-3",
+    "domain": "an online bookshop",
+    "want": "Add a pickup availability filter to search results.",
+    "conditions": [
+      {
+        "text": "The pickup filter includes only stores within 25 miles of the shopper's saved postcode.",
+        "granted": true,
+        "fact": "Your store locator uses 25 miles as the default pickup radius.",
+        "met": "The pickup filter lists stores within 25 miles of the saved postcode.",
+        "broken": "The pickup filter lists stores within 50 miles of the saved postcode."
+      },
+      {
+        "text": "The pickup filter is hidden on digital-only book pages.",
+        "granted": true,
+        "fact": "Digital-only titles have no store inventory records.",
+        "met": "Digital-only book pages show no pickup filter.",
+        "broken": "Digital-only book pages show a pickup filter with an empty store list."
+      },
+      {
+        "text": "The pickup filter selection persists across searches.",
+        "granted": false,
+        "met": "The pickup filter selection remains active across searches.",
+        "broken": "The pickup filter selection resets on each search."
+      }
+    ]
+  },
+  {
+    "id": "w7-4",
+    "domain": "an online bookshop",
+    "want": "Show estimated delivery dates on book detail pages.",
+    "conditions": [
+      {
+        "text": "Estimated delivery dates skip UK bank holidays.",
+        "granted": true,
+        "fact": "Your warehouse closes on UK bank holidays.",
+        "met": "Delivery estimates skip UK bank holidays.",
+        "broken": "Delivery estimates include UK bank holidays."
+      },
+      {
+        "text": "Orders placed after 2pm start delivery estimates the next business day.",
+        "granted": true,
+        "fact": "Your daily courier pickup is at 2pm.",
+        "met": "Orders placed after 2pm show delivery estimates starting the next business day.",
+        "broken": "Orders placed after 2pm show delivery estimates starting the same business day."
+      },
+      {
+        "text": "The delivery estimate displays a date range rather than a single date.",
+        "granted": false,
+        "met": "The delivery estimate shows a range from earliest to latest arrival date.",
+        "broken": "The delivery estimate shows a single arrival date at the midpoint of the range."
+      }
+    ]
+  },
+  {
+    "id": "w7-5",
+    "domain": "an online bookshop",
+    "want": "Add a notify-me button for out-of-stock books.",
+    "conditions": [
+      {
+        "text": "The notify-me button appears only to signed-in users.",
+        "granted": true,
+        "fact": "Your wishlist is available only to signed-in users.",
+        "met": "The notify-me button appears only to signed-in users.",
+        "broken": "The notify-me button appears to signed-in and signed-out users."
+      },
+      {
+        "text": "Back-in-stock emails go out after the 8am inventory sync.",
+        "granted": true,
+        "fact": "Your inventory sync runs at 8am.",
+        "met": "Back-in-stock emails send after the 8am inventory sync.",
+        "broken": "Back-in-stock emails send before the 8am inventory sync."
+      },
+      {
+        "text": "The notify-me button is hidden on preorder titles.",
+        "granted": false,
+        "met": "Preorder book pages show no notify-me button beside the preorder button.",
+        "broken": "Preorder book pages show a notify-me button beside the preorder button."
+      }
+    ]
+  },
+  {
+    "id": "w8-1",
+    "domain": "a school's timetable system",
+    "want": "Add a page where a teacher can see their own weekly timetable.",
+    "conditions": [
+      {
+        "text": "The page displays a toggle for Week A and Week B.",
+        "granted": true,
+        "fact": "Your school runs a two-week timetable cycle labeled Week A and Week B.",
+        "met": "The page shows a Week A and Week B toggle.",
+        "broken": "The page shows a Week 1 and Week 2 toggle."
+      },
+      {
+        "text": "Each period block shows a 55-minute duration.",
+        "granted": true,
+        "fact": "Your school day has seven 55-minute periods.",
+        "met": "Each period block displays a 55-minute duration.",
+        "broken": "Each period block displays a 50-minute duration."
+      },
+      {
+        "text": "The teacher's full name appears at the top of the page.",
+        "granted": false,
+        "met": "The teacher's full name is shown at the top of the page.",
+        "broken": "The teacher's staff ID is shown at the top of the page."
+      }
+    ]
+  },
+  {
+    "id": "w8-2",
+    "domain": "a school's timetable system",
+    "want": "Export the full school timetable to a PDF file.",
+    "conditions": [
+      {
+        "text": "The PDF uses navy and gold for headers and accents.",
+        "granted": true,
+        "fact": "Your school's official colors are navy and gold.",
+        "met": "The PDF uses navy and gold for headers and accents.",
+        "broken": "The PDF uses maroon and gray for headers and accents."
+      },
+      {
+        "text": "The PDF places a shield-with-book-and-torch logo in the top left corner.",
+        "granted": true,
+        "fact": "Your school's logo is a shield with a book and torch.",
+        "met": "The PDF places a shield-with-book-and-torch logo in the top left corner.",
+        "broken": "The PDF places a circular crest logo in the top left corner."
+      },
+      {
+        "text": "The PDF pages are in landscape orientation.",
+        "granted": false,
+        "met": "The PDF pages are in landscape orientation.",
+        "broken": "The PDF pages are in portrait orientation."
+      }
+    ]
+  },
+  {
+    "id": "w8-3",
+    "domain": "a school's timetable system",
+    "want": "Add a feature for assigning substitute teachers to absent staff.",
+    "conditions": [
+      {
+        "text": "Substitute assignments display two-letter initials.",
+        "granted": true,
+        "fact": "Your school refers to substitute teachers by two-letter initials in all scheduling records.",
+        "met": "Substitute assignments display two-letter initials.",
+        "broken": "Substitute assignments display full first and last names."
+      },
+      {
+        "text": "The substitute's schedule shows the absent teacher's room number.",
+        "granted": true,
+        "fact": "Your school policy requires substitutes to use the absent teacher's assigned room.",
+        "met": "The substitute's schedule shows the absent teacher's room number.",
+        "broken": "The substitute's schedule shows a designated substitute room number."
+      },
+      {
+        "text": "An email notification is sent to the substitute's school address.",
+        "granted": false,
+        "met": "An email notification is sent to the substitute's school address.",
+        "broken": "A text message notification is sent to the substitute's mobile number."
+      }
+    ]
+  },
+  {
+    "id": "w8-4",
+    "domain": "a school's timetable system",
+    "want": "Create a parent portal page showing each child's daily timetable.",
+    "conditions": [
+      {
+        "text": "The daily timetable includes the student's bus route number.",
+        "granted": true,
+        "fact": "Your school assigns each student a bus route number that appears on their schedule.",
+        "met": "The daily timetable includes the student's bus route number.",
+        "broken": "The daily timetable includes the student's locker number."
+      },
+      {
+        "text": "The timetable lists subject names without teacher names.",
+        "granted": true,
+        "fact": "Your school's parent portal policy hides teacher names from parents.",
+        "met": "The timetable lists subject names without teacher names.",
+        "broken": "The timetable lists subject names with teacher names."
+      },
+      {
+        "text": "The page layout adapts to mobile screen widths.",
+        "granted": false,
+        "met": "The page layout adapts to mobile screen widths.",
+        "broken": "The page layout is fixed for desktop screen widths."
+      }
+    ]
+  },
+  {
+    "id": "w8-5",
+    "domain": "a school's timetable system",
+    "want": "Integrate the timetable with the school's Google Calendar.",
+    "conditions": [
+      {
+        "text": "Each calendar event title includes the room's building code prefix.",
+        "granted": true,
+        "fact": "Your school's room numbers start with a building code like 'A' or 'B'.",
+        "met": "Each calendar event title includes the room's building code prefix.",
+        "broken": "Each calendar event title includes the room's floor number."
+      },
+      {
+        "text": "The integration creates events for both Week A and Week B in one operation.",
+        "granted": true,
+        "fact": "Your school's timetable repeats on a two-week cycle.",
+        "met": "The integration creates events for both Week A and Week B in one operation.",
+        "broken": "The integration creates events for only the current week."
+      },
+      {
+        "text": "Calendar events update automatically every hour.",
+        "granted": false,
+        "met": "Calendar events update automatically every hour.",
+        "broken": "Calendar events update automatically every day."
+      }
+    ]
+  },
+  {
+    "id": "w9-1",
+    "domain": "a restaurant's ordering app",
+    "want": "Add a pickup order label to the kitchen ticket for app orders.",
+    "conditions": [
+      {
+        "text": "Pickup tickets show the last four digits of the order phone number as the label.",
+        "granted": true,
+        "fact": "Your pickup orders are identified at the counter by the last four digits of the phone number.",
+        "met": "Pickup tickets print the phone number's last four digits as the order label.",
+        "broken": "Pickup tickets print the phone number's first four digits as the order label."
+      },
+      {
+        "text": "Pickup tickets fit the kitchen's 40-column thermal printer.",
+        "granted": true,
+        "fact": "The kitchen prints tickets on a 40-column thermal printer.",
+        "met": "Pickup tickets wrap text at 40 columns.",
+        "broken": "Pickup tickets wrap text at 32 columns."
+      },
+      {
+        "text": "Pickup tickets include the order total.",
+        "granted": false,
+        "met": "Pickup tickets list the order total after the item lines.",
+        "broken": "Pickup tickets list the order total before the item lines."
+      }
+    ]
+  },
+  {
+    "id": "w9-2",
+    "domain": "a restaurant's ordering app",
+    "want": "Add a table-number field to dine-in orders before checkout.",
+    "conditions": [
+      {
+        "text": "Table numbers are entered as the two-digit numbers painted on each table.",
+        "granted": true,
+        "fact": "Your dine-in tables are numbered with two-digit numbers painted on the tabletops.",
+        "met": "The table field stores table numbers as two-digit values.",
+        "broken": "The table field stores table numbers as three-digit values."
+      },
+      {
+        "text": "Dine-in orders are sent to the front-of-house tablet, not the kitchen printer.",
+        "granted": true,
+        "fact": "Your dine-in orders go to the front-of-house tablet rather than the kitchen printer.",
+        "met": "Dine-in orders route to the front-of-house tablet queue.",
+        "broken": "Dine-in orders route to the kitchen printer queue."
+      },
+      {
+        "text": "The table field is required for dine-in orders.",
+        "granted": false,
+        "met": "Dine-in checkout blocks submission with a blank table number.",
+        "broken": "Dine-in checkout allows submission with a blank table number."
+      }
+    ]
+  },
+  {
+    "id": "w9-3",
+    "domain": "a restaurant's ordering app",
+    "want": "Add allergen icons to menu item cards.",
+    "conditions": [
+      {
+        "text": "Menu cards show icons for the eight allergen categories in the kitchen checklist.",
+        "granted": true,
+        "fact": "Your kitchen allergen checklist uses eight categories: gluten, dairy, egg, soy, peanut, tree nut, shellfish, and sesame.",
+        "met": "Menu cards show icons for gluten, dairy, egg, soy, peanut, tree nut, shellfish, and sesame.",
+        "broken": "Menu cards show icons for gluten, dairy, egg, soy, peanut, tree nut, fish, and sulfites."
+      },
+      {
+        "text": "Allergen icons appear in the same order as the kitchen checklist.",
+        "granted": true,
+        "fact": "Your kitchen checklist lists allergens in the order gluten, dairy, egg, soy, peanut, tree nut, shellfish, sesame.",
+        "met": "Allergen icons appear in the order gluten, dairy, egg, soy, peanut, tree nut, shellfish, sesame.",
+        "broken": "Allergen icons appear in the order sesame, shellfish, tree nut, peanut, soy, egg, dairy, gluten."
+      },
+      {
+        "text": "Menu item cards show allergen icons at 24 pixels.",
+        "granted": false,
+        "met": "Allergen icons render at 24 by 24 pixels on menu cards.",
+        "broken": "Allergen icons render at 32 by 32 pixels on menu cards."
+      }
+    ]
+  },
+  {
+    "id": "w9-4",
+    "domain": "a restaurant's ordering app",
+    "want": "Add delivery minimum validation to checkout.",
+    "conditions": [
+      {
+        "text": "Delivery checkout enforces the $25 minimum for the three-mile zone.",
+        "granted": true,
+        "fact": "Your three-mile delivery zone has a $25 order minimum.",
+        "met": "Checkout blocks three-mile-zone delivery orders under $25.",
+        "broken": "Checkout blocks three-mile-zone delivery orders under $20."
+      },
+      {
+        "text": "Delivery fees are waived for three-mile-zone orders over $50.",
+        "granted": true,
+        "fact": "Your delivery fees are waived for three-mile-zone orders over $50.",
+        "met": "Checkout removes the delivery fee on three-mile-zone orders over $50.",
+        "broken": "Checkout removes the delivery fee on three-mile-zone orders over $40."
+      },
+      {
+        "text": "Checkout shows the delivery minimum before payment.",
+        "granted": false,
+        "met": "Checkout displays the delivery minimum above the payment button.",
+        "broken": "Checkout displays the delivery minimum below the payment button."
+      }
+    ]
+  },
+  {
+    "id": "w9-5",
+    "domain": "a restaurant's ordering app",
+    "want": "Add loyalty stamp balance to the checkout screen.",
+    "conditions": [
+      {
+        "text": "Loyalty stamps are earned per entree, not per dollar.",
+        "granted": true,
+        "fact": "Your loyalty program awards one stamp per entree.",
+        "met": "Checkout shows one stamp earned for each entree in the cart.",
+        "broken": "Checkout shows one stamp earned for each $10 in the cart."
+      },
+      {
+        "text": "Loyalty stamp balance is shown as \"stamps\" with a coffee-cup icon.",
+        "granted": true,
+        "fact": "Your loyalty program calls its rewards \"stamps\" and uses a coffee-cup icon.",
+        "met": "Checkout labels the balance \"stamps\" beside a coffee-cup icon.",
+        "broken": "Checkout labels the balance \"points\" beside a star icon."
+      },
+      {
+        "text": "Checkout shows the stamp balance to signed-in users.",
+        "granted": false,
+        "met": "Checkout shows the stamp balance after a user signs in.",
+        "broken": "Checkout shows the stamp balance before a user signs in."
+      }
+    ]
+  },
+  {
+    "id": "w10-1",
+    "domain": "a research lab's analysis scripts",
+    "want": "Add a QC summary script for RNA-seq count matrices that writes a per-sample CSV.",
+    "conditions": [
+      {
+        "text": "The output CSV has columns sample_id, total_counts, and genes_detected.",
+        "granted": true,
+        "fact": "Your lab's QC summary tables use the column names sample_id, total_counts, and genes_detected.",
+        "met": "The output CSV has columns sample_id, total_counts, and genes_detected.",
+        "broken": "The output CSV has columns sample, read_total, and detected_genes."
+      },
+      {
+        "text": "Sample IDs in the output use the S- prefix followed by four digits.",
+        "granted": true,
+        "fact": "Your lab assigns sample IDs as S- plus four digits.",
+        "met": "Sample IDs in the output use the S- prefix followed by four digits.",
+        "broken": "Sample IDs in the output use the Sample_ prefix followed by four digits."
+      },
+      {
+        "text": "The script writes the CSV to /mnt/labshare/analysis/qc/<run_label>/.",
+        "granted": false,
+        "met": "The script writes the CSV to /mnt/labshare/analysis/qc/<run_label>/.",
+        "broken": "The script writes the CSV to /mnt/labshare/analysis/qc/<project_code>/."
+      }
+    ]
+  },
+  {
+    "id": "w10-2",
+    "domain": "a research lab's analysis scripts",
+    "want": "Extend the differential expression plotting script to produce a volcano plot for each contrast.",
+    "conditions": [
+      {
+        "text": "Points are colored with #D55E00 for up, #0072B2 for down, and #999999 for ns.",
+        "granted": true,
+        "fact": "Your lab's standard differential-expression plot colors are #D55E00 for up, #0072B2 for down, and #999999 for ns.",
+        "met": "Points are colored with #D55E00 for up, #0072B2 for down, and #999999 for ns.",
+        "broken": "Points are colored with #E69F00 for up, #56B4E9 for down, and #CCCCCC for ns."
+      },
+      {
+        "text": "Genes listed in /mnt/labshare/reference/markers.txt receive text labels on the plot.",
+        "granted": true,
+        "fact": "Your lab maintains a marker-gene list at /mnt/labshare/reference/markers.txt.",
+        "met": "Genes listed in /mnt/labshare/reference/markers.txt receive text labels on the plot.",
+        "broken": "Genes listed in /mnt/labshare/reference/housekeeping.txt receive text labels on the plot."
+      },
+      {
+        "text": "The plot image is saved as PDF.",
+        "granted": false,
+        "met": "The plot image is saved as PDF.",
+        "broken": "The plot image is saved as SVG."
+      }
+    ]
+  },
+  {
+    "id": "w10-3",
+    "domain": "a research lab's analysis scripts",
+    "want": "Create a script that merges plate reader OD600 readings with sample metadata into one CSV.",
+    "conditions": [
+      {
+        "text": "Sample IDs from the plate reader are matched to metadata after adding the S- prefix.",
+        "granted": true,
+        "fact": "Your plate reader exports sample IDs without the S- prefix, while metadata uses the S- prefix.",
+        "met": "Sample IDs from the plate reader are matched to metadata after adding the S- prefix.",
+        "broken": "Sample IDs from the plate reader are matched to metadata after adding the P- prefix."
+      },
+      {
+        "text": "The output includes an od600_mean column computed across three technical replicates.",
+        "granted": true,
+        "fact": "Your plate reader records three technical replicates per sample.",
+        "met": "The output includes an od600_mean column computed across three technical replicates.",
+        "broken": "The output includes an od600_mean column computed across two technical replicates."
+      },
+      {
+        "text": "The merged CSV has one row per sample.",
+        "granted": false,
+        "met": "The merged CSV has one row per sample.",
+        "broken": "The merged CSV has one row per technical replicate."
+      }
+    ]
+  },
+  {
+    "id": "w10-4",
+    "domain": "a research lab's analysis scripts",
+    "want": "Build a script that generates the weekly qPCR analysis report as a PDF.",
+    "conditions": [
+      {
+        "text": "The report title uses week labels in the format 2024-W07.",
+        "granted": true,
+        "fact": "Your lab labels reporting weeks as four-digit year, hyphen, W, and two-digit week number.",
+        "met": "The report title uses week labels in the format 2024-W07.",
+        "broken": "The report title uses week labels in the format 2024_Week7."
+      },
+      {
+        "text": "Only samples with PASS in qc_flags.csv are included in the report.",
+        "granted": true,
+        "fact": "Your lab records sample QC status in qc_flags.csv with PASS and FAIL values.",
+        "met": "Only samples with PASS in qc_flags.csv are included in the report.",
+        "broken": "Only samples with OK in qc_flags.csv are included in the report."
+      },
+      {
+        "text": "The PDF is written to /mnt/labshare/reports/qpcr/.",
+        "granted": false,
+        "met": "The PDF is written to /mnt/labshare/reports/qpcr/.",
+        "broken": "The PDF is written to /mnt/labshare/reports/qpcr/weekly/."
+      }
+    ]
+  },
+  {
+    "id": "w10-5",
+    "domain": "a research lab's analysis scripts",
+    "want": "Add a script that archives analysis outputs into a tar.gz file with a checksum manifest.",
+    "conditions": [
+      {
+        "text": "The manifest lists SHA-256 checksums and paths relative to /mnt/labshare/analysis.",
+        "granted": true,
+        "fact": "Your lab's archive manifests use SHA-256 checksums and paths relative to /mnt/labshare/analysis.",
+        "met": "The manifest lists SHA-256 checksums and paths relative to /mnt/labshare/analysis.",
+        "broken": "The manifest lists MD5 checksums and paths relative to /mnt/labshare/analysis."
+      },
+      {
+        "text": "Files under any tmp/ subdirectory are excluded from the archive.",
+        "granted": true,
+        "fact": "Your analysis scripts write scratch files under tmp/ subdirectories.",
+        "met": "Files under any tmp/ subdirectory are excluded from the archive.",
+        "broken": "Files under any scratch/ subdirectory are excluded from the archive."
+      },
+      {
+        "text": "The archive file is named with the project code and ISO date.",
+        "granted": false,
+        "met": "The archive file is named with the project code and ISO date.",
+        "broken": "The archive file is named with the project code and run label."
+      }
+    ]
+  },
+  {
+    "id": "w11-1",
+    "domain": "a customer-support inbox",
+    "want": "Add a snooze button to threads in the support inbox.",
+    "conditions": [
+      {
+        "text": "Snoozed threads reappear at 9:00 AM local time on the chosen date.",
+        "granted": true,
+        "fact": "Your support team starts its day at 9:00 AM local time.",
+        "met": "The snoozed thread returns to the inbox at 9:00 AM local time on the selected date.",
+        "broken": "The snoozed thread returns to the inbox at 8:00 AM local time on the selected date."
+      },
+      {
+        "text": "Snoozed threads carry the label \"Waiting\" while snoozed.",
+        "granted": true,
+        "fact": "Your team uses the label \"Waiting\" for threads pending a customer reply.",
+        "met": "Snoozed threads carry the Waiting label.",
+        "broken": "Snoozed threads carry the Snoozed label."
+      },
+      {
+        "text": "The snooze menu offers 1 hour, 4 hours, 1 day, 3 days, and 1 week.",
+        "granted": false,
+        "met": "The snooze menu lists 1 hour, 4 hours, 1 day, 3 days, and 1 week.",
+        "broken": "The snooze menu lists 2 hours, 8 hours, 2 days, 5 days, and 2 weeks."
+      }
+    ]
+  },
+  {
+    "id": "w11-2",
+    "domain": "a customer-support inbox",
+    "want": "Add a customer-tier indicator to the conversation list in the support inbox.",
+    "conditions": [
+      {
+        "text": "The indicator reads \"VIP\" for threads from addresses on the VIP domain list.",
+        "granted": true,
+        "fact": "Your team maintains a VIP list of customer email domains.",
+        "met": "The indicator reads VIP for threads from addresses on the VIP domain list.",
+        "broken": "The indicator reads Priority for threads from addresses on the VIP domain list."
+      },
+      {
+        "text": "The indicator is absent on threads from examplecorp.com addresses.",
+        "granted": true,
+        "fact": "Your staff use the internal domain examplecorp.com for internal threads.",
+        "met": "The indicator is absent on threads from examplecorp.com addresses.",
+        "broken": "The indicator reads Internal on threads from examplecorp.com addresses."
+      },
+      {
+        "text": "The indicator is a colored dot.",
+        "granted": false,
+        "met": "A green dot appears next to VIP threads.",
+        "broken": "A purple square appears next to VIP threads."
+      }
+    ]
+  },
+  {
+    "id": "w11-3",
+    "domain": "a customer-support inbox",
+    "want": "Add a canned response macro for refund requests to the support inbox.",
+    "conditions": [
+      {
+        "text": "The macro inserts the exact sentence \"Refunds are processed within 5 business days.\"",
+        "granted": true,
+        "fact": "Your refund policy promises processing within 5 business days.",
+        "met": "The macro inserts \"Refunds are processed within 5 business days.\"",
+        "broken": "The macro inserts \"Refunds are processed within 7 business days.\""
+      },
+      {
+        "text": "The macro appears in the macro menu as \"Refund-5day\".",
+        "granted": true,
+        "fact": "Your team names macros with a policy keyword and a duration, such as Refund-5day.",
+        "met": "The macro appears in the menu as \"Refund-5day\".",
+        "broken": "The macro appears in the menu as \"Refund-Week\"."
+      },
+      {
+        "text": "The macro includes a link to the refund request form.",
+        "granted": false,
+        "met": "The macro includes a link to the refund request form.",
+        "broken": "The macro includes a link to the contact page."
+      }
+    ]
+  },
+  {
+    "id": "w11-4",
+    "domain": "a customer-support inbox",
+    "want": "Send a daily digest email of unanswered support threads.",
+    "conditions": [
+      {
+        "text": "The digest email is sent at 7:30 AM Pacific Time.",
+        "granted": true,
+        "fact": "Your support team's morning stand-up starts at 7:30 AM Pacific Time.",
+        "met": "The digest email is sent at 7:30 AM Pacific Time.",
+        "broken": "The digest email is sent at 8:00 AM Pacific Time."
+      },
+      {
+        "text": "Threads with no agent reply for 24 hours are grouped by assignee name.",
+        "granted": true,
+        "fact": "Your team assigns every inbound thread to an agent.",
+        "met": "Threads with no agent reply for 24 hours are grouped by assignee name.",
+        "broken": "Threads with no agent reply for 24 hours are grouped by customer name."
+      },
+      {
+        "text": "The digest subject line reads \"Unanswered threads digest\".",
+        "granted": false,
+        "met": "The digest subject line reads \"Unanswered threads digest\".",
+        "broken": "The digest subject line reads \"Daily support summary\"."
+      }
+    ]
+  },
+  {
+    "id": "w11-5",
+    "domain": "a customer-support inbox",
+    "want": "Trigger a customer-satisfaction survey when a support thread is closed.",
+    "conditions": [
+      {
+        "text": "The survey is sent when a thread receives the \"Solved\" label.",
+        "granted": true,
+        "fact": "Your team closes resolved threads with the \"Solved\" label.",
+        "met": "The survey is sent when a thread receives the Solved label.",
+        "broken": "The survey is sent when a thread receives the Closed label."
+      },
+      {
+        "text": "The survey asks for a 1–5 star rating.",
+        "granted": true,
+        "fact": "Your team's existing survey uses a 1–5 star rating.",
+        "met": "The survey asks for a 1–5 star rating.",
+        "broken": "The survey asks for a 1–10 star rating."
+      },
+      {
+        "text": "The survey includes an optional comment box.",
+        "granted": false,
+        "met": "The survey includes an optional comment box.",
+        "broken": "The survey includes an optional email field."
+      }
+    ]
+  },
+  {
+    "id": "w12-1",
+    "domain": "a newsletter platform",
+    "want": "Add a double opt-in confirmation step to the newsletter signup flow.",
+    "conditions": [
+      {
+        "text": "Confirmation links use https://dailybyte.example.",
+        "granted": true,
+        "fact": "Your publication's canonical domain is https://dailybyte.example.",
+        "met": "The confirmation link points to https://dailybyte.example/confirm.",
+        "broken": "The confirmation link points to https://www.dailybyte.example/confirm."
+      },
+      {
+        "text": "Confirmation email is sent through Mailchimp.",
+        "granted": true,
+        "fact": "Your team sends transactional email through Mailchimp.",
+        "met": "The confirmation email is sent through Mailchimp.",
+        "broken": "The confirmation email is sent through Postmark."
+      },
+      {
+        "text": "The confirmation link expires after 24 hours.",
+        "granted": false,
+        "met": "The confirmation link expires after 24 hours.",
+        "broken": "The confirmation link expires after 72 hours."
+      }
+    ]
+  },
+  {
+    "id": "w12-2",
+    "domain": "a newsletter platform",
+    "want": "Build a weekly digest scheduler for the editorial team.",
+    "conditions": [
+      {
+        "text": "Digest sends Tuesdays at 6 a.m. Australian Eastern Standard Time.",
+        "granted": true,
+        "fact": "Your team publishes the weekly digest on Tuesdays at 6 a.m. Australian Eastern Standard Time.",
+        "met": "The digest is queued for Tuesday at 6 a.m. Australian Eastern Standard Time.",
+        "broken": "The digest is queued for Wednesday at 6 a.m. Australian Eastern Standard Time."
+      },
+      {
+        "text": "Digest subject uses the format 'Vol. {volume}, Issue {issue}'.",
+        "granted": true,
+        "fact": "Your team labels each digest with volume and issue numbers in the subject line.",
+        "met": "The digest subject reads 'Vol. 12, Issue 4'.",
+        "broken": "The digest subject reads 'Volume 12, Number 4'."
+      },
+      {
+        "text": "Scheduler prevents two digests from being queued for the same send time.",
+        "granted": false,
+        "met": "The scheduler blocks a second digest from being queued for the same send time.",
+        "broken": "The scheduler blocks a second digest from being queued for the same send day."
+      }
+    ]
+  },
+  {
+    "id": "w12-3",
+    "domain": "a newsletter platform",
+    "want": "Add a reader-facing issue archive with tag filters.",
+    "conditions": [
+      {
+        "text": "Tag filter chips show tags with a leading #.",
+        "granted": true,
+        "fact": "Your team writes issue tags with a leading # in subject lines.",
+        "met": "The archive filter chips show tags with a leading #.",
+        "broken": "The archive filter chips show tags without a leading #."
+      },
+      {
+        "text": "Archive issue links use the /issues/{slug} path.",
+        "granted": true,
+        "fact": "Your existing website routes issue pages under /issues/{slug}.",
+        "met": "Archive issue links point to /issues/weekly-roundup.",
+        "broken": "Archive issue links point to /archive/weekly-roundup."
+      },
+      {
+        "text": "Archive page lists issues newest first.",
+        "granted": false,
+        "met": "The archive page lists issues newest first.",
+        "broken": "The archive page lists issues oldest first."
+      }
+    ]
+  },
+  {
+    "id": "w12-4",
+    "domain": "a newsletter platform",
+    "want": "Add CSV subscriber import with custom field mapping.",
+    "conditions": [
+      {
+        "text": "Imported records store reader_type values free, paid, and trial.",
+        "granted": true,
+        "fact": "Your subscriber records use the field reader_type with values free, paid, and trial.",
+        "met": "Imported records store reader_type as free, paid, or trial.",
+        "broken": "Imported records store reader_type as standard, premium, or trial."
+      },
+      {
+        "text": "Import rejects rows with an email address from the example.com domain.",
+        "granted": true,
+        "fact": "Your team uses @example.com addresses for internal test subscribers and excludes them from imports.",
+        "met": "The import rejects rows with an @example.com email address.",
+        "broken": "The import rejects rows with an @test.example email address."
+      },
+      {
+        "text": "Import reports row-level errors in a downloadable CSV.",
+        "granted": false,
+        "met": "The import reports row-level errors in a downloadable CSV.",
+        "broken": "The import reports row-level errors in an on-screen table."
+      }
+    ]
+  },
+  {
+    "id": "w12-5",
+    "domain": "a newsletter platform",
+    "want": "Add a preference center for subscribers to choose newsletter topics.",
+    "conditions": [
+      {
+        "text": "Preference center shows topics in the order News, Research, Product, Events.",
+        "granted": true,
+        "fact": "Your team presents newsletter topics in the order News, Research, Product, Events.",
+        "met": "The preference center lists topics in the order News, Research, Product, Events.",
+        "broken": "The preference center lists topics in the order Research, News, Events, Product."
+      },
+      {
+        "text": "Preferences are saved to the subscription_topics field as comma-separated topic slugs.",
+        "granted": true,
+        "fact": "Your subscriber records store topic choices in subscription_topics as comma-separated slugs.",
+        "met": "Saved preferences write comma-separated topic slugs to subscription_topics.",
+        "broken": "Saved preferences write a JSON array of topic slugs to subscription_topics."
+      },
+      {
+        "text": "Preference center requires an email address before showing topic choices.",
+        "granted": false,
+        "met": "The preference center requires an email address before showing topic choices.",
+        "broken": "The preference center shows topic choices before requiring an email address."
+      }
+    ]
+  },
+  {
+    "id": "w13-1",
+    "domain": "a warehouse inventory system",
+    "want": "Add barcode scanning to the receiving screen.",
+    "conditions": [
+      {
+        "text": "Scanning a GS1-128 label fills GTIN and lot from the application identifiers.",
+        "granted": true,
+        "fact": "Your receiving team scans GS1-128 labels with GTIN and lot application identifiers.",
+        "met": "A GS1-128 scan populates the GTIN field from AI 01 and the lot field from AI 10.",
+        "broken": "A GS1-128 scan populates the item field from the first 12 digits and the lot field from the last 6 digits."
+      },
+      {
+        "text": "A received pallet is assigned to DOCK-STAGE before its final bin.",
+        "granted": true,
+        "fact": "Your receiving team stages every pallet in DOCK-STAGE before putaway.",
+        "met": "The received pallet's location is set to DOCK-STAGE until a final bin is selected.",
+        "broken": "The received pallet's location is set to the first empty bin in the aisle until a final bin is selected."
+      },
+      {
+        "text": "Case quantity and unit quantity are both displayed after a scan.",
+        "granted": false,
+        "met": "The screen shows case count and unit count side by side after a scan.",
+        "broken": "The screen shows case count and weight side by side after a scan."
+      }
+    ]
+  },
+  {
+    "id": "w13-2",
+    "domain": "a warehouse inventory system",
+    "want": "Create the cycle count task list for the warehouse.",
+    "conditions": [
+      {
+        "text": "Cycle count tasks are grouped by aisle and scheduled for Tuesday.",
+        "granted": true,
+        "fact": "Your cycle counts run by aisle on Tuesdays.",
+        "met": "Each cycle count task lists one aisle and appears in the Tuesday schedule.",
+        "broken": "Each cycle count task lists one bin and appears in the Thursday schedule."
+      },
+      {
+        "text": "The count entry screen hides the system quantity until the count is submitted.",
+        "granted": true,
+        "fact": "Your auditors perform blind cycle counts with system quantities hidden.",
+        "met": "The count entry screen shows a blank quantity field and no system quantity before submission.",
+        "broken": "The count entry screen shows the system quantity beside an editable quantity field before submission."
+      },
+      {
+        "text": "A variance greater than five units requires supervisor approval.",
+        "granted": false,
+        "met": "A variance of six units opens a supervisor approval step.",
+        "broken": "A variance of six units opens an auditor note step."
+      }
+    ]
+  },
+  {
+    "id": "w13-3",
+    "domain": "a warehouse inventory system",
+    "want": "Add replenishment alerts for pick faces.",
+    "conditions": [
+      {
+        "text": "A replenishment task is created when a pick face has fewer than two cases.",
+        "granted": true,
+        "fact": "Your pick faces hold cases and are replenished when the face has fewer than two cases.",
+        "met": "A replenishment task appears when the pick face count drops to one case.",
+        "broken": "A replenishment task appears when the pick face count drops to one pallet."
+      },
+      {
+        "text": "Replenishment pulls from a reserve location in the same aisle before another aisle.",
+        "granted": true,
+        "fact": "Your reserve stock is organized by aisle behind each pick face.",
+        "met": "The suggested source is the nearest reserve bin in the same aisle as the pick face.",
+        "broken": "The suggested source is the oldest reserve bin in the warehouse regardless of aisle."
+      },
+      {
+        "text": "The replenishment alert shows the SKU description and quantity needed.",
+        "granted": false,
+        "met": "The alert lists the SKU description and the number of cases needed.",
+        "broken": "The alert lists the SKU description and the number of pallets needed."
+      }
+    ]
+  },
+  {
+    "id": "w13-4",
+    "domain": "a warehouse inventory system",
+    "want": "Add an audit log for inventory adjustments.",
+    "conditions": [
+      {
+        "text": "An adjustment records one of the reason codes DAMAGE, CYCLE, RETURN, or SHRINK.",
+        "granted": true,
+        "fact": "Your inventory adjustments use reason codes DAMAGE, CYCLE, RETURN, and SHRINK.",
+        "met": "The adjustment form offers DAMAGE, CYCLE, RETURN, and SHRINK as the reason choices.",
+        "broken": "The adjustment form offers MISC, FOUND, LOST, and RECOUNT as the reason choices."
+      },
+      {
+        "text": "Adjustment log entries are available in a nightly CSV export for NetSuite.",
+        "granted": true,
+        "fact": "Your finance team imports adjustment logs into NetSuite each morning.",
+        "met": "The log produces a nightly CSV with adjustment ID, SKU, quantity, reason, and user.",
+        "broken": "The log produces a weekly XLSX with adjustment ID, SKU, quantity, reason, and user."
+      },
+      {
+        "text": "Only users with the inventory manager role can approve an adjustment.",
+        "granted": false,
+        "met": "The approval button is enabled for the inventory manager role.",
+        "broken": "The approval button is enabled for the receiving clerk role."
+      }
+    ]
+  },
+  {
+    "id": "w13-5",
+    "domain": "a warehouse inventory system",
+    "want": "Generate printable pick lists for outbound orders.",
+    "conditions": [
+      {
+        "text": "Pick list lines are sorted by aisle, then bay, then level ascending.",
+        "granted": true,
+        "fact": "Your pickers walk aisles in ascending aisle-bay-level order.",
+        "met": "The pick list orders lines from aisle 01 bay A level 1 to aisle 09 bay F level 4.",
+        "broken": "The pick list orders lines from aisle 09 bay F level 4 to aisle 01 bay A level 1."
+      },
+      {
+        "text": "Each pick label carries a Code 128 barcode for the bin location with the prefix LOC.",
+        "granted": true,
+        "fact": "Your pick labels encode bin locations as Code 128 barcodes prefixed LOC.",
+        "met": "Each pick label shows a Code 128 barcode whose data starts with LOC followed by the bin code.",
+        "broken": "Each pick label shows a QR code whose data starts with BIN followed by the bin code."
+      },
+      {
+        "text": "The pick list can be printed for a selected set of orders.",
+        "granted": false,
+        "met": "The print action covers the orders checked in the order list.",
+        "broken": "The print action covers the orders in the current wave."
+      }
+    ]
+  },
+  {
+    "id": "w14-1",
+    "domain": "a small charity's donation page",
+    "want": "Add a set of preset donation amounts to the main donation form.",
+    "conditions": [
+      {
+        "text": "The preset amounts are £10, £25, £50, £100, and £250.",
+        "granted": true,
+        "fact": "Your standard donation ask levels are £10, £25, £50, £100, and £250.",
+        "met": "Five preset buttons show £10, £25, £50, £100, and £250.",
+        "broken": "Five preset buttons show £15, £30, £60, £120, and £300."
+      },
+      {
+        "text": "Preset amounts appear as whole pounds with no decimal places in the selected amount field.",
+        "granted": true,
+        "fact": "Your donation page shows preset amounts as whole pounds without decimal places.",
+        "met": "The amount field shows £25 after the £25 preset is selected.",
+        "broken": "The amount field shows £25.00 after the £25 preset is selected."
+      },
+      {
+        "text": "The preset buttons are ordered from lowest to highest amount.",
+        "granted": true,
+        "fact": "Your team lists donation ask levels from lowest to highest on printed appeal forms.",
+        "met": "The preset buttons run £10, £25, £50, £100, and £250 from left to right.",
+        "broken": "The preset buttons run £250, £100, £50, £25, and £10 from left to right."
+      }
+    ]
+  },
+  {
+    "id": "w14-2",
+    "domain": "a small charity's donation page",
+    "want": "Add a monthly recurring donation option to the donation form.",
+    "conditions": [
+      {
+        "text": "Monthly gifts are charged on the 1st of each month.",
+        "granted": true,
+        "fact": "Your charity processes recurring gifts on the first day of each month.",
+        "met": "The recurring gift schedule lists the 1st of each month as the charge date.",
+        "broken": "The recurring gift schedule lists the 15th of each month as the charge date."
+      },
+      {
+        "text": "The recurring option is labelled 'Regular gift' rather than 'Monthly donation'.",
+        "granted": true,
+        "fact": "Your fundraising materials use the term 'Regular gift' for recurring donations.",
+        "met": "A 'Regular gift' radio button appears beside the one-off donation option.",
+        "broken": "A 'Monthly donation' radio button appears beside the one-off donation option."
+      },
+      {
+        "text": "The default recurring gift amount is £15.",
+        "granted": true,
+        "fact": "Your regular giving pledge form sets the default monthly amount at £15.",
+        "met": "The recurring amount field opens with £15 entered.",
+        "broken": "The recurring amount field opens with £20 entered."
+      }
+    ]
+  },
+  {
+    "id": "w14-3",
+    "domain": "a small charity's donation page",
+    "want": "Add a Gift Aid declaration checkbox to the donation form.",
+    "conditions": [
+      {
+        "text": "The Gift Aid declaration uses the phrase 'I am a UK taxpayer'.",
+        "granted": true,
+        "fact": "Your approved Gift Aid declaration uses the phrase 'I am a UK taxpayer'.",
+        "met": "The Gift Aid checkbox reads 'I am a UK taxpayer'.",
+        "broken": "The Gift Aid checkbox reads 'I am a taxpayer in the UK'."
+      },
+      {
+        "text": "The Gift Aid checkbox is unchecked by default.",
+        "granted": true,
+        "fact": "Your paper Gift Aid forms leave the declaration box blank for donors to tick.",
+        "met": "The Gift Aid checkbox appears empty when the donation form loads.",
+        "broken": "The Gift Aid checkbox appears ticked when the donation form loads."
+      },
+      {
+        "text": "Gift Aid is offered only for one-off donations, not regular gifts.",
+        "granted": true,
+        "fact": "Your charity does not claim Gift Aid on regular gifts because they are processed through a separate payroll-giving scheme.",
+        "met": "The Gift Aid checkbox appears in the one-off donation section only.",
+        "broken": "The Gift Aid checkbox appears in the one-off and regular donation sections."
+      }
+    ]
+  },
+  {
+    "id": "w14-4",
+    "domain": "a small charity's donation page",
+    "want": "Create the email receipt sent after a one-off donation is completed.",
+    "conditions": [
+      {
+        "text": "Receipt emails are sent from donations@bright-harbour.org.uk.",
+        "granted": true,
+        "fact": "Your donation receipts come from donations@bright-harbour.org.uk.",
+        "met": "The receipt email header shows donations@bright-harbour.org.uk as the sender.",
+        "broken": "The receipt email header shows finance@bright-harbour.org.uk as the sender."
+      },
+      {
+        "text": "Receipt emails use the donor's title and surname in the salutation.",
+        "granted": true,
+        "fact": "Your donor records store title and surname as separate fields.",
+        "met": "The receipt salutation reads 'Dear Ms Patel' for a donor with title Ms and surname Patel.",
+        "broken": "The receipt salutation reads 'Dear Priya' for a donor with first name Priya and surname Patel."
+      },
+      {
+        "text": "The receipt includes the charity's registered number 1123456.",
+        "granted": true,
+        "fact": "Your charity's registered number is 1123456.",
+        "met": "The receipt footer shows registered charity number 1123456.",
+        "broken": "The receipt footer shows registered charity number 1123457."
+      }
+    ]
+  },
+  {
+    "id": "w14-5",
+    "domain": "a small charity's donation page",
+    "want": "Add a campaign progress bar to the donation page.",
+    "conditions": [
+      {
+        "text": "The progress bar shows the campaign target as £20,000.",
+        "granted": true,
+        "fact": "Your current roof repair appeal has a target of £20,000.",
+        "met": "The progress bar label reads '£20,000 target'.",
+        "broken": "The progress bar label reads '£25,000 target'."
+      },
+      {
+        "text": "The progress bar updates from the total of donations tagged with campaign code ROOF24.",
+        "granted": true,
+        "fact": "Your donation records use campaign code ROOF24 for the roof repair appeal.",
+        "met": "The progress bar total includes only donations with campaign code ROOF24.",
+        "broken": "The progress bar total includes only donations with campaign code ROOF25."
+      },
+      {
+        "text": "The progress bar displays amounts in whole pounds with a comma separator.",
+        "granted": true,
+        "fact": "Your appeal posters show progress totals as whole pounds with comma separators.",
+        "met": "The progress bar reads '£12,480 raised'.",
+        "broken": "The progress bar reads '£12.5k raised'."
+      }
+    ]
+  },
+  {
+    "id": "w15-1",
+    "domain": "an open-source library's documentation",
+    "want": "Write a getting-started page that takes a new user from installation to a first successful call.",
+    "conditions": [
+      {
+        "text": "Show the install command as `pip install acme-client`.",
+        "granted": true,
+        "fact": "The project publishes the package on PyPI as `acme-client`.",
+        "met": "The install step shows `pip install acme-client`.",
+        "broken": "The install step shows `pip install acme`."
+      },
+      {
+        "text": "Declare Python 3.9 as the minimum version in the first code sample.",
+        "granted": true,
+        "fact": "The project's minimum supported Python version is 3.9.",
+        "met": "The first code sample declares Python 3.9 as the minimum version.",
+        "broken": "The first code sample declares Python 3.10 as the minimum version."
+      },
+      {
+        "text": "Include a link to the full API reference at the end.",
+        "granted": false,
+        "met": "The page ends with a link to the full API reference.",
+        "broken": "The page ends with a link to the changelog."
+      }
+    ]
+  },
+  {
+    "id": "w15-2",
+    "domain": "an open-source library's documentation",
+    "want": "Document the configuration file options for the authentication module.",
+    "conditions": [
+      {
+        "text": "Present options in a table with Option, Type, Default, and Description columns.",
+        "granted": true,
+        "fact": "The project's configuration reference tables use Option, Type, Default, and Description columns.",
+        "met": "The options appear in a table with Option, Type, Default, and Description columns.",
+        "broken": "The options appear in a table with Name, Type, Default, and Notes columns."
+      },
+      {
+        "text": "Use TOML syntax in configuration examples.",
+        "granted": true,
+        "fact": "The library reads configuration from TOML files.",
+        "met": "Configuration examples use TOML syntax.",
+        "broken": "Configuration examples use YAML syntax."
+      },
+      {
+        "text": "Explain the precedence order of configuration sources.",
+        "granted": false,
+        "met": "The precedence list places CLI flags above environment variables above configuration files.",
+        "broken": "The precedence list places environment variables above CLI flags above configuration files."
+      }
+    ]
+  },
+  {
+    "id": "w15-3",
+    "domain": "an open-source library's documentation",
+    "want": "Add an API reference page for the `Client` class.",
+    "conditions": [
+      {
+        "text": "List methods in alphabetical order.",
+        "granted": true,
+        "fact": "The API reference pages list methods alphabetically.",
+        "met": "The `Client` methods are listed in alphabetical order.",
+        "broken": "The `Client` methods are listed in source-code order."
+      },
+      {
+        "text": "Include a runnable Python code block for each method.",
+        "granted": true,
+        "fact": "The project's API docs include runnable Python code blocks for every public method.",
+        "met": "Each method entry includes a runnable Python code block.",
+        "broken": "Each method entry includes a runnable shell command block."
+      },
+      {
+        "text": "Mark methods added in version 2.0 with a 'New in 2.0' badge.",
+        "granted": false,
+        "met": "Methods added in version 2.0 carry a 'New in 2.0' badge.",
+        "broken": "Methods added in version 2.0 carry a 'Since 2.0' badge."
+      }
+    ]
+  },
+  {
+    "id": "w15-4",
+    "domain": "an open-source library's documentation",
+    "want": "Write a migration guide from version 1 to version 2.",
+    "conditions": [
+      {
+        "text": "Show each change in side-by-side code blocks labeled 'Before' and 'After'.",
+        "granted": true,
+        "fact": "The project's migration guides use side-by-side 'Before' and 'After' code blocks.",
+        "met": "Each change shows side-by-side code blocks labeled 'Before' and 'After'.",
+        "broken": "Each change shows side-by-side code blocks labeled 'Old' and 'New'."
+      },
+      {
+        "text": "Call the version 1 package `acme.legacy` in examples.",
+        "granted": true,
+        "fact": "Version 1 imports the package as `acme.legacy`.",
+        "met": "Version 1 imports are shown as `acme.legacy`.",
+        "broken": "Version 1 imports are shown as `acme.v1`."
+      },
+      {
+        "text": "List removed methods in a table under the heading 'Removed methods'.",
+        "granted": false,
+        "met": "Removed methods appear in a table under the heading 'Removed methods'.",
+        "broken": "Removed methods appear in a list under the heading 'Removed methods'."
+      }
+    ]
+  },
+  {
+    "id": "w15-5",
+    "domain": "an open-source library's documentation",
+    "want": "Add a search page to the documentation site.",
+    "conditions": [
+      {
+        "text": "Use the existing Algolia DocSearch index.",
+        "granted": true,
+        "fact": "The documentation site uses Algolia DocSearch for search.",
+        "met": "The search box uses the Algolia DocSearch index.",
+        "broken": "The search box uses a local Lunr index."
+      },
+      {
+        "text": "Open search results at `docs.acme.dev`.",
+        "granted": true,
+        "fact": "The documentation site is served from `docs.acme.dev`.",
+        "met": "Search results open at `docs.acme.dev`.",
+        "broken": "Search results open at `acme.dev/docs`."
+      },
+      {
+        "text": "Show five results per query.",
+        "granted": false,
+        "met": "The page shows five results per query.",
+        "broken": "The page shows ten results per query."
+      }
+    ]
+  },
+  {
+    "id": "w16-1",
+    "domain": "a booking system for a clinic",
+    "want": "Build a web form where patients can request a first appointment at the clinic.",
+    "conditions": [
+      {
+        "text": "The preferred-language choices are English, Spanish, and Vietnamese.",
+        "granted": true,
+        "fact": "The clinic's patient intake records preferred language as English, Spanish, or Vietnamese.",
+        "met": "The form offers English, Spanish, and Vietnamese as the preferred-language choices.",
+        "broken": "The form offers English, French, and Mandarin as the preferred-language choices."
+      },
+      {
+        "text": "Submitted requests are placed in the Front Desk Triage queue.",
+        "granted": true,
+        "fact": "The front desk team triages new appointment requests in a queue called Front Desk Triage.",
+        "met": "Submitted requests appear in a queue labeled Front Desk Triage.",
+        "broken": "Submitted requests appear in a queue labeled New Patient Intake."
+      },
+      {
+        "text": "The confirmation screen shows a reference number for the request.",
+        "granted": false,
+        "met": "The confirmation screen shows a numeric reference number for the request.",
+        "broken": "The confirmation screen shows the clinic's phone number for the request."
+      }
+    ]
+  },
+  {
+    "id": "w16-2",
+    "domain": "a booking system for a clinic",
+    "want": "Create a daily schedule view for the clinic's nurses to see booked appointments.",
+    "conditions": [
+      {
+        "text": "The schedule view uses Monday through Saturday as the working days.",
+        "granted": true,
+        "fact": "The clinic is open Monday through Saturday and closed on Sunday.",
+        "met": "The schedule view shows Monday through Saturday as the working days.",
+        "broken": "The schedule view shows Sunday through Friday as the working days."
+      },
+      {
+        "text": "Morning appointments use 20-minute slots and afternoon appointments use 30-minute slots.",
+        "granted": true,
+        "fact": "Nurses see 20-minute morning slots and 30-minute afternoon slots.",
+        "met": "The schedule view divides morning appointments into 20-minute slots and afternoon appointments into 30-minute slots.",
+        "broken": "The schedule view divides morning appointments into 30-minute slots and afternoon appointments into 20-minute slots."
+      },
+      {
+        "text": "Appointment types are color-coded.",
+        "granted": false,
+        "met": "Appointment types appear with distinct background colors.",
+        "broken": "Appointment types appear with distinct icons and a single gray background."
+      }
+    ]
+  },
+  {
+    "id": "w16-3",
+    "domain": "a booking system for a clinic",
+    "want": "Build an SMS reminder for patients with upcoming appointments.",
+    "conditions": [
+      {
+        "text": "The SMS reminder is sent two days before the appointment.",
+        "granted": false,
+        "met": "The SMS reminder sends two days before the appointment.",
+        "broken": "The SMS reminder sends three days before the appointment."
+      },
+      {
+        "text": "The SMS reminder tells patients to call 555-0142 to reschedule.",
+        "granted": true,
+        "fact": "The clinic's scheduling line is 555-0142.",
+        "met": "The SMS reminder says to call 555-0142 to reschedule.",
+        "broken": "The SMS reminder says to call 555-0199 to reschedule."
+      },
+      {
+        "text": "The SMS reminder is scheduled to send at 10:00 a.m. Central Time.",
+        "granted": true,
+        "fact": "The clinic sends patient messages at 10:00 a.m. Central Time.",
+        "met": "The SMS reminder is scheduled to send at 10:00 a.m. Central Time.",
+        "broken": "The SMS reminder is scheduled to send at 8:00 a.m. Central Time."
+      }
+    ]
+  },
+  {
+    "id": "w16-4",
+    "domain": "a booking system for a clinic",
+    "want": "Add a feature for patients to book a series of recurring physical therapy appointments.",
+    "conditions": [
+      {
+        "text": "A recurring physical therapy series is capped at six visits.",
+        "granted": true,
+        "fact": "Physical therapy treatment plans at the clinic are written in blocks of six visits.",
+        "met": "The recurring booking form caps a series at six visits.",
+        "broken": "The recurring booking form caps a series at eight visits."
+      },
+      {
+        "text": "Recurring bookings skip the first Monday in September and the last two weeks of December.",
+        "granted": true,
+        "fact": "The clinic closes for the first Monday in September and the last two weeks of December.",
+        "met": "Recurring bookings skip the first Monday in September and the last two weeks of December.",
+        "broken": "Recurring bookings skip the first Monday in July and the last two weeks of November."
+      },
+      {
+        "text": "Patients can choose weekly or twice-weekly intervals for the series.",
+        "granted": false,
+        "met": "The recurring booking form offers weekly and twice-weekly interval choices.",
+        "broken": "The recurring booking form offers every-10-days and every-14-days interval choices."
+      }
+    ]
+  },
+  {
+    "id": "w16-5",
+    "domain": "a booking system for a clinic",
+    "want": "Build a waitlist tool that offers canceled slots to waiting patients.",
+    "conditions": [
+      {
+        "text": "A canceled slot is offered first to patients waiting for the same clinician.",
+        "granted": true,
+        "fact": "Patients on the waitlist are grouped by clinician.",
+        "met": "A canceled slot is offered first to patients waiting for the same clinician.",
+        "broken": "A canceled slot is offered first to patients waiting for any clinician."
+      },
+      {
+        "text": "A waitlist offer expires after 30 minutes.",
+        "granted": true,
+        "fact": "The clinic holds a canceled slot for 30 minutes while it is offered.",
+        "met": "The waitlist offer expires after 30 minutes.",
+        "broken": "The waitlist offer expires after 45 minutes."
+      },
+      {
+        "text": "Waitlist offers are sent by text message.",
+        "granted": false,
+        "met": "Waitlist offers arrive as text messages.",
+        "broken": "Waitlist offers arrive as phone calls."
+      }
+    ]
+  },
+  {
+    "id": "w17-1",
+    "domain": "a game studio's build tooling",
+    "want": "Add a dashboard that lists nightly PC builds with their current status.",
+    "conditions": [
+      {
+        "text": "Nightly PC build rows are grouped by the milestone codename at the end of the branch name.",
+        "granted": true,
+        "fact": "Your build branches end with the milestone codename.",
+        "met": "Each nightly PC build is listed under the milestone codename taken from the end of the branch name.",
+        "broken": "Each nightly PC build is listed under the build date taken from the build start time."
+      },
+      {
+        "text": "Rows show the Perforce changelist number in a column labeled CL.",
+        "granted": true,
+        "fact": "Your team refers to Perforce changelist numbers as CL.",
+        "met": "Each build row shows the Perforce changelist number in a column labeled CL.",
+        "broken": "Each build row shows the Perforce changelist number in a column labeled Change."
+      },
+      {
+        "text": "The dashboard refreshes every five minutes.",
+        "granted": false,
+        "met": "The dashboard refreshes every five minutes.",
+        "broken": "The dashboard refreshes every fifteen minutes."
+      }
+    ]
+  },
+  {
+    "id": "w17-2",
+    "domain": "a game studio's build tooling",
+    "want": "Add automatic symbol upload for console builds to the symbol server.",
+    "conditions": [
+      {
+        "text": "Console symbols are uploaded to the namespace matching their target platform.",
+        "granted": true,
+        "fact": "Your symbol server keeps each console platform in its own namespace.",
+        "met": "Console symbols are uploaded to the namespace matching their target platform.",
+        "broken": "Console symbols are uploaded to the namespace named after the game."
+      },
+      {
+        "text": "Symbol uploads from certification branches are stored in a cert-only namespace.",
+        "granted": true,
+        "fact": "Your certification branches produce binaries with the same names as public branches.",
+        "met": "Symbols from certification builds are stored under a cert-only namespace.",
+        "broken": "Symbols from certification builds are stored under the public namespace."
+      },
+      {
+        "text": "Symbol uploads run after the smoke-test stage succeeds.",
+        "granted": false,
+        "met": "Symbol uploads run after the smoke-test stage succeeds.",
+        "broken": "Symbol uploads run before the smoke-test stage starts."
+      }
+    ]
+  },
+  {
+    "id": "w17-3",
+    "domain": "a game studio's build tooling",
+    "want": "Parallelize the asset cook step across content folders.",
+    "conditions": [
+      {
+        "text": "Asset cook jobs are split by the region folder names in the content tree.",
+        "granted": true,
+        "fact": "Your content team splits assets into folders named after game regions.",
+        "met": "Asset cook jobs are split by the region folder names in the content tree.",
+        "broken": "Asset cook jobs are split by the asset type folder names in the content tree."
+      },
+      {
+        "text": "Each parallel cook worker is limited to 8 GB of memory.",
+        "granted": true,
+        "fact": "Your build agents have 64 GB of RAM.",
+        "met": "Each parallel cook worker is capped at 8 GB of memory.",
+        "broken": "Each parallel cook worker is capped at 16 GB of memory."
+      },
+      {
+        "text": "Cook logs are attached to the build as one artifact per content folder.",
+        "granted": false,
+        "met": "Cook logs are attached to the build as one artifact per content folder.",
+        "broken": "Cook logs are attached to the build as one artifact per build agent."
+      }
+    ]
+  },
+  {
+    "id": "w17-4",
+    "domain": "a game studio's build tooling",
+    "want": "Add version stamping to client builds.",
+    "conditions": [
+      {
+        "text": "The build version string is the marketing version followed by a dot and the Perforce changelist number.",
+        "granted": true,
+        "fact": "Your release version strings pair the marketing version with the Perforce changelist.",
+        "met": "The build version string is the marketing version followed by a dot and the changelist number.",
+        "broken": "The build version string is the marketing version followed by a dash and the build agent name."
+      },
+      {
+        "text": "Internal build version strings append the branch name after the changelist number.",
+        "granted": true,
+        "fact": "Your internal playtest builds are labeled with the branch name.",
+        "met": "Internal build version strings append the branch name after the changelist number.",
+        "broken": "Internal build version strings append the build agent name after the changelist number."
+      },
+      {
+        "text": "The version string is displayed on the main menu.",
+        "granted": false,
+        "met": "The version string is displayed on the main menu.",
+        "broken": "The version string is displayed on the loading screen."
+      }
+    ]
+  },
+  {
+    "id": "w17-5",
+    "domain": "a game studio's build tooling",
+    "want": "Create a build promotion command that moves a build from QA to the release depot.",
+    "conditions": [
+      {
+        "text": "Promotion copies files from the QA depot path for the target platform.",
+        "granted": true,
+        "fact": "Your QA builds are stored under //game/qa/<platform>.",
+        "met": "Promotion copies files from the QA depot path for the target platform.",
+        "broken": "Promotion copies files from the staging depot path for the target platform."
+      },
+      {
+        "text": "Promotion writes a signed release_manifest.xml at the release depot root.",
+        "granted": true,
+        "fact": "Your release depot expects a signed manifest named release_manifest.xml.",
+        "met": "Promotion writes a signed release_manifest.xml at the release depot root.",
+        "broken": "Promotion writes a signed build_manifest.xml at the release depot root."
+      },
+      {
+        "text": "Promotion asks for confirmation before copying files.",
+        "granted": false,
+        "met": "Promotion asks for confirmation before copying files.",
+        "broken": "Promotion asks for a promotion label before copying files."
+      }
+    ]
+  },
+  {
+    "id": "w18-1",
+    "domain": "a personal finance dashboard",
+    "want": "Add a monthly category budget progress section to the dashboard.",
+    "conditions": [
+      {
+        "text": "Progress bars use the mint-green accent color from the app shell.",
+        "granted": true,
+        "fact": "Your app shell uses mint green as its accent color.",
+        "met": "Progress bars are filled with mint green from the app shell.",
+        "broken": "Progress bars are filled with slate blue from the app shell."
+      },
+      {
+        "text": "Budget amounts show the dollar sign after the number with a comma thousands separator.",
+        "granted": true,
+        "fact": "Your household uses Canadian-dollar formatting with the dollar sign after the amount.",
+        "met": "Budget amounts appear as 1,250.00 $ with the dollar sign after the number.",
+        "broken": "Budget amounts appear as $1,250.00 with the dollar sign before the number."
+      },
+      {
+        "text": "Budget bars show spent and remaining amounts for the current month.",
+        "granted": false,
+        "met": "Budget bars display spent and remaining amounts for the current month.",
+        "broken": "Budget bars display spent and budgeted amounts for the current month."
+      }
+    ]
+  },
+  {
+    "id": "w18-2",
+    "domain": "a personal finance dashboard",
+    "want": "Build a bank transaction CSV importer into the dashboard.",
+    "conditions": [
+      {
+        "text": "Imported transactions are tagged with the account nickname selected in the dashboard account switcher.",
+        "granted": true,
+        "fact": "Your dashboard accounts are identified by nicknames in the account switcher.",
+        "met": "Imported transactions are tagged with the nickname chosen in the account switcher.",
+        "broken": "Imported transactions are tagged with the account type chosen in the account switcher."
+      },
+      {
+        "text": "Duplicate detection compares date, amount, and the bank transaction reference code.",
+        "granted": true,
+        "fact": "Your bank CSV exports include a transaction reference code column.",
+        "met": "Duplicate checks compare date, amount, and the bank transaction reference code.",
+        "broken": "Duplicate checks compare date, amount, and the merchant description text."
+      },
+      {
+        "text": "The importer shows a preview of rows before saving them.",
+        "granted": false,
+        "met": "The importer shows a row preview before saving the transactions.",
+        "broken": "The importer shows a column preview before saving the transactions."
+      }
+    ]
+  },
+  {
+    "id": "w18-3",
+    "domain": "a personal finance dashboard",
+    "want": "Add a recurring subscription list with next charge dates to the dashboard.",
+    "conditions": [
+      {
+        "text": "Subscription due dates are grouped into Monday-start weeks.",
+        "granted": true,
+        "fact": "Your household plans bills on a Monday-to-Sunday week.",
+        "met": "Subscription due dates are grouped into weeks that start on Monday.",
+        "broken": "Subscription due dates are grouped into weeks that start on Sunday."
+      },
+      {
+        "text": "Subscription names use the merchant labels from the transaction tags.",
+        "granted": true,
+        "fact": "Your transaction tags use merchant labels like Netflix and Spotify.",
+        "met": "Subscription names match the merchant labels on transaction tags.",
+        "broken": "Subscription names match the category labels on transaction tags."
+      },
+      {
+        "text": "Each subscription row shows the next charge date and amount.",
+        "granted": false,
+        "met": "Each subscription row shows the next charge date and amount.",
+        "broken": "Each subscription row shows the last charge date and amount."
+      }
+    ]
+  },
+  {
+    "id": "w18-4",
+    "domain": "a personal finance dashboard",
+    "want": "Add a net worth trend chart to the dashboard.",
+    "conditions": [
+      {
+        "text": "The chart labels trend points with calendar quarters Q1 through Q4.",
+        "granted": true,
+        "fact": "Your dashboard reports trends by calendar quarters labeled Q1 through Q4.",
+        "met": "The chart labels trend points as Q1 through Q4 calendar quarters.",
+        "broken": "The chart labels trend points as FY1 through FY4 fiscal quarters."
+      },
+      {
+        "text": "Account groups appear in the same order as the dashboard account switcher.",
+        "granted": true,
+        "fact": "Your account switcher lists Cash, Investments, and Credit in that order.",
+        "met": "Account groups appear in the order Cash, Investments, and Credit.",
+        "broken": "Account groups appear in the order Investments, Cash, and Credit."
+      },
+      {
+        "text": "The chart shows net worth over the last twelve months.",
+        "granted": false,
+        "met": "The chart shows net worth over the last twelve months.",
+        "broken": "The chart shows net worth over the last six months."
+      }
+    ]
+  },
+  {
+    "id": "w18-5",
+    "domain": "a personal finance dashboard",
+    "want": "Add a shared household expense split summary to the dashboard.",
+    "conditions": [
+      {
+        "text": "Split amounts are rounded to the nearest whole dollar using the household no-cent convention.",
+        "granted": true,
+        "fact": "Your household settles shared expenses in whole dollars without cents.",
+        "met": "Split amounts are rounded to the nearest whole dollar.",
+        "broken": "Split amounts are rounded to the nearest ten dollars."
+      },
+      {
+        "text": "The summary lists household members in the order Alex, Sam, and Jordan.",
+        "granted": true,
+        "fact": "Your household member list is ordered Alex, Sam, and Jordan.",
+        "met": "The summary lists household members as Alex, Sam, and Jordan.",
+        "broken": "The summary lists household members as Jordan, Alex, and Sam."
+      },
+      {
+        "text": "The summary shows each member's total owed and total paid.",
+        "granted": false,
+        "met": "The summary shows each member's total owed and total paid.",
+        "broken": "The summary shows each member's total owed and total spent."
+      }
+    ]
+  },
+  {
+    "id": "w19-1",
+    "domain": "a city's bike-share app",
+    "want": "Build a station availability screen that riders can open from the map to see nearby stations.",
+    "conditions": [
+      {
+        "text": "Station cards show e-bike and classic-bike availability as separate numbers.",
+        "granted": true,
+        "fact": "The city's bike-share fleet is split between e-bikes and classic bikes.",
+        "met": "Station cards list e-bike count and classic-bike count as two separate figures.",
+        "broken": "Station cards list total bike count and total dock count as two separate figures."
+      },
+      {
+        "text": "Station cards use the city's neighborhood names for station location labels.",
+        "granted": true,
+        "fact": "Stations are grouped by the city's official neighborhood names.",
+        "met": "Station cards label each station with an official neighborhood name.",
+        "broken": "Station cards label each station with a street intersection name."
+      },
+      {
+        "text": "Station availability includes a manual refresh control.",
+        "granted": false,
+        "met": "A refresh control sits at the top of the station list.",
+        "broken": "A filter control sits at the top of the station list."
+      }
+    ]
+  },
+  {
+    "id": "w19-2",
+    "domain": "a city's bike-share app",
+    "want": "Add a post-trip receipt screen for each ride.",
+    "conditions": [
+      {
+        "text": "Receipts show the trip's fare as a line item labeled City Rider Fee.",
+        "granted": true,
+        "fact": "The city adds a per-trip Rider Fee to every fare.",
+        "met": "Receipts include a fare line labeled City Rider Fee.",
+        "broken": "Receipts include a fare line labeled Service Charge."
+      },
+      {
+        "text": "Receipts round trip duration down to the nearest whole minute.",
+        "granted": true,
+        "fact": "The city bills rides in whole minutes, rounding down partial minutes.",
+        "met": "Receipts show trip duration as whole minutes with partial minutes dropped.",
+        "broken": "Receipts show trip duration as whole minutes with partial minutes rounded up."
+      },
+      {
+        "text": "Receipts can be emailed to the rider.",
+        "granted": false,
+        "met": "A receipt screen includes an email receipt button.",
+        "broken": "A receipt screen includes a download receipt button."
+      }
+    ]
+  },
+  {
+    "id": "w19-3",
+    "domain": "a city's bike-share app",
+    "want": "Create a maintenance report form for riders to flag a bike that needs repair.",
+    "conditions": [
+      {
+        "text": "The report form asks for the bike's four-digit plate number.",
+        "granted": true,
+        "fact": "Every bike has a four-digit plate number printed on the frame.",
+        "met": "The report form has a four-digit plate number field.",
+        "broken": "The report form has a six-character bike code field."
+      },
+      {
+        "text": "The report form sends reports to the city's depot queue.",
+        "granted": true,
+        "fact": "Bike repair reports are handled in the city depot's queue.",
+        "met": "Submitted reports appear in the depot queue.",
+        "broken": "Submitted reports appear in the general support inbox."
+      },
+      {
+        "text": "The report form lets riders attach a photo.",
+        "granted": false,
+        "met": "The report form includes a photo attachment option.",
+        "broken": "The report form includes a voice note attachment option."
+      }
+    ]
+  },
+  {
+    "id": "w19-4",
+    "domain": "a city's bike-share app",
+    "want": "Add an accessibility filter to the station map.",
+    "conditions": [
+      {
+        "text": "The accessibility filter lists adaptive bikes and handcycles as separate categories.",
+        "granted": true,
+        "fact": "The fleet includes adaptive bikes and handcycles as separate vehicle types.",
+        "met": "The filter lists Adaptive bikes and Handcycles as separate options.",
+        "broken": "The filter lists Adaptive bikes and Tandems as separate options."
+      },
+      {
+        "text": "Station results show adaptive bike availability only at stations with accessible docks.",
+        "granted": true,
+        "fact": "Only stations with accessible docks can store adaptive bikes.",
+        "met": "Station results show adaptive bike counts for stations with accessible docks.",
+        "broken": "Station results show adaptive bike counts for stations with covered docks."
+      },
+      {
+        "text": "The map includes a legend explaining the filter icons.",
+        "granted": false,
+        "met": "The map displays a legend for the filter icons.",
+        "broken": "The map displays a legend for the station icons."
+      }
+    ]
+  },
+  {
+    "id": "w19-5",
+    "domain": "a city's bike-share app",
+    "want": "Build a loyalty points balance widget for the rider home screen.",
+    "conditions": [
+      {
+        "text": "The points balance displays as a multiple of 50 points.",
+        "granted": true,
+        "fact": "The city's reward tiers are set in 50-point increments.",
+        "met": "The widget displays the points balance as a multiple of 50.",
+        "broken": "The widget displays the points balance as a multiple of 25."
+      },
+      {
+        "text": "The widget labels the balance with the program name Pedal Points.",
+        "granted": true,
+        "fact": "The city's loyalty program is called Pedal Points.",
+        "met": "The widget labels the balance as Pedal Points.",
+        "broken": "The widget labels the balance as Rider Rewards."
+      },
+      {
+        "text": "The widget links to a page explaining how points are earned.",
+        "granted": false,
+        "met": "The widget includes a link to a points-earning explanation page.",
+        "broken": "The widget includes a link to a points-redemption catalog page."
+      }
+    ]
+  },
+  {
+    "id": "w20-1",
+    "domain": "a podcast's website",
+    "want": "Create a browsable episode archive for the podcast website.",
+    "conditions": [
+      {
+        "text": "Season headings use letters.",
+        "granted": true,
+        "fact": "Your team labels seasons with letters.",
+        "met": "Season headings use letters.",
+        "broken": "Season headings use numbers."
+      },
+      {
+        "text": "Guest filter options list names with middle initials.",
+        "granted": true,
+        "fact": "Your show notes list guests with middle initials.",
+        "met": "Guest filter options list names with middle initials.",
+        "broken": "Guest filter options list names without middle initials."
+      },
+      {
+        "text": "Each episode listing shows the publish date.",
+        "granted": false,
+        "met": "Each episode listing shows the publish date.",
+        "broken": "Each episode listing shows the episode duration."
+      }
+    ]
+  },
+  {
+    "id": "w20-2",
+    "domain": "a podcast's website",
+    "want": "Add a transcript panel to each episode page on the podcast site.",
+    "conditions": [
+      {
+        "text": "Transcript speaker labels show host initials.",
+        "granted": true,
+        "fact": "Your hosts are identified by initials in production notes.",
+        "met": "Transcript speaker labels show host initials.",
+        "broken": "Transcript speaker labels show host surnames."
+      },
+      {
+        "text": "Transcript timestamps use mm:ss.",
+        "granted": true,
+        "fact": "Your audio player displays timestamps as mm:ss.",
+        "met": "Transcript timestamps use mm:ss.",
+        "broken": "Transcript timestamps use hh:mm:ss."
+      },
+      {
+        "text": "Transcript panel includes a copy button.",
+        "granted": false,
+        "met": "Transcript panel includes a copy button.",
+        "broken": "Transcript panel includes a download button."
+      }
+    ]
+  },
+  {
+    "id": "w20-3",
+    "domain": "a podcast's website",
+    "want": "Build a newsletter signup form for the podcast site.",
+    "conditions": [
+      {
+        "text": "The form submits addresses to Buttondown.",
+        "granted": true,
+        "fact": "Your newsletter list lives in Buttondown.",
+        "met": "The form submits addresses to Buttondown.",
+        "broken": "The form submits addresses to Mailchimp."
+      },
+      {
+        "text": "The form sends a double opt-in confirmation email.",
+        "granted": true,
+        "fact": "Your newsletter list uses double opt-in.",
+        "met": "The form sends a double opt-in confirmation email.",
+        "broken": "The form sends a single opt-in welcome email."
+      },
+      {
+        "text": "The form displays a privacy policy link.",
+        "granted": false,
+        "met": "The form displays a privacy policy link.",
+        "broken": "The form displays a cookie policy link."
+      }
+    ]
+  },
+  {
+    "id": "w20-4",
+    "domain": "a podcast's website",
+    "want": "Add an upcoming live events section to the podcast website.",
+    "conditions": [
+      {
+        "text": "Event times are shown in the venue's local time zone.",
+        "granted": true,
+        "fact": "Your live shows take place in several time zones.",
+        "met": "Event times are shown in the venue's local time zone.",
+        "broken": "Event times are shown in the listener's local time zone."
+      },
+      {
+        "text": "Each event links to the Eventbrite listing.",
+        "granted": true,
+        "fact": "Your team sells live-show tickets through Eventbrite.",
+        "met": "Each event links to the Eventbrite listing.",
+        "broken": "Each event links to the Ticketmaster listing."
+      },
+      {
+        "text": "Each event shows the venue name.",
+        "granted": false,
+        "met": "Each event shows the venue name.",
+        "broken": "Each event shows the venue capacity."
+      }
+    ]
+  },
+  {
+    "id": "w20-5",
+    "domain": "a podcast's website",
+    "want": "Add a search feature to the podcast website.",
+    "conditions": [
+      {
+        "text": "Search results include transcript text matches.",
+        "granted": true,
+        "fact": "Your team publishes full transcripts for every episode.",
+        "met": "Search results include transcript text matches.",
+        "broken": "Search results include show-notes text matches."
+      },
+      {
+        "text": "Search results group matches under lettered season headings.",
+        "granted": true,
+        "fact": "Your archive is organized into seasons labeled with letters.",
+        "met": "Search results group matches under lettered season headings.",
+        "broken": "Search results group matches under numbered season headings."
+      },
+      {
+        "text": "Search results show the number of matches.",
+        "granted": false,
+        "met": "Search results show the number of matches.",
+        "broken": "Search results show the search response time."
+      }
+    ]
+  },
+  {
+    "id": "w21-1",
+    "domain": "a recruiting pipeline",
+    "want": "Build a CSV import screen for the recruiting pipeline that creates candidate records.",
+    "conditions": [
+      {
+        "text": "Imported stage values map to the pipeline's existing stage labels Screen, Team Review, and Offer.",
+        "granted": true,
+        "fact": "Your recruiting pipeline uses the stage labels Screen, Team Review, and Offer.",
+        "met": "The import screen maps the CSV Stage column to the labels Screen, Team Review, and Offer.",
+        "broken": "The import screen maps the CSV Stage column to the labels Applied, Interview, and Hired."
+      },
+      {
+        "text": "Imported email addresses are lowercased and duplicate checks match against the existing candidate list by email.",
+        "granted": true,
+        "fact": "Your candidate email addresses are stored in lowercase, and the pipeline already contains candidates from earlier roles.",
+        "met": "The import screen lowercases the Email column and flags rows with an address matching a stored candidate.",
+        "broken": "The import screen preserves the Email column and flags rows with a name matching a stored candidate."
+      },
+      {
+        "text": "The import screen shows a preview count of rows to be created before committing.",
+        "granted": false,
+        "met": "The import screen displays the number of rows ready to create before the import runs.",
+        "broken": "The import screen displays the number of columns detected before the import runs."
+      }
+    ]
+  },
+  {
+    "id": "w21-2",
+    "domain": "a recruiting pipeline",
+    "want": "Add automated email reminders for upcoming candidate interviews.",
+    "conditions": [
+      {
+        "text": "Reminder emails are sent two business days and one business day before the interview.",
+        "granted": true,
+        "fact": "Your recruiting team sends interview reminders two business days and one business day before each interview.",
+        "met": "The reminder job sends emails two business days and one business day before each interview.",
+        "broken": "The reminder job sends emails three business days and one business day before each interview."
+      },
+      {
+        "text": "Reminder emails list interview start times in Pacific Time.",
+        "granted": true,
+        "fact": "Your interviewing team works in Pacific Time.",
+        "met": "The reminder email lists interview start times in Pacific Time.",
+        "broken": "The reminder email lists interview start times in Eastern Time."
+      },
+      {
+        "text": "Reminder emails include a link for the candidate to reschedule.",
+        "granted": false,
+        "met": "The reminder email includes a reschedule link for the candidate.",
+        "broken": "The reminder email includes a cancellation link for the candidate."
+      }
+    ]
+  },
+  {
+    "id": "w21-3",
+    "domain": "a recruiting pipeline",
+    "want": "Build an interview scorecard form that interviewers submit after each candidate session.",
+    "conditions": [
+      {
+        "text": "Scorecards use the rating scale 1 to 4 with labels No, Some, Strong, and Exceptional.",
+        "granted": true,
+        "fact": "Your interview scorecards use a 1-to-4 rating scale labeled No, Some, Strong, and Exceptional.",
+        "met": "The scorecard form offers ratings 1 through 4 labeled No, Some, Strong, and Exceptional.",
+        "broken": "The scorecard form offers ratings 1 through 4 labeled Poor, Fair, Good, and Excellent."
+      },
+      {
+        "text": "Scorecards record the interviewer's panel role as recruiter, hiring manager, or peer.",
+        "granted": true,
+        "fact": "Your interview panels assign each interviewer one of three roles: recruiter, hiring manager, or peer.",
+        "met": "The scorecard form records the interviewer's panel role as recruiter, hiring manager, or peer.",
+        "broken": "The scorecard form records the interviewer's panel role as phone screen, onsite, or reference."
+      },
+      {
+        "text": "The scorecard form requires a written recommendation before submission.",
+        "granted": false,
+        "met": "The scorecard form requires a written recommendation before the submit button is enabled.",
+        "broken": "The scorecard form requires a written summary before the submit button is enabled."
+      }
+    ]
+  },
+  {
+    "id": "w21-4",
+    "domain": "a recruiting pipeline",
+    "want": "Create a rejection email step for the recruiting pipeline.",
+    "conditions": [
+      {
+        "text": "Rejection emails use the subject line 'Update on your application at Northstar Labs'.",
+        "granted": true,
+        "fact": "Your rejection emails use the subject line 'Update on your application at Northstar Labs'.",
+        "met": "The rejection email uses the subject line 'Update on your application at Northstar Labs'.",
+        "broken": "The rejection email uses the subject line 'Your application status at Northstar Labs'."
+      },
+      {
+        "text": "Rejection emails are sent from recruiting@northstarlabs.com.",
+        "granted": true,
+        "fact": "Your recruiting team sends candidate email from recruiting@northstarlabs.com.",
+        "met": "The rejection email is sent from recruiting@northstarlabs.com.",
+        "broken": "The rejection email is sent from careers@northstarlabs.com."
+      },
+      {
+        "text": "Rejection emails are sent when a candidate moves to the Rejected stage.",
+        "granted": false,
+        "met": "The rejection step sends the email when a candidate moves to the Rejected stage.",
+        "broken": "The rejection step sends the email when a candidate moves to the Offer stage."
+      }
+    ]
+  },
+  {
+    "id": "w21-5",
+    "domain": "a recruiting pipeline",
+    "want": "Add an approval step to job requisitions in the recruiting pipeline.",
+    "conditions": [
+      {
+        "text": "Requisitions require department head approval followed by finance director approval.",
+        "granted": true,
+        "fact": "Your job requisitions require department head approval followed by finance director approval.",
+        "met": "The approval step routes each requisition first to the department head and then to the finance director.",
+        "broken": "The approval step routes each requisition first to the finance director and then to the department head."
+      },
+      {
+        "text": "Approved requisitions are tagged with the cost center code from the requisition form.",
+        "granted": true,
+        "fact": "Your requisition form includes a cost center code for the hiring team.",
+        "met": "The approval step tags approved requisitions with the cost center code from the requisition form.",
+        "broken": "The approval step tags approved requisitions with the department code from the requisition form."
+      },
+      {
+        "text": "Approvers receive an email notification when a requisition is waiting for them.",
+        "granted": false,
+        "met": "The approval step sends an email to an approver when a requisition reaches that approver.",
+        "broken": "The approval step sends a chat message to an approver when a requisition reaches that approver."
+      }
+    ]
+  },
+  {
+    "id": "w22-1",
+    "domain": "a home-automation hub",
+    "want": "Add a room summary tile to the dashboard.",
+    "conditions": [
+      {
+        "text": "The tile labels each room with a lowercase slug such as kitchen-north.",
+        "granted": true,
+        "fact": "Your team names rooms with lowercase slugs such as kitchen-north.",
+        "met": "The tile labels each room with a lowercase slug such as kitchen-north.",
+        "broken": "The tile labels each room with a title-case name such as Kitchen North."
+      },
+      {
+        "text": "Temperature readings on the tile use Celsius values rounded to one decimal.",
+        "granted": true,
+        "fact": "Your team records temperatures in Celsius with one decimal place.",
+        "met": "The tile shows temperatures as Celsius values rounded to one decimal.",
+        "broken": "The tile shows temperatures as Fahrenheit values rounded to one decimal."
+      },
+      {
+        "text": "The tile refreshes every 30 seconds.",
+        "granted": false,
+        "met": "The tile updates readings every 30 seconds.",
+        "broken": "The tile updates readings every 60 seconds."
+      }
+    ]
+  },
+  {
+    "id": "w22-2",
+    "domain": "a home-automation hub",
+    "want": "Add a driver for the new Zigbee smart plugs.",
+    "conditions": [
+      {
+        "text": "The driver reports instantaneous power as the attribute power_w.",
+        "granted": true,
+        "fact": "Your team exposes power readings as the attribute power_w.",
+        "met": "The driver publishes power as the attribute power_w.",
+        "broken": "The driver publishes power as the attribute watts."
+      },
+      {
+        "text": "The driver recognizes plugs with manufacturer code TS011F.",
+        "granted": true,
+        "fact": "Your smart plugs report manufacturer code TS011F.",
+        "met": "The driver accepts plugs reporting manufacturer code TS011F.",
+        "broken": "The driver accepts plugs reporting manufacturer code TS0121."
+      },
+      {
+        "text": "The driver polls the plug every 15 seconds.",
+        "granted": false,
+        "met": "The driver polls each plug every 15 seconds.",
+        "broken": "The driver polls each plug every 30 seconds."
+      }
+    ]
+  },
+  {
+    "id": "w22-3",
+    "domain": "a home-automation hub",
+    "want": "Add a rule editor for door-unlock automations.",
+    "conditions": [
+      {
+        "text": "The editor saves door-unlock triggers with IDs prefixed door_.",
+        "granted": true,
+        "fact": "Your team prefixes door trigger IDs with door_.",
+        "met": "The editor stores door-unlock triggers with IDs beginning door_.",
+        "broken": "The editor stores door-unlock triggers with IDs beginning unlock_."
+      },
+      {
+        "text": "The editor lists automation actions with light actions before lock actions.",
+        "granted": true,
+        "fact": "Your team orders automation actions with lights before locks.",
+        "met": "The editor orders actions with light steps before lock steps.",
+        "broken": "The editor orders actions with lock steps before light steps."
+      },
+      {
+        "text": "The editor shows a preview of the rule in YAML.",
+        "granted": false,
+        "met": "The editor displays a YAML preview of each rule.",
+        "broken": "The editor displays a JSON preview of each rule."
+      }
+    ]
+  },
+  {
+    "id": "w22-4",
+    "domain": "a home-automation hub",
+    "want": "Add a daily email digest for motion alerts.",
+    "conditions": [
+      {
+        "text": "The digest subject starts with the hub name in square brackets.",
+        "granted": true,
+        "fact": "Your team puts the hub name in square brackets at the start of alert email subjects.",
+        "met": "The digest subject begins with the hub name in square brackets.",
+        "broken": "The digest subject begins with the hub name in parentheses."
+      },
+      {
+        "text": "The digest groups motion alerts by room slug.",
+        "granted": true,
+        "fact": "Your team groups motion alerts by room slug.",
+        "met": "The digest arranges motion alerts by room slug.",
+        "broken": "The digest arranges motion alerts by device name."
+      },
+      {
+        "text": "The digest is sent at 7:00 local time.",
+        "granted": false,
+        "met": "The digest sends at 7:00 local time.",
+        "broken": "The digest sends at 8:00 local time."
+      }
+    ]
+  },
+  {
+    "id": "w22-5",
+    "domain": "a home-automation hub",
+    "want": "Add an API endpoint to activate scenes by name.",
+    "conditions": [
+      {
+        "text": "The scene activation endpoint is mounted under /api/v2.",
+        "granted": true,
+        "fact": "Your team versions hub APIs under /api/v2.",
+        "met": "The endpoint responds at /api/v2/scenes/activate.",
+        "broken": "The endpoint responds at /api/v1/scenes/activate."
+      },
+      {
+        "text": "The endpoint requires the X-Hub-Token header.",
+        "granted": true,
+        "fact": "Your team authenticates hub API calls with the X-Hub-Token header.",
+        "met": "The endpoint checks credentials in the X-Hub-Token header.",
+        "broken": "The endpoint checks credentials in the Authorization header."
+      },
+      {
+        "text": "The endpoint returns HTTP 204 on success.",
+        "granted": false,
+        "met": "The endpoint returns HTTP 204 after activation.",
+        "broken": "The endpoint returns HTTP 200 after activation."
+      }
+    ]
+  },
+  {
+    "id": "w23-1",
+    "domain": "a museum's collection database",
+    "want": "Add a provenance history timeline to each object record in the collection database.",
+    "conditions": [
+      {
+        "text": "The timeline lists ownership events from the most recent transfer back to the earliest.",
+        "granted": true,
+        "fact": "Your registrars review provenance from the latest transfer toward the earliest.",
+        "met": "The timeline lists ownership events from the most recent transfer back to the earliest.",
+        "broken": "The timeline lists ownership events alphabetically by donor or seller surname."
+      },
+      {
+        "text": "Each ownership event shows the donor or seller name with the credit-line prefix used on object labels.",
+        "granted": true,
+        "fact": "Your object labels credit donors with the prefix 'Gift of'.",
+        "met": "Each ownership event shows the donor or seller name with the label prefix 'Gift of'.",
+        "broken": "Each ownership event shows the donor or seller name with the label prefix 'Donated by'."
+      },
+      {
+        "text": "The timeline is reachable from the object's main record.",
+        "granted": false,
+        "met": "A Provenance tab opens from the object's main record.",
+        "broken": "A Provenance tab opens from the object's accession record."
+      }
+    ]
+  },
+  {
+    "id": "w23-2",
+    "domain": "a museum's collection database",
+    "want": "Export object records as a CSV file for the registrar's annual inventory.",
+    "conditions": [
+      {
+        "text": "The CSV orders columns as accession number, object name, current location, and inventory status.",
+        "granted": true,
+        "fact": "Your registrar's inventory spreadsheet uses accession number, object name, current location, and inventory status in that column order.",
+        "met": "The CSV orders columns as accession number, object name, current location, and inventory status.",
+        "broken": "The CSV orders columns as object name, accession number, current location, and inventory status."
+      },
+      {
+        "text": "Rows with an empty current location are included with the location code 'UNLOCATED'.",
+        "granted": true,
+        "fact": "Your inventory team marks objects without a current location as 'UNLOCATED'.",
+        "met": "Rows with an empty current location are included with the location code 'UNLOCATED'.",
+        "broken": "Rows with an empty current location are included with the location code 'STORAGE'."
+      },
+      {
+        "text": "The export includes only the records selected in the object list.",
+        "granted": false,
+        "met": "The CSV contains only the records selected in the object list.",
+        "broken": "The CSV contains only the records marked for inventory in the object list."
+      }
+    ]
+  },
+  {
+    "id": "w23-3",
+    "domain": "a museum's collection database",
+    "want": "Add a storage-location update screen for gallery rehang moves.",
+    "conditions": [
+      {
+        "text": "The screen accepts location codes in the museum's three-part format, such as 'B2.S3.S1'.",
+        "granted": true,
+        "fact": "Your storage locations use three-part codes like 'B2.S3.S1'.",
+        "met": "The screen accepts location codes in the three-part format 'B2.S3.S1'.",
+        "broken": "The screen accepts location codes in the two-part format 'B2.S3'."
+      },
+      {
+        "text": "The screen warns when an object's new location is in a gallery marked 'on loan'.",
+        "granted": true,
+        "fact": "Your galleries are marked 'on loan' when outgoing loans are staged there.",
+        "met": "The screen warns when an object's new location is in a gallery marked 'on loan'.",
+        "broken": "The screen warns when an object's new location is in a gallery marked 'closed'."
+      },
+      {
+        "text": "The screen lets the registrar choose multiple object records before entering the new location.",
+        "granted": false,
+        "met": "The screen lets the registrar choose multiple object records before entering the new location.",
+        "broken": "The screen lets the registrar choose multiple object records after entering the new location."
+      }
+    ]
+  },
+  {
+    "id": "w23-4",
+    "domain": "a museum's collection database",
+    "want": "Add a rights and licensing status panel to the collection database.",
+    "conditions": [
+      {
+        "text": "The panel lists rights statuses in the order 'Public Domain', 'In Copyright', 'Copyright Unknown'.",
+        "granted": true,
+        "fact": "Your rights team records statuses as 'Public Domain', 'In Copyright', and 'Copyright Unknown' in that order.",
+        "met": "The panel lists rights statuses as 'Public Domain', 'In Copyright', 'Copyright Unknown'.",
+        "broken": "The panel lists rights statuses as 'In Copyright', 'Public Domain', 'Copyright Unknown'."
+      },
+      {
+        "text": "The panel shows a rights holder field labeled 'Rights Holder' rather than 'Copyright Owner'.",
+        "granted": true,
+        "fact": "Your rights team uses the label 'Rights Holder' in its records.",
+        "met": "The panel shows a rights holder field labeled 'Rights Holder'.",
+        "broken": "The panel shows a rights holder field labeled 'Copyright Owner'."
+      },
+      {
+        "text": "The panel is visible on each media record.",
+        "granted": false,
+        "met": "The panel appears on each media record.",
+        "broken": "The panel appears on each object record."
+      }
+    ]
+  },
+  {
+    "id": "w23-5",
+    "domain": "a museum's collection database",
+    "want": "Create a conservation treatment due-date report for the conservation team.",
+    "conditions": [
+      {
+        "text": "The report groups objects by treatment priority using the labels 'Urgent', 'Routine', and 'Monitor'.",
+        "granted": true,
+        "fact": "Your conservation team ranks treatments as 'Urgent', 'Routine', and 'Monitor'.",
+        "met": "The report groups objects by treatment priority under 'Urgent', 'Routine', and 'Monitor'.",
+        "broken": "The report groups objects by treatment priority under 'High', 'Medium', and 'Low'."
+      },
+      {
+        "text": "The report shows due dates as month and year only, such as 'Mar 2026'.",
+        "granted": true,
+        "fact": "Your conservation team schedules treatments by month and year.",
+        "met": "The report shows due dates as month and year, such as 'Mar 2026'.",
+        "broken": "The report shows due dates as day, month, and year, such as '12 Mar 2026'."
+      },
+      {
+        "text": "The report includes only objects with an open treatment record.",
+        "granted": false,
+        "met": "The report includes only objects with an open treatment record.",
+        "broken": "The report includes only objects with a closed treatment record."
+      }
+    ]
+  },
+  {
+    "id": "w24-1",
+    "domain": "a freelancer's portfolio site",
+    "want": "Add a case study page for the recent identity project to my portfolio site.",
+    "conditions": [
+      {
+        "text": "The project date reads Q1 2024.",
+        "granted": true,
+        "fact": "Your studio labels project dates by calendar quarter.",
+        "met": "The project date reads Q1 2024 near the title.",
+        "broken": "The project date reads Q2 2024 near the title."
+      },
+      {
+        "text": "The client field is labeled Client.",
+        "granted": true,
+        "fact": "Your site uses Client as the label for commissioned work.",
+        "met": "The client field is labeled Client above the name.",
+        "broken": "The client field is labeled Patron above the name."
+      },
+      {
+        "text": "The page has a back link to the Work index.",
+        "granted": false,
+        "met": "A back link to the Work index appears below the case study text.",
+        "broken": "A back link to the About page appears below the case study text."
+      }
+    ]
+  },
+  {
+    "id": "w24-2",
+    "domain": "a freelancer's portfolio site",
+    "want": "Build an illustration gallery on my portfolio site.",
+    "conditions": [
+      {
+        "text": "Gallery thumbnails are cropped to 4:5.",
+        "granted": true,
+        "fact": "Your illustration files are cropped to 4:5 for social posts.",
+        "met": "Gallery thumbnails are cropped to 4:5.",
+        "broken": "Gallery thumbnails are cropped to 3:4."
+      },
+      {
+        "text": "The filter buttons read Ink and Raster.",
+        "granted": true,
+        "fact": "Your illustration work is tagged Ink and Raster.",
+        "met": "The filter buttons read Ink and Raster above the gallery.",
+        "broken": "The filter buttons read Oil and Vector above the gallery."
+      },
+      {
+        "text": "Each thumbnail opens a full illustration page.",
+        "granted": false,
+        "met": "Each thumbnail opens a full illustration page.",
+        "broken": "Each thumbnail opens a lightbox preview panel."
+      }
+    ]
+  },
+  {
+    "id": "w24-3",
+    "domain": "a freelancer's portfolio site",
+    "want": "Add a testimonials section to the services page on my portfolio site.",
+    "conditions": [
+      {
+        "text": "Each testimonial shows a first name and company.",
+        "granted": true,
+        "fact": "Your client quotes are approved with first names and company names.",
+        "met": "Each testimonial shows a first name and company below the quote.",
+        "broken": "Each testimonial shows a full name and employer below the quote."
+      },
+      {
+        "text": "The section heading reads Kind Words.",
+        "granted": true,
+        "fact": "Your site labels social proof sections Kind Words.",
+        "met": "The section heading reads Kind Words above the quotes.",
+        "broken": "The section heading reads Praise Log above the quotes."
+      },
+      {
+        "text": "The quotes are ordered newest first.",
+        "granted": false,
+        "met": "The quotes are ordered newest first down the section.",
+        "broken": "The quotes are ordered oldest first down the section."
+      }
+    ]
+  },
+  {
+    "id": "w24-4",
+    "domain": "a freelancer's portfolio site",
+    "want": "Set up a newsletter signup form on the blog index of my portfolio site.",
+    "conditions": [
+      {
+        "text": "The signup form writes addresses to the Studio Notes audience.",
+        "granted": true,
+        "fact": "Your mailing list lives in Mailchimp under the Studio Notes audience.",
+        "met": "The signup form writes addresses to the Studio Notes audience.",
+        "broken": "The signup form writes addresses to the Client Notes audience."
+      },
+      {
+        "text": "The confirmation message reads You're in.",
+        "granted": true,
+        "fact": "Your existing signup confirmation says You're in.",
+        "met": "The confirmation message reads You're in after submit.",
+        "broken": "The confirmation message reads You're on after submit."
+      },
+      {
+        "text": "The submit button reads Sign Up.",
+        "granted": false,
+        "met": "The submit button reads Sign Up below the email field.",
+        "broken": "The submit button reads Join In below the email field."
+      }
+    ]
+  },
+  {
+    "id": "w24-5",
+    "domain": "a freelancer's portfolio site",
+    "want": "Add a services page to my portfolio site.",
+    "conditions": [
+      {
+        "text": "Service rates are displayed in EUR.",
+        "granted": true,
+        "fact": "Your consulting rates are quoted in EUR.",
+        "met": "The service rates are listed in EUR beside each package.",
+        "broken": "The service rates are listed in USD beside each package."
+      },
+      {
+        "text": "The packages are labeled Sprint and Retainer.",
+        "granted": true,
+        "fact": "Your service packages are named Sprint and Retainer.",
+        "met": "The packages are labeled Sprint and Retainer above the descriptions.",
+        "broken": "The packages are labeled Project and Support above the descriptions."
+      },
+      {
+        "text": "Each package has a contact button.",
+        "granted": false,
+        "met": "Each package has a contact button below the description.",
+        "broken": "Each package has a request button below the description."
+      }
+    ]
+  }
+]

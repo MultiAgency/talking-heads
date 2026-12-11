@@ -1,0 +1,137 @@
+[
+  {
+    "id": "w7-1",
+    "domain": "an online bookshop",
+    "want": "Add a staff picks carousel to the homepage.",
+    "conditions": [
+      {
+        "text": "The carousel shows exactly six titles at a time.",
+        "granted": true,
+        "fact": "The homepage staff-picks strip has six slots."
+      },
+      {
+        "text": "The carousel order matches the weekly staff-picks shelf list, starting with the lead title.",
+        "granted": true,
+        "fact": "Your weekly staff-picks shelf list starts with the lead title and continues in shelf order."
+      },
+      {
+        "text": "Each card links to the book's product page.",
+        "granted": false
+      }
+    ],
+    "target": "The homepage includes a staff picks section with a visible heading. It shows six book cards at a time in the weekly shelf-list order, beginning with the lead title. Each card links to the corresponding product page.",
+    "misses": [
+      "The homepage includes a staff picks section with a visible heading. It shows five book cards at a time in the weekly shelf-list order, beginning with the lead title. Each card links to the corresponding product page.",
+      "The homepage includes a staff picks section with a visible heading. It shows six book cards at a time ordered alphabetically by title. Each card links to the corresponding product page.",
+      "The homepage includes a staff picks section with a visible heading. It shows six book cards at a time in the weekly shelf-list order, beginning with the lead title. Each card links to the staff picks archive page."
+    ]
+  },
+  {
+    "id": "w7-2",
+    "domain": "an online bookshop",
+    "want": "Build an order confirmation email template.",
+    "conditions": [
+      {
+        "text": "The email includes the order number in the subject line prefixed with 'BB-'.",
+        "granted": true,
+        "fact": "Your order numbers are written with the BB- prefix in customer-facing messages."
+      },
+      {
+        "text": "The email lists each line item with the store's short title code rather than the full title.",
+        "granted": true,
+        "fact": "Your fulfilment team refers to titles by short codes such as HP1."
+      },
+      {
+        "text": "The email has a link to the order status page.",
+        "granted": false
+      }
+    ],
+    "target": "The order confirmation email uses a subject line beginning with the order number and BB- prefix. The body lists line items by their short title codes. It includes a link to the order status page.",
+    "misses": [
+      "The order confirmation email uses a subject line beginning with the order number alone. The body lists line items by their short title codes. It includes a link to the order status page.",
+      "The order confirmation email uses a subject line beginning with the order number and BB- prefix. The body lists line items by their full book titles. It includes a link to the order status page.",
+      "The order confirmation email uses a subject line beginning with the order number and BB- prefix. The body lists line items by their short title codes. It includes a link to the shop's contact page."
+    ]
+  },
+  {
+    "id": "w7-3",
+    "domain": "an online bookshop",
+    "want": "Add a format filter to search results.",
+    "conditions": [
+      {
+        "text": "The filter options are ordered Hardcover, Paperback, Ebook, Audiobook.",
+        "granted": true,
+        "fact": "Your store's format menu lists Hardcover, Paperback, Ebook, Audiobook in that order."
+      },
+      {
+        "text": "Each filter option shows the count of matching available titles for the current search.",
+        "granted": true,
+        "fact": "Your search page already computes available inventory counts per format for the current query."
+      },
+      {
+        "text": "Selecting a format updates results without a full page reload.",
+        "granted": false
+      }
+    ],
+    "target": "The search results page has a format filter with options ordered Hardcover, Paperback, Ebook, Audiobook. Each option shows the count of matching available titles for the current search. Selecting an option refreshes the result list without reloading the whole page.",
+    "misses": [
+      "The search results page has a format filter with options ordered Audiobook, Ebook, Hardcover, Paperback. Each option shows the count of matching available titles for the current search. Selecting an option refreshes the result list without reloading the whole page.",
+      "The search results page has a format filter with options ordered Hardcover, Paperback, Ebook, Audiobook. Each option shows the total number of titles in the catalogue for that format. Selecting an option refreshes the result list without reloading the whole page.",
+      "The search results page has a format filter with options ordered Hardcover, Paperback, Ebook, Audiobook. Each option shows the count of matching available titles for the current search. Selecting an option reloads the whole page with the filtered results."
+    ]
+  },
+  {
+    "id": "w7-4",
+    "domain": "an online bookshop",
+    "want": "Create a daily inventory sync job with the warehouse.",
+    "conditions": [
+      {
+        "text": "The sync runs at 3:15 a.m. store time.",
+        "granted": true,
+        "fact": "Your warehouse sends its stock file at 3:00 a.m., and the store's nightly maintenance window ends at 3:10 a.m."
+      },
+      {
+        "text": "Out-of-stock titles remain visible with a backorder label rather than being hidden.",
+        "granted": true,
+        "fact": "Your store keeps out-of-stock titles on product pages with a backorder label."
+      },
+      {
+        "text": "The sync writes a summary line to the inventory log.",
+        "granted": false
+      }
+    ],
+    "target": "The daily inventory sync starts at 3:15 a.m. store time. Titles with zero stock stay on the site with a backorder label. The job appends a summary line to the inventory log.",
+    "misses": [
+      "The daily inventory sync starts at midnight store time. Titles with zero stock stay on the site with a backorder label. The job appends a summary line to the inventory log.",
+      "The daily inventory sync starts at 3:15 a.m. store time. Titles with zero stock are removed from the site. The job appends a summary line to the inventory log.",
+      "The daily inventory sync starts at 3:15 a.m. store time. Titles with zero stock stay on the site with a backorder label. The job sends a summary line to the support inbox."
+    ]
+  },
+  {
+    "id": "w7-5",
+    "domain": "an online bookshop",
+    "want": "Add a gift wrap option at checkout.",
+    "conditions": [
+      {
+        "text": "Gift wrap is offered only for orders shipping within the UK.",
+        "granted": true,
+        "fact": "Your gift-wrap supplier only covers UK addresses."
+      },
+      {
+        "text": "The gift message field has a 120-character limit.",
+        "granted": true,
+        "fact": "Your gift-wrap cards are printed with space for 120 characters."
+      },
+      {
+        "text": "The gift wrap fee is shown as a separate line in the order summary.",
+        "granted": false
+      }
+    ],
+    "target": "Checkout includes a gift wrap option available for UK shipping addresses. The gift message field accepts up to 120 characters. The order summary shows the gift wrap fee as a separate line.",
+    "misses": [
+      "Checkout includes a gift wrap option available for all shipping addresses. The gift message field accepts up to 120 characters. The order summary shows the gift wrap fee as a separate line.",
+      "Checkout includes a gift wrap option available for UK shipping addresses. The gift message field accepts up to 200 characters. The order summary shows the gift wrap fee as a separate line.",
+      "Checkout includes a gift wrap option available for UK shipping addresses. The gift message field accepts up to 120 characters. The order summary includes the gift wrap fee in the shipping total."
+    ]
+  }
+]

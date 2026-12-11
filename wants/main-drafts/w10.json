@@ -1,0 +1,252 @@
+[
+  {
+    "id": "w10-1",
+    "domain": "a research lab's analysis scripts",
+    "want": "Build a Python script that summarizes absorbance readings from plate-reader CSV files into one CSV table.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Plate numbers are written with leading zeros in the summary.",
+            "fact": "Your plate-reader filenames use plate numbers with leading zeros.",
+            "result": "Plate numbers appear with leading zeros in the summary."
+          },
+          {
+            "text": "Plate numbers are written without leading zeros in the summary.",
+            "fact": "Your plate-reader filenames use plate numbers without leading zeros.",
+            "result": "Plate numbers appear without leading zeros in the summary."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Blank wells are marked -999 in the summary.",
+            "fact": "Your plate-reader exports blank wells as -999.",
+            "result": "Blank wells appear as -999 in the summary."
+          },
+          {
+            "text": "Blank wells are marked blank in the summary.",
+            "fact": "Your plate-reader exports blank wells as blank cells.",
+            "result": "Blank wells appear as blank cells in the summary."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "Rows are sorted by plate number, then well position.",
+            "result": "Rows are sorted by plate number, then well position."
+          },
+          {
+            "text": "Rows are sorted by well position, then plate number.",
+            "result": "Rows are sorted by well position, then plate number."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w10-2",
+    "domain": "a research lab's analysis scripts",
+    "want": "Create a script that renames microscopy image files according to the sample sheet and writes a manifest.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Renamed files use hyphens between fields.",
+            "fact": "Your microscopy filenames use hyphens between fields.",
+            "result": "Renamed files separate fields with hyphens."
+          },
+          {
+            "text": "Renamed files use underscores between fields.",
+            "fact": "Your microscopy filenames use underscores between fields.",
+            "result": "Renamed files separate fields with underscores."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Channel fields are ordered DAPI then GFP in filenames.",
+            "fact": "Your microscope saves channels in DAPI-then-GFP order.",
+            "result": "Channel fields appear in DAPI-then-GFP order in filenames."
+          },
+          {
+            "text": "Channel fields are ordered GFP then DAPI in filenames.",
+            "fact": "Your microscope saves channels in GFP-then-DAPI order.",
+            "result": "Channel fields appear in GFP-then-DAPI order in filenames."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "The manifest includes a SHA-256 checksum column.",
+            "result": "The manifest records a SHA-256 checksum for each file."
+          },
+          {
+            "text": "The manifest includes an MD5 checksum column.",
+            "result": "The manifest records an MD5 checksum for each file."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w10-3",
+    "domain": "a research lab's analysis scripts",
+    "want": "Write an R script that merges survey response CSVs and computes scale scores for each participant.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Participant IDs keep the P prefix in the merged output.",
+            "fact": "Your participant IDs include a P prefix.",
+            "result": "Participant IDs include the P prefix in the merged output."
+          },
+          {
+            "text": "Participant IDs keep the S prefix in the merged output.",
+            "fact": "Your participant IDs include an S prefix.",
+            "result": "Participant IDs include the S prefix in the merged output."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Wave labels appear as T1 and T2 in the merged output.",
+            "fact": "Your survey waves are labeled T1 and T2.",
+            "result": "Wave labels appear as T1 and T2 in the merged output."
+          },
+          {
+            "text": "Wave labels appear as Wave1 and Wave2 in the merged output.",
+            "fact": "Your survey waves are labeled Wave1 and Wave2.",
+            "result": "Wave labels appear as Wave1 and Wave2 in the merged output."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "Scale scores are rounded to two decimal places.",
+            "result": "Scale scores are rounded to two decimal places."
+          },
+          {
+            "text": "Scale scores are rounded to one decimal place.",
+            "result": "Scale scores are rounded to one decimal place."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w10-4",
+    "domain": "a research lab's analysis scripts",
+    "want": "Build a pipeline that converts EEG recordings into fixed-length epochs for analysis.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Epoch files are saved as .fif files.",
+            "fact": "Your EEG files are stored as .fif files.",
+            "result": "Epoch files are saved with a .fif extension."
+          },
+          {
+            "text": "Epoch files are saved as .set files.",
+            "fact": "Your EEG files are stored as .set files.",
+            "result": "Epoch files are saved with a .set extension."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Stimulus events are selected by marker codes 1 and 2.",
+            "fact": "Your stimulus markers use codes 1 and 2.",
+            "result": "Stimulus events are selected with marker codes 1 and 2."
+          },
+          {
+            "text": "Stimulus events are selected by marker codes 10 and 20.",
+            "fact": "Your stimulus markers use codes 10 and 20.",
+            "result": "Stimulus events are selected with marker codes 10 and 20."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "Epochs span -200 to 800 ms around each event.",
+            "result": "Epochs span -200 to 800 ms around each event."
+          },
+          {
+            "text": "Epochs span -100 to 1000 ms around each event.",
+            "result": "Epochs span -100 to 1000 ms around each event."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w10-5",
+    "domain": "a research lab's analysis scripts",
+    "want": "Create a plotting script that generates figures from qPCR results.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Control samples are labeled WT in figures.",
+            "fact": "Your control group is labeled WT.",
+            "result": "Control samples appear as WT in figures."
+          },
+          {
+            "text": "Control samples are labeled Wild Type in figures.",
+            "fact": "Your control group is labeled Wild Type.",
+            "result": "Control samples appear as Wild Type in figures."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Error bars show standard deviation.",
+            "fact": "Your lab reports standard deviation in summary tables.",
+            "result": "Error bars represent standard deviation."
+          },
+          {
+            "text": "Error bars show standard error.",
+            "fact": "Your lab reports standard error in summary tables.",
+            "result": "Error bars represent standard error."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "Figures are saved as PDF files.",
+            "result": "Figures are saved with a PDF extension."
+          },
+          {
+            "text": "Figures are saved as PNG files.",
+            "result": "Figures are saved with a PNG extension."
+          }
+        ]
+      }
+    ]
+  }
+]

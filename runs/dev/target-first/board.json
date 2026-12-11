@@ -1,0 +1,11 @@
+{
+  "project": "a team's wiki",
+  "issues": [
+    "The password reset token expires after 15 minutes which is too short for users who need to step away from their computer. We should extend the expiration window to at least 30 minutes. This is generating a steady stream of support tickets where users report the reset link no longer works.",
+    "The password reset email template is still pulling the link from the old staging environment URL instead of the production domain. Users who click the link in their reset email get a 404 page. This needs to be corrected before the next scheduled release.",
+    "We need rate limiting on the password reset request endpoint to prevent it from being abused. Right now anyone can spam the endpoint with different email addresses and there is no throttle in place. A reasonable limit would be five requests per ten minutes per IP address.",
+    "After a user successfully completes a password reset, the previously generated tokens are not being invalidated in the database. This means an older reset link could still be used to change the password a second time. We need to add a step that revokes all prior tokens for that user upon successful reset.",
+    "The password reset email is only sending in English even when the user has a preferred language set in their account profile. We need to read the locale from the user record and select the appropriate translated template. The French and German strings already exist in our translation file but are never being used.",
+    "The password reset flow breaks if a user changes their email address between requesting the reset and clicking the link. The token was issued to the old address so the new one never receives anything and the old link will not match the updated record. We need to decide whether to re-send to the new address or invalidate and require a fresh request."
+  ]
+}

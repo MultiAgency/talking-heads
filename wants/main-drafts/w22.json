@@ -1,0 +1,252 @@
+[
+  {
+    "id": "w22-1",
+    "domain": "a home-automation hub",
+    "want": "Build an automation that turns the porch lights on at sunset or on motion and turns them off afterward.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Porch light sunset and sunrise triggers use astronomical twilight times.",
+            "fact": "Your outdoor lighting group uses astronomical twilight as its sunset and sunrise reference.",
+            "result": "The porch light sunset and sunrise triggers fire at astronomical twilight."
+          },
+          {
+            "text": "Porch light sunset and sunrise triggers use civil twilight times.",
+            "fact": "Your outdoor lighting group uses civil twilight as its sunset and sunrise reference.",
+            "result": "The porch light sunset and sunrise triggers fire at civil twilight."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Porch motion is read from the front-door camera's person zone.",
+            "fact": "Your front-door camera exposes a person zone used for porch activity.",
+            "result": "The automation reads porch motion from the front-door camera's person zone."
+          },
+          {
+            "text": "Porch motion is read from the driveway beam sensor's vehicle zone.",
+            "fact": "Your driveway beam sensor exposes a vehicle zone used for porch activity.",
+            "result": "The automation reads porch motion from the driveway beam sensor's vehicle zone."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "Porch lights turn off 2 minutes after motion stops.",
+            "result": "The porch lights turn off 2 minutes after motion stops."
+          },
+          {
+            "text": "Porch lights turn off 10 minutes after motion stops.",
+            "result": "The porch lights turn off 10 minutes after motion stops."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w22-2",
+    "domain": "a home-automation hub",
+    "want": "Add a dashboard tile that shows live energy use for selected home circuits.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Circuit labels on the energy tile use breaker numbers.",
+            "fact": "Your electrical panel labels circuits by breaker number.",
+            "result": "The energy tile labels circuits by breaker number."
+          },
+          {
+            "text": "Circuit labels on the energy tile use room names.",
+            "fact": "Your electrical panel labels circuits by room name.",
+            "result": "The energy tile labels circuits by room name."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "The energy tile refreshes circuit readings every 5 seconds.",
+            "fact": "Your energy monitor publishes circuit readings every 5 seconds.",
+            "result": "The energy tile refreshes circuit readings every 5 seconds."
+          },
+          {
+            "text": "The energy tile refreshes circuit readings every 60 seconds.",
+            "fact": "Your energy monitor publishes circuit readings every 60 seconds.",
+            "result": "The energy tile refreshes circuit readings every 60 seconds."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "The energy tile shows power in watts.",
+            "result": "The energy tile shows power in watts."
+          },
+          {
+            "text": "The energy tile shows power in kilowatts.",
+            "result": "The energy tile shows power in kilowatts."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w22-3",
+    "domain": "a home-automation hub",
+    "want": "Create a guest mode that adjusts lighting and door locks while visitors are staying.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Guest mode unlocks the front door and garage entry door.",
+            "fact": "Your home has a front door lock and a garage entry lock on the same hub.",
+            "result": "Guest mode unlocks the front door and garage entry door."
+          },
+          {
+            "text": "Guest mode unlocks the front door and side garden gate.",
+            "fact": "Your home has a front door lock and a side garden gate lock on the same hub.",
+            "result": "Guest mode unlocks the front door and side garden gate."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Guest mode sets hallway lights to 40 percent brightness.",
+            "fact": "Your evening hallway scene uses 40 percent brightness.",
+            "result": "Guest mode sets hallway lights to 40 percent brightness."
+          },
+          {
+            "text": "Guest mode sets hallway lights to 70 percent brightness.",
+            "fact": "Your evening hallway scene uses 70 percent brightness.",
+            "result": "Guest mode sets hallway lights to 70 percent brightness."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "Guest mode ends when manually turned off.",
+            "result": "Guest mode ends when manually turned off."
+          },
+          {
+            "text": "Guest mode ends after seven days.",
+            "result": "Guest mode ends after seven days."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w22-4",
+    "domain": "a home-automation hub",
+    "want": "Build a daily notification digest for sensor battery levels and offline devices.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "The digest is sent through the family Signal group.",
+            "fact": "Your household uses a Signal group for home alerts.",
+            "result": "The digest is delivered to the family Signal group."
+          },
+          {
+            "text": "The digest is sent through the home-ops email list.",
+            "fact": "Your household uses an email list for home alerts.",
+            "result": "The digest is delivered to the home-ops email list."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Sensors at or below 20 percent battery are included in the digest.",
+            "fact": "Your sensor maintenance policy flags batteries at or below 20 percent.",
+            "result": "The digest includes sensors at or below 20 percent battery."
+          },
+          {
+            "text": "Sensors at or below 35 percent battery are included in the digest.",
+            "fact": "Your sensor maintenance policy flags batteries at or below 35 percent.",
+            "result": "The digest includes sensors at or below 35 percent battery."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "The digest is sent at 8:00 a.m. local time.",
+            "result": "The digest is sent at 8:00 a.m. local time."
+          },
+          {
+            "text": "The digest is sent at 6:00 p.m. local time.",
+            "result": "The digest is sent at 6:00 p.m. local time."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w22-5",
+    "domain": "a home-automation hub",
+    "want": "Create a weekly thermostat schedule editor that writes setpoints to the Zigbee thermostat.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "The thermostat schedule week starts on Monday.",
+            "fact": "Your household calendar week starts on Monday.",
+            "result": "The thermostat schedule editor displays weeks starting on Monday."
+          },
+          {
+            "text": "The thermostat schedule week starts on Sunday.",
+            "fact": "Your household calendar week starts on Sunday.",
+            "result": "The thermostat schedule editor displays weeks starting on Sunday."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Thermostat setpoints are stored in 0.5°C increments.",
+            "fact": "Your thermostat accepts setpoints in 0.5°C increments.",
+            "result": "The schedule editor stores setpoints in 0.5°C increments."
+          },
+          {
+            "text": "Thermostat setpoints are stored in 1°C increments.",
+            "fact": "Your thermostat accepts setpoints in 1°C increments.",
+            "result": "The schedule editor stores setpoints in 1°C increments."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "After an away override, the schedule resumes at the next scheduled period.",
+            "result": "After an away override, the schedule resumes at the next scheduled period."
+          },
+          {
+            "text": "After an away override, the schedule resumes at the override end time.",
+            "result": "After an away override, the schedule resumes at the override end time."
+          }
+        ]
+      }
+    ]
+  }
+]

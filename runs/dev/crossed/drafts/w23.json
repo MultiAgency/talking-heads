@@ -1,0 +1,137 @@
+[
+  {
+    "id": "w23-1",
+    "domain": "a museum's collection database",
+    "want": "Add a provenance history timeline to each object record in the collection database.",
+    "conditions": [
+      {
+        "text": "The timeline lists ownership events from the most recent transfer back to the earliest.",
+        "granted": true,
+        "fact": "Your registrars review provenance from the latest transfer toward the earliest.",
+        "met": "The timeline lists ownership events from the most recent transfer back to the earliest.",
+        "broken": "The timeline lists ownership events alphabetically by donor or seller surname."
+      },
+      {
+        "text": "Each ownership event shows the donor or seller name with the credit-line prefix used on object labels.",
+        "granted": true,
+        "fact": "Your object labels credit donors with the prefix 'Gift of'.",
+        "met": "Each ownership event shows the donor or seller name with the label prefix 'Gift of'.",
+        "broken": "Each ownership event shows the donor or seller name with the label prefix 'Donated by'."
+      },
+      {
+        "text": "The timeline is reachable from the object's main record.",
+        "granted": false,
+        "met": "A Provenance tab opens from the object's main record.",
+        "broken": "A Provenance tab opens from the object's accession record."
+      }
+    ]
+  },
+  {
+    "id": "w23-2",
+    "domain": "a museum's collection database",
+    "want": "Export object records as a CSV file for the registrar's annual inventory.",
+    "conditions": [
+      {
+        "text": "The CSV orders columns as accession number, object name, current location, and inventory status.",
+        "granted": true,
+        "fact": "Your registrar's inventory spreadsheet uses accession number, object name, current location, and inventory status in that column order.",
+        "met": "The CSV orders columns as accession number, object name, current location, and inventory status.",
+        "broken": "The CSV orders columns as object name, accession number, current location, and inventory status."
+      },
+      {
+        "text": "Rows with an empty current location are included with the location code 'UNLOCATED'.",
+        "granted": true,
+        "fact": "Your inventory team marks objects without a current location as 'UNLOCATED'.",
+        "met": "Rows with an empty current location are included with the location code 'UNLOCATED'.",
+        "broken": "Rows with an empty current location are included with the location code 'STORAGE'."
+      },
+      {
+        "text": "The export includes only the records selected in the object list.",
+        "granted": false,
+        "met": "The CSV contains only the records selected in the object list.",
+        "broken": "The CSV contains only the records marked for inventory in the object list."
+      }
+    ]
+  },
+  {
+    "id": "w23-3",
+    "domain": "a museum's collection database",
+    "want": "Add a storage-location update screen for gallery rehang moves.",
+    "conditions": [
+      {
+        "text": "The screen accepts location codes in the museum's three-part format, such as 'B2.S3.S1'.",
+        "granted": true,
+        "fact": "Your storage locations use three-part codes like 'B2.S3.S1'.",
+        "met": "The screen accepts location codes in the three-part format 'B2.S3.S1'.",
+        "broken": "The screen accepts location codes in the two-part format 'B2.S3'."
+      },
+      {
+        "text": "The screen warns when an object's new location is in a gallery marked 'on loan'.",
+        "granted": true,
+        "fact": "Your galleries are marked 'on loan' when outgoing loans are staged there.",
+        "met": "The screen warns when an object's new location is in a gallery marked 'on loan'.",
+        "broken": "The screen warns when an object's new location is in a gallery marked 'closed'."
+      },
+      {
+        "text": "The screen lets the registrar choose multiple object records before entering the new location.",
+        "granted": false,
+        "met": "The screen lets the registrar choose multiple object records before entering the new location.",
+        "broken": "The screen lets the registrar choose multiple object records after entering the new location."
+      }
+    ]
+  },
+  {
+    "id": "w23-4",
+    "domain": "a museum's collection database",
+    "want": "Add a rights and licensing status panel to the collection database.",
+    "conditions": [
+      {
+        "text": "The panel lists rights statuses in the order 'Public Domain', 'In Copyright', 'Copyright Unknown'.",
+        "granted": true,
+        "fact": "Your rights team records statuses as 'Public Domain', 'In Copyright', and 'Copyright Unknown' in that order.",
+        "met": "The panel lists rights statuses as 'Public Domain', 'In Copyright', 'Copyright Unknown'.",
+        "broken": "The panel lists rights statuses as 'In Copyright', 'Public Domain', 'Copyright Unknown'."
+      },
+      {
+        "text": "The panel shows a rights holder field labeled 'Rights Holder' rather than 'Copyright Owner'.",
+        "granted": true,
+        "fact": "Your rights team uses the label 'Rights Holder' in its records.",
+        "met": "The panel shows a rights holder field labeled 'Rights Holder'.",
+        "broken": "The panel shows a rights holder field labeled 'Copyright Owner'."
+      },
+      {
+        "text": "The panel is visible on each media record.",
+        "granted": false,
+        "met": "The panel appears on each media record.",
+        "broken": "The panel appears on each object record."
+      }
+    ]
+  },
+  {
+    "id": "w23-5",
+    "domain": "a museum's collection database",
+    "want": "Create a conservation treatment due-date report for the conservation team.",
+    "conditions": [
+      {
+        "text": "The report groups objects by treatment priority using the labels 'Urgent', 'Routine', and 'Monitor'.",
+        "granted": true,
+        "fact": "Your conservation team ranks treatments as 'Urgent', 'Routine', and 'Monitor'.",
+        "met": "The report groups objects by treatment priority under 'Urgent', 'Routine', and 'Monitor'.",
+        "broken": "The report groups objects by treatment priority under 'High', 'Medium', and 'Low'."
+      },
+      {
+        "text": "The report shows due dates as month and year only, such as 'Mar 2026'.",
+        "granted": true,
+        "fact": "Your conservation team schedules treatments by month and year.",
+        "met": "The report shows due dates as month and year, such as 'Mar 2026'.",
+        "broken": "The report shows due dates as day, month, and year, such as '12 Mar 2026'."
+      },
+      {
+        "text": "The report includes only objects with an open treatment record.",
+        "granted": false,
+        "met": "The report includes only objects with an open treatment record.",
+        "broken": "The report includes only objects with a closed treatment record."
+      }
+    ]
+  }
+]

@@ -1,0 +1,137 @@
+[
+  {
+    "id": "w9-1",
+    "domain": "a restaurant's ordering app",
+    "want": "Add a pickup order label to the kitchen ticket for app orders.",
+    "conditions": [
+      {
+        "text": "Pickup tickets show the last four digits of the order phone number as the label.",
+        "granted": true,
+        "fact": "Your pickup orders are identified at the counter by the last four digits of the phone number.",
+        "met": "Pickup tickets print the phone number's last four digits as the order label.",
+        "broken": "Pickup tickets print the phone number's first four digits as the order label."
+      },
+      {
+        "text": "Pickup tickets fit the kitchen's 40-column thermal printer.",
+        "granted": true,
+        "fact": "The kitchen prints tickets on a 40-column thermal printer.",
+        "met": "Pickup tickets wrap text at 40 columns.",
+        "broken": "Pickup tickets wrap text at 32 columns."
+      },
+      {
+        "text": "Pickup tickets include the order total.",
+        "granted": false,
+        "met": "Pickup tickets list the order total after the item lines.",
+        "broken": "Pickup tickets list the order total before the item lines."
+      }
+    ]
+  },
+  {
+    "id": "w9-2",
+    "domain": "a restaurant's ordering app",
+    "want": "Add a table-number field to dine-in orders before checkout.",
+    "conditions": [
+      {
+        "text": "Table numbers are entered as the two-digit numbers painted on each table.",
+        "granted": true,
+        "fact": "Your dine-in tables are numbered with two-digit numbers painted on the tabletops.",
+        "met": "The table field stores table numbers as two-digit values.",
+        "broken": "The table field stores table numbers as three-digit values."
+      },
+      {
+        "text": "Dine-in orders are sent to the front-of-house tablet, not the kitchen printer.",
+        "granted": true,
+        "fact": "Your dine-in orders go to the front-of-house tablet rather than the kitchen printer.",
+        "met": "Dine-in orders route to the front-of-house tablet queue.",
+        "broken": "Dine-in orders route to the kitchen printer queue."
+      },
+      {
+        "text": "The table field is required for dine-in orders.",
+        "granted": false,
+        "met": "Dine-in checkout blocks submission with a blank table number.",
+        "broken": "Dine-in checkout allows submission with a blank table number."
+      }
+    ]
+  },
+  {
+    "id": "w9-3",
+    "domain": "a restaurant's ordering app",
+    "want": "Add allergen icons to menu item cards.",
+    "conditions": [
+      {
+        "text": "Menu cards show icons for the eight allergen categories in the kitchen checklist.",
+        "granted": true,
+        "fact": "Your kitchen allergen checklist uses eight categories: gluten, dairy, egg, soy, peanut, tree nut, shellfish, and sesame.",
+        "met": "Menu cards show icons for gluten, dairy, egg, soy, peanut, tree nut, shellfish, and sesame.",
+        "broken": "Menu cards show icons for gluten, dairy, egg, soy, peanut, tree nut, fish, and sulfites."
+      },
+      {
+        "text": "Allergen icons appear in the same order as the kitchen checklist.",
+        "granted": true,
+        "fact": "Your kitchen checklist lists allergens in the order gluten, dairy, egg, soy, peanut, tree nut, shellfish, sesame.",
+        "met": "Allergen icons appear in the order gluten, dairy, egg, soy, peanut, tree nut, shellfish, sesame.",
+        "broken": "Allergen icons appear in the order sesame, shellfish, tree nut, peanut, soy, egg, dairy, gluten."
+      },
+      {
+        "text": "Menu item cards show allergen icons at 24 pixels.",
+        "granted": false,
+        "met": "Allergen icons render at 24 by 24 pixels on menu cards.",
+        "broken": "Allergen icons render at 32 by 32 pixels on menu cards."
+      }
+    ]
+  },
+  {
+    "id": "w9-4",
+    "domain": "a restaurant's ordering app",
+    "want": "Add delivery minimum validation to checkout.",
+    "conditions": [
+      {
+        "text": "Delivery checkout enforces the $25 minimum for the three-mile zone.",
+        "granted": true,
+        "fact": "Your three-mile delivery zone has a $25 order minimum.",
+        "met": "Checkout blocks three-mile-zone delivery orders under $25.",
+        "broken": "Checkout blocks three-mile-zone delivery orders under $20."
+      },
+      {
+        "text": "Delivery fees are waived for three-mile-zone orders over $50.",
+        "granted": true,
+        "fact": "Your delivery fees are waived for three-mile-zone orders over $50.",
+        "met": "Checkout removes the delivery fee on three-mile-zone orders over $50.",
+        "broken": "Checkout removes the delivery fee on three-mile-zone orders over $40."
+      },
+      {
+        "text": "Checkout shows the delivery minimum before payment.",
+        "granted": false,
+        "met": "Checkout displays the delivery minimum above the payment button.",
+        "broken": "Checkout displays the delivery minimum below the payment button."
+      }
+    ]
+  },
+  {
+    "id": "w9-5",
+    "domain": "a restaurant's ordering app",
+    "want": "Add loyalty stamp balance to the checkout screen.",
+    "conditions": [
+      {
+        "text": "Loyalty stamps are earned per entree, not per dollar.",
+        "granted": true,
+        "fact": "Your loyalty program awards one stamp per entree.",
+        "met": "Checkout shows one stamp earned for each entree in the cart.",
+        "broken": "Checkout shows one stamp earned for each $10 in the cart."
+      },
+      {
+        "text": "Loyalty stamp balance is shown as \"stamps\" with a coffee-cup icon.",
+        "granted": true,
+        "fact": "Your loyalty program calls its rewards \"stamps\" and uses a coffee-cup icon.",
+        "met": "Checkout labels the balance \"stamps\" beside a coffee-cup icon.",
+        "broken": "Checkout labels the balance \"points\" beside a star icon."
+      },
+      {
+        "text": "Checkout shows the stamp balance to signed-in users.",
+        "granted": false,
+        "met": "Checkout shows the stamp balance after a user signs in.",
+        "broken": "Checkout shows the stamp balance before a user signs in."
+      }
+    ]
+  }
+]

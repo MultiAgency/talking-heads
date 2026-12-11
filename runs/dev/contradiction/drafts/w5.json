@@ -1,0 +1,262 @@
+[
+  {
+    "id": "w5-1",
+    "domain": "an internal HR tool",
+    "want": "Build an employee directory page that lets staff search and view colleague profiles.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Names are shown as Last, First.",
+            "fact": "Your employee records store names in Last, First order.",
+            "result": "Directory entries display names as Last, First."
+          },
+          {
+            "text": "Names are shown as First Last.",
+            "fact": "Your employee records store names in First Last order.",
+            "result": "Directory entries display names as First Last."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Department labels use 'People Ops'.",
+            "fact": "Your team calls the department People Ops.",
+            "result": "Department labels read People Ops."
+          },
+          {
+            "text": "Department labels use 'Human Resources'.",
+            "fact": "Your team calls the department Human Resources.",
+            "result": "Department labels read Human Resources."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Profiles show Slack handles.",
+            "fact": "Your team uses Slack as the primary contact channel.",
+            "result": "Profiles list Slack handles."
+          },
+          {
+            "text": "Profiles show email addresses.",
+            "fact": "Your team uses email as the primary contact channel.",
+            "result": "Profiles list email addresses."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w5-2",
+    "domain": "an internal HR tool",
+    "want": "Build a form for staff to submit leave requests and for managers to approve or reject them.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Leave balances reset on April 1.",
+            "fact": "Your leave year runs April 1 to March 31.",
+            "result": "Leave balances reset on April 1."
+          },
+          {
+            "text": "Leave balances reset on January 1.",
+            "fact": "Your leave year runs January 1 to December 31.",
+            "result": "Leave balances reset on January 1."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Requests route to the employee's direct manager.",
+            "fact": "Your approval workflow uses direct managers as first approvers.",
+            "result": "Requests are routed to the direct manager."
+          },
+          {
+            "text": "Requests route to the employee's department head.",
+            "fact": "Your approval workflow uses department heads as first approvers.",
+            "result": "Requests are routed to the department head."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Time-off types use 'PTO' and 'Sick'.",
+            "fact": "Your team labels time off as PTO and Sick.",
+            "result": "Time-off type choices read PTO and Sick."
+          },
+          {
+            "text": "Time-off types use 'Annual Leave' and 'Personal Leave'.",
+            "fact": "Your team labels time off as Annual Leave and Personal Leave.",
+            "result": "Time-off type choices read Annual Leave and Personal Leave."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w5-3",
+    "domain": "an internal HR tool",
+    "want": "Create an onboarding checklist tracker for new hires with task assignments and completion status.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Checklist owners are labeled 'Onboarding Buddy'.",
+            "fact": "Your onboarding program calls task owners Onboarding Buddies.",
+            "result": "Checklist owner fields read Onboarding Buddy."
+          },
+          {
+            "text": "Checklist owners are labeled 'Hiring Manager'.",
+            "fact": "Your onboarding program calls task owners Hiring Managers.",
+            "result": "Checklist owner fields read Hiring Manager."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Week 1 begins on the hire's first day.",
+            "fact": "Your onboarding schedule starts Week 1 on the hire's first day.",
+            "result": "Week 1 starts on the hire's first day."
+          },
+          {
+            "text": "Week 1 begins on the Monday of the hire's first week.",
+            "fact": "Your onboarding schedule starts Week 1 on the Monday of the hire's first week.",
+            "result": "Week 1 starts on the Monday of the hire's first week."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Statuses are 'Not Started', 'In Progress', 'Done'.",
+            "fact": "Your team tracks onboarding tasks with Not Started, In Progress, and Done.",
+            "result": "Task statuses read Not Started, In Progress, and Done."
+          },
+          {
+            "text": "Statuses are 'Pending', 'Active', 'Complete'.",
+            "fact": "Your team tracks onboarding tasks with Pending, Active, and Complete.",
+            "result": "Task statuses read Pending, Active, and Complete."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w5-4",
+    "domain": "an internal HR tool",
+    "want": "Build a scheduler that sends reminders for upcoming performance reviews and tracks completion.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Reviews run on a quarterly cycle.",
+            "fact": "Your performance review cycle is quarterly.",
+            "result": "Reminders follow a quarterly review cycle."
+          },
+          {
+            "text": "Reviews run on a semiannual cycle.",
+            "fact": "Your performance review cycle is semiannual.",
+            "result": "Reminders follow a semiannual review cycle."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Reminders go out at 9:00 a.m. Pacific Time.",
+            "fact": "Your People team works in Pacific Time and sends at 9:00 a.m.",
+            "result": "Reminders are sent at 9:00 a.m. Pacific Time."
+          },
+          {
+            "text": "Reminders go out at 9:00 a.m. Eastern Time.",
+            "fact": "Your People team works in Eastern Time and sends at 9:00 a.m.",
+            "result": "Reminders are sent at 9:00 a.m. Eastern Time."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Review forms link to the HR intranet page.",
+            "fact": "Your review forms live on the HR intranet.",
+            "result": "Review form links open the HR intranet page."
+          },
+          {
+            "text": "Review forms link to the shared drive folder.",
+            "fact": "Your review forms live in a shared drive folder.",
+            "result": "Review form links open the shared drive folder."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w5-5",
+    "domain": "an internal HR tool",
+    "want": "Create a dashboard showing employees' benefits enrollment status and outstanding actions.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "The benefits plan year runs July 1 to June 30.",
+            "fact": "Your benefits plan year runs July 1 to June 30.",
+            "result": "The dashboard shows a July 1 to June 30 plan year."
+          },
+          {
+            "text": "The benefits plan year runs January 1 to December 31.",
+            "fact": "Your benefits plan year runs January 1 to December 31.",
+            "result": "The dashboard shows a January 1 to December 31 plan year."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Enrollment statuses are 'Elected', 'Waived', 'Pending'.",
+            "fact": "Your benefits team uses Elected, Waived, and Pending statuses.",
+            "result": "Status labels read Elected, Waived, and Pending."
+          },
+          {
+            "text": "Enrollment statuses are 'Enrolled', 'Declined', 'In Review'.",
+            "fact": "Your benefits team uses Enrolled, Declined, and In Review statuses.",
+            "result": "Status labels read Enrolled, Declined, and In Review."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Deduction amounts are shown in USD.",
+            "fact": "Your payroll deductions are denominated in USD.",
+            "result": "Deduction amounts appear in USD."
+          },
+          {
+            "text": "Deduction amounts are shown in CAD.",
+            "fact": "Your payroll deductions are denominated in CAD.",
+            "result": "Deduction amounts appear in CAD."
+          }
+        ]
+      }
+    ]
+  }
+]

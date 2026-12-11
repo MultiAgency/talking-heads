@@ -1,0 +1,165 @@
+[
+  {
+    "id": "w21-1",
+    "domain": "a recruiting pipeline",
+    "want": "Build a candidate application form for a new engineering role.",
+    "conditions": [
+      {
+        "text": "The source question lists Employee referral, LinkedIn, Job board, Event, and Other.",
+        "granted": true,
+        "fact": "Your application form uses Employee referral, LinkedIn, Job board, Event, and Other as the source options."
+      },
+      {
+        "text": "LinkedIn profile URLs are stored in the custom field labeled LinkedIn.",
+        "granted": true,
+        "fact": "Your candidate profile has a custom field named LinkedIn for profile URLs."
+      },
+      {
+        "text": "Work authorization is captured as a Yes/No field.",
+        "granted": false
+      },
+      {
+        "text": "Submit is disabled until privacy consent is checked.",
+        "granted": false
+      }
+    ],
+    "target": "The application form includes the source question with Employee referral, LinkedIn, Job board, Event, and Other. LinkedIn profile URLs are stored in a custom LinkedIn field, work authorization is captured as Yes/No, and Submit is disabled until privacy consent is checked.",
+    "misses": [
+      "The application form includes the source question with Employee referral, LinkedIn, Job board, Event, and Careers page. LinkedIn profile URLs are stored in a custom LinkedIn field, work authorization is captured as Yes/No, and Submit is disabled until privacy consent is checked.",
+      "The application form includes the source question with Employee referral, LinkedIn, Job board, Event, and Other. LinkedIn profile URLs are stored in the Website field, work authorization is captured as Yes/No, and Submit is disabled until privacy consent is checked.",
+      "The application form includes the source question with Employee referral, LinkedIn, Job board, Event, and Other. LinkedIn profile URLs are stored in a custom LinkedIn field, work authorization is captured as free text, and Submit is disabled until privacy consent is checked.",
+      "The application form includes the source question with Employee referral, LinkedIn, Job board, Event, and Other. LinkedIn profile URLs are stored in a custom LinkedIn field, work authorization is captured as Yes/No, and Submit is active before privacy consent is checked."
+    ]
+  },
+  {
+    "id": "w21-2",
+    "domain": "a recruiting pipeline",
+    "want": "Build the self-serve interview scheduling page candidates use after a recruiter screen.",
+    "conditions": [
+      {
+        "text": "All interview times are displayed in Pacific Time.",
+        "granted": true,
+        "fact": "Your recruiting team works in Pacific Time."
+      },
+      {
+        "text": "First-round slots are 45 minutes long.",
+        "granted": true,
+        "fact": "Your team runs first-round interviews in 45-minute slots."
+      },
+      {
+        "text": "Calendar invites are sent from recruiting@company.example.",
+        "granted": true,
+        "fact": "Your team sends interview invites from recruiting@company.example."
+      },
+      {
+        "text": "The page includes an optional accessibility accommodations text box.",
+        "granted": false
+      }
+    ],
+    "target": "The scheduler offers 45-minute first-round slots, displays all times in Pacific Time, and sends calendar invites from recruiting@company.example. It includes an optional field for accessibility accommodations.",
+    "misses": [
+      "The scheduler offers 45-minute first-round slots, displays all times in UTC, and sends calendar invites from recruiting@company.example. It includes an optional field for accessibility accommodations.",
+      "The scheduler offers 30-minute first-round slots, displays all times in Pacific Time, and sends calendar invites from recruiting@company.example. It includes an optional field for accessibility accommodations.",
+      "The scheduler offers 45-minute first-round slots, displays all times in Pacific Time, and sends calendar invites from scheduling@calendar.example. It includes an optional field for accessibility accommodations.",
+      "The scheduler offers 45-minute first-round slots, displays all times in Pacific Time, and sends calendar invites from recruiting@company.example. It includes a required field for accessibility accommodations."
+    ]
+  },
+  {
+    "id": "w21-3",
+    "domain": "a recruiting pipeline",
+    "want": "Build a resume upload and parsing step for candidate applications.",
+    "conditions": [
+      {
+        "text": "Parsed LinkedIn URLs are stored in the custom field labeled LinkedIn.",
+        "granted": true,
+        "fact": "Your candidate profile has a custom field named LinkedIn for profile URLs."
+      },
+      {
+        "text": "The original uploaded file stays in Attachments under its original filename.",
+        "granted": true,
+        "fact": "Your team keeps original resume files in Attachments under their original filenames."
+      },
+      {
+        "text": "Phone numbers are extracted into the Mobile field.",
+        "granted": false
+      },
+      {
+        "text": "Uploads larger than 5 MB are rejected.",
+        "granted": false
+      }
+    ],
+    "target": "The upload accepts a resume, stores parsed LinkedIn URLs in the custom LinkedIn field, and keeps the original file in Attachments under its original filename. Phone numbers are extracted into Mobile, and files larger than 5 MB are rejected.",
+    "misses": [
+      "The upload accepts a resume, stores parsed LinkedIn URLs in the Website field, and keeps the original file in Attachments under its original filename. Phone numbers are extracted into Mobile, and files larger than 5 MB are rejected.",
+      "The upload accepts a resume, stores parsed LinkedIn URLs in the custom LinkedIn field, and keeps the original file in Attachments under a generated filename. Phone numbers are extracted into Mobile, and files larger than 5 MB are rejected.",
+      "The upload accepts a resume, stores parsed LinkedIn URLs in the custom LinkedIn field, and keeps the original file in Attachments under its original filename. Phone numbers are extracted into Notes, and files larger than 5 MB are rejected.",
+      "The upload accepts a resume, stores parsed LinkedIn URLs in the custom LinkedIn field, and keeps the original file in Attachments under its original filename. Phone numbers are extracted into Mobile, and files larger than 10 MB are rejected."
+    ]
+  },
+  {
+    "id": "w21-4",
+    "domain": "a recruiting pipeline",
+    "want": "Build an offer approval screen for recruiters and hiring managers.",
+    "conditions": [
+      {
+        "text": "Every offer is routed to Director approval.",
+        "granted": true,
+        "fact": "All offers require Director approval before they are sent."
+      },
+      {
+        "text": "Offers with salaries above $150,000 also route to Finance approval.",
+        "granted": true,
+        "fact": "Offers above $150,000 also require Finance approval."
+      },
+      {
+        "text": "The offer letter includes at-will employment language.",
+        "granted": true,
+        "fact": "Your offer letters use at-will employment language."
+      },
+      {
+        "text": "Approvers have a comments box.",
+        "granted": false
+      }
+    ],
+    "target": "The offer screen routes every offer to Director approval and adds Finance approval for salaries above $150,000. The offer letter uses at-will employment language, and approvers have a comments box.",
+    "misses": [
+      "The offer screen routes every offer to VP approval and adds Finance approval for salaries above $150,000. The offer letter uses at-will employment language, and approvers have a comments box.",
+      "The offer screen routes every offer to Director approval and adds Finance approval for salaries above $200,000. The offer letter uses at-will employment language, and approvers have a comments box.",
+      "The offer screen routes every offer to Director approval and adds Finance approval for salaries above $150,000. The offer letter uses fixed-term employment language, and approvers have a comments box.",
+      "The offer screen routes every offer to Director approval and adds Finance approval for salaries above $150,000. The offer letter uses at-will employment language, and approvers see a read-only approval summary."
+    ]
+  },
+  {
+    "id": "w21-5",
+    "domain": "a recruiting pipeline",
+    "want": "Build a recruiter dashboard for tracking candidates through the pipeline.",
+    "conditions": [
+      {
+        "text": "The dashboard opens on a My candidates view.",
+        "granted": true,
+        "fact": "Recruiters start their day with their own assigned candidates."
+      },
+      {
+        "text": "Pipeline stages are labeled Applied, Screen, Interview, and Offer.",
+        "granted": true,
+        "fact": "Your pipeline has four stages: Applied, Screen, Interview, and Offer."
+      },
+      {
+        "text": "Rejected candidates remain in Archived.",
+        "granted": true,
+        "fact": "Rejected candidates are kept in Archived for two years."
+      },
+      {
+        "text": "Each row shows candidate email and phone.",
+        "granted": false
+      }
+    ],
+    "target": "The dashboard opens on a My candidates view and uses the stages Applied, Screen, Interview, and Offer. Rejected candidates stay in Archived, and each row shows candidate email and phone.",
+    "misses": [
+      "The dashboard opens on an All candidates view and uses the stages Applied, Screen, Interview, and Offer. Rejected candidates stay in Archived, and each row shows candidate email and phone.",
+      "The dashboard opens on a My candidates view and uses the stages Applied, Screening, Interview, and Offer. Rejected candidates stay in Archived, and each row shows candidate email and phone.",
+      "The dashboard opens on a My candidates view and uses the stages Applied, Screen, Interview, and Offer. Rejected candidates leave the active pipeline, and each row shows candidate email and phone.",
+      "The dashboard opens on a My candidates view and uses the stages Applied, Screen, Interview, and Offer. Rejected candidates stay in Archived, and each row shows candidate email and LinkedIn URL."
+    ]
+  }
+]

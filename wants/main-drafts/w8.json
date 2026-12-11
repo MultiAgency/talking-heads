@@ -1,0 +1,262 @@
+[
+  {
+    "id": "w8-1",
+    "domain": "a school's timetable system",
+    "want": "Create a printable weekly timetable PDF for each teacher.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Period labels are P1 through P6.",
+            "fact": "Your school labels periods P1 through P6.",
+            "result": "Period headers read P1 through P6."
+          },
+          {
+            "text": "Period labels are 1 through 6.",
+            "fact": "Your school labels periods 1 through 6.",
+            "result": "Period headers read 1 through 6."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Days run across the top of the page.",
+            "fact": "Your printed planners place days across the top.",
+            "result": "The timetable places Monday to Friday across the top."
+          },
+          {
+            "text": "Days run down the left side of the page.",
+            "fact": "Your printed planners place days down the left side.",
+            "result": "The timetable places Monday to Friday down the left side."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Room labels use building letter before room number.",
+            "fact": "Your rooms are labeled with the building letter before the room number.",
+            "result": "Room entries show the building letter before the room number."
+          },
+          {
+            "text": "Room labels use room number before building letter.",
+            "fact": "Your rooms are labeled with the room number before the building letter.",
+            "result": "Room entries show the room number before the building letter."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w8-2",
+    "domain": "a school's timetable system",
+    "want": "Add a room double-booking conflict check to the timetable editor.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Rooms are occupied until the period ends.",
+            "fact": "Your room bookings end at the period bell.",
+            "result": "The conflict check treats rooms as occupied until the period ends."
+          },
+          {
+            "text": "Rooms are occupied until ten minutes after the period ends.",
+            "fact": "Your room bookings include a ten-minute cleanup buffer after the period bell.",
+            "result": "The conflict check treats rooms as occupied until ten minutes after the period ends."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Conflicts are listed by room first.",
+            "fact": "Your timetabling office reviews room utilization before teacher loads.",
+            "result": "The conflict list is grouped by room."
+          },
+          {
+            "text": "Conflicts are listed by teacher first.",
+            "fact": "Your timetabling office reviews teacher loads before room utilization.",
+            "result": "The conflict list is grouped by teacher."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Conflict rows use the labels 'Double-booked' and 'Near conflict'.",
+            "fact": "Your team uses the terms 'double-booked' and 'near conflict' in room reports.",
+            "result": "Conflict rows use the labels 'Double-booked' and 'Near conflict'."
+          },
+          {
+            "text": "Conflict rows use the labels 'Hard clash' and 'Soft clash'.",
+            "fact": "Your team uses the terms 'hard clash' and 'soft clash' in room reports.",
+            "result": "Conflict rows use the labels 'Hard clash' and 'Soft clash'."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w8-3",
+    "domain": "a school's timetable system",
+    "want": "Build a CSV import for staff-to-class assignments.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Teacher rows are keyed by staff code.",
+            "fact": "Your staff records use three-letter staff codes.",
+            "result": "The import maps teacher rows by staff code."
+          },
+          {
+            "text": "Teacher rows are keyed by staff email.",
+            "fact": "Your staff records use staff email addresses.",
+            "result": "The import maps teacher rows by staff email."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Blank room cells clear the existing room.",
+            "fact": "Your import sheets use blank room cells to clear room assignments.",
+            "result": "A blank room cell clears the room on the assignment."
+          },
+          {
+            "text": "Blank room cells keep the existing room.",
+            "fact": "Your import sheets use blank room cells to keep room assignments unchanged.",
+            "result": "A blank room cell leaves the existing room on the assignment."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Rejected rows are reported with row numbers.",
+            "fact": "Your data team checks imports by spreadsheet row number.",
+            "result": "Rejected rows are listed with their row numbers."
+          },
+          {
+            "text": "Rejected rows are reported with staff codes.",
+            "fact": "Your data team checks imports by staff code.",
+            "result": "Rejected rows are listed with their staff codes."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w8-4",
+    "domain": "a school's timetable system",
+    "want": "Create a student-facing daily schedule view for the school portal.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Rotation labels are Day 1 and Day 2.",
+            "fact": "Your school calls its rotation days Day 1 and Day 2.",
+            "result": "Rotation labels read Day 1 and Day 2."
+          },
+          {
+            "text": "Rotation labels are A Day and B Day.",
+            "fact": "Your school calls its rotation days A Day and B Day.",
+            "result": "Rotation labels read A Day and B Day."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Times are shown in 24-hour format.",
+            "fact": "Your school portal displays all times in 24-hour format.",
+            "result": "Times appear in 24-hour format."
+          },
+          {
+            "text": "Times are shown in 12-hour format with am/pm.",
+            "fact": "Your school portal displays all times in 12-hour format with am/pm.",
+            "result": "Times appear in 12-hour format with am/pm."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Schedule rows show room before teacher.",
+            "fact": "Your student portal lists room before teacher in schedule rows.",
+            "result": "Schedule rows show the room before the teacher."
+          },
+          {
+            "text": "Schedule rows show teacher before room.",
+            "fact": "Your student portal lists teacher before room in schedule rows.",
+            "result": "Schedule rows show the teacher before the room."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w8-5",
+    "domain": "a school's timetable system",
+    "want": "Add drag-and-drop rescheduling to the admin timetable grid.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Dragging a block moves one lesson.",
+            "fact": "Your admin grid treats lessons as independently draggable blocks.",
+            "result": "Dragging a block moves one lesson."
+          },
+          {
+            "text": "Dragging a block moves the whole class group.",
+            "fact": "Your admin grid treats class groups as single draggable blocks.",
+            "result": "Dragging a block moves the whole class group."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Valid drop cells are outlined in green.",
+            "fact": "Your admin screens use green outlines for valid drop targets.",
+            "result": "Valid drop cells are outlined in green."
+          },
+          {
+            "text": "Valid drop cells are shaded in green.",
+            "fact": "Your admin screens use green shading for valid drop targets.",
+            "result": "Valid drop cells are shaded in green."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Changes save immediately on drop.",
+            "fact": "Your admin grid saves each edit immediately.",
+            "result": "A drop saves the schedule change immediately."
+          },
+          {
+            "text": "Changes are held until Save is clicked.",
+            "fact": "Your admin grid batches edits until Save is clicked.",
+            "result": "A drop is held until Save is clicked."
+          }
+        ]
+      }
+    ]
+  }
+]

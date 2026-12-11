@@ -1,0 +1,262 @@
+[
+  {
+    "id": "w16-1",
+    "domain": "a booking system for a clinic",
+    "want": "Add automated appointment reminders before each visit.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Reminders are sent 24 hours before the appointment.",
+            "fact": "The front desk's reminder calls go out one day before appointments.",
+            "result": "Reminders are scheduled 24 hours before the appointment."
+          },
+          {
+            "text": "Reminders are sent 48 hours before the appointment.",
+            "fact": "The front desk's reminder calls go out two days before appointments.",
+            "result": "Reminders are scheduled 48 hours before the appointment."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Reminders are delivered by text message.",
+            "fact": "The clinic's existing appointment reminders are text messages.",
+            "result": "Reminders are delivered as text messages."
+          },
+          {
+            "text": "Reminders are delivered by automated voice call.",
+            "fact": "The clinic's existing appointment reminders are automated voice calls.",
+            "result": "Reminders are delivered as automated voice calls."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Patients confirm or cancel by replying C or X to the reminder.",
+            "fact": "Patients already use C and X replies for appointment messages.",
+            "result": "Confirmation and cancellation replies are accepted by C or X."
+          },
+          {
+            "text": "Patients confirm or cancel by opening a link in the reminder.",
+            "fact": "Patients already use links in appointment messages.",
+            "result": "Confirmation and cancellation are completed through a link."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w16-2",
+    "domain": "a booking system for a clinic",
+    "want": "Build an editor for providers' recurring availability templates.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Availability templates are edited in 15-minute slots.",
+            "fact": "Provider schedules are currently blocked in 15-minute slots.",
+            "result": "Availability is edited in 15-minute slots."
+          },
+          {
+            "text": "Availability templates are edited in 30-minute slots.",
+            "fact": "Provider schedules are currently blocked in 30-minute slots.",
+            "result": "Availability is edited in 30-minute slots."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Availability templates cover Monday through Sunday.",
+            "fact": "The clinic's scheduling week starts on Monday.",
+            "result": "Templates cover Monday through Sunday."
+          },
+          {
+            "text": "Availability templates cover Sunday through Saturday.",
+            "fact": "The clinic's scheduling week starts on Sunday.",
+            "result": "Templates cover Sunday through Saturday."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Template edits apply starting the next scheduling week.",
+            "fact": "Published provider schedules are locked one week ahead.",
+            "result": "Template edits take effect from the next scheduling week."
+          },
+          {
+            "text": "Template edits apply starting two scheduling weeks ahead.",
+            "fact": "Published provider schedules are locked two weeks ahead.",
+            "result": "Template edits take effect from two scheduling weeks ahead."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w16-3",
+    "domain": "a booking system for a clinic",
+    "want": "Add a patient self-check-in kiosk flow for arrivals.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Patients check in with an appointment code.",
+            "fact": "Patients receive an appointment code with each booking.",
+            "result": "Check-in starts with an appointment code."
+          },
+          {
+            "text": "Patients check in with last name and date of birth.",
+            "fact": "Patients are looked up by last name and date of birth at the front desk.",
+            "result": "Check-in starts with last name and date of birth."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Check-in asks patients to confirm their mobile number.",
+            "fact": "The clinic contacts patients by mobile number for visit updates.",
+            "result": "Check-in asks for confirmation of the mobile number."
+          },
+          {
+            "text": "Check-in asks patients to confirm their email address.",
+            "fact": "The clinic contacts patients by email for visit updates.",
+            "result": "Check-in asks for confirmation of the email address."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "After check-in, patients are directed to the waiting room.",
+            "fact": "The clinic has patients wait in the waiting room after check-in.",
+            "result": "Completed check-in directs patients to the waiting room."
+          },
+          {
+            "text": "After check-in, patients are directed to wait in their car.",
+            "fact": "The clinic has patients wait in their cars after check-in.",
+            "result": "Completed check-in directs patients to wait in their car."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w16-4",
+    "domain": "a booking system for a clinic",
+    "want": "Add automatic waitlist offers when appointments are cancelled.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Open slots are offered to waitlisted patients in waitlist join order.",
+            "fact": "The front desk fills cancellations from a first-come waitlist.",
+            "result": "Open slots are offered in waitlist join order."
+          },
+          {
+            "text": "Open slots are offered to waitlisted patients by earliest needed appointment date.",
+            "fact": "The front desk fills cancellations by earliest needed appointment date.",
+            "result": "Open slots are offered by earliest needed appointment date."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Cancellation offers are held for 30 minutes.",
+            "fact": "The front desk holds cancellation offers for 30 minutes.",
+            "result": "Cancellation offers remain open for 30 minutes."
+          },
+          {
+            "text": "Cancellation offers are held for 2 hours.",
+            "fact": "The front desk holds cancellation offers for 2 hours.",
+            "result": "Cancellation offers remain open for 2 hours."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "If an offer is not accepted, it goes to the next waitlisted patient.",
+            "fact": "When a patient does not answer, the front desk moves to the next waitlisted patient.",
+            "result": "Unaccepted offers pass to the next waitlisted patient."
+          },
+          {
+            "text": "If an offer is not accepted, the slot returns to general booking.",
+            "fact": "When a patient does not answer, the front desk releases the slot to general booking.",
+            "result": "Unaccepted offers return the slot to general booking."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w16-5",
+    "domain": "a booking system for a clinic",
+    "want": "Generate an end-of-day appointment reconciliation report.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "The report groups appointments by provider.",
+            "fact": "The front desk reconciles the day's appointments by provider.",
+            "result": "Appointments are grouped by provider."
+          },
+          {
+            "text": "The report groups appointments by appointment type.",
+            "fact": "The front desk reconciles the day's appointments by appointment type.",
+            "result": "Appointments are grouped by appointment type."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "The report separates arrived, no-show, and cancelled visits.",
+            "fact": "The front desk tracks arrivals separately from completed visits.",
+            "result": "Visit rows are separated into arrived, no-show, and cancelled."
+          },
+          {
+            "text": "The report separates completed, no-show, and cancelled visits.",
+            "fact": "The front desk tracks completed visits separately from arrivals.",
+            "result": "Visit rows are separated into completed, no-show, and cancelled."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "The report is produced as a CSV download.",
+            "fact": "The practice manager reviews end-of-day totals in a spreadsheet.",
+            "result": "The report is available as a CSV download."
+          },
+          {
+            "text": "The report is produced as a printable PDF.",
+            "fact": "The practice manager reviews end-of-day totals on printed pages.",
+            "result": "The report is available as a printable PDF."
+          }
+        ]
+      }
+    ]
+  }
+]

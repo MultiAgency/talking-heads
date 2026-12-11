@@ -1,0 +1,11 @@
+{
+  "project": "an invoicing app",
+  "issues": [
+    "Users can currently set only one global reminder schedule, so invoices with different payment terms all follow the same timing. Add per-invoice reminder settings that override the account default and persist from the invoice detail view, with validation for invalid day offsets.",
+    "Users need a way to temporarily stop reminders for a specific invoice without deleting its schedule. Add a pause action that suppresses future sends while preserving the existing reminder configuration, plus a resume action that restores the schedule from the next valid reminder date.",
+    "Support needs visibility into what happened with each invoice reminder. Add a reminder history section on the invoice that lists sent, skipped, and failed reminder attempts with timestamps and the reason each attempt was skipped or failed.",
+    "Users often need to adjust reminder settings for several invoices at once after importing a batch. Add bulk editing from the invoice list so selected invoices can receive the same reminder schedule override, with a confirmation step before applying changes.",
+    "Users want to check what a reminder will look like before it goes out. Add a reminder preview that renders the subject and body using the selected invoice's data and shows which recipients will receive it, without sending or scheduling anything.",
+    "Paid and voided invoices can still have pending reminders queued, which creates confusing follow-ups. Add automatic suppression so reminders are canceled when an invoice becomes paid or voided, and make sure any already queued reminder job checks the invoice status before sending."
+  ]
+}

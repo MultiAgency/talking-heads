@@ -1,0 +1,142 @@
+[
+  {
+    "id": "w1-1",
+    "domain": "an invoicing app",
+    "want": "Build a PDF export for each invoice.",
+    "conditions": [
+      {
+        "text": "The exported PDF uses A4 page size.",
+        "granted": true,
+        "fact": "Your office prints invoices on A4 paper.",
+        "met": "The exported PDF is laid out on A4 pages.",
+        "broken": "The exported PDF is laid out on Letter pages."
+      },
+      {
+        "text": "The exported PDF shows the invoice number in the INV-YYYY-#### format.",
+        "granted": true,
+        "fact": "Your invoice numbers follow the INV-YYYY-#### pattern.",
+        "met": "The exported PDF shows an invoice identifier such as INV-2024-0042.",
+        "broken": "The exported PDF shows an invoice identifier such as 2024-0042."
+      },
+      {
+        "text": "The exported PDF shows totals with the CAD currency code.",
+        "granted": true,
+        "fact": "Your customers are billed in Canadian dollars.",
+        "met": "The exported PDF shows totals with the CAD currency code.",
+        "broken": "The exported PDF shows totals with the USD currency code."
+      }
+    ]
+  },
+  {
+    "id": "w1-2",
+    "domain": "an invoicing app",
+    "want": "Add recurring invoice schedules to the invoicing app.",
+    "conditions": [
+      {
+        "text": "Scheduled invoices are created on the 15th day of each month.",
+        "granted": true,
+        "fact": "Your retainer invoices are issued on the 15th of each month.",
+        "met": "Scheduled invoices appear with issue dates on the 15th of each month.",
+        "broken": "Scheduled invoices appear with issue dates on the 1st of each month."
+      },
+      {
+        "text": "Scheduled invoices carry a due date 30 days after the issue date.",
+        "granted": true,
+        "fact": "Your payment terms are Net 30.",
+        "met": "Scheduled invoices list due dates 30 days after issue dates.",
+        "broken": "Scheduled invoices list due dates 14 days after issue dates."
+      },
+      {
+        "text": "Scheduled invoices use the RET- prefix in their invoice numbers.",
+        "granted": true,
+        "fact": "Your retainer invoices use RET- prefixed numbers.",
+        "met": "Scheduled invoices carry numbers such as RET-2024-018.",
+        "broken": "Scheduled invoices carry numbers such as FEE-2024-018."
+      }
+    ]
+  },
+  {
+    "id": "w1-3",
+    "domain": "an invoicing app",
+    "want": "Add a CSV export for invoice line items.",
+    "conditions": [
+      {
+        "text": "The CSV lists columns in the order Invoice Number, Client, Date, Description, Quantity, Unit Price, Tax, Total.",
+        "granted": true,
+        "fact": "Your bookkeeper imports CSV files in that column order.",
+        "met": "The CSV file has columns ordered Invoice Number, Client, Date, Description, Quantity, Unit Price, Tax, Total.",
+        "broken": "The CSV file has columns ordered Client, Invoice Number, Date, Description, Quantity, Unit Price, Tax, Total."
+      },
+      {
+        "text": "The CSV writes amounts as plain decimals with two decimal places.",
+        "granted": true,
+        "fact": "Your accounting import expects plain decimal amounts.",
+        "met": "The CSV writes amounts as 1234.50.",
+        "broken": "The CSV writes amounts as 1234,50."
+      },
+      {
+        "text": "The export file is named AR-YYYYMMDD.csv.",
+        "granted": true,
+        "fact": "Your bookkeeper files exports as AR-YYYYMMDD.csv.",
+        "met": "The export file is named AR-20240615.csv.",
+        "broken": "The export file is named GL-20240615.csv."
+      }
+    ]
+  },
+  {
+    "id": "w1-4",
+    "domain": "an invoicing app",
+    "want": "Add tax calculation to invoices.",
+    "conditions": [
+      {
+        "text": "The invoice applies 13% HST to taxable line items.",
+        "granted": true,
+        "fact": "Your Ontario clients are charged 13% HST.",
+        "met": "The invoice adds 13% HST to taxable line items.",
+        "broken": "The invoice adds 5% GST to taxable line items."
+      },
+      {
+        "text": "The invoice shows tax amounts for each line item and in the invoice summary.",
+        "granted": true,
+        "fact": "Your bookkeeper reconciles tax per line item.",
+        "met": "The invoice shows a tax amount beside each line item and a tax total in the summary.",
+        "broken": "The invoice shows a tax amount beside each tax code and a tax total in the summary."
+      },
+      {
+        "text": "Tax is rounded to the nearest cent on each line item.",
+        "granted": true,
+        "fact": "Your accounting policy rounds tax on each line item.",
+        "met": "Tax is rounded to the nearest cent on each line item.",
+        "broken": "Tax is rounded to the nearest cent on the invoice subtotal."
+      }
+    ]
+  },
+  {
+    "id": "w1-5",
+    "domain": "an invoicing app",
+    "want": "Build a client-facing payment page for invoices.",
+    "conditions": [
+      {
+        "text": "The payment page offers Interac e-Transfer as a payment option.",
+        "granted": true,
+        "fact": "Your clients pay by Interac e-Transfer.",
+        "met": "The payment page lists Interac e-Transfer among payment options.",
+        "broken": "The payment page lists PayPal among payment options."
+      },
+      {
+        "text": "The payment page displays invoice labels in French.",
+        "granted": true,
+        "fact": "Your Quebec clients receive French invoices.",
+        "met": "The payment page shows invoice labels in French.",
+        "broken": "The payment page shows invoice labels in Spanish."
+      },
+      {
+        "text": "The payment page styles the pay button with the color #0B5FFF.",
+        "granted": true,
+        "fact": "Your website buttons use #0B5FFF.",
+        "met": "The payment page colors the pay button #0B5FFF.",
+        "broken": "The payment page colors the pay button #FF7A00."
+      }
+    ]
+  }
+]

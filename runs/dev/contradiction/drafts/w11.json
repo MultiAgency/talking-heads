@@ -1,0 +1,252 @@
+[
+  {
+    "id": "w11-1",
+    "domain": "a customer-support inbox",
+    "want": "Add a saved-reply picker to our support inbox so agents can insert canned responses while replying.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Saved replies are grouped by product line.",
+            "fact": "Your support team organizes macros by product line.",
+            "result": "Saved replies appear in product-line groups."
+          },
+          {
+            "text": "Saved replies are grouped by issue type.",
+            "fact": "Your support team organizes macros by issue type.",
+            "result": "Saved replies appear in issue-type groups."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "The saved-reply picker opens with Ctrl+/.",
+            "fact": "Your agents use Windows laptops.",
+            "result": "The saved-reply picker opens with Ctrl+/."
+          },
+          {
+            "text": "The saved-reply picker opens with Cmd+/.",
+            "fact": "Your agents use MacBooks.",
+            "result": "The saved-reply picker opens with Cmd+/."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "Inserting a saved reply replaces the selected text.",
+            "result": "Inserting a saved reply replaces selected text."
+          },
+          {
+            "text": "Inserting a saved reply inserts at the cursor without replacing selected text.",
+            "result": "Inserting a saved reply inserts at the cursor and keeps selected text."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w11-2",
+    "domain": "a customer-support inbox",
+    "want": "Create a routing rule set that assigns new support emails to the right queue.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "New tickets are routed to queues named by region.",
+            "fact": "Your support queues are named by region.",
+            "result": "New tickets land in region-named queues."
+          },
+          {
+            "text": "New tickets are routed to queues named by plan tier.",
+            "fact": "Your support queues are named by plan tier.",
+            "result": "New tickets land in plan-tier-named queues."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Routing prioritizes the account owner listed in the CRM.",
+            "fact": "Your support team assigns accounts by CRM owner.",
+            "result": "Tickets are assigned according to the CRM account owner."
+          },
+          {
+            "text": "Routing prioritizes the company domain on the sender address.",
+            "fact": "Your support team assigns accounts by company domain.",
+            "result": "Tickets are assigned according to the sender's company domain."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "Unmatched emails go to the triage queue.",
+            "result": "Unmatched emails are placed in the triage queue."
+          },
+          {
+            "text": "Unmatched emails go to the general queue.",
+            "result": "Unmatched emails are placed in the general queue."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w11-3",
+    "domain": "a customer-support inbox",
+    "want": "Build a weekly support-volume report for the inbox.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Report weeks start on Monday.",
+            "fact": "Your reporting week runs Monday to Sunday.",
+            "result": "Report rows group dates into Monday-starting weeks."
+          },
+          {
+            "text": "Report weeks start on Sunday.",
+            "fact": "Your reporting week runs Sunday to Saturday.",
+            "result": "Report rows group dates into Sunday-starting weeks."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Ticket counts are based on the first assignee.",
+            "fact": "Your team tracks ownership by first assignee.",
+            "result": "Ticket totals are grouped by first assignee."
+          },
+          {
+            "text": "Ticket counts are based on the last assignee.",
+            "fact": "Your team tracks ownership by last assignee.",
+            "result": "Ticket totals are grouped by last assignee."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "The report includes closed tickets in the volume totals.",
+            "result": "Closed tickets are included in the volume totals."
+          },
+          {
+            "text": "The report includes only open tickets in the volume totals.",
+            "result": "Only open tickets are included in the volume totals."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w11-4",
+    "domain": "a customer-support inbox",
+    "want": "Add a customer satisfaction survey trigger to resolved support tickets.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "The survey is sent 24 hours after a ticket is resolved.",
+            "fact": "Your support team waits one day before follow-up.",
+            "result": "Survey emails go out 24 hours after resolution."
+          },
+          {
+            "text": "The survey is sent immediately after a ticket is resolved.",
+            "fact": "Your support team follows up immediately after resolution.",
+            "result": "Survey emails go out immediately after resolution."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "The survey asks for a 1-5 satisfaction rating.",
+            "fact": "Your support team uses a 1-5 satisfaction scale.",
+            "result": "The survey presents five rating choices."
+          },
+          {
+            "text": "The survey asks for a 1-10 satisfaction rating.",
+            "fact": "Your support team uses a 1-10 satisfaction scale.",
+            "result": "The survey presents ten rating choices."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "The survey is sent only when the customer replied in the ticket.",
+            "result": "Survey emails are sent only for tickets with a customer reply."
+          },
+          {
+            "text": "The survey is sent for every resolved ticket.",
+            "result": "Survey emails are sent for every resolved ticket."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w11-5",
+    "domain": "a customer-support inbox",
+    "want": "Add an SLA countdown badge to each open support ticket.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "The SLA countdown pauses outside business hours.",
+            "fact": "Your support team handles tickets during business hours only.",
+            "result": "The SLA countdown stops outside business hours."
+          },
+          {
+            "text": "The SLA countdown runs continuously, including outside business hours.",
+            "fact": "Your support team handles tickets around the clock.",
+            "result": "The SLA countdown continues outside business hours."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Business hours are 9-5 Pacific Time.",
+            "fact": "Your support team works 9-5 Pacific Time.",
+            "result": "The countdown uses 9-5 Pacific Time business hours."
+          },
+          {
+            "text": "Business hours are 9-5 Eastern Time.",
+            "fact": "Your support team works 9-5 Eastern Time.",
+            "result": "The countdown uses 9-5 Eastern Time business hours."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "The badge turns red 30 minutes before an SLA breach.",
+            "result": "The badge turns red 30 minutes before an SLA breach."
+          },
+          {
+            "text": "The badge turns red 60 minutes before an SLA breach.",
+            "result": "The badge turns red 60 minutes before an SLA breach."
+          }
+        ]
+      }
+    ]
+  }
+]

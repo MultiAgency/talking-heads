@@ -1,0 +1,137 @@
+[
+  {
+    "id": "w19-1",
+    "domain": "a city's bike-share app",
+    "want": "Build a station availability screen that riders can open from the map to see nearby stations.",
+    "conditions": [
+      {
+        "text": "Station cards show e-bike and classic-bike availability as separate numbers.",
+        "granted": true,
+        "fact": "The city's bike-share fleet is split between e-bikes and classic bikes.",
+        "met": "Station cards list e-bike count and classic-bike count as two separate figures.",
+        "broken": "Station cards list total bike count and total dock count as two separate figures."
+      },
+      {
+        "text": "Station cards use the city's neighborhood names for station location labels.",
+        "granted": true,
+        "fact": "Stations are grouped by the city's official neighborhood names.",
+        "met": "Station cards label each station with an official neighborhood name.",
+        "broken": "Station cards label each station with a street intersection name."
+      },
+      {
+        "text": "Station availability includes a manual refresh control.",
+        "granted": false,
+        "met": "A refresh control sits at the top of the station list.",
+        "broken": "A filter control sits at the top of the station list."
+      }
+    ]
+  },
+  {
+    "id": "w19-2",
+    "domain": "a city's bike-share app",
+    "want": "Add a post-trip receipt screen for each ride.",
+    "conditions": [
+      {
+        "text": "Receipts show the trip's fare as a line item labeled City Rider Fee.",
+        "granted": true,
+        "fact": "The city adds a per-trip Rider Fee to every fare.",
+        "met": "Receipts include a fare line labeled City Rider Fee.",
+        "broken": "Receipts include a fare line labeled Service Charge."
+      },
+      {
+        "text": "Receipts round trip duration down to the nearest whole minute.",
+        "granted": true,
+        "fact": "The city bills rides in whole minutes, rounding down partial minutes.",
+        "met": "Receipts show trip duration as whole minutes with partial minutes dropped.",
+        "broken": "Receipts show trip duration as whole minutes with partial minutes rounded up."
+      },
+      {
+        "text": "Receipts can be emailed to the rider.",
+        "granted": false,
+        "met": "A receipt screen includes an email receipt button.",
+        "broken": "A receipt screen includes a download receipt button."
+      }
+    ]
+  },
+  {
+    "id": "w19-3",
+    "domain": "a city's bike-share app",
+    "want": "Create a maintenance report form for riders to flag a bike that needs repair.",
+    "conditions": [
+      {
+        "text": "The report form asks for the bike's four-digit plate number.",
+        "granted": true,
+        "fact": "Every bike has a four-digit plate number printed on the frame.",
+        "met": "The report form has a four-digit plate number field.",
+        "broken": "The report form has a six-character bike code field."
+      },
+      {
+        "text": "The report form sends reports to the city's depot queue.",
+        "granted": true,
+        "fact": "Bike repair reports are handled in the city depot's queue.",
+        "met": "Submitted reports appear in the depot queue.",
+        "broken": "Submitted reports appear in the general support inbox."
+      },
+      {
+        "text": "The report form lets riders attach a photo.",
+        "granted": false,
+        "met": "The report form includes a photo attachment option.",
+        "broken": "The report form includes a voice note attachment option."
+      }
+    ]
+  },
+  {
+    "id": "w19-4",
+    "domain": "a city's bike-share app",
+    "want": "Add an accessibility filter to the station map.",
+    "conditions": [
+      {
+        "text": "The accessibility filter lists adaptive bikes and handcycles as separate categories.",
+        "granted": true,
+        "fact": "The fleet includes adaptive bikes and handcycles as separate vehicle types.",
+        "met": "The filter lists Adaptive bikes and Handcycles as separate options.",
+        "broken": "The filter lists Adaptive bikes and Tandems as separate options."
+      },
+      {
+        "text": "Station results show adaptive bike availability only at stations with accessible docks.",
+        "granted": true,
+        "fact": "Only stations with accessible docks can store adaptive bikes.",
+        "met": "Station results show adaptive bike counts for stations with accessible docks.",
+        "broken": "Station results show adaptive bike counts for stations with covered docks."
+      },
+      {
+        "text": "The map includes a legend explaining the filter icons.",
+        "granted": false,
+        "met": "The map displays a legend for the filter icons.",
+        "broken": "The map displays a legend for the station icons."
+      }
+    ]
+  },
+  {
+    "id": "w19-5",
+    "domain": "a city's bike-share app",
+    "want": "Build a loyalty points balance widget for the rider home screen.",
+    "conditions": [
+      {
+        "text": "The points balance displays as a multiple of 50 points.",
+        "granted": true,
+        "fact": "The city's reward tiers are set in 50-point increments.",
+        "met": "The widget displays the points balance as a multiple of 50.",
+        "broken": "The widget displays the points balance as a multiple of 25."
+      },
+      {
+        "text": "The widget labels the balance with the program name Pedal Points.",
+        "granted": true,
+        "fact": "The city's loyalty program is called Pedal Points.",
+        "met": "The widget labels the balance as Pedal Points.",
+        "broken": "The widget labels the balance as Rider Rewards."
+      },
+      {
+        "text": "The widget links to a page explaining how points are earned.",
+        "granted": false,
+        "met": "The widget includes a link to a points-earning explanation page.",
+        "broken": "The widget includes a link to a points-redemption catalog page."
+      }
+    ]
+  }
+]

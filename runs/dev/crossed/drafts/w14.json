@@ -1,0 +1,142 @@
+[
+  {
+    "id": "w14-1",
+    "domain": "a small charity's donation page",
+    "want": "Add a set of preset donation amounts to the main donation form.",
+    "conditions": [
+      {
+        "text": "The preset amounts are £10, £25, £50, £100, and £250.",
+        "granted": true,
+        "fact": "Your standard donation ask levels are £10, £25, £50, £100, and £250.",
+        "met": "Five preset buttons show £10, £25, £50, £100, and £250.",
+        "broken": "Five preset buttons show £15, £30, £60, £120, and £300."
+      },
+      {
+        "text": "Preset amounts appear as whole pounds with no decimal places in the selected amount field.",
+        "granted": true,
+        "fact": "Your donation page shows preset amounts as whole pounds without decimal places.",
+        "met": "The amount field shows £25 after the £25 preset is selected.",
+        "broken": "The amount field shows £25.00 after the £25 preset is selected."
+      },
+      {
+        "text": "The preset buttons are ordered from lowest to highest amount.",
+        "granted": true,
+        "fact": "Your team lists donation ask levels from lowest to highest on printed appeal forms.",
+        "met": "The preset buttons run £10, £25, £50, £100, and £250 from left to right.",
+        "broken": "The preset buttons run £250, £100, £50, £25, and £10 from left to right."
+      }
+    ]
+  },
+  {
+    "id": "w14-2",
+    "domain": "a small charity's donation page",
+    "want": "Add a monthly recurring donation option to the donation form.",
+    "conditions": [
+      {
+        "text": "Monthly gifts are charged on the 1st of each month.",
+        "granted": true,
+        "fact": "Your charity processes recurring gifts on the first day of each month.",
+        "met": "The recurring gift schedule lists the 1st of each month as the charge date.",
+        "broken": "The recurring gift schedule lists the 15th of each month as the charge date."
+      },
+      {
+        "text": "The recurring option is labelled 'Regular gift' rather than 'Monthly donation'.",
+        "granted": true,
+        "fact": "Your fundraising materials use the term 'Regular gift' for recurring donations.",
+        "met": "A 'Regular gift' radio button appears beside the one-off donation option.",
+        "broken": "A 'Monthly donation' radio button appears beside the one-off donation option."
+      },
+      {
+        "text": "The default recurring gift amount is £15.",
+        "granted": true,
+        "fact": "Your regular giving pledge form sets the default monthly amount at £15.",
+        "met": "The recurring amount field opens with £15 entered.",
+        "broken": "The recurring amount field opens with £20 entered."
+      }
+    ]
+  },
+  {
+    "id": "w14-3",
+    "domain": "a small charity's donation page",
+    "want": "Add a Gift Aid declaration checkbox to the donation form.",
+    "conditions": [
+      {
+        "text": "The Gift Aid declaration uses the phrase 'I am a UK taxpayer'.",
+        "granted": true,
+        "fact": "Your approved Gift Aid declaration uses the phrase 'I am a UK taxpayer'.",
+        "met": "The Gift Aid checkbox reads 'I am a UK taxpayer'.",
+        "broken": "The Gift Aid checkbox reads 'I am a taxpayer in the UK'."
+      },
+      {
+        "text": "The Gift Aid checkbox is unchecked by default.",
+        "granted": true,
+        "fact": "Your paper Gift Aid forms leave the declaration box blank for donors to tick.",
+        "met": "The Gift Aid checkbox appears empty when the donation form loads.",
+        "broken": "The Gift Aid checkbox appears ticked when the donation form loads."
+      },
+      {
+        "text": "Gift Aid is offered only for one-off donations, not regular gifts.",
+        "granted": true,
+        "fact": "Your charity does not claim Gift Aid on regular gifts because they are processed through a separate payroll-giving scheme.",
+        "met": "The Gift Aid checkbox appears in the one-off donation section only.",
+        "broken": "The Gift Aid checkbox appears in the one-off and regular donation sections."
+      }
+    ]
+  },
+  {
+    "id": "w14-4",
+    "domain": "a small charity's donation page",
+    "want": "Create the email receipt sent after a one-off donation is completed.",
+    "conditions": [
+      {
+        "text": "Receipt emails are sent from donations@bright-harbour.org.uk.",
+        "granted": true,
+        "fact": "Your donation receipts come from donations@bright-harbour.org.uk.",
+        "met": "The receipt email header shows donations@bright-harbour.org.uk as the sender.",
+        "broken": "The receipt email header shows finance@bright-harbour.org.uk as the sender."
+      },
+      {
+        "text": "Receipt emails use the donor's title and surname in the salutation.",
+        "granted": true,
+        "fact": "Your donor records store title and surname as separate fields.",
+        "met": "The receipt salutation reads 'Dear Ms Patel' for a donor with title Ms and surname Patel.",
+        "broken": "The receipt salutation reads 'Dear Priya' for a donor with first name Priya and surname Patel."
+      },
+      {
+        "text": "The receipt includes the charity's registered number 1123456.",
+        "granted": true,
+        "fact": "Your charity's registered number is 1123456.",
+        "met": "The receipt footer shows registered charity number 1123456.",
+        "broken": "The receipt footer shows registered charity number 1123457."
+      }
+    ]
+  },
+  {
+    "id": "w14-5",
+    "domain": "a small charity's donation page",
+    "want": "Add a campaign progress bar to the donation page.",
+    "conditions": [
+      {
+        "text": "The progress bar shows the campaign target as £20,000.",
+        "granted": true,
+        "fact": "Your current roof repair appeal has a target of £20,000.",
+        "met": "The progress bar label reads '£20,000 target'.",
+        "broken": "The progress bar label reads '£25,000 target'."
+      },
+      {
+        "text": "The progress bar updates from the total of donations tagged with campaign code ROOF24.",
+        "granted": true,
+        "fact": "Your donation records use campaign code ROOF24 for the roof repair appeal.",
+        "met": "The progress bar total includes only donations with campaign code ROOF24.",
+        "broken": "The progress bar total includes only donations with campaign code ROOF25."
+      },
+      {
+        "text": "The progress bar displays amounts in whole pounds with a comma separator.",
+        "granted": true,
+        "fact": "Your appeal posters show progress totals as whole pounds with comma separators.",
+        "met": "The progress bar reads '£12,480 raised'.",
+        "broken": "The progress bar reads '£12.5k raised'."
+      }
+    ]
+  }
+]

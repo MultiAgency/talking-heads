@@ -1,0 +1,252 @@
+[
+  {
+    "id": "w13-1",
+    "domain": "a warehouse inventory system",
+    "want": "Add barcode scanning to the receiving screen so inbound cartons can be checked in.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Scanner input ends with a carriage return after each barcode.",
+            "fact": "Your receiving station scanner sends a carriage return after each barcode.",
+            "result": "The scan field submits on a carriage return."
+          },
+          {
+            "text": "Scanner input ends with a tab after each barcode.",
+            "fact": "Your receiving station scanner sends a tab after each barcode.",
+            "result": "The scan field submits on a tab."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Carton labels carry a leading C before the numeric ID.",
+            "fact": "Your carton labels are printed with a leading C before the numeric ID.",
+            "result": "Scanned carton IDs have the leading C removed before lookup."
+          },
+          {
+            "text": "Carton labels carry a leading CTN before the numeric ID.",
+            "fact": "Your carton labels are printed with a leading CTN before the numeric ID.",
+            "result": "Scanned carton IDs have the leading CTN removed before lookup."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "After a scan, the quantity defaults to one.",
+            "result": "The receiving screen sets scanned quantities to one by default."
+          },
+          {
+            "text": "After a scan, the quantity defaults to the carton pack size.",
+            "result": "The receiving screen sets scanned quantities to the carton pack size by default."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w13-2",
+    "domain": "a warehouse inventory system",
+    "want": "Create a low-stock reorder report for the purchasing team.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "The report is delivered as a CSV file.",
+            "fact": "Your purchasing team imports reorder lists from CSV files.",
+            "result": "The report is generated as a CSV file."
+          },
+          {
+            "text": "The report is delivered as an XLSX file.",
+            "fact": "Your purchasing team imports reorder lists from XLSX files.",
+            "result": "The report is generated as an XLSX file."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "The report flags items when on-hand stock falls below the reorder point.",
+            "fact": "Your warehouse records on-hand stock separately from allocated stock.",
+            "result": "The report compares on-hand stock with each reorder point."
+          },
+          {
+            "text": "The report flags items when available stock falls below the reorder point.",
+            "fact": "Your warehouse records available stock as on-hand minus allocated stock.",
+            "result": "The report compares available stock with each reorder point."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "Report rows are grouped by supplier.",
+            "result": "The report groups rows by supplier."
+          },
+          {
+            "text": "Report rows are grouped by product category.",
+            "result": "The report groups rows by product category."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w13-3",
+    "domain": "a warehouse inventory system",
+    "want": "Build a cycle count adjustment workflow for counted locations.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Count adjustments require supervisor approval before stock changes.",
+            "fact": "Your supervisors approve stock adjustments before they post.",
+            "result": "Count adjustments are held for supervisor approval before stock changes."
+          },
+          {
+            "text": "Count adjustments require manager approval before stock changes.",
+            "fact": "Your managers approve stock adjustments before they post.",
+            "result": "Count adjustments are held for manager approval before stock changes."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Adjustments record a fixed-list reason code.",
+            "fact": "Your warehouse tracks stock adjustments with a fixed reason-code list.",
+            "result": "The adjustment form offers a fixed-list reason code."
+          },
+          {
+            "text": "Adjustments record a free-text reason note.",
+            "fact": "Your warehouse tracks stock adjustments with free-text reason notes.",
+            "result": "The adjustment form offers a free-text reason note."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "The count screen hides the expected quantity before submission.",
+            "result": "The count screen hides the expected quantity before submission."
+          },
+          {
+            "text": "The count screen shows the expected quantity before submission.",
+            "result": "The count screen shows the expected quantity before submission."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w13-4",
+    "domain": "a warehouse inventory system",
+    "want": "Add putaway location suggestions for inbound pallets.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Location capacity is measured in pallet positions.",
+            "fact": "Your warehouse measures location capacity in pallet positions.",
+            "result": "Suggestions exclude locations when pallet positions are full."
+          },
+          {
+            "text": "Location capacity is measured in cubic volume.",
+            "fact": "Your warehouse measures location capacity in cubic volume.",
+            "result": "Suggestions exclude locations when cubic volume is full."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Suggestions follow walking order from the dock outward.",
+            "fact": "Your putaway route walks from the receiving dock outward.",
+            "result": "The suggestion list follows the dock-outward walking route."
+          },
+          {
+            "text": "Suggestions follow walking order from the farthest aisle back.",
+            "fact": "Your putaway route walks from the farthest aisle back to the dock.",
+            "result": "The suggestion list follows the farthest-aisle-back walking route."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "A location can hold multiple SKUs.",
+            "result": "Locations with multiple SKUs are eligible for suggestions."
+          },
+          {
+            "text": "A location can hold a single SKU.",
+            "result": "Locations with a single SKU are eligible for suggestions."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w13-5",
+    "domain": "a warehouse inventory system",
+    "want": "Add inventory transfers between warehouses with an audit trail.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Warehouse codes are two letters.",
+            "fact": "Your warehouses are identified by two-letter codes.",
+            "result": "Transfer IDs begin with the two-letter source warehouse code."
+          },
+          {
+            "text": "Warehouse codes are four digits.",
+            "fact": "Your warehouses are identified by four-digit codes.",
+            "result": "Transfer IDs begin with the four-digit source warehouse code."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Transfer stock is shown in an in-transit bin during transit.",
+            "fact": "Your warehouse reports in-transit stock from a dedicated bin.",
+            "result": "Transfers show stock in an in-transit bin until receipt."
+          },
+          {
+            "text": "Transfer stock is shown under the source warehouse during transit.",
+            "fact": "Your warehouse reports in-transit stock under the source warehouse.",
+            "result": "Transfers show stock under the source warehouse until receipt."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "The audit trail records every status change.",
+            "result": "Every transfer status change is written to the audit trail."
+          },
+          {
+            "text": "The audit trail records only final receipt.",
+            "result": "Only final receipt is written to the audit trail."
+          }
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,252 @@
+[
+  {
+    "id": "w22-1",
+    "domain": "a home-automation hub",
+    "want": "Add a daily energy-use chart to the hub's dashboard.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Daily energy totals reset at midnight Pacific Time.",
+            "fact": "Your home is in Pacific Time.",
+            "result": "Daily energy totals reset at midnight Pacific Time."
+          },
+          {
+            "text": "Daily energy totals reset at midnight Central Time.",
+            "fact": "Your home is in Central Time.",
+            "result": "Daily energy totals reset at midnight Central Time."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Cost estimates use off-peak rates.",
+            "fact": "Your utility plan has off-peak pricing.",
+            "result": "Cost estimates use off-peak rates."
+          },
+          {
+            "text": "Cost estimates use flat rates.",
+            "fact": "Your utility plan has flat-rate pricing.",
+            "result": "Cost estimates use flat rates."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "The chart opens on the last 7 days.",
+            "result": "The chart opens with the last 7 days selected."
+          },
+          {
+            "text": "The chart opens on the last 30 days.",
+            "result": "The chart opens with the last 30 days selected."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w22-2",
+    "domain": "a home-automation hub",
+    "want": "Create a rule that turns the hallway lights on when motion is detected and off after a delay.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "The lights turn off after 2 minutes without motion.",
+            "fact": "Your hallway motion sensor's hold time is set to 2 minutes.",
+            "result": "The lights turn off after 2 minutes without motion."
+          },
+          {
+            "text": "The lights turn off after 5 minutes without motion.",
+            "fact": "Your hallway motion sensor's hold time is set to 5 minutes.",
+            "result": "The lights turn off after 5 minutes without motion."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "The rule responds to the upstairs hallway motion sensor.",
+            "fact": "Your motion sensor is installed in the upstairs hallway.",
+            "result": "The rule responds to motion in the upstairs hallway."
+          },
+          {
+            "text": "The rule responds to the downstairs hallway motion sensor.",
+            "fact": "Your motion sensor is installed in the downstairs hallway.",
+            "result": "The rule responds to motion in the downstairs hallway."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "The rule controls the ceiling fixture.",
+            "result": "The rule controls the ceiling fixture."
+          },
+          {
+            "text": "The rule controls the wall fixture.",
+            "result": "The rule controls the wall fixture."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w22-3",
+    "domain": "a home-automation hub",
+    "want": "Add guest access code management for the smart lock.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Guest codes expire after 24 hours.",
+            "fact": "Your guest stays run for one night.",
+            "result": "Guest codes expire after 24 hours."
+          },
+          {
+            "text": "Guest codes expire after 7 days.",
+            "fact": "Your guest stays run for seven nights.",
+            "result": "Guest codes expire after 7 days."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Guest codes are six digits.",
+            "fact": "Your smart lock keypad accepts six-digit codes.",
+            "result": "Guest codes are six digits long."
+          },
+          {
+            "text": "Guest codes are eight digits.",
+            "fact": "Your smart lock keypad accepts eight-digit codes.",
+            "result": "Guest codes are eight digits long."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "Guest codes are sent by SMS.",
+            "result": "Guest codes are delivered by SMS."
+          },
+          {
+            "text": "Guest codes are sent by email.",
+            "result": "Guest codes are delivered by email."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w22-4",
+    "domain": "a home-automation hub",
+    "want": "Build a thermostat schedule editor for weekdays and weekends.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Schedule temperatures are shown in Fahrenheit.",
+            "fact": "Your thermostat displays temperatures in Fahrenheit.",
+            "result": "Schedule temperatures are shown in Fahrenheit."
+          },
+          {
+            "text": "Schedule temperatures are shown in Celsius.",
+            "fact": "Your thermostat displays temperatures in Celsius.",
+            "result": "Schedule temperatures are shown in Celsius."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "The weekday daytime setpoint runs from 8 a.m. to 6 p.m.",
+            "fact": "Your household's weekday presence runs from 8 a.m. to 6 p.m.",
+            "result": "The weekday daytime setpoint runs from 8 a.m. to 6 p.m."
+          },
+          {
+            "text": "The weekday daytime setpoint runs from 9 a.m. to 5 p.m.",
+            "fact": "Your household's weekday presence runs from 9 a.m. to 5 p.m.",
+            "result": "The weekday daytime setpoint runs from 9 a.m. to 5 p.m."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "The editor saves schedules per thermostat.",
+            "result": "Schedules are saved per thermostat."
+          },
+          {
+            "text": "The editor saves schedules per room.",
+            "result": "Schedules are saved per room."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w22-5",
+    "domain": "a home-automation hub",
+    "want": "Add water-leak sensor notifications with a snooze control.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Leak alerts are sent to the household's Pushover group.",
+            "fact": "Your household uses Pushover for hub alerts.",
+            "result": "Leak alerts are sent to the Pushover group."
+          },
+          {
+            "text": "Leak alerts are sent to the household's Telegram group.",
+            "fact": "Your household uses Telegram for hub alerts.",
+            "result": "Leak alerts are sent to the Telegram group."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Snooze silences alerts for 30 minutes.",
+            "fact": "Your leak-response drill uses a 30-minute snooze interval.",
+            "result": "Snooze silences leak alerts for 30 minutes."
+          },
+          {
+            "text": "Snooze silences alerts for 2 hours.",
+            "fact": "Your leak-response drill uses a 2-hour snooze interval.",
+            "result": "Snooze silences leak alerts for 2 hours."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "Unacknowledged leak alerts repeat every 5 minutes.",
+            "result": "Unacknowledged leak alerts repeat every 5 minutes."
+          },
+          {
+            "text": "Unacknowledged leak alerts repeat every 15 minutes.",
+            "result": "Unacknowledged leak alerts repeat every 15 minutes."
+          }
+        ]
+      }
+    ]
+  }
+]

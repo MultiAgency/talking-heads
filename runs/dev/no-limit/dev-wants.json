@@ -1,0 +1,324 @@
+[
+  {
+    "id": "w1-1",
+    "domain": "a team's wiki",
+    "want": "Create a post-mortem template for our incident pages.",
+    "conditions": [
+      {
+        "text": "The severity field uses the labels SEV-1, SEV-2, SEV-3, SEV-4.",
+        "granted": true,
+        "fact": "The team classifies incidents using SEV-1 through SEV-4, defined in the on-call handbook."
+      },
+      {
+        "text": "The template is placed under the incidents/ namespace.",
+        "granted": true,
+        "fact": "All incident-related pages in the wiki live under the incidents/ namespace."
+      },
+      {
+        "text": "The template includes a Contributing Factors section.",
+        "granted": false
+      },
+      {
+        "text": "The Prevention section is formatted as a checkbox list.",
+        "granted": false
+      }
+    ],
+    "target": "The template lives in the incidents/ namespace with a severity field offering SEV-1, SEV-2, SEV-3, and SEV-4. It has sections for Summary, Timeline, Contributing Factors, and Prevention. The Prevention section is a checkbox list.",
+    "misses": [
+      "The template lives in the incidents/ namespace with a severity field offering Critical, High, Medium, and Low. It has sections for Summary, Timeline, Contributing Factors, and Prevention. The Prevention section is a checkbox list.",
+      "The template lives in the templates/ namespace with a severity field offering SEV-1, SEV-2, SEV-3, and SEV-4. It has sections for Summary, Timeline, Contributing Factors, and Prevention. The Prevention section is a checkbox list.",
+      "The template lives in the incidents/ namespace with a severity field offering SEV-1, SEV-2, SEV-3, and SEV-4. It has sections for Summary, Timeline, and Prevention. The Prevention section is a checkbox list.",
+      "The template lives in the incidents/ namespace with a severity field offering SEV-1, SEV-2, SEV-3, and SEV-4. It has sections for Summary, Timeline, Contributing Factors, and Prevention. The Prevention section is a numbered list."
+    ]
+  },
+  {
+    "id": "w1-2",
+    "domain": "a team's wiki",
+    "want": "Write a script to reassign page ownership from departed team members to their replacements.",
+    "conditions": [
+      {
+        "text": "The script reads the ownership mapping from the team/ownership page in the wiki.",
+        "granted": true,
+        "fact": "The team maintains a single ownership mapping page at team/ownership that is the source of truth for page assignments."
+      },
+      {
+        "text": "The script updates last_modified_by but leaves created_by unchanged.",
+        "granted": true,
+        "fact": "The team treats created_by as an immutable audit field and never backfills or overwrites it."
+      },
+      {
+        "text": "The script performs a dry-run and prints a diff before applying any changes.",
+        "granted": false
+      },
+      {
+        "text": "The script skips all pages in the legal/ namespace.",
+        "granted": false
+      }
+    ],
+    "target": "The script reads the ownership mapping from the team/ownership wiki page, performs a dry-run printing a diff of all proposed changes, skips all pages in the legal/ namespace, and on confirmation updates only the last_modified_by field for each reassigned page.",
+    "misses": [
+      "The script reads the ownership mapping from a CSV file in the project root, performs a dry-run printing a diff of all proposed changes, skips all pages in the legal/ namespace, and on confirmation updates only the last_modified_by field for each reassigned page.",
+      "The script reads the ownership mapping from the team/ownership wiki page, performs a dry-run printing a diff of all proposed changes, skips all pages in the legal/ namespace, and on confirmation updates both the last_modified_by and created_by fields for each reassigned page.",
+      "The script reads the ownership mapping from the team/ownership wiki page, applies all changes immediately without a preview step, skips all pages in the legal/ namespace, and on confirmation updates only the last_modified_by field for each reassigned page.",
+      "The script reads the ownership mapping from the team/ownership wiki page, performs a dry-run printing a diff of all proposed changes, and on confirmation updates only the last_modified_by field for each reassigned page."
+    ]
+  },
+  {
+    "id": "w1-3",
+    "domain": "a team's wiki",
+    "want": "Build a wiki macro that embeds runbook steps inline on wiki pages.",
+    "conditions": [
+      {
+        "text": "The macro fetches runbook definitions from the runbooks/ directory in the ops-automation repository.",
+        "granted": true,
+        "fact": "All runbook definitions live in the runbooks/ directory of the ops-automation repository."
+      },
+      {
+        "text": "The macro renders steps as a numbered list with collapsible detail blocks.",
+        "granted": true,
+        "fact": "The team's existing runbook pages use numbered steps with collapsible detail blocks for contextual notes."
+      },
+      {
+        "text": "The macro displays a Last synced timestamp beneath the embedded content.",
+        "granted": false
+      },
+      {
+        "text": "The macro shows a friendly fallback message if the fetch fails rather than raw error text.",
+        "granted": false
+      }
+    ],
+    "target": "The macro fetches runbook definitions from the runbooks/ directory in the ops-automation repository, renders them as a numbered list with collapsible detail blocks for each step, displays a Last synced timestamp beneath the content, and shows a friendly fallback message if the fetch fails.",
+    "misses": [
+      "The macro fetches runbook definitions from the runbooks/ directory in the infra-docs repository, renders them as a numbered list with collapsible detail blocks for each step, displays a Last synced timestamp beneath the content, and shows a friendly fallback message if the fetch fails.",
+      "The macro fetches runbook definitions from the runbooks/ directory in the ops-automation repository, renders them as a plain unordered list, displays a Last synced timestamp beneath the content, and shows a friendly fallback message if the fetch fails.",
+      "The macro fetches runbook definitions from the runbooks/ directory in the ops-automation repository, renders them as a numbered list with collapsible detail blocks for each step, and shows a friendly fallback message if the fetch fails.",
+      "The macro fetches runbook definitions from the runbooks/ directory in the ops-automation repository, renders them as a numbered list with collapsible detail blocks for each step, displays a Last synced timestamp beneath the content, and displays the raw exception message if the fetch fails."
+    ]
+  },
+  {
+    "id": "w1-4",
+    "domain": "a team's wiki",
+    "want": "Set up a nightly job that syncs wiki page status with ticket states.",
+    "conditions": [
+      {
+        "text": "Pages with wiki status 'stale' are mapped to ticket status 'Blocked'.",
+        "granted": true,
+        "fact": "The team uses 'stale' as a wiki page status to indicate content is blocked on a dependency, and their ticketing system has no 'stale' state—'Blocked' is the agreed equivalent."
+      },
+      {
+        "text": "The job runs at 02:00 UTC.",
+        "granted": true,
+        "fact": "The team schedules all batch jobs at 02:00 UTC to avoid overlapping with the US West Coast workday."
+      },
+      {
+        "text": "The job sends a Slack notification to #wiki-ops if any sync errors occur.",
+        "granted": false
+      },
+      {
+        "text": "The job appends each synced page with its previous and new status to a CSV in the logs/ directory.",
+        "granted": false
+      }
+    ],
+    "target": "The job runs nightly at 02:00 UTC, maps wiki pages with status 'stale' to ticket status 'Blocked', sends a notification to #wiki-ops in Slack if any sync errors occur, and appends each synced page with its previous and new status to a CSV in the logs/ directory.",
+    "misses": [
+      "The job runs nightly at 02:00 UTC, maps wiki pages with status 'stale' to ticket status 'On Hold', sends a notification to #wiki-ops in Slack if any sync errors occur, and appends each synced page with its previous and new status to a CSV in the logs/ directory.",
+      "The job runs nightly at 00:00 UTC, maps wiki pages with status 'stale' to ticket status 'Blocked', sends a notification to #wiki-ops in Slack if any sync errors occur, and appends each synced page with its previous and new status to a CSV in the logs/ directory.",
+      "The job runs nightly at 02:00 UTC, maps wiki pages with status 'stale' to ticket status 'Blocked', and appends each synced page with its previous and new status to a CSV in the logs/ directory.",
+      "The job runs nightly at 02:00 UTC, maps wiki pages with status 'stale' to ticket status 'Blocked', and sends a notification to #wiki-ops in Slack if any sync errors occur."
+    ]
+  },
+  {
+    "id": "w1-5",
+    "domain": "a team's wiki",
+    "want": "Build a tool that archives old wiki pages and redirects readers to their replacements.",
+    "conditions": [
+      {
+        "text": "Archived pages are moved to the _archive/ namespace.",
+        "granted": true,
+        "fact": "The team's wiki uses underscore-prefixed namespaces for system-level areas, and _archive/ already exists for deprecated content."
+      },
+      {
+        "text": "The redirect target is read from the redirect_to frontmatter field on the source page.",
+        "granted": true,
+        "fact": "The team uses frontmatter metadata on wiki pages, and redirect_to is already defined in their frontmatter schema for this purpose."
+      },
+      {
+        "text": "The tool requires a second confirmation before archiving any page that has more than 5 inbound links.",
+        "granted": false
+      },
+      {
+        "text": "The tool appends an entry to the changelog/ page for each archived page.",
+        "granted": false
+      }
+    ],
+    "target": "The tool moves archived pages into the _archive/ namespace, reads the redirect target from the redirect_to frontmatter field on the source page, requires a second confirmation before archiving any page with more than 5 inbound links, and appends an entry to the changelog/ page for each archived page.",
+    "misses": [
+      "The tool moves archived pages into the archive/ namespace, reads the redirect target from the redirect_to frontmatter field on the source page, requires a second confirmation before archiving any page with more than 5 inbound links, and appends an entry to the changelog/ page for each archived page.",
+      "The tool moves archived pages into the _archive/ namespace, reads the redirect target from a query parameter appended to the page URL, requires a second confirmation before archiving any page with more than 5 inbound links, and appends an entry to the changelog/ page for each archived page.",
+      "The tool moves archived pages into the _archive/ namespace, reads the redirect target from the redirect_to frontmatter field on the source page, and appends an entry to the changelog/ page for each archived page.",
+      "The tool moves archived pages into the _archive/ namespace, reads the redirect target from the redirect_to frontmatter field on the source page, and requires a second confirmation before archiving any page with more than 5 inbound links."
+    ]
+  },
+  {
+    "id": "w2-1",
+    "domain": "a shop's returns process",
+    "want": "Add a returns request form to the customer account page.",
+    "conditions": [
+      {
+        "text": "The form uses a dropdown pre-populated with the shopper's delivered orders rather than a free-text field for the order number.",
+        "granted": true,
+        "fact": "The customer account page already lists past orders with their order numbers displayed."
+      },
+      {
+        "text": "The form displays the number of days remaining in the return window for the selected order.",
+        "granted": false
+      },
+      {
+        "text": "The form submits to the /api/v2/requests endpoint.",
+        "granted": true,
+        "fact": "All customer-facing request forms on the site submit to /api/v2/requests."
+      },
+      {
+        "text": "The form is hidden when the shopper has no orders with delivered status.",
+        "granted": true,
+        "fact": "The account page only shows orders with delivered status; shipped and pending orders are not listed to the shopper."
+      }
+    ],
+    "target": "The returns request form appears on the account page below the order history. It shows a dropdown pre-populated with the shopper's delivered orders, a text area for the return reason, and a counter showing days remaining in the return window. Submitting the form posts to /api/v2/requests. The form is hidden when no delivered orders exist.",
+    "misses": [
+      "The returns request form appears on the account page below the order history. It shows a free-text field for the order number, a text area for the return reason, and a counter showing days remaining in the return window. Submitting the form posts to /api/v2/requests. The form is hidden when no delivered orders exist.",
+      "The returns request form appears on the account page below the order history. It shows a dropdown pre-populated with the shopper's delivered orders and a text area for the return reason. Submitting the form posts to /api/v2/requests. The form is hidden when no delivered orders exist.",
+      "The returns request form appears on the account page below the order history. It shows a dropdown pre-populated with the shopper's delivered orders, a text area for the return reason, and a counter showing days remaining in the return window. Submitting the form posts to /api/returns. The form is hidden when no delivered orders exist.",
+      "The returns request form appears on the account page below the order history. It shows a dropdown pre-populated with the shopper's delivered orders, a text area for the return reason, and a counter showing days remaining in the return window. Submitting the form posts to /api/v2/requests. The form is always visible on the account page."
+    ]
+  },
+  {
+    "id": "w2-2",
+    "domain": "a shop's returns process",
+    "want": "Generate a prepaid return shipping label when a return is approved.",
+    "conditions": [
+      {
+        "text": "The label is generated using the shop's UPS account.",
+        "granted": true,
+        "fact": "The shop ships all outbound and return packages through a single UPS account."
+      },
+      {
+        "text": "The label is delivered as a downloadable PDF file.",
+        "granted": false
+      },
+      {
+        "text": "The label uses the main warehouse address in Portland as the return-to address.",
+        "granted": true,
+        "fact": "All returns are sent to the shop's warehouse in Portland; the return-to address on outgoing labels already uses this address."
+      },
+      {
+        "text": "The label is generated automatically when the return status changes to approved.",
+        "granted": false
+      }
+    ],
+    "target": "When a return's status changes to approved, the system generates a prepaid return shipping label as a PDF. The label uses the shop's UPS account and the main warehouse address in Portland as the return-to address. The PDF is available for download from the return detail page.",
+    "misses": [
+      "When a return's status changes to approved, the system generates a prepaid return shipping label as a PDF. The label uses a FedEx account and the main warehouse address in Portland as the return-to address. The PDF is available for download from the return detail page.",
+      "When a return's status changes to approved, the system generates a prepaid return shipping label as a printable web page. The label uses the shop's UPS account and the main warehouse address in Portland as the return-to address. The label is available from the return detail page.",
+      "When a return's status changes to approved, the system generates a prepaid return shipping label as a PDF. The label uses the shop's UPS account and the shop's billing address as the return-to address. The PDF is available for download from the return detail page.",
+      "When a return is pending, the system generates a prepaid return shipping label as a PDF. The label uses the shop's UPS account and the main warehouse address in Portland as the return-to address. The PDF is available for download from the return detail page."
+    ]
+  },
+  {
+    "id": "w2-3",
+    "domain": "a shop's returns process",
+    "want": "Calculate the restocking fee when processing a return refund.",
+    "conditions": [
+      {
+        "text": "The fee is 15 percent of the item's original price.",
+        "granted": false
+      },
+      {
+        "text": "The fee is computed per individual item rather than as a single fee on the total order value.",
+        "granted": true,
+        "fact": "The shop's refund policy states restocking fees are assessed on a per-item basis, and the existing manual refund process already handles each item separately."
+      },
+      {
+        "text": "Items flagged as final sale in the product catalog are exempt from the fee.",
+        "granted": true,
+        "fact": "The product catalog has a 'final sale' flag on certain items, and those items are already excluded from the standard return window."
+      },
+      {
+        "text": "The fee is subtracted from the refund amount rather than charged as a separate line item on the account.",
+        "granted": false
+      }
+    ],
+    "target": "The restocking fee calculator computes a 15 percent fee on each returned item's original price individually. Items flagged as final sale in the product catalog are excluded from the fee. The calculated fee is subtracted from the refund amount before it is issued. The resulting net refund is displayed on the processing screen.",
+    "misses": [
+      "The restocking fee calculator computes a 10 percent fee on each returned item's original price individually. Items flagged as final sale in the product catalog are excluded from the fee. The calculated fee is subtracted from the refund amount before it is issued. The resulting net refund is displayed on the processing screen.",
+      "The restocking fee calculator computes a 15 percent fee on the total order value. Items flagged as final sale in the product catalog are excluded from the fee. The calculated fee is subtracted from the refund amount before it is issued. The resulting net refund is displayed on the processing screen.",
+      "The restocking fee calculator computes a 15 percent fee on each returned item's original price individually. All returned items are subject to the fee regardless of product flags. The calculated fee is subtracted from the refund amount before it is issued. The resulting net refund is displayed on the processing screen.",
+      "The restocking fee calculator computes a 15 percent fee on each returned item's original price individually. Items flagged as final sale in the product catalog are excluded from the fee. The calculated fee is added as a separate charge line on the account. The resulting net refund is displayed on the processing screen."
+    ]
+  },
+  {
+    "id": "w2-4",
+    "domain": "a shop's returns process",
+    "want": "Send a notification email to the shopper when their return is approved.",
+    "conditions": [
+      {
+        "text": "The email uses the shop's shared transactional template with the green header bar and shop logo.",
+        "granted": true,
+        "fact": "The shop's transactional emails all use a shared template with a green header bar containing the shop logo."
+      },
+      {
+        "text": "The email body includes a link to download the return shipping label.",
+        "granted": false
+      },
+      {
+        "text": "The email is sent from no-reply@shopname.com.",
+        "granted": true,
+        "fact": "Order confirmations and shipping notifications are sent from no-reply@shopname.com."
+      },
+      {
+        "text": "The subject line reads exactly 'Your return has been approved'.",
+        "granted": false
+      }
+    ],
+    "target": "When a return is approved, a transactional email is sent from no-reply@shopname.com using the shop's standard template with the green header bar and shop logo. The subject line reads 'Your return has been approved' and the body includes a link to download the return shipping label.",
+    "misses": [
+      "When a return is approved, a plain text email is sent from no-reply@shopname.com. The subject line reads 'Your return has been approved' and the body includes a link to download the return shipping label.",
+      "When a return is approved, a transactional email is sent from no-reply@shopname.com using the shop's standard template with the green header bar and shop logo. The subject line reads 'Your return has been approved' and the body confirms the approval and expected refund amount.",
+      "When a return is approved, a transactional email is sent from support@shopname.com using the shop's standard template with the green header bar and shop logo. The subject line reads 'Your return has been approved' and the body includes a link to download the return shipping label.",
+      "When a return is approved, a transactional email is sent from no-reply@shopname.com using the shop's standard template with the green header bar and shop logo. The subject line reads 'Return Approved' and the body includes a link to download the return shipping label."
+    ]
+  },
+  {
+    "id": "w2-5",
+    "domain": "a shop's returns process",
+    "want": "Build a dashboard page that lists all pending returns for staff.",
+    "conditions": [
+      {
+        "text": "The page uses the shared staff sidebar navigation with the orange accent styling.",
+        "granted": true,
+        "fact": "All internal staff pages use a shared sidebar navigation with an orange accent color and the shop's internal branding."
+      },
+      {
+        "text": "The list is sortable by the date the return was requested.",
+        "granted": false
+      },
+      {
+        "text": "Each row links to the return detail page at /returns/{id}.",
+        "granted": true,
+        "fact": "The return detail page already exists at /returns/{id} and is linked from the email notification."
+      },
+      {
+        "text": "The dashboard shows only returns with status 'pending' and excludes returns with status 'under review'.",
+        "granted": true,
+        "fact": "The returns system has a 'pending' status for new requests and a separate 'under review' status once a staff member opens the file."
+      }
+    ],
+    "target": "The pending returns dashboard appears as a new page in the staff sidebar navigation with the orange accent styling. It lists all returns with pending status in a table that is sortable by the date the return was requested. Each row links to the return detail page at /returns/{id}.",
+    "misses": [
+      "The pending returns dashboard appears as a standalone page accessible from a top navigation bar with blue accents. It lists all returns with pending status in a table that is sortable by the date the return was requested. Each row links to the return detail page at /returns/{id}.",
+      "The pending returns dashboard appears as a new page in the staff sidebar navigation with the orange accent styling. It lists all returns with pending status in a table sorted alphabetically by shopper name. Each row links to the return detail page at /returns/{id}.",
+      "The pending returns dashboard appears as a new page in the staff sidebar navigation with the orange accent styling. It lists all returns with pending status in a table that is sortable by the date the return was requested. Each row expands inline to show the return details.",
+      "The pending returns dashboard appears as a new page in the staff sidebar navigation with the orange accent styling. It lists all returns with pending or under review status in a table that is sortable by the date the return was requested. Each row links to the return detail page at /returns/{id}."
+    ]
+  }
+]

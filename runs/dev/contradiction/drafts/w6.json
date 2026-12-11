@@ -1,0 +1,252 @@
+[
+  {
+    "id": "w6-1",
+    "domain": "a command-line tool for developers",
+    "want": "Add a subcommand that prints a project’s dependency tree as a text tree.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "The tree uses Unicode box-drawing characters.",
+            "fact": "Your team’s terminals and CI logs render Unicode box-drawing characters correctly.",
+            "result": "The dependency tree uses Unicode box-drawing characters."
+          },
+          {
+            "text": "The tree uses ASCII characters.",
+            "fact": "Your team’s terminals and CI logs are limited to ASCII output.",
+            "result": "The dependency tree uses ASCII characters."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Every dependency node is labeled with its package version.",
+            "fact": "Your lockfile pins every dependency to exactly one version.",
+            "result": "Every dependency node carries a version label."
+          },
+          {
+            "text": "Only dependency nodes with multiple installed versions are labeled with a package version.",
+            "fact": "Your lockfile allows multiple versions of a dependency across workspaces.",
+            "result": "Only dependency nodes with multiple installed versions carry a version label."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "Sibling packages are ordered alphabetically by name.",
+            "result": "Sibling packages appear alphabetically by name."
+          },
+          {
+            "text": "Sibling packages are ordered by installation order.",
+            "result": "Sibling packages appear in installation order."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w6-2",
+    "domain": "a command-line tool for developers",
+    "want": "Add a command that writes a starter configuration file into a project.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "The generated file is in TOML format.",
+            "fact": "Your repositories keep all project configuration in TOML files.",
+            "result": "The generated configuration file is in TOML format."
+          },
+          {
+            "text": "The generated file is in YAML format.",
+            "fact": "Your repositories keep all project configuration in YAML files.",
+            "result": "The generated configuration file is in YAML format."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Every generated field has an inline comment.",
+            "fact": "Your team comments every field in its starter configuration files.",
+            "result": "Every field in the generated file has an inline comment."
+          },
+          {
+            "text": "Only generated fields that need manual changes have inline comments.",
+            "fact": "Your team comments only fields that need manual changes in its starter configuration files.",
+            "result": "Only fields that need manual changes have inline comments in the generated file."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "The generated file starts with a header comment naming the tool.",
+            "result": "The generated file opens with a header comment naming the tool."
+          },
+          {
+            "text": "The generated file starts with a comment showing a usage example.",
+            "result": "The generated file opens with a comment showing a usage example."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w6-3",
+    "domain": "a command-line tool for developers",
+    "want": "Add a command that reruns the project’s test suite whenever watched files change.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Previous test output is preserved and new output is appended.",
+            "fact": "Your team keeps terminal scrollback from earlier test runs for comparison.",
+            "result": "Output from earlier test runs remains above the new run."
+          },
+          {
+            "text": "Previous test output is cleared before new output is printed.",
+            "fact": "Your team clears terminal output before each test run to reduce noise.",
+            "result": "Earlier test output is removed before the new run is printed."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Both source-file and fixture-file changes trigger a rerun.",
+            "fact": "Your test fixtures live in files that change during development.",
+            "result": "Changes to source files and fixture files both trigger a rerun."
+          },
+          {
+            "text": "Only source-file changes trigger a rerun.",
+            "fact": "Your test fixtures are generated once and do not change during development.",
+            "result": "Changes to source files trigger a rerun; fixture-file changes do not."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "A rerun starts with the full test suite.",
+            "result": "Each rerun starts with the full test suite."
+          },
+          {
+            "text": "A rerun starts with the tests that failed last time.",
+            "result": "Each rerun starts with the tests that failed last time."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w6-4",
+    "domain": "a command-line tool for developers",
+    "want": "Add a command that exports application logs as JSON Lines records.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Timestamps are written as ISO 8601 strings.",
+            "fact": "Your team stores log timestamps as ISO 8601 strings.",
+            "result": "Log timestamps are written as ISO 8601 strings."
+          },
+          {
+            "text": "Timestamps are written as Unix epoch milliseconds.",
+            "fact": "Your team stores log timestamps as Unix epoch milliseconds.",
+            "result": "Log timestamps are written as Unix epoch milliseconds."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Stack traces are written to a separate stack_trace field.",
+            "fact": "Your log collector parses a dedicated stack_trace field.",
+            "result": "Stack traces are written to a separate stack_trace field."
+          },
+          {
+            "text": "Stack traces are written inside the message field.",
+            "fact": "Your log collector expects stack traces inside the message field.",
+            "result": "Stack traces are written inside the message field."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "Exported records are written to one file per day.",
+            "result": "Exported records are written to one file per day."
+          },
+          {
+            "text": "Exported records are written to a single file.",
+            "result": "Exported records are written to a single file."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w6-5",
+    "domain": "a command-line tool for developers",
+    "want": "Add a command that compares two environment files and prints their differences.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Comments and blank lines are ignored in the comparison.",
+            "fact": "Your environment files contain comments and blank lines for documentation.",
+            "result": "Comments and blank lines are ignored in the comparison output."
+          },
+          {
+            "text": "Comments and blank lines are included in the comparison.",
+            "fact": "Your environment files contain no comments or blank lines.",
+            "result": "Comments and blank lines are included in the comparison output."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Values for keys containing SECRET or TOKEN are masked.",
+            "fact": "Your environment files store production secrets alongside ordinary settings.",
+            "result": "Values for keys containing SECRET or TOKEN are masked."
+          },
+          {
+            "text": "Values for all keys are printed unmasked.",
+            "fact": "Your environment files keep production secrets out of all compared files.",
+            "result": "Values for all keys are printed unmasked."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "Differences are printed as a unified diff.",
+            "result": "Differences are printed as a unified diff."
+          },
+          {
+            "text": "Differences are printed as a side-by-side table.",
+            "result": "Differences are printed as a side-by-side table."
+          }
+        ]
+      }
+    ]
+  }
+]

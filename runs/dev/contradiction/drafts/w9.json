@@ -1,0 +1,252 @@
+[
+  {
+    "id": "w9-1",
+    "domain": "a restaurant's ordering app",
+    "want": "Add a customer-facing order status page.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Status times are shown in Pacific Time.",
+            "fact": "Your team works in Pacific Time.",
+            "result": "Status timestamps are shown in Pacific Time."
+          },
+          {
+            "text": "Status times are shown in Eastern Time.",
+            "fact": "Your team works in Eastern Time.",
+            "result": "Status timestamps are shown in Eastern Time."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "The cooking stage is labeled 'Preparing'.",
+            "fact": "Your staff call the cooking stage 'Preparing'.",
+            "result": "The cooking stage is labeled 'Preparing'."
+          },
+          {
+            "text": "The cooking stage is labeled 'In the kitchen'.",
+            "fact": "Your staff call the cooking stage 'In the kitchen'.",
+            "result": "The cooking stage is labeled 'In the kitchen'."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "The status page refreshes every 30 seconds.",
+            "result": "The status page refreshes every 30 seconds."
+          },
+          {
+            "text": "The status page refreshes every 60 seconds.",
+            "result": "The status page refreshes every 60 seconds."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w9-2",
+    "domain": "a restaurant's ordering app",
+    "want": "Add pickup time selection at checkout.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Pickup slots are offered every 15 minutes.",
+            "fact": "Your pickup slots are scheduled every 15 minutes.",
+            "result": "Pickup slots appear at 15-minute intervals."
+          },
+          {
+            "text": "Pickup slots are offered every 30 minutes.",
+            "fact": "Your pickup slots are scheduled every 30 minutes.",
+            "result": "Pickup slots appear at 30-minute intervals."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Earliest pickup is 20 minutes after ordering.",
+            "fact": "Your kitchen needs 20 minutes before a pickup order is ready.",
+            "result": "The earliest pickup time is 20 minutes after checkout."
+          },
+          {
+            "text": "Earliest pickup is 40 minutes after ordering.",
+            "fact": "Your kitchen needs 40 minutes before a pickup order is ready.",
+            "result": "The earliest pickup time is 40 minutes after checkout."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "Pickup slots stop at 9:30 PM.",
+            "result": "Pickup slots end at 9:30 PM."
+          },
+          {
+            "text": "Pickup slots stop at 10:00 PM.",
+            "result": "Pickup slots end at 10:00 PM."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w9-3",
+    "domain": "a restaurant's ordering app",
+    "want": "Add selectable modifiers to menu items.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Each modifier group allows one selection.",
+            "fact": "Your side choices are configured as single-choice modifier groups.",
+            "result": "Each modifier group allows one selection."
+          },
+          {
+            "text": "Each modifier group allows multiple selections.",
+            "fact": "Your side choices are configured as multi-choice modifier groups.",
+            "result": "Each modifier group allows multiple selections."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Modifier prices appear with a plus sign.",
+            "fact": "Your printed menus show add-on prices with a plus sign.",
+            "result": "Modifier prices appear with a plus sign."
+          },
+          {
+            "text": "Modifier prices appear without a plus sign.",
+            "fact": "Your printed menus show add-on prices without a plus sign.",
+            "result": "Modifier prices appear without a plus sign."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "The first modifier group is required.",
+            "result": "The first modifier group must be selected before adding to cart."
+          },
+          {
+            "text": "The first modifier group is optional.",
+            "result": "The first modifier group can be skipped before adding to cart."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w9-4",
+    "domain": "a restaurant's ordering app",
+    "want": "Add tip selection to checkout.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Tip buttons show 15%, 18%, and 20%.",
+            "fact": "Your POS is configured with 15%, 18%, and 20% tip presets.",
+            "result": "Tip buttons show 15%, 18%, and 20%."
+          },
+          {
+            "text": "Tip buttons show 18%, 20%, and 22%.",
+            "fact": "Your POS is configured with 18%, 20%, and 22% tip presets.",
+            "result": "Tip buttons show 18%, 20%, and 22%."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Tip amounts are calculated on the pre-tax subtotal.",
+            "fact": "Your POS calculates tips on the pre-tax subtotal.",
+            "result": "Tip amounts are calculated on the pre-tax subtotal."
+          },
+          {
+            "text": "Tip amounts are calculated on the post-tax total.",
+            "fact": "Your POS calculates tips on the post-tax total.",
+            "result": "Tip amounts are calculated on the post-tax total."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "Custom tips are entered as dollar amounts.",
+            "result": "The custom tip field accepts dollar amounts."
+          },
+          {
+            "text": "Custom tips are entered as percentages.",
+            "result": "The custom tip field accepts percentages."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w9-5",
+    "domain": "a restaurant's ordering app",
+    "want": "Add an order history list to the customer account.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Order history lists orders from the last 6 months.",
+            "fact": "Your POS keeps customer order records for 6 months.",
+            "result": "Order history lists orders from the last 6 months."
+          },
+          {
+            "text": "Order history lists orders from the last 12 months.",
+            "fact": "Your POS keeps customer order records for 12 months.",
+            "result": "Order history lists orders from the last 12 months."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Reorder loads the previous items into the cart.",
+            "fact": "Your app builds new orders in the cart.",
+            "result": "Reorder loads the previous items into the cart."
+          },
+          {
+            "text": "Reorder loads the previous items into a new draft.",
+            "fact": "Your app builds new orders in drafts.",
+            "result": "Reorder loads the previous items into a new draft."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "Orders are listed newest first.",
+            "result": "Order history is sorted newest first."
+          },
+          {
+            "text": "Orders are listed oldest first.",
+            "result": "Order history is sorted oldest first."
+          }
+        ]
+      }
+    ]
+  }
+]

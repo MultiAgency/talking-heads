@@ -1,0 +1,137 @@
+[
+  {
+    "id": "w6-1",
+    "domain": "a command-line tool for developers",
+    "want": "Build a command-line tool that filters our service logs and prints matching records.",
+    "conditions": [
+      {
+        "text": "Rendered timestamps use the America/New_York time zone.",
+        "granted": true,
+        "fact": "Your on-call team works in Eastern Time."
+      },
+      {
+        "text": "Exits with status 0 when the query matches no records.",
+        "granted": true,
+        "fact": "Your shell scripts treat an empty log query as a successful result."
+      },
+      {
+        "text": "Supports --since and --until ISO-8601 filters.",
+        "granted": false
+      }
+    ],
+    "target": "The tool reads JSONL log records from stdin, accepts --service, --since, and --until filters, and prints matching records to stdout. Rendered timestamps use the America/New_York time zone. When no records match, it exits with status 0.",
+    "misses": [
+      "The tool reads JSONL log records from stdin, accepts --service, --since, and --until filters, and prints matching records to stdout. Rendered timestamps use the UTC time zone. When no records match, it exits with status 0.",
+      "The tool reads JSONL log records from stdin, accepts --service, --since, and --until filters, and prints matching records to stdout. Rendered timestamps use the America/New_York time zone. When no records match, it exits with status 1.",
+      "The tool reads JSONL log records from stdin, accepts a --service filter, and prints matching records to stdout. Rendered timestamps use the America/New_York time zone. When no records match, it exits with status 0."
+    ]
+  },
+  {
+    "id": "w6-2",
+    "domain": "a command-line tool for developers",
+    "want": "Build a command-line tool that checks which database migrations have been applied and prints a status report.",
+    "conditions": [
+      {
+        "text": "Prints plain text without ANSI color codes.",
+        "granted": true,
+        "fact": "Your release checklist pastes migration output into plain-text tickets."
+      },
+      {
+        "text": "Orders migrations by the leading YYYYMMDDHHMM_ timestamp.",
+        "granted": true,
+        "fact": "Your migration files use a YYYYMMDDHHMM_ filename prefix."
+      },
+      {
+        "text": "Reports a nonzero exit status when any applied migration has a checksum mismatch.",
+        "granted": false
+      }
+    ],
+    "target": "The tool connects using DATABASE_URL, reads the migrations directory, and prints a plain-text table of applied and pending migrations. It orders rows by the leading YYYYMMDDHHMM_ timestamp. It exits nonzero when any applied migration has a checksum mismatch.",
+    "misses": [
+      "The tool connects using DATABASE_URL, reads the migrations directory, and prints a table of applied and pending migrations with ANSI color codes. It orders rows by the leading YYYYMMDDHHMM_ timestamp. It exits nonzero when any applied migration has a checksum mismatch.",
+      "The tool connects using DATABASE_URL, reads the migrations directory, and prints a plain-text table of applied and pending migrations. It orders rows by full migration filename. It exits nonzero when any applied migration has a checksum mismatch.",
+      "The tool connects using DATABASE_URL, reads the migrations directory, and prints a plain-text table of applied and pending migrations. It orders rows by the leading YYYYMMDDHHMM_ timestamp. It exits 0 when any applied migration has a checksum mismatch."
+    ]
+  },
+  {
+    "id": "w6-3",
+    "domain": "a command-line tool for developers",
+    "want": "Build a command-line tool that generates documentation for the environment variables our services read.",
+    "conditions": [
+      {
+        "text": "Lists only environment variables whose names begin with APP_.",
+        "granted": true,
+        "fact": "Your services read environment variables only with the APP_ prefix."
+      },
+      {
+        "text": "Writes a Markdown table sorted alphabetically by variable name.",
+        "granted": true,
+        "fact": "Your developer docs are Markdown tables checked into the repository."
+      },
+      {
+        "text": "Redacts values for names ending in _SECRET.",
+        "granted": false
+      }
+    ],
+    "target": "The tool scans the source tree for environment variable reads and writes a Markdown table sorted alphabetically by variable name. It includes only variables whose names begin with APP_. It redacts values for names ending in _SECRET.",
+    "misses": [
+      "The tool scans the source tree for environment variable reads and writes a Markdown table sorted alphabetically by variable name. It includes all environment variable names. It redacts values for names ending in _SECRET.",
+      "The tool scans the source tree for environment variable reads and writes a Markdown table in source order. It includes only variables whose names begin with APP_. It redacts values for names ending in _SECRET.",
+      "The tool scans the source tree for environment variable reads and writes a Markdown table sorted alphabetically by variable name. It includes only variables whose names begin with APP_. It shows values for names ending in _SECRET."
+    ]
+  },
+  {
+    "id": "w6-4",
+    "domain": "a command-line tool for developers",
+    "want": "Build a command-line tool that loads YAML test fixtures into our development database.",
+    "conditions": [
+      {
+        "text": "Loads files with the .fixture.yml extension.",
+        "granted": true,
+        "fact": "Your test fixtures use the .fixture.yml extension."
+      },
+      {
+        "text": "Wraps each fixture load in a transaction that rolls back on error.",
+        "granted": true,
+        "fact": "Your CI database is Postgres and test runs share a single instance."
+      },
+      {
+        "text": "Supports a --dry-run flag that prints SQL without executing it.",
+        "granted": false
+      }
+    ],
+    "target": "The tool discovers files ending in .fixture.yml and loads them into the configured Postgres database. Each file load runs in a transaction that rolls back on error. It supports a --dry-run flag that prints SQL without executing it.",
+    "misses": [
+      "The tool discovers files ending in .yml and loads them into the configured Postgres database. Each file load runs in a transaction that rolls back on error. It supports a --dry-run flag that prints SQL without executing it.",
+      "The tool discovers files ending in .fixture.yml and loads them into the configured Postgres database. Each file load runs without a transaction. It supports a --dry-run flag that prints SQL without executing it.",
+      "The tool discovers files ending in .fixture.yml and loads them into the configured Postgres database. Each file load runs in a transaction that rolls back on error. The command executes SQL directly."
+    ]
+  },
+  {
+    "id": "w6-5",
+    "domain": "a command-line tool for developers",
+    "want": "Build a command-line tool that turns a range of git commits into a Markdown changelog.",
+    "conditions": [
+      {
+        "text": "Groups entries under Features, Fixes, and Other according to Conventional Commit type.",
+        "granted": true,
+        "fact": "Your commit messages follow Conventional Commits."
+      },
+      {
+        "text": "Keeps the trailing (#123) pull request reference on each entry.",
+        "granted": true,
+        "fact": "Your commit subjects end with a pull request reference like (#123)."
+      },
+      {
+        "text": "Excludes commits whose message starts with chore:.",
+        "granted": false
+      }
+    ],
+    "target": "The tool reads commits from a git revision range and writes a Markdown changelog. It groups entries under Features, Fixes, and Other according to Conventional Commit type. Each entry keeps the trailing (#123) pull request reference, and commits whose message starts with chore: are excluded.",
+    "misses": [
+      "The tool reads commits from a git revision range and writes a Markdown changelog. It writes a single list of entries in commit order. Each entry keeps the trailing (#123) pull request reference, and commits whose message starts with chore: are excluded.",
+      "The tool reads commits from a git revision range and writes a Markdown changelog. It groups entries under Features, Fixes, and Other according to Conventional Commit type. Each entry includes the commit subject without the trailing pull request reference, and commits whose message starts with chore: are excluded.",
+      "The tool reads commits from a git revision range and writes a Markdown changelog. It groups entries under Features, Fixes, and Other according to Conventional Commit type. Each entry keeps the trailing (#123) pull request reference, and commits whose message starts with chore: are included."
+    ]
+  }
+]

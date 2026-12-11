@@ -1,0 +1,137 @@
+[
+  {
+    "id": "w14-1",
+    "domain": "a small charity's donation page",
+    "want": "Add a monthly giving option to the donation form.",
+    "conditions": [
+      {
+        "text": "Recurring gifts are scheduled to collect on the 15th of each month.",
+        "granted": true,
+        "fact": "Your finance team processes recurring online gifts in a single monthly batch on the 15th."
+      },
+      {
+        "text": "Each recurring gift carries designation code \"MIS\" in the payment metadata.",
+        "granted": true,
+        "fact": "Your database uses designation code \"MIS\" for monthly individual support gifts."
+      },
+      {
+        "text": "Before the donor submits, the confirmation step shows the monthly charge amount and how to cancel.",
+        "granted": false
+      }
+    ],
+    "target": "A donation form offers one-time and monthly gifts. When monthly is selected, the donor chooses an amount and submits; the gift is created in Stripe Checkout with collection scheduled for the 15th and metadata designation code \"MIS\". Before submission, the confirmation step displays the monthly charge and cancellation instructions.",
+    "misses": [
+      "A donation form offers one-time and monthly gifts. When monthly is selected, the donor chooses an amount and submits; the gift is created in Stripe Checkout with collection scheduled for the 1st and metadata designation code \"MIS\". Before submission, the confirmation step displays the monthly charge and cancellation instructions.",
+      "A donation form offers one-time and monthly gifts. When monthly is selected, the donor chooses an amount and submits; the gift is created in Stripe Checkout with collection scheduled for the 15th and metadata designation code \"GEN\". Before submission, the confirmation step displays the monthly charge and cancellation instructions.",
+      "A donation form offers one-time and monthly gifts. When monthly is selected, the donor chooses an amount and submits; the gift is created in Stripe Checkout with collection scheduled for the 15th and metadata designation code \"MIS\". The confirmation step displays the monthly charge before submission, and cancellation instructions appear on the thank-you page after the gift is submitted."
+    ]
+  },
+  {
+    "id": "w14-2",
+    "domain": "a small charity's donation page",
+    "want": "Set up the preset donation amounts on the main donation page.",
+    "conditions": [
+      {
+        "text": "The preset amounts are £6, £12, £24, and £48.",
+        "granted": true,
+        "fact": "Your supporter communications use the £6, £12, £24, and £48 giving tiers."
+      },
+      {
+        "text": "Preset buttons show whole-pound amounts with a pound sign and no decimal places.",
+        "granted": true,
+        "fact": "Your donation page uses whole-pound amounts formatted with a pound sign and no decimals."
+      },
+      {
+        "text": "A custom amount field accepts values from £1 to £500 and shows an inline message when a value is outside that range.",
+        "granted": false
+      }
+    ],
+    "target": "The main donation page displays four preset amount buttons labelled £6, £12, £24, and £48. A custom amount field below them accepts values from £1 to £500 and shows an inline message when a value is outside that range.",
+    "misses": [
+      "The main donation page displays four preset amount buttons labelled £5, £10, £25, and £50. A custom amount field below them accepts values from £1 to £500 and shows an inline message when a value is outside that range.",
+      "The main donation page displays four preset amount buttons labelled £6.00, £12.00, £24.00, and £48.00. A custom amount field below them accepts values from £1 to £500 and shows an inline message when a value is outside that range.",
+      "The main donation page displays four preset amount buttons labelled £6, £12, £24, and £48. A custom amount field below them accepts values from £1 to £1000 and shows an inline message when a value is outside that range."
+    ]
+  },
+  {
+    "id": "w14-3",
+    "domain": "a small charity's donation page",
+    "want": "Send an automatic thank-you email after an online donation.",
+    "conditions": [
+      {
+        "text": "The thank-you email uses a reply-to address of finance@charity.org.",
+        "granted": true,
+        "fact": "Your finance team monitors the finance@charity.org inbox and wants donor replies to go there."
+      },
+      {
+        "text": "The receipt includes a Gift Aid line when the donor has ticked the Gift Aid declaration.",
+        "granted": true,
+        "fact": "Your donation page collects Gift Aid declarations only for UK taxpayers."
+      },
+      {
+        "text": "The email is sent within two minutes and states the donation amount and date.",
+        "granted": false
+      }
+    ],
+    "target": "After a donation is completed, an automatic email is sent from the donations@charity.org address with reply-to finance@charity.org. The email is sent within two minutes and states the donation amount and date. It includes a Gift Aid line when the donor ticked the Gift Aid declaration.",
+    "misses": [
+      "After a donation is completed, an automatic email is sent from the donations@charity.org address with reply-to donations@charity.org. The email is sent within two minutes and states the donation amount and date. It includes a Gift Aid line when the donor ticked the Gift Aid declaration.",
+      "After a donation is completed, an automatic email is sent from the donations@charity.org address with reply-to finance@charity.org. The email is sent within two minutes and states the donation amount and date. It includes a Gift Aid line for every donor.",
+      "After a donation is completed, an automatic email is queued and sent within 24 hours from the donations@charity.org address with reply-to finance@charity.org. The email states the donation amount and date. It includes a Gift Aid line when the donor ticked the Gift Aid declaration."
+    ]
+  },
+  {
+    "id": "w14-4",
+    "domain": "a small charity's donation page",
+    "want": "Add a fundraising progress bar to the donation page.",
+    "conditions": [
+      {
+        "text": "The progress bar total includes the £4,000 offline pledge along with online gifts.",
+        "granted": true,
+        "fact": "Your campaign total combines online gifts with £4,000 in pledged offline donations from the Rotary club."
+      },
+      {
+        "text": "The progress bar heading reads \"Warm Winter Appeal\".",
+        "granted": true,
+        "fact": "Your current appeal is promoted as the Warm Winter Appeal."
+      },
+      {
+        "text": "The progress bar refreshes at least every 15 minutes and displays the percentage of the target reached.",
+        "granted": false
+      }
+    ],
+    "target": "The donation page shows a progress bar headed \"Warm Winter Appeal\" for a £20,000 target. Its total combines online gifts with the £4,000 offline pledge, and it displays the percentage reached while refreshing every 15 minutes.",
+    "misses": [
+      "The donation page shows a progress bar headed \"Warm Winter Appeal\" for a £20,000 target. Its total is calculated from online gifts, and it displays the percentage reached while refreshing every 15 minutes.",
+      "The donation page shows a progress bar headed \"Winter Fund\" for a £20,000 target. Its total combines online gifts with the £4,000 offline pledge, and it displays the percentage reached while refreshing every 15 minutes.",
+      "The donation page shows a progress bar headed \"Warm Winter Appeal\" for a £20,000 target. Its total combines online gifts with the £4,000 offline pledge, and it displays the percentage reached while refreshing every 60 minutes."
+    ]
+  },
+  {
+    "id": "w14-5",
+    "domain": "a small charity's donation page",
+    "want": "Add an optional public donor name and message to the donation form.",
+    "conditions": [
+      {
+        "text": "Public donor names default to first name and surname initial unless the donor selects full name.",
+        "granted": true,
+        "fact": "Your donor wall convention shows first name and surname initial unless a donor chooses full name."
+      },
+      {
+        "text": "The message field accepts up to 80 characters.",
+        "granted": true,
+        "fact": "Your donor wall cards are designed for messages up to 80 characters."
+      },
+      {
+        "text": "The form includes an unchecked \"Display my name on the donor wall\" checkbox.",
+        "granted": false
+      }
+    ],
+    "target": "The donation form includes an unchecked \"Display my name on the donor wall\" checkbox. When selected, the donor can enter a public name and a message of up to 80 characters; the public name defaults to first name and surname initial unless the donor chooses to show their full name.",
+    "misses": [
+      "The donation form includes an unchecked \"Display my name on the donor wall\" checkbox. When selected, the donor can enter a public name and a message of up to 80 characters; the public name defaults to full name unless the donor chooses first name and surname initial.",
+      "The donation form includes an unchecked \"Display my name on the donor wall\" checkbox. When selected, the donor can enter a public name and a message of up to 140 characters; the public name defaults to first name and surname initial unless the donor chooses to show their full name.",
+      "The donation form includes a checked \"Display my name on the donor wall\" checkbox. When selected, the donor can enter a public name and a message of up to 80 characters; the public name defaults to first name and surname initial unless the donor chooses to show their full name."
+    ]
+  }
+]

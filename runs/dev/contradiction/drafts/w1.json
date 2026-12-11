@@ -1,0 +1,252 @@
+[
+  {
+    "id": "w1-1",
+    "domain": "an invoicing app",
+    "want": "Add automatic overdue invoice reminder emails.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Reminders go out on days 3, 7, and 14 after the due date.",
+            "fact": "Your collections policy sends reminders on days 3, 7, and 14 after the due date.",
+            "result": "Reminder emails are sent on days 3, 7, and 14 after the due date."
+          },
+          {
+            "text": "Reminders go out on days 5, 10, and 20 after the due date.",
+            "fact": "Your collections policy sends reminders on days 5, 10, and 20 after the due date.",
+            "result": "Reminder emails are sent on days 5, 10, and 20 after the due date."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Reminder emails are sent from billing@acme.com.",
+            "fact": "Your team sends customer email from billing@acme.com.",
+            "result": "Reminder emails are sent from billing@acme.com."
+          },
+          {
+            "text": "Reminder emails are sent from accounts@acme.com.",
+            "fact": "Your team sends customer email from accounts@acme.com.",
+            "result": "Reminder emails are sent from accounts@acme.com."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "Reminder emails include a direct payment link.",
+            "result": "Reminder emails include a direct payment link."
+          },
+          {
+            "text": "Reminder emails include a link to the customer portal.",
+            "result": "Reminder emails include a link to the customer portal."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w1-2",
+    "domain": "an invoicing app",
+    "want": "Build a CSV export of all unpaid invoices.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Dates in the export use MM/DD/YYYY.",
+            "fact": "Your finance team uses MM/DD/YYYY dates.",
+            "result": "Dates in the CSV export use MM/DD/YYYY."
+          },
+          {
+            "text": "Dates in the export use DD/MM/YYYY.",
+            "fact": "Your finance team uses DD/MM/YYYY dates.",
+            "result": "Dates in the CSV export use DD/MM/YYYY."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "The export columns are Invoice Number, Customer, Due Date, Amount.",
+            "fact": "Your accounts receivable spreadsheet orders columns as Invoice Number, Customer, Due Date, Amount.",
+            "result": "The CSV export columns are Invoice Number, Customer, Due Date, Amount."
+          },
+          {
+            "text": "The export columns are Customer, Invoice Number, Amount, Due Date.",
+            "fact": "Your accounts receivable spreadsheet orders columns as Customer, Invoice Number, Amount, Due Date.",
+            "result": "The CSV export columns are Customer, Invoice Number, Amount, Due Date."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "The export is encoded in UTF-8.",
+            "result": "The CSV export is encoded in UTF-8."
+          },
+          {
+            "text": "The export is encoded in Windows-1252.",
+            "result": "The CSV export is encoded in Windows-1252."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w1-3",
+    "domain": "an invoicing app",
+    "want": "Set up recurring monthly invoices for subscription customers.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Recurring invoices are generated on the 1st of each month.",
+            "fact": "Your subscription billing cycle starts on the 1st of each month.",
+            "result": "Recurring invoices are generated on the 1st of each month."
+          },
+          {
+            "text": "Recurring invoices are generated on the 15th of each month.",
+            "fact": "Your subscription billing cycle starts on the 15th of each month.",
+            "result": "Recurring invoices are generated on the 15th of each month."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Mid-cycle subscription changes are prorated by day.",
+            "fact": "Your subscription policy prorates mid-cycle changes by day.",
+            "result": "Mid-cycle subscription changes are prorated by day."
+          },
+          {
+            "text": "Mid-cycle subscription changes are billed at the next full cycle.",
+            "fact": "Your subscription policy bills mid-cycle changes at the next full cycle.",
+            "result": "Mid-cycle subscription changes are billed at the next full cycle."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "Recurring invoices are emailed automatically.",
+            "result": "Recurring invoices are emailed automatically."
+          },
+          {
+            "text": "Recurring invoices are saved as drafts for review.",
+            "result": "Recurring invoices are saved as drafts for review."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w1-4",
+    "domain": "an invoicing app",
+    "want": "Add a payment reconciliation screen that matches bank transactions to invoices.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Transactions match invoices by invoice number in the memo.",
+            "fact": "Your bank feed includes invoice numbers in the memo field.",
+            "result": "Transactions are matched to invoices by invoice number in the memo."
+          },
+          {
+            "text": "Transactions match invoices by customer name and amount.",
+            "fact": "Your bank feed includes customer names and amounts but no invoice numbers.",
+            "result": "Transactions are matched to invoices by customer name and amount."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Partial payments remain open until the full invoice amount is received.",
+            "fact": "Your receivables policy keeps partially paid invoices open until fully paid.",
+            "result": "Partially paid invoices remain open until the full invoice amount is received."
+          },
+          {
+            "text": "Partial payments are recorded as settled with a remaining balance note.",
+            "fact": "Your receivables policy records partial payments as settled with a remaining balance note.",
+            "result": "Partial payments are recorded as settled with a remaining balance note."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "Unmatched transactions are listed in a separate queue.",
+            "result": "Unmatched transactions are listed in a separate queue."
+          },
+          {
+            "text": "Unmatched transactions are hidden until manually reviewed.",
+            "result": "Unmatched transactions are hidden until manually reviewed."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w1-5",
+    "domain": "an invoicing app",
+    "want": "Customize the invoice PDF template.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "The company logo appears at the top left of the invoice.",
+            "fact": "Your brand guidelines place the company logo at the top left of documents.",
+            "result": "The company logo appears at the top left of the invoice PDF."
+          },
+          {
+            "text": "The company logo appears at the top right of the invoice.",
+            "fact": "Your brand guidelines place the company logo at the top right of documents.",
+            "result": "The company logo appears at the top right of the invoice PDF."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "The invoice footer includes the line 'Payment due within 30 days.'",
+            "fact": "Your invoice template footer includes 'Payment due within 30 days.'",
+            "result": "The invoice PDF footer includes 'Payment due within 30 days.'"
+          },
+          {
+            "text": "The invoice footer includes the line 'Thank you for your business.'",
+            "fact": "Your invoice template footer includes 'Thank you for your business.'",
+            "result": "The invoice PDF footer includes 'Thank you for your business.'"
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "The invoice PDF uses Helvetica.",
+            "result": "The invoice PDF uses Helvetica."
+          },
+          {
+            "text": "The invoice PDF uses Arial.",
+            "result": "The invoice PDF uses Arial."
+          }
+        ]
+      }
+    ]
+  }
+]

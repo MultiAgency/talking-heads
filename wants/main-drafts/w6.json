@@ -1,0 +1,252 @@
+[
+  {
+    "id": "w6-1",
+    "domain": "a command-line tool for developers",
+    "want": "Build a command-line tool that generates changelog entries from the commits between two Git refs.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Commit dates are shown in Pacific Time.",
+            "fact": "Your team works in Pacific Time.",
+            "result": "Commit dates appear in Pacific Time."
+          },
+          {
+            "text": "Commit dates are shown in Eastern Time.",
+            "fact": "Your team works in Eastern Time.",
+            "result": "Commit dates appear in Eastern Time."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Entries are grouped under Added, Changed, Fixed, and Removed headings.",
+            "fact": "Your changelog uses Added, Changed, Fixed, and Removed headings.",
+            "result": "Entries are grouped under Added, Changed, Fixed, and Removed headings."
+          },
+          {
+            "text": "Entries are grouped under Features, Improvements, Bug Fixes, and Removals headings.",
+            "fact": "Your changelog uses Features, Improvements, Bug Fixes, and Removals headings.",
+            "result": "Entries are grouped under Features, Improvements, Bug Fixes, and Removals headings."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "Each entry ends with the short commit hash in parentheses.",
+            "result": "Each changelog entry ends with the short commit hash in parentheses."
+          },
+          {
+            "text": "Each entry ends with the full commit hash in parentheses.",
+            "result": "Each changelog entry ends with the full commit hash in parentheses."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w6-2",
+    "domain": "a command-line tool for developers",
+    "want": "Create a command-line tool that checks JSON configuration files against a schema and reports validation errors.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "The tool exits with status 2 when validation fails.",
+            "fact": "Your CI scripts treat exit status 1 as a tool crash.",
+            "result": "Validation failures produce exit status 2."
+          },
+          {
+            "text": "The tool exits with status 1 when validation fails.",
+            "fact": "Your CI scripts treat exit status 2 as a tool crash.",
+            "result": "Validation failures produce exit status 1."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Schemas are interpreted as JSON Schema draft 2020-12.",
+            "fact": "Your configuration schemas declare draft 2020-12.",
+            "result": "Schemas are interpreted using draft 2020-12."
+          },
+          {
+            "text": "Schemas are interpreted as JSON Schema draft-07.",
+            "fact": "Your configuration schemas declare draft-07.",
+            "result": "Schemas are interpreted using draft-07."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "File paths in errors are relative to the repository root.",
+            "result": "Error messages show paths relative to the repository root."
+          },
+          {
+            "text": "File paths in errors are relative to the current working directory.",
+            "result": "Error messages show paths relative to the current working directory."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w6-3",
+    "domain": "a command-line tool for developers",
+    "want": "Build a command-line tool that creates a new service directory from a template and fills in initial project files.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Templates are read from the `templates` directory in the current repository.",
+            "fact": "Your templates live in a `templates` directory in each repository.",
+            "result": "Templates are loaded from the `templates` directory in the current repository."
+          },
+          {
+            "text": "Templates are read from the `~/.config/service-templates` directory.",
+            "fact": "Your templates live in `~/.config/service-templates`.",
+            "result": "Templates are loaded from `~/.config/service-templates`."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Generated source files start with the Apache 2.0 license header.",
+            "fact": "Your repositories use Apache 2.0 license headers.",
+            "result": "Generated source files begin with the Apache 2.0 license header."
+          },
+          {
+            "text": "Generated source files start with the MIT license header.",
+            "fact": "Your repositories use MIT license headers.",
+            "result": "Generated source files begin with the MIT license header."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "Service directories are named in kebab-case.",
+            "result": "Service directory names use kebab-case."
+          },
+          {
+            "text": "Service directories are named in snake_case.",
+            "result": "Service directory names use snake_case."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w6-4",
+    "domain": "a command-line tool for developers",
+    "want": "Create a command-line tool that streams application logs and filters lines by severity and text pattern.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Severity labels are printed as DEBUG, INFO, WARN, ERROR.",
+            "fact": "Your dashboards parse the full severity labels.",
+            "result": "Severity labels appear as DEBUG, INFO, WARN, and ERROR."
+          },
+          {
+            "text": "Severity labels are printed as DBG, INF, WRN, ERR.",
+            "fact": "Your dashboards parse the abbreviated severity labels.",
+            "result": "Severity labels appear as DBG, INF, WRN, and ERR."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Timestamps are rendered in Pacific Time.",
+            "fact": "Your team works in Pacific Time.",
+            "result": "Timestamps appear in Pacific Time."
+          },
+          {
+            "text": "Timestamps are rendered in Eastern Time.",
+            "fact": "Your team works in Eastern Time.",
+            "result": "Timestamps appear in Eastern Time."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "Text patterns match case-sensitively.",
+            "result": "Pattern matching is case-sensitive."
+          },
+          {
+            "text": "Text patterns match case-insensitively.",
+            "result": "Pattern matching is case-insensitive."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w6-5",
+    "domain": "a command-line tool for developers",
+    "want": "Build a command-line tool that scans project dependencies and reports their licenses.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Findings are printed as a CSV table.",
+            "fact": "Your compliance team imports license reports as CSV.",
+            "result": "License findings are emitted as a CSV table."
+          },
+          {
+            "text": "Findings are printed as a Markdown table.",
+            "fact": "Your compliance team pastes license reports into Markdown tickets.",
+            "result": "License findings are emitted as a Markdown table."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "The allowlist includes MIT, Apache-2.0, and BSD-3-Clause.",
+            "fact": "Your legal team's approved license list includes MIT, Apache-2.0, and BSD-3-Clause.",
+            "result": "License checks allow MIT, Apache-2.0, and BSD-3-Clause."
+          },
+          {
+            "text": "The allowlist includes MIT, Apache-2.0, and ISC.",
+            "fact": "Your legal team's approved license list includes MIT, Apache-2.0, and ISC.",
+            "result": "License checks allow MIT, Apache-2.0, and ISC."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "The tool exits with status 1 when it finds a disallowed license.",
+            "result": "A disallowed license produces exit status 1."
+          },
+          {
+            "text": "The tool exits with status 0 when it finds a disallowed license.",
+            "result": "A disallowed license produces exit status 0."
+          }
+        ]
+      }
+    ]
+  }
+]

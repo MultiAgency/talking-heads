@@ -1,0 +1,252 @@
+[
+  {
+    "id": "w19-1",
+    "domain": "a city's bike-share app",
+    "want": "Add a station list screen that shows each station's name, available bikes, and available docks.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Stations are listed in the app in station-name order.",
+            "fact": "The city's station register is maintained in station-name order.",
+            "result": "Station rows appear in station-name order."
+          },
+          {
+            "text": "Stations are listed in the app in station-number order.",
+            "fact": "The city's station register is maintained in station-number order.",
+            "result": "Station rows appear in station-number order."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Available-bike counts are shown combined across all bike types.",
+            "fact": "The fleet dashboard reports availability combined across all bike types.",
+            "result": "Available-bike counts are shown combined across all bike types."
+          },
+          {
+            "text": "Available-bike counts are shown separately by bike type.",
+            "fact": "The fleet dashboard reports availability separately by bike type.",
+            "result": "Available-bike counts are shown separately by bike type."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "Dock counts show open docks only.",
+            "result": "Dock counts show open docks only."
+          },
+          {
+            "text": "Dock counts show open and out-of-service docks.",
+            "result": "Dock counts show open and out-of-service docks."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w19-2",
+    "domain": "a city's bike-share app",
+    "want": "Add a due-back reminder notification for active rides.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Return reminders are sent 10 minutes before the standard ride allowance ends.",
+            "fact": "The city's standard ride allowance is 45 minutes and staff use 10-minute pre-expiry warnings.",
+            "result": "Due-back reminders arrive 10 minutes before the standard allowance ends."
+          },
+          {
+            "text": "Return reminders are sent 5 minutes before the standard ride allowance ends.",
+            "fact": "The city's standard ride allowance is 45 minutes and staff use 5-minute pre-expiry warnings.",
+            "result": "Due-back reminders arrive 5 minutes before the standard allowance ends."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Return reminders are written in English only.",
+            "fact": "The app's rider notifications are written in English only.",
+            "result": "Reminder text appears in English only."
+          },
+          {
+            "text": "Return reminders are written in English and Spanish.",
+            "fact": "The app's rider notifications are written in English and Spanish.",
+            "result": "Reminder text appears in English and Spanish."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "The reminder includes an Extend ride button.",
+            "result": "The reminder includes an Extend ride button."
+          },
+          {
+            "text": "The reminder includes an End ride button.",
+            "result": "The reminder includes an End ride button."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w19-3",
+    "domain": "a city's bike-share app",
+    "want": "Add a filter to the station map for bike type availability.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "The map opens centered on City Hall station.",
+            "fact": "The city's operations dashboard opens centered on City Hall station.",
+            "result": "The map opens centered on City Hall station."
+          },
+          {
+            "text": "The map opens centered on Central Station.",
+            "fact": "The city's operations dashboard opens centered on Central Station.",
+            "result": "The map opens centered on Central Station."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Bike-type filters are labeled Standard and Electric.",
+            "fact": "The city's rider communications use the labels Standard and Electric for bike types.",
+            "result": "Bike-type filters appear labeled Standard and Electric."
+          },
+          {
+            "text": "Bike-type filters are labeled Classic and E-bike.",
+            "fact": "The city's rider communications use the labels Classic and E-bike for bike types.",
+            "result": "Bike-type filters appear labeled Classic and E-bike."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "Stations with no matching bikes are hidden from the map.",
+            "result": "Stations with no matching bikes are hidden from the map."
+          },
+          {
+            "text": "Stations with no matching bikes remain visible but dimmed on the map.",
+            "result": "Stations with no matching bikes remain visible but dimmed on the map."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w19-4",
+    "domain": "a city's bike-share app",
+    "want": "Add a CSV export of ride history for the operations team.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Ride dates in the export use the format YYYY-MM-DD.",
+            "fact": "The operations team's ride reports use YYYY-MM-DD dates.",
+            "result": "Ride dates appear as YYYY-MM-DD."
+          },
+          {
+            "text": "Ride dates in the export use the format DD/MM/YYYY.",
+            "fact": "The operations team's ride reports use DD/MM/YYYY dates.",
+            "result": "Ride dates appear as DD/MM/YYYY."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Ride timestamps in the export are shown in Pacific Time.",
+            "fact": "The operations team works in Pacific Time.",
+            "result": "Ride timestamps appear in Pacific Time."
+          },
+          {
+            "text": "Ride timestamps in the export are shown in Eastern Time.",
+            "fact": "The operations team works in Eastern Time.",
+            "result": "Ride timestamps appear in Eastern Time."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "The CSV export uses comma-separated columns.",
+            "result": "Export columns are comma-separated."
+          },
+          {
+            "text": "The CSV export uses semicolon-separated columns.",
+            "result": "Export columns are semicolon-separated."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w19-5",
+    "domain": "a city's bike-share app",
+    "want": "Add a station detail panel that shows recent bike availability.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "The detail panel shows availability over the last 60 minutes.",
+            "fact": "The station monitoring dashboard keeps a 60-minute availability history.",
+            "result": "The panel shows availability over the last 60 minutes."
+          },
+          {
+            "text": "The detail panel shows availability over the last 24 hours.",
+            "fact": "The station monitoring dashboard keeps a 24-hour availability history.",
+            "result": "The panel shows availability over the last 24 hours."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Availability bars use the city's blue-and-green palette.",
+            "fact": "The city's transit dashboards use a blue-and-green palette.",
+            "result": "Availability bars use the blue-and-green palette."
+          },
+          {
+            "text": "Availability bars use the city's orange-and-purple palette.",
+            "fact": "The city's transit dashboards use an orange-and-purple palette.",
+            "result": "Availability bars use the orange-and-purple palette."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "The detail panel refreshes every 30 seconds.",
+            "result": "The detail panel refreshes every 30 seconds."
+          },
+          {
+            "text": "The detail panel refreshes every 5 minutes.",
+            "result": "The detail panel refreshes every 5 minutes."
+          }
+        ]
+      }
+    ]
+  }
+]

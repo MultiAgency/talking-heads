@@ -1,0 +1,137 @@
+[
+  {
+    "id": "w11-1",
+    "domain": "a customer-support inbox",
+    "want": "Add a snooze button to threads in the support inbox.",
+    "conditions": [
+      {
+        "text": "Snoozed threads reappear at 9:00 AM local time on the chosen date.",
+        "granted": true,
+        "fact": "Your support team starts its day at 9:00 AM local time.",
+        "met": "The snoozed thread returns to the inbox at 9:00 AM local time on the selected date.",
+        "broken": "The snoozed thread returns to the inbox at 8:00 AM local time on the selected date."
+      },
+      {
+        "text": "Snoozed threads carry the label \"Waiting\" while snoozed.",
+        "granted": true,
+        "fact": "Your team uses the label \"Waiting\" for threads pending a customer reply.",
+        "met": "Snoozed threads carry the Waiting label.",
+        "broken": "Snoozed threads carry the Snoozed label."
+      },
+      {
+        "text": "The snooze menu offers 1 hour, 4 hours, 1 day, 3 days, and 1 week.",
+        "granted": false,
+        "met": "The snooze menu lists 1 hour, 4 hours, 1 day, 3 days, and 1 week.",
+        "broken": "The snooze menu lists 2 hours, 8 hours, 2 days, 5 days, and 2 weeks."
+      }
+    ]
+  },
+  {
+    "id": "w11-2",
+    "domain": "a customer-support inbox",
+    "want": "Add a customer-tier indicator to the conversation list in the support inbox.",
+    "conditions": [
+      {
+        "text": "The indicator reads \"VIP\" for threads from addresses on the VIP domain list.",
+        "granted": true,
+        "fact": "Your team maintains a VIP list of customer email domains.",
+        "met": "The indicator reads VIP for threads from addresses on the VIP domain list.",
+        "broken": "The indicator reads Priority for threads from addresses on the VIP domain list."
+      },
+      {
+        "text": "The indicator is absent on threads from examplecorp.com addresses.",
+        "granted": true,
+        "fact": "Your staff use the internal domain examplecorp.com for internal threads.",
+        "met": "The indicator is absent on threads from examplecorp.com addresses.",
+        "broken": "The indicator reads Internal on threads from examplecorp.com addresses."
+      },
+      {
+        "text": "The indicator is a colored dot.",
+        "granted": false,
+        "met": "A green dot appears next to VIP threads.",
+        "broken": "A purple square appears next to VIP threads."
+      }
+    ]
+  },
+  {
+    "id": "w11-3",
+    "domain": "a customer-support inbox",
+    "want": "Add a canned response macro for refund requests to the support inbox.",
+    "conditions": [
+      {
+        "text": "The macro inserts the exact sentence \"Refunds are processed within 5 business days.\"",
+        "granted": true,
+        "fact": "Your refund policy promises processing within 5 business days.",
+        "met": "The macro inserts \"Refunds are processed within 5 business days.\"",
+        "broken": "The macro inserts \"Refunds are processed within 7 business days.\""
+      },
+      {
+        "text": "The macro appears in the macro menu as \"Refund-5day\".",
+        "granted": true,
+        "fact": "Your team names macros with a policy keyword and a duration, such as Refund-5day.",
+        "met": "The macro appears in the menu as \"Refund-5day\".",
+        "broken": "The macro appears in the menu as \"Refund-Week\"."
+      },
+      {
+        "text": "The macro includes a link to the refund request form.",
+        "granted": false,
+        "met": "The macro includes a link to the refund request form.",
+        "broken": "The macro includes a link to the contact page."
+      }
+    ]
+  },
+  {
+    "id": "w11-4",
+    "domain": "a customer-support inbox",
+    "want": "Send a daily digest email of unanswered support threads.",
+    "conditions": [
+      {
+        "text": "The digest email is sent at 7:30 AM Pacific Time.",
+        "granted": true,
+        "fact": "Your support team's morning stand-up starts at 7:30 AM Pacific Time.",
+        "met": "The digest email is sent at 7:30 AM Pacific Time.",
+        "broken": "The digest email is sent at 8:00 AM Pacific Time."
+      },
+      {
+        "text": "Threads with no agent reply for 24 hours are grouped by assignee name.",
+        "granted": true,
+        "fact": "Your team assigns every inbound thread to an agent.",
+        "met": "Threads with no agent reply for 24 hours are grouped by assignee name.",
+        "broken": "Threads with no agent reply for 24 hours are grouped by customer name."
+      },
+      {
+        "text": "The digest subject line reads \"Unanswered threads digest\".",
+        "granted": false,
+        "met": "The digest subject line reads \"Unanswered threads digest\".",
+        "broken": "The digest subject line reads \"Daily support summary\"."
+      }
+    ]
+  },
+  {
+    "id": "w11-5",
+    "domain": "a customer-support inbox",
+    "want": "Trigger a customer-satisfaction survey when a support thread is closed.",
+    "conditions": [
+      {
+        "text": "The survey is sent when a thread receives the \"Solved\" label.",
+        "granted": true,
+        "fact": "Your team closes resolved threads with the \"Solved\" label.",
+        "met": "The survey is sent when a thread receives the Solved label.",
+        "broken": "The survey is sent when a thread receives the Closed label."
+      },
+      {
+        "text": "The survey asks for a 1–5 star rating.",
+        "granted": true,
+        "fact": "Your team's existing survey uses a 1–5 star rating.",
+        "met": "The survey asks for a 1–5 star rating.",
+        "broken": "The survey asks for a 1–10 star rating."
+      },
+      {
+        "text": "The survey includes an optional comment box.",
+        "granted": false,
+        "met": "The survey includes an optional comment box.",
+        "broken": "The survey includes an optional email field."
+      }
+    ]
+  }
+]

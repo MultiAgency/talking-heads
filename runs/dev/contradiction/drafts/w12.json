@@ -1,0 +1,252 @@
+[
+  {
+    "id": "w12-1",
+    "domain": "a newsletter platform",
+    "want": "Build a subscriber preference center where readers can manage their subscription.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "The preference center lists topics as 'AI & Tech', 'Policy', and 'Climate'.",
+            "fact": "Your newsletter's topic labels are AI & Tech, Policy, and Climate.",
+            "result": "Topic choices appear as AI & Tech, Policy, and Climate."
+          },
+          {
+            "text": "The preference center lists topics as 'Technology', 'Government', and 'Environment'.",
+            "fact": "Your newsletter's topic labels are Technology, Government, and Environment.",
+            "result": "Topic choices appear as Technology, Government, and Environment."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Frequency options are ordered Daily, Weekly, and Monthly.",
+            "fact": "Your signup flow lists frequency options from most to least frequent.",
+            "result": "Frequency choices are ordered Daily, Weekly, and Monthly."
+          },
+          {
+            "text": "Frequency options are ordered Monthly, Weekly, and Daily.",
+            "fact": "Your signup flow lists frequency options from least to most frequent.",
+            "result": "Frequency choices are ordered Monthly, Weekly, and Daily."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "Changes are saved with a 'Save preferences' button.",
+            "result": "A Save preferences button stores updated settings."
+          },
+          {
+            "text": "Changes are saved automatically when a field changes.",
+            "result": "Updated settings are stored automatically when a field changes."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w12-2",
+    "domain": "a newsletter platform",
+    "want": "Create a searchable public archive of past newsletter issues.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Each issue has a URL in the form /issues/2024-05-14.",
+            "fact": "Your existing issue links use /issues/YYYY-MM-DD paths.",
+            "result": "Issue pages use /issues/YYYY-MM-DD URLs."
+          },
+          {
+            "text": "Each issue has a URL in the form /archive/may-14-2024.",
+            "fact": "Your existing issue links use /archive/month-day-year paths.",
+            "result": "Issue pages use /archive/month-day-year URLs."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Each archive card shows the issue subject line and send date.",
+            "fact": "Your newsletter issues are filed by send date.",
+            "result": "Archive cards show subject line and send date."
+          },
+          {
+            "text": "Each archive card shows the issue subject line and author name.",
+            "fact": "Your newsletter issues are filed by author.",
+            "result": "Archive cards show subject line and author name."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "Search matches issue subject lines and article titles.",
+            "result": "Search results match issue subject lines and article titles."
+          },
+          {
+            "text": "Search matches issue subject lines only.",
+            "result": "Search results match issue subject lines only."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w12-3",
+    "domain": "a newsletter platform",
+    "want": "Build an embeddable signup form for partner sites.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "The form places Email before First name.",
+            "fact": "Your existing signup forms place email before first name.",
+            "result": "The form shows Email followed by First name."
+          },
+          {
+            "text": "The form places First name before Email.",
+            "fact": "Your existing signup forms place first name before email.",
+            "result": "The form shows First name followed by Email."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "The form submits a hidden field named 'utm_source'.",
+            "fact": "Your analytics events use utm_source for campaign attribution.",
+            "result": "A hidden utm_source field is submitted."
+          },
+          {
+            "text": "The form submits a hidden field named 'signup_source'.",
+            "fact": "Your analytics events use signup_source for campaign attribution.",
+            "result": "A hidden signup_source field is submitted."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "After signup, the form shows 'Thanks! Check your inbox to confirm.'",
+            "result": "The confirmation message reads 'Thanks! Check your inbox to confirm.'"
+          },
+          {
+            "text": "After signup, the form shows 'You're on the list.'",
+            "result": "The confirmation message reads 'You're on the list.'"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w12-4",
+    "domain": "a newsletter platform",
+    "want": "Create a weekly digest email template from the week's top articles.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "The header logo links to the newsletter homepage.",
+            "fact": "Your site's header logo links to the newsletter homepage.",
+            "result": "The header logo points to the newsletter homepage."
+          },
+          {
+            "text": "The header logo links to the latest issue.",
+            "fact": "Your site's header logo links to the latest issue.",
+            "result": "The header logo points to the latest issue."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Article excerpts are limited to 140 characters.",
+            "fact": "Your editorial style caps article summaries at 140 characters.",
+            "result": "Article excerpts are capped at 140 characters."
+          },
+          {
+            "text": "Article excerpts are limited to 220 characters.",
+            "fact": "Your editorial style caps article summaries at 220 characters.",
+            "result": "Article excerpts are capped at 220 characters."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "The footer unsubscribe link reads 'Unsubscribe'.",
+            "result": "The footer includes an Unsubscribe link."
+          },
+          {
+            "text": "The footer unsubscribe link reads 'Manage preferences'.",
+            "result": "The footer includes a Manage preferences link."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w12-5",
+    "domain": "a newsletter platform",
+    "want": "Add subscriber segmentation filters to the campaign dashboard.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Segments are named 'Engaged', 'Lapsed', and 'New'.",
+            "fact": "Your team refers to subscriber groups as Engaged, Lapsed, and New.",
+            "result": "Segment filters are labeled Engaged, Lapsed, and New."
+          },
+          {
+            "text": "Segments are named 'Active', 'Inactive', and 'Recent'.",
+            "fact": "Your team refers to subscriber groups as Active, Inactive, and Recent.",
+            "result": "Segment filters are labeled Active, Inactive, and Recent."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "The dashboard opens with the last 30 days selected.",
+            "fact": "Your campaign reviews cover the last 30 days.",
+            "result": "The date range opens at the last 30 days."
+          },
+          {
+            "text": "The dashboard opens with the last 90 days selected.",
+            "fact": "Your campaign reviews cover the last 90 days.",
+            "result": "The date range opens at the last 90 days."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "Filtered subscriber lists export as CSV.",
+            "result": "Filtered lists export to CSV files."
+          },
+          {
+            "text": "Filtered subscriber lists export as XLSX.",
+            "result": "Filtered lists export to XLSX files."
+          }
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,207 @@
+{
+  "deepseek": {
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+    "done": {
+      "trials": 10,
+      "written": 10,
+      "interview": 10,
+      "interviewOnly": 0,
+      "writtenOnly": 0,
+      "difference": 0,
+      "interval": [
+        0,
+        0
+      ],
+      "claim": false,
+      "missesWritten": {
+        "stated": 0,
+        "granted": 0
+      },
+      "missesInterview": {
+        "stated": 0,
+        "granted": 0
+      },
+      "cardWords": 30.7,
+      "questions": 4,
+      "tokens": 78497
+    },
+    "reference": {
+      "trials": 0,
+      "written": 0,
+      "interview": 0,
+      "interviewOnly": 0,
+      "writtenOnly": 0,
+      "difference": 0,
+      "interval": [
+        0,
+        0
+      ],
+      "claim": false,
+      "cardWordsByRound": []
+    }
+  },
+  "glm": {
+    "model": "z-ai/glm-5.3-flash",
+    "done": {
+      "trials": 10,
+      "written": 9,
+      "interview": 9,
+      "interviewOnly": 0,
+      "writtenOnly": 0,
+      "difference": 0,
+      "interval": [
+        0,
+        0
+      ],
+      "claim": false,
+      "missesWritten": {
+        "stated": 0,
+        "granted": 1
+      },
+      "missesInterview": {
+        "stated": 0,
+        "granted": 1
+      },
+      "cardWords": 34.7,
+      "questions": 4,
+      "tokens": 56888
+    },
+    "reference": {
+      "trials": 0,
+      "written": 0,
+      "interview": 0,
+      "interviewOnly": 0,
+      "writtenOnly": 0,
+      "difference": 0,
+      "interval": [
+        0,
+        0
+      ],
+      "claim": false,
+      "cardWordsByRound": []
+    }
+  },
+  "qwen": {
+    "model": "Qwen/Qwen3.8-27B",
+    "done": {
+      "trials": 10,
+      "written": 9,
+      "interview": 9,
+      "interviewOnly": 0,
+      "writtenOnly": 0,
+      "difference": 0,
+      "interval": [
+        0,
+        0
+      ],
+      "claim": false,
+      "missesWritten": {
+        "stated": 0,
+        "granted": 1
+      },
+      "missesInterview": {
+        "stated": 0,
+        "granted": 1
+      },
+      "cardWords": 32.3,
+      "questions": 3.9,
+      "tokens": 95108
+    },
+    "reference": {
+      "trials": 0,
+      "written": 0,
+      "interview": 0,
+      "interviewOnly": 0,
+      "writtenOnly": 0,
+      "difference": 0,
+      "interval": [
+        0,
+        0
+      ],
+      "claim": false,
+      "cardWordsByRound": []
+    }
+  },
+  "gpt": {
+    "model": "openai/gpt-5.5",
+    "done": {
+      "trials": 10,
+      "written": 10,
+      "interview": 9,
+      "interviewOnly": 0,
+      "writtenOnly": 1,
+      "difference": -0.1,
+      "interval": [
+        -0.2859419264179007,
+        0.08594192641790069
+      ],
+      "claim": false,
+      "missesWritten": {
+        "stated": 0,
+        "granted": 0
+      },
+      "missesInterview": {
+        "stated": 0,
+        "granted": 1
+      },
+      "cardWords": 35.4,
+      "questions": 3.8,
+      "tokens": 42508
+    },
+    "reference": {
+      "trials": 0,
+      "written": 0,
+      "interview": 0,
+      "interviewOnly": 0,
+      "writtenOnly": 0,
+      "difference": 0,
+      "interval": [
+        0,
+        0
+      ],
+      "claim": false,
+      "cardWordsByRound": []
+    }
+  },
+  "claude": {
+    "model": "anthropic/claude-sonnet-5-5",
+    "done": {
+      "trials": 10,
+      "written": 10,
+      "interview": 10,
+      "interviewOnly": 0,
+      "writtenOnly": 0,
+      "difference": 0,
+      "interval": [
+        0,
+        0
+      ],
+      "claim": false,
+      "missesWritten": {
+        "stated": 0,
+        "granted": 0
+      },
+      "missesInterview": {
+        "stated": 0,
+        "granted": 0
+      },
+      "cardWords": 37.5,
+      "questions": 3.7,
+      "tokens": 103708
+    },
+    "reference": {
+      "trials": 0,
+      "written": 0,
+      "interview": 0,
+      "interviewOnly": 0,
+      "writtenOnly": 0,
+      "difference": 0,
+      "interval": [
+        0,
+        0
+      ],
+      "claim": false,
+      "cardWordsByRound": []
+    }
+  }
+}

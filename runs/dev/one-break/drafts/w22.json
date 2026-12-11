@@ -1,0 +1,173 @@
+[
+  {
+    "id": "w22-1",
+    "domain": "a home-automation hub",
+    "want": "Add an Away Mode page to the hub's touchscreen UI where I can set a vacation window and choose which rooms report motion.",
+    "conditions": [
+      {
+        "text": "The room checklist uses the labels Den, Primary, Kids Room, and Office.",
+        "granted": true,
+        "fact": "Your hub's room labels are Den, Primary, Kids Room, and Office."
+      },
+      {
+        "text": "Vacation window times are shown in America/Denver.",
+        "granted": true,
+        "fact": "Your household schedules are kept in America/Denver time."
+      },
+      {
+        "text": "Saving writes the selection to the SQLite `settings` table under `away_mode`.",
+        "granted": true,
+        "fact": "The hub stores UI settings in the SQLite `settings` table using snake_case keys."
+      },
+      {
+        "text": "A confirmation banner appears after saving.",
+        "granted": false
+      }
+    ],
+    "target": "The touchscreen now has an Away Mode page with a start/end date picker and a checklist of Den, Primary, Kids Room, and Office. The picker displays times in America/Denver. Saving writes the selection to the `settings` table under `away_mode`, and a green confirmation banner appears at the top.",
+    "misses": [
+      "The touchscreen now has an Away Mode page with a start/end date picker and a checklist of Living Room, Master Bedroom, Child Bedroom, and Study. The picker displays times in America/Denver. Saving writes the selection to the `settings` table under `away_mode`, and a green confirmation banner appears at the top.",
+      "The touchscreen now has an Away Mode page with a start/end date picker and a checklist of Den, Primary, Kids Room, and Office. The picker displays times in UTC. Saving writes the selection to the `settings` table under `away_mode`, and a green confirmation banner appears at the top.",
+      "The touchscreen now has an Away Mode page with a start/end date picker and a checklist of Den, Primary, Kids Room, and Office. The picker displays times in America/Denver. Saving writes the selection to the `user_prefs` table under `awayMode`, and a green confirmation banner appears at the top.",
+      "The touchscreen now has an Away Mode page with a start/end date picker and a checklist of Den, Primary, Kids Room, and Office. The picker displays times in America/Denver. Saving writes the selection to the `settings` table under `away_mode`, and the page returns to the main dashboard after save."
+    ]
+  },
+  {
+    "id": "w22-2",
+    "domain": "a home-automation hub",
+    "want": "Add a fallback pairing flow for Zigbee devices when the coordinator is busy.",
+    "conditions": [
+      {
+        "text": "The flow opens `/dev/ttyACM0` and waits two seconds between join attempts.",
+        "granted": true,
+        "fact": "Your Zigbee coordinator is on `/dev/ttyACM0`, and its firmware requires two seconds between join attempts."
+      },
+      {
+        "text": "On failure it publishes a message to `home/hub/events` with the field `event` set to `pair_failed`.",
+        "granted": true,
+        "fact": "The hub publishes device events to `home/hub/events` using an `event` field."
+      },
+      {
+        "text": "The progress modal stays open until a device joins or 90 seconds pass.",
+        "granted": true,
+        "fact": "Your touchscreen pairing screens stay open for 90 seconds before timing out."
+      },
+      {
+        "text": "Each attempt is appended to `pairing.log`.",
+        "granted": false
+      }
+    ],
+    "target": "The pairing screen now opens `/dev/ttyACM0`, retries a join three times with two-second gaps, and keeps a progress modal visible until a device joins or 90 seconds pass. On failure it publishes `{\"event\":\"pair_failed\"}` to `home/hub/events`. Each attempt is appended to `pairing.log`.",
+    "misses": [
+      "The pairing screen now opens `/dev/ttyUSB0`, retries a join three times with one-second gaps, and keeps a progress modal visible until a device joins or 90 seconds pass. On failure it publishes `{\"event\":\"pair_failed\"}` to `home/hub/events`. Each attempt is appended to `pairing.log`.",
+      "The pairing screen now opens `/dev/ttyACM0`, retries a join three times with two-second gaps, and keeps a progress modal visible until a device joins or 90 seconds pass. On failure it publishes `{\"status\":\"pair_failed\"}` to `home/hub/events`. Each attempt is appended to `pairing.log`.",
+      "The pairing screen now opens `/dev/ttyACM0`, retries a join three times with two-second gaps, and keeps a progress modal visible until a device joins or 30 seconds pass. On failure it publishes `{\"event\":\"pair_failed\"}` to `home/hub/events`. Each attempt is appended to `pairing.log`.",
+      "The pairing screen now opens `/dev/ttyACM0`, retries a join three times with two-second gaps, and keeps a progress modal visible until a device joins or 90 seconds pass. On failure it publishes `{\"event\":\"pair_failed\"}` to `home/hub/events`. Each attempt is appended to `debug.log`."
+    ]
+  },
+  {
+    "id": "w22-3",
+    "domain": "a home-automation hub",
+    "want": "Add a dashboard widget that shows today's energy use by circuit.",
+    "conditions": [
+      {
+        "text": "The widget polls `GET /api/energy/today` every 30 seconds.",
+        "granted": true,
+        "fact": "Your dashboard widgets poll `GET /api/energy/today` every 30 seconds."
+      },
+      {
+        "text": "Values are shown in kWh with one decimal and labeled Kitchen, HVAC, EV, and Lighting.",
+        "granted": true,
+        "fact": "Your hub names circuits in `circuits.yaml` as Kitchen, HVAC, EV, and Lighting."
+      },
+      {
+        "text": "The widget appears in the Energy dashboard tab.",
+        "granted": true,
+        "fact": "Your touchscreen dashboard has tabs named Home, Energy, Security, and Settings."
+      },
+      {
+        "text": "Any circuit above 4.0 kWh is highlighted in amber.",
+        "granted": false
+      }
+    ],
+    "target": "The Energy tab now has a widget listing Kitchen, HVAC, EV, and Lighting with today's kWh to one decimal. It polls `GET /api/energy/today` every 30 seconds and updates the values in place. Any circuit above 4.0 kWh is shown in amber.",
+    "misses": [
+      "The Energy tab now has a widget listing Kitchen, HVAC, EV, and Lighting with today's kWh to one decimal. It polls `GET /api/energy/summary` every 30 seconds and updates the values in place. Any circuit above 4.0 kWh is shown in amber.",
+      "The Energy tab now has a widget listing Circuit 1, Circuit 2, Circuit 3, and Circuit 4 with today's kWh to one decimal. It polls `GET /api/energy/today` every 30 seconds and updates the values in place. Any circuit above 4.0 kWh is shown in amber.",
+      "The Home tab now has a widget listing Kitchen, HVAC, EV, and Lighting with today's kWh to one decimal. It polls `GET /api/energy/today` every 30 seconds and updates the values in place. Any circuit above 4.0 kWh is shown in amber.",
+      "The Energy tab now has a widget listing Kitchen, HVAC, EV, and Lighting with today's kWh to one decimal. It polls `GET /api/energy/today` every 30 seconds and updates the values in place. All circuit values are shown in the same text color."
+    ]
+  },
+  {
+    "id": "w22-4",
+    "domain": "a home-automation hub",
+    "want": "Add a local automation rule that turns off lights when the last person leaves.",
+    "conditions": [
+      {
+        "text": "The rule triggers after every sensor in the `presence` group has been clear for 10 minutes.",
+        "granted": true,
+        "fact": "Your presence sensors publish to the `presence` group and clear for 10 minutes before the house is considered empty."
+      },
+      {
+        "text": "The rule leaves lights in the `night_light` scene on.",
+        "granted": true,
+        "fact": "Your hallway night lights are in the `night_light` scene and stay on overnight."
+      },
+      {
+        "text": "Each run is recorded in `automation_runs` under the rule name `last_person_lights_off`.",
+        "granted": true,
+        "fact": "Automation runs are recorded in the `automation_runs` table by rule name."
+      },
+      {
+        "text": "A push notification reading 'Lights off' is sent after execution.",
+        "granted": false
+      }
+    ],
+    "target": "The new rule waits until every sensor in the `presence` group has been clear for 10 minutes, then turns off lights except those in the `night_light` scene. It records a run in `automation_runs` under `last_person_lights_off`. After execution it sends a push notification reading 'Lights off'.",
+    "misses": [
+      "The new rule waits until any sensor in the `presence` group has been clear for 10 minutes, then turns off lights except those in the `night_light` scene. It records a run in `automation_runs` under `last_person_lights_off`. After execution it sends a push notification reading 'Lights off'.",
+      "The new rule waits until every sensor in the `presence` group has been clear for 10 minutes, then turns off all lights, including those in the `night_light` scene. It records a run in `automation_runs` under `last_person_lights_off`. After execution it sends a push notification reading 'Lights off'.",
+      "The new rule waits until every sensor in the `presence` group has been clear for 10 minutes, then turns off lights except those in the `night_light` scene. It records a run in `automation_runs` under `last_person_off`. After execution it sends a push notification reading 'Lights off'.",
+      "The new rule waits until every sensor in the `presence` group has been clear for 10 minutes, then turns off lights except those in the `night_light` scene. It records a run in `automation_runs` under `last_person_lights_off`. After execution it writes a line to the activity feed."
+    ]
+  },
+  {
+    "id": "w22-5",
+    "domain": "a home-automation hub",
+    "want": "Add a daily motion-event digest notification for the family.",
+    "conditions": [
+      {
+        "text": "The digest lists rooms in the order Den, Primary, Kids Room, and Office.",
+        "granted": true,
+        "fact": "Your hub displays rooms in the order Den, Primary, Kids Room, and Office."
+      },
+      {
+        "text": "The digest sends at 8:00 AM America/Denver.",
+        "granted": true,
+        "fact": "Your family digest is expected at 8:00 AM America/Denver."
+      },
+      {
+        "text": "The digest includes only motion events from the `security` sensor group.",
+        "granted": true,
+        "fact": "Your motion-summary sensors are in the `security` group."
+      },
+      {
+        "text": "The digest is delivered through the `notify_family` service.",
+        "granted": true,
+        "fact": "Family notifications go through `notify_family`."
+      },
+      {
+        "text": "Events from the Pet Zone sensor are left out of the digest.",
+        "granted": false
+      }
+    ],
+    "target": "The digest lists motion events grouped by room in the order Den, Primary, Kids Room, and Office, and sends at 8:00 AM America/Denver. It includes only events from the `security` sensor group and delivers through `notify_family`. Events from the Pet Zone sensor are left out.",
+    "misses": [
+      "The digest lists motion events grouped by room in alphabetical order, and sends at 8:00 AM America/Denver. It includes only events from the `security` sensor group and delivers through `notify_family`. Events from the Pet Zone sensor are left out.",
+      "The digest lists motion events grouped by room in the order Den, Primary, Kids Room, and Office, and sends at 8:00 AM UTC. It includes only events from the `security` sensor group and delivers through `notify_family`. Events from the Pet Zone sensor are left out.",
+      "The digest lists motion events grouped by room in the order Den, Primary, Kids Room, and Office, and sends at 8:00 AM America/Denver. It includes only events from the `all_motion` sensor group and delivers through `notify_family`. Events from the Pet Zone sensor are left out.",
+      "The digest lists motion events grouped by room in the order Den, Primary, Kids Room, and Office, and sends at 8:00 AM America/Denver. It includes only events from the `security` sensor group and delivers through `notify_admins`. Events from the Pet Zone sensor are left out.",
+      "The digest lists motion events grouped by room in the order Den, Primary, Kids Room, and Office, and sends at 8:00 AM America/Denver. It includes only events from the `security` sensor group and delivers through `notify_family`. Events from the Pet Zone sensor are included."
+    ]
+  }
+]

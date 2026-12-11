@@ -1,0 +1,137 @@
+[
+  {
+    "id": "w7-1",
+    "domain": "an online bookshop",
+    "want": "Add a gift note field to checkout for physical book orders.",
+    "conditions": [
+      {
+        "text": "The gift note input accepts at most 120 characters.",
+        "granted": true,
+        "fact": "Your order slip printer prints 120 characters per gift-note line.",
+        "met": "The gift note field accepts up to 120 characters.",
+        "broken": "The gift note field accepts up to 80 characters."
+      },
+      {
+        "text": "The gift note prints on the packing slip beneath a From line.",
+        "granted": true,
+        "fact": "Your packing slips have a From line above the gift message area.",
+        "met": "The packing slip shows the gift note below a From line.",
+        "broken": "The packing slip shows the gift note below a To line."
+      },
+      {
+        "text": "Gift-order packing slips omit item prices.",
+        "granted": false,
+        "met": "Gift-order packing slips list item titles without prices.",
+        "broken": "Gift-order packing slips list item titles with prices."
+      }
+    ]
+  },
+  {
+    "id": "w7-2",
+    "domain": "an online bookshop",
+    "want": "Add a staff pick badge to book cards on the homepage.",
+    "conditions": [
+      {
+        "text": "Books tagged shelf-favorite show a staff pick badge on homepage cards.",
+        "granted": true,
+        "fact": "Your catalog marks staff picks with the tag shelf-favorite.",
+        "met": "Homepage cards show a Staff Pick badge on books tagged shelf-favorite.",
+        "broken": "Homepage cards show a Staff Pick badge on books tagged editor-choice."
+      },
+      {
+        "text": "The staff pick badge appears in the top-left corner of homepage cards.",
+        "granted": true,
+        "fact": "Your design system places staff-pick markers in the top-left corner of product cards.",
+        "met": "Homepage cards place the staff pick badge in the top-left corner.",
+        "broken": "Homepage cards place the staff pick badge in the bottom-right corner."
+      },
+      {
+        "text": "The staff pick badge links to the staff picks collection page.",
+        "granted": false,
+        "met": "The staff pick badge links to the staff picks collection page.",
+        "broken": "The staff pick badge links to the book detail page."
+      }
+    ]
+  },
+  {
+    "id": "w7-3",
+    "domain": "an online bookshop",
+    "want": "Add a pickup availability filter to search results.",
+    "conditions": [
+      {
+        "text": "The pickup filter includes only stores within 25 miles of the shopper's saved postcode.",
+        "granted": true,
+        "fact": "Your store locator uses 25 miles as the default pickup radius.",
+        "met": "The pickup filter lists stores within 25 miles of the saved postcode.",
+        "broken": "The pickup filter lists stores within 50 miles of the saved postcode."
+      },
+      {
+        "text": "The pickup filter is hidden on digital-only book pages.",
+        "granted": true,
+        "fact": "Digital-only titles have no store inventory records.",
+        "met": "Digital-only book pages show no pickup filter.",
+        "broken": "Digital-only book pages show a pickup filter with an empty store list."
+      },
+      {
+        "text": "The pickup filter selection persists across searches.",
+        "granted": false,
+        "met": "The pickup filter selection remains active across searches.",
+        "broken": "The pickup filter selection resets on each search."
+      }
+    ]
+  },
+  {
+    "id": "w7-4",
+    "domain": "an online bookshop",
+    "want": "Show estimated delivery dates on book detail pages.",
+    "conditions": [
+      {
+        "text": "Estimated delivery dates skip UK bank holidays.",
+        "granted": true,
+        "fact": "Your warehouse closes on UK bank holidays.",
+        "met": "Delivery estimates skip UK bank holidays.",
+        "broken": "Delivery estimates include UK bank holidays."
+      },
+      {
+        "text": "Orders placed after 2pm start delivery estimates the next business day.",
+        "granted": true,
+        "fact": "Your daily courier pickup is at 2pm.",
+        "met": "Orders placed after 2pm show delivery estimates starting the next business day.",
+        "broken": "Orders placed after 2pm show delivery estimates starting the same business day."
+      },
+      {
+        "text": "The delivery estimate displays a date range rather than a single date.",
+        "granted": false,
+        "met": "The delivery estimate shows a range from earliest to latest arrival date.",
+        "broken": "The delivery estimate shows a single arrival date at the midpoint of the range."
+      }
+    ]
+  },
+  {
+    "id": "w7-5",
+    "domain": "an online bookshop",
+    "want": "Add a notify-me button for out-of-stock books.",
+    "conditions": [
+      {
+        "text": "The notify-me button appears only to signed-in users.",
+        "granted": true,
+        "fact": "Your wishlist is available only to signed-in users.",
+        "met": "The notify-me button appears only to signed-in users.",
+        "broken": "The notify-me button appears to signed-in and signed-out users."
+      },
+      {
+        "text": "Back-in-stock emails go out after the 8am inventory sync.",
+        "granted": true,
+        "fact": "Your inventory sync runs at 8am.",
+        "met": "Back-in-stock emails send after the 8am inventory sync.",
+        "broken": "Back-in-stock emails send before the 8am inventory sync."
+      },
+      {
+        "text": "The notify-me button is hidden on preorder titles.",
+        "granted": false,
+        "met": "Preorder book pages show no notify-me button beside the preorder button.",
+        "broken": "Preorder book pages show a notify-me button beside the preorder button."
+      }
+    ]
+  }
+]

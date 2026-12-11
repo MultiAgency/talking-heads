@@ -1,0 +1,137 @@
+[
+  {
+    "id": "w2-1",
+    "domain": "a company's marketing site",
+    "want": "Build a landing page for the Forecast Friday webinar.",
+    "conditions": [
+      {
+        "text": "The hero and agenda use the site's existing Utopia Blue \"Book a demo\" button component.",
+        "granted": true,
+        "fact": "Your marketing site's primary CTA component is a Utopia Blue button labeled \"Book a demo\"."
+      },
+      {
+        "text": "The session time appears as 10:00 a.m. CT.",
+        "granted": true,
+        "fact": "Your webinar calendar and registration confirmations use Central Time."
+      },
+      {
+        "text": "The registration form collects first name, last name, work email, and company name.",
+        "granted": false
+      }
+    ],
+    "target": "A webinar landing page with hero headline, three speaker cards, agenda, and registration form. The hero and agenda use the site's Utopia Blue \"Book a demo\" button component. The session time appears as 10:00 a.m. CT, and the form collects first name, last name, work email, and company name.",
+    "misses": [
+      "A webinar landing page with hero headline, three speaker cards, agenda, and registration form. The hero uses an orange \"Register now\" button styled for the campaign, while the agenda uses the site's Utopia Blue \"Book a demo\" button component. The session time appears as 10:00 a.m. CT, and the form collects first name, last name, work email, and company name.",
+      "A webinar landing page with hero headline, three speaker cards, agenda, and registration form. The hero and agenda use the site's Utopia Blue \"Book a demo\" button component. The session time appears as 11:00 a.m. ET, and the form collects first name, last name, work email, and company name.",
+      "A webinar landing page with hero headline, three speaker cards, agenda, and registration form. The hero and agenda use the site's Utopia Blue \"Book a demo\" button component. The session time appears as 10:00 a.m. CT, and the form collects work email only."
+    ]
+  },
+  {
+    "id": "w2-2",
+    "domain": "a company's marketing site",
+    "want": "Refresh the pricing page.",
+    "conditions": [
+      {
+        "text": "The table defaults to annual billing with a monthly toggle and shows USD prices.",
+        "granted": true,
+        "fact": "Your sales team quotes all plans in USD with annual billing as the default and monthly as a toggle."
+      },
+      {
+        "text": "The Enterprise card's CTA links to /talk-to-sales?plan=enterprise.",
+        "granted": true,
+        "fact": "Your HubSpot \"Talk to sales\" form uses hidden plan field values matching plan slugs."
+      },
+      {
+        "text": "The comparison table lists features across Starter, Growth, and Scale columns.",
+        "granted": false
+      }
+    ],
+    "target": "A pricing page with three plan cards and a feature comparison table. The table defaults to annual billing, has a monthly toggle, and shows USD prices. The Enterprise card's CTA links to /talk-to-sales?plan=enterprise. The comparison table lists features across Starter, Growth, and Scale columns.",
+    "misses": [
+      "A pricing page with three plan cards and a feature comparison table. The table defaults to monthly billing, has an annual toggle, and shows USD prices. The Enterprise card's CTA links to /talk-to-sales?plan=enterprise. The comparison table lists features across Starter, Growth, and Scale columns.",
+      "A pricing page with three plan cards and a feature comparison table. The table defaults to annual billing, has a monthly toggle, and shows USD prices. The Enterprise card's CTA links to /contact. The comparison table lists features across Starter, Growth, and Scale columns.",
+      "A pricing page with three plan cards and a feature comparison table. The table defaults to annual billing, has a monthly toggle, and shows USD prices. The Enterprise card's CTA links to /talk-to-sales?plan=enterprise. The comparison table lists features across Starter and Growth columns."
+    ]
+  },
+  {
+    "id": "w2-3",
+    "domain": "a company's marketing site",
+    "want": "Create a customer stories index page.",
+    "conditions": [
+      {
+        "text": "The industry filter options are Financial Services, Healthcare, Retail, and Technology.",
+        "granted": true,
+        "fact": "Your CRM customer-story tags use the industry labels Financial Services, Healthcare, Retail, and Technology."
+      },
+      {
+        "text": "Each story card uses a grayscale logo from the brand library.",
+        "granted": true,
+        "fact": "Your brand library stores customer logos as grayscale SVGs for story cards."
+      },
+      {
+        "text": "The page includes a search box above the filters.",
+        "granted": false
+      }
+    ],
+    "target": "A customer stories index page with a search box above filter controls and a grid of story cards. The industry filter lists Financial Services, Healthcare, Retail, and Technology. Each story card uses a grayscale logo from the brand library alongside the story title and quote.",
+    "misses": [
+      "A customer stories index page with a search box above filter controls and a grid of story cards. The industry filter lists Finance, Health, Retail, and Technology. Each story card uses a grayscale logo from the brand library alongside the story title and quote.",
+      "A customer stories index page with a search box above filter controls and a grid of story cards. The industry filter lists Financial Services, Healthcare, Retail, and Technology. Each story card uses a full-color logo alongside the story title and quote.",
+      "A customer stories index page with filter controls above a grid of story cards. The industry filter lists Financial Services, Healthcare, Retail, and Technology. Each story card uses a grayscale logo from the brand library alongside the story title and quote."
+    ]
+  },
+  {
+    "id": "w2-4",
+    "domain": "a company's marketing site",
+    "want": "Build a blog article template.",
+    "conditions": [
+      {
+        "text": "The author bio shows the author's name followed by pronouns from the CMS.",
+        "granted": true,
+        "fact": "Your CMS author profiles store preferred pronouns in a field named pronouns."
+      },
+      {
+        "text": "The related posts module shows three evergreen posts from the same category.",
+        "granted": true,
+        "fact": "Your content team marks long-lived posts with the \"evergreen\" tag in the CMS."
+      },
+      {
+        "text": "The article header includes an estimated reading time.",
+        "granted": false
+      }
+    ],
+    "target": "A blog article template with header, body, author bio, and related posts module. The author bio shows the author's name followed by pronouns from the CMS. The related posts module shows three evergreen posts from the same category. The article header includes an estimated reading time.",
+    "misses": [
+      "A blog article template with header, body, author bio, and related posts module. The author bio shows the author's name and role. The related posts module shows three evergreen posts from the same category. The article header includes an estimated reading time.",
+      "A blog article template with header, body, author bio, and related posts module. The author bio shows the author's name followed by pronouns from the CMS. The related posts module shows three latest posts across categories. The article header includes an estimated reading time.",
+      "A blog article template with header, body, author bio, and related posts module. The author bio shows the author's name followed by pronouns from the CMS. The related posts module shows three evergreen posts from the same category. The article header includes category and publish date."
+    ]
+  },
+  {
+    "id": "w2-5",
+    "domain": "a company's marketing site",
+    "want": "Add a newsletter signup component to the footer.",
+    "conditions": [
+      {
+        "text": "The form posts to HubSpot form ID 8f2c with the hidden source field set to footer-newsletter.",
+        "granted": true,
+        "fact": "Your marketing site footer newsletter form posts to HubSpot form ID 8f2c and includes a hidden source field set to footer-newsletter."
+      },
+      {
+        "text": "The success state links to /newsletter/what-to-expect.",
+        "granted": true,
+        "fact": "Your onboarding emails direct subscribers to /newsletter/what-to-expect."
+      },
+      {
+        "text": "The form has an email field and a consent checkbox with a privacy policy link.",
+        "granted": false
+      }
+    ],
+    "target": "A footer newsletter signup with email field, consent checkbox, submit button, and success state. The form posts to HubSpot form ID 8f2c with the hidden source field set to footer-newsletter. The success state links to /newsletter/what-to-expect. The consent checkbox includes a link to the privacy policy.",
+    "misses": [
+      "A footer newsletter signup with email field, consent checkbox, submit button, and success state. The form posts to a Mailchimp audience with the hidden source field set to footer-newsletter. The success state links to /newsletter/what-to-expect. The consent checkbox includes a link to the privacy policy.",
+      "A footer newsletter signup with email field, consent checkbox, submit button, and success state. The form posts to HubSpot form ID 8f2c with the hidden source field set to footer-newsletter. The success state thanks the subscriber and links to the homepage. The consent checkbox includes a link to the privacy policy.",
+      "A footer newsletter signup with email field, submit button, and success state. The form posts to HubSpot form ID 8f2c with the hidden source field set to footer-newsletter. The success state links to /newsletter/what-to-expect."
+    ]
+  }
+]

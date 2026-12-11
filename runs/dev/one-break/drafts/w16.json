@@ -1,0 +1,162 @@
+[
+  {
+    "id": "w16-1",
+    "domain": "a booking system for a clinic",
+    "want": "Build an SMS reminder scheduler for upcoming appointments.",
+    "conditions": [
+      {
+        "text": "Reminders are sent at 9:00 a.m. Mountain Time two days before the appointment.",
+        "granted": true,
+        "fact": "Your clinic's standard reminder lead time is two days, sent at 9:00 a.m. Mountain Time."
+      },
+      {
+        "text": "Reminder SMS messages are sent from the sender ID RiversideClinic.",
+        "granted": true,
+        "fact": "Your SMS gateway is registered under the sender ID RiversideClinic."
+      },
+      {
+        "text": "The reminder includes the appointment date and time.",
+        "granted": false
+      },
+      {
+        "text": "The reminder includes the clinician's name.",
+        "granted": false
+      }
+    ],
+    "target": "Upcoming appointments receive an SMS at 9:00 a.m. Mountain Time two days before the appointment. The message is sent from sender ID RiversideClinic and includes the appointment date, time, and clinician name.",
+    "misses": [
+      "Upcoming appointments receive an SMS at 9:00 a.m. Central Time two days before the appointment. The message is sent from sender ID RiversideClinic and includes the appointment date, time, and clinician name.",
+      "Upcoming appointments receive an SMS at 9:00 a.m. Mountain Time two days before the appointment. The message is sent from sender ID ClinicReminders and includes the appointment date, time, and clinician name.",
+      "Upcoming appointments receive an SMS at 9:00 a.m. Mountain Time two days before the appointment. The message is sent from sender ID RiversideClinic and includes the appointment clinician name.",
+      "Upcoming appointments receive an SMS at 9:00 a.m. Mountain Time two days before the appointment. The message is sent from sender ID RiversideClinic and includes the appointment date and time."
+    ]
+  },
+  {
+    "id": "w16-2",
+    "domain": "a booking system for a clinic",
+    "want": "Build an online booking form for new patients.",
+    "conditions": [
+      {
+        "text": "The appointment-type list appears in the order New Patient Consult, Follow-up, Procedure.",
+        "granted": true,
+        "fact": "Your clinic lists appointment types in the order New Patient Consult, Follow-up, Procedure."
+      },
+      {
+        "text": "The health-card field accepts Alberta Health Care numbers as nine digits without spaces.",
+        "granted": true,
+        "fact": "Your clinic records Alberta Health Care numbers as nine digits without spaces."
+      },
+      {
+        "text": "The form requires an email address.",
+        "granted": false
+      },
+      {
+        "text": "The form shows a confirmation screen with a booking reference.",
+        "granted": false
+      }
+    ],
+    "target": "The form lists appointment types in the order New Patient Consult, Follow-up, Procedure. It accepts Alberta Health Care numbers as nine digits without spaces, requires an email address, and shows a confirmation screen with a booking reference.",
+    "misses": [
+      "The form lists appointment types in the order Follow-up, New Patient Consult, Procedure. It accepts Alberta Health Care numbers as nine digits without spaces, requires an email address, and shows a confirmation screen with a booking reference.",
+      "The form lists appointment types in the order New Patient Consult, Follow-up, Procedure. It accepts Alberta Health Care numbers with spaces, requires an email address, and shows a confirmation screen with a booking reference.",
+      "The form lists appointment types in the order New Patient Consult, Follow-up, Procedure. It accepts Alberta Health Care numbers as nine digits without spaces, treats an email address as optional, and shows a confirmation screen with a booking reference.",
+      "The form lists appointment types in the order New Patient Consult, Follow-up, Procedure. It accepts Alberta Health Care numbers as nine digits without spaces, requires an email address, and shows a confirmation screen with the clinic phone number."
+    ]
+  },
+  {
+    "id": "w16-3",
+    "domain": "a booking system for a clinic",
+    "want": "Build a daily schedule view for clinicians.",
+    "conditions": [
+      {
+        "text": "The daily schedule shows treatment rooms as columns in the order Cedar, Birch, Maple.",
+        "granted": true,
+        "fact": "Your clinic lists treatment rooms in the order Cedar, Birch, Maple."
+      },
+      {
+        "text": "Appointment blocks use blue for follow-ups and green for procedures.",
+        "granted": true,
+        "fact": "Your clinic uses blue for follow-ups and green for procedures."
+      },
+      {
+        "text": "Appointment blocks show the patient date of birth on hover.",
+        "granted": false
+      },
+      {
+        "text": "The daily schedule includes a print button.",
+        "granted": false
+      }
+    ],
+    "target": "The daily schedule shows treatment rooms as columns in the order Cedar, Birch, Maple. Appointment blocks use blue for follow-ups and green for procedures, show the patient date of birth on hover, and include a print button.",
+    "misses": [
+      "The daily schedule shows treatment rooms as columns in the order Birch, Cedar, Maple. Appointment blocks use blue for follow-ups and green for procedures, show the patient date of birth on hover, and include a print button.",
+      "The daily schedule shows treatment rooms as columns in the order Cedar, Birch, Maple. Appointment blocks use green for follow-ups and blue for procedures, show the patient date of birth on hover, and include a print button.",
+      "The daily schedule shows treatment rooms as columns in the order Cedar, Birch, Maple. Appointment blocks use blue for follow-ups and green for procedures, show the patient phone number on hover, and include a print button.",
+      "The daily schedule shows treatment rooms as columns in the order Cedar, Birch, Maple. Appointment blocks use blue for follow-ups and green for procedures, show the patient date of birth on hover, and include an export button."
+    ]
+  },
+  {
+    "id": "w16-4",
+    "domain": "a booking system for a clinic",
+    "want": "Build recurring appointment booking for physiotherapy visits.",
+    "conditions": [
+      {
+        "text": "Each visit in the series is 30 minutes long.",
+        "granted": true,
+        "fact": "Your physiotherapy appointments are 30 minutes long."
+      },
+      {
+        "text": "Recurring series skip statutory holidays.",
+        "granted": true,
+        "fact": "Your clinic is closed on statutory holidays."
+      },
+      {
+        "text": "All visits in a series use the same clinician and treatment room.",
+        "granted": false
+      },
+      {
+        "text": "Patients can cancel a single visit without cancelling the whole series.",
+        "granted": false
+      }
+    ],
+    "target": "A recurring physiotherapy booking creates 30-minute visits, skipping statutory holidays. All visits in the series use the same clinician and treatment room, and patients can cancel a single visit without cancelling the whole series.",
+    "misses": [
+      "A recurring physiotherapy booking creates 45-minute visits, skipping statutory holidays. All visits in the series use the same clinician and treatment room, and patients can cancel a single visit without cancelling the whole series.",
+      "A recurring physiotherapy booking creates 30-minute visits, including statutory holidays. All visits in the series use the same clinician and treatment room, and patients can cancel a single visit without cancelling the whole series.",
+      "A recurring physiotherapy booking creates 30-minute visits, skipping statutory holidays. Visits in the series may use different clinicians and treatment rooms, and patients can cancel a single visit without cancelling the whole series.",
+      "A recurring physiotherapy booking creates 30-minute visits, skipping statutory holidays. All visits in the series use the same clinician and treatment room, and cancelling any visit cancels the whole series."
+    ]
+  },
+  {
+    "id": "w16-5",
+    "domain": "a booking system for a clinic",
+    "want": "Build a cancellation waitlist for appointment slots.",
+    "conditions": [
+      {
+        "text": "Waitlist offers are sent by SMS with a 15-minute response window.",
+        "granted": false
+      },
+      {
+        "text": "Offers go to patients in the order they joined the waitlist.",
+        "granted": false
+      },
+      {
+        "text": "Waitlist entries are tied to a specific clinician.",
+        "granted": true,
+        "fact": "Your clinic keeps separate waitlists for each clinician."
+      },
+      {
+        "text": "Patients with an appointment on the same day are not offered a waitlist slot.",
+        "granted": true,
+        "fact": "Your clinic does not offer a waitlist slot to a patient who already has an appointment that day."
+      }
+    ],
+    "target": "Waitlist offers are sent by SMS with a 15-minute response window. Offers go to patients in the order they joined the waitlist, and waitlist entries are tied to a specific clinician; patients with an appointment on the same day are not offered a waitlist slot.",
+    "misses": [
+      "Waitlist offers are sent by SMS with a 30-minute response window. Offers go to patients in the order they joined the waitlist, and waitlist entries are tied to a specific clinician; patients with an appointment on the same day are not offered a waitlist slot.",
+      "Waitlist offers are sent by SMS with a 15-minute response window. Offers go to patients in alphabetical order, and waitlist entries are tied to a specific clinician; patients with an appointment on the same day are not offered a waitlist slot.",
+      "Waitlist offers are sent by SMS with a 15-minute response window. Offers go to patients in the order they joined the waitlist, and waitlist entries apply to any clinician; patients with an appointment on the same day are not offered a waitlist slot.",
+      "Waitlist offers are sent by SMS with a 15-minute response window. Offers go to patients in the order they joined the waitlist, and waitlist entries are tied to a specific clinician; patients with an appointment on the same day can be offered a waitlist slot."
+    ]
+  }
+]

@@ -1,0 +1,252 @@
+[
+  {
+    "id": "w4-1",
+    "domain": "a data pipeline for sales reports",
+    "want": "Add a daily sales summary to the existing sales pipeline.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Sales totals are grouped by sales territory.",
+            "fact": "Your sales team assigns accounts to sales territories.",
+            "result": "Daily sales totals are grouped by sales territory."
+          },
+          {
+            "text": "Sales totals are grouped by billing country.",
+            "fact": "Your sales team assigns accounts to billing countries.",
+            "result": "Daily sales totals are grouped by billing country."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Daily summaries use a Monday-to-Sunday sales week.",
+            "fact": "Your sales reporting week runs Monday to Sunday.",
+            "result": "Daily summaries are labeled with the Monday-to-Sunday sales week."
+          },
+          {
+            "text": "Daily summaries use a Sunday-to-Saturday sales week.",
+            "fact": "Your sales reporting week runs Sunday to Saturday.",
+            "result": "Daily summaries are labeled with the Sunday-to-Saturday sales week."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "The summary is delivered as a CSV file.",
+            "result": "The summary is delivered as a CSV file."
+          },
+          {
+            "text": "The summary is delivered as an Excel workbook.",
+            "result": "The summary is delivered as an Excel workbook."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w4-2",
+    "domain": "a data pipeline for sales reports",
+    "want": "Backfill prior-year sales into the sales warehouse.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "The backfill reads historical sales from the CRM export.",
+            "fact": "Your historical sales records are kept in the CRM export.",
+            "result": "Historical sales are loaded from the CRM export."
+          },
+          {
+            "text": "The backfill reads historical sales from the ERP export.",
+            "fact": "Your historical sales records are kept in the ERP export.",
+            "result": "Historical sales are loaded from the ERP export."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Backfilled rows are keyed by CRM account ID.",
+            "fact": "Your sales team matches customer accounts by CRM account ID.",
+            "result": "Backfilled rows are keyed by CRM account ID."
+          },
+          {
+            "text": "Backfilled rows are keyed by ERP customer number.",
+            "fact": "Your finance team matches customer accounts by ERP customer number.",
+            "result": "Backfilled rows are keyed by ERP customer number."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "The backfill covers January through December 2024.",
+            "result": "The backfill covers January through December 2024."
+          },
+          {
+            "text": "The backfill covers July 2024 through June 2025.",
+            "result": "The backfill covers July 2024 through June 2025."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w4-3",
+    "domain": "a data pipeline for sales reports",
+    "want": "Create an alert for failed daily sales loads.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Load-failure alerts go to the #sales-ops Slack channel.",
+            "fact": "Your sales operations team monitors the #sales-ops Slack channel.",
+            "result": "Load-failure alerts are sent to the #sales-ops Slack channel."
+          },
+          {
+            "text": "Load-failure alerts go to the #data-alerts Slack channel.",
+            "fact": "Your data team monitors the #data-alerts Slack channel.",
+            "result": "Load-failure alerts are sent to the #data-alerts Slack channel."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Failure alerts fire if the daily load is not complete by 6:00 a.m.",
+            "fact": "Your daily sales load is expected by 6:00 a.m.",
+            "result": "Failure alerts fire when the daily load is not complete by 6:00 a.m."
+          },
+          {
+            "text": "Failure alerts fire if the daily load is not complete by 8:00 a.m.",
+            "fact": "Your daily sales load is expected by 8:00 a.m.",
+            "result": "Failure alerts fire when the daily load is not complete by 8:00 a.m."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "Failure alerts include the loaded row count.",
+            "result": "Failure alerts include the loaded row count."
+          },
+          {
+            "text": "Failure alerts include the rejected row count.",
+            "result": "Failure alerts include the rejected row count."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w4-4",
+    "domain": "a data pipeline for sales reports",
+    "want": "Add currency conversion to the sales report.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Converted sales totals are shown in USD.",
+            "fact": "Your sales reports are consolidated in USD.",
+            "result": "Converted sales totals are shown in USD."
+          },
+          {
+            "text": "Converted sales totals are shown in EUR.",
+            "fact": "Your sales reports are consolidated in EUR.",
+            "result": "Converted sales totals are shown in EUR."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Currency conversion uses the ECB daily reference rate.",
+            "fact": "Your finance team uses the ECB daily reference rate for currency conversion.",
+            "result": "Currency conversion uses the ECB daily reference rate."
+          },
+          {
+            "text": "Currency conversion uses the company treasury daily rate.",
+            "fact": "Your finance team uses the company treasury daily rate for currency conversion.",
+            "result": "Currency conversion uses the company treasury daily rate."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "Conversion uses the rate from the sale date.",
+            "result": "Conversion uses the rate from the sale date."
+          },
+          {
+            "text": "Conversion uses the rate from the report date.",
+            "result": "Conversion uses the rate from the report date."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w4-5",
+    "domain": "a data pipeline for sales reports",
+    "want": "Build a weekly sales dashboard export for finance.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Weekly exports start on Monday.",
+            "fact": "Your finance team's reporting week starts on Monday.",
+            "result": "Weekly exports are labeled with weeks starting on Monday."
+          },
+          {
+            "text": "Weekly exports start on Sunday.",
+            "fact": "Your finance team's reporting week starts on Sunday.",
+            "result": "Weekly exports are labeled with weeks starting on Sunday."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Dashboard sales totals roll up by product family.",
+            "fact": "Your finance team reviews sales by product family.",
+            "result": "Dashboard sales totals roll up by product family."
+          },
+          {
+            "text": "Dashboard sales totals roll up by product SKU.",
+            "fact": "Your finance team reviews sales by product SKU.",
+            "result": "Dashboard sales totals roll up by product SKU."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "The dashboard export is written to the finance shared drive.",
+            "result": "The dashboard export is written to the finance shared drive."
+          },
+          {
+            "text": "The dashboard export is emailed to the finance distribution list.",
+            "result": "The dashboard export is emailed to the finance distribution list."
+          }
+        ]
+      }
+    ]
+  }
+]

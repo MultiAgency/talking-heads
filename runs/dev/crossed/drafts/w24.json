@@ -1,0 +1,137 @@
+[
+  {
+    "id": "w24-1",
+    "domain": "a freelancer's portfolio site",
+    "want": "Add a case study page for the recent identity project to my portfolio site.",
+    "conditions": [
+      {
+        "text": "The project date reads Q1 2024.",
+        "granted": true,
+        "fact": "Your studio labels project dates by calendar quarter.",
+        "met": "The project date reads Q1 2024 near the title.",
+        "broken": "The project date reads Q2 2024 near the title."
+      },
+      {
+        "text": "The client field is labeled Client.",
+        "granted": true,
+        "fact": "Your site uses Client as the label for commissioned work.",
+        "met": "The client field is labeled Client above the name.",
+        "broken": "The client field is labeled Patron above the name."
+      },
+      {
+        "text": "The page has a back link to the Work index.",
+        "granted": false,
+        "met": "A back link to the Work index appears below the case study text.",
+        "broken": "A back link to the About page appears below the case study text."
+      }
+    ]
+  },
+  {
+    "id": "w24-2",
+    "domain": "a freelancer's portfolio site",
+    "want": "Build an illustration gallery on my portfolio site.",
+    "conditions": [
+      {
+        "text": "Gallery thumbnails are cropped to 4:5.",
+        "granted": true,
+        "fact": "Your illustration files are cropped to 4:5 for social posts.",
+        "met": "Gallery thumbnails are cropped to 4:5.",
+        "broken": "Gallery thumbnails are cropped to 3:4."
+      },
+      {
+        "text": "The filter buttons read Ink and Raster.",
+        "granted": true,
+        "fact": "Your illustration work is tagged Ink and Raster.",
+        "met": "The filter buttons read Ink and Raster above the gallery.",
+        "broken": "The filter buttons read Oil and Vector above the gallery."
+      },
+      {
+        "text": "Each thumbnail opens a full illustration page.",
+        "granted": false,
+        "met": "Each thumbnail opens a full illustration page.",
+        "broken": "Each thumbnail opens a lightbox preview panel."
+      }
+    ]
+  },
+  {
+    "id": "w24-3",
+    "domain": "a freelancer's portfolio site",
+    "want": "Add a testimonials section to the services page on my portfolio site.",
+    "conditions": [
+      {
+        "text": "Each testimonial shows a first name and company.",
+        "granted": true,
+        "fact": "Your client quotes are approved with first names and company names.",
+        "met": "Each testimonial shows a first name and company below the quote.",
+        "broken": "Each testimonial shows a full name and employer below the quote."
+      },
+      {
+        "text": "The section heading reads Kind Words.",
+        "granted": true,
+        "fact": "Your site labels social proof sections Kind Words.",
+        "met": "The section heading reads Kind Words above the quotes.",
+        "broken": "The section heading reads Praise Log above the quotes."
+      },
+      {
+        "text": "The quotes are ordered newest first.",
+        "granted": false,
+        "met": "The quotes are ordered newest first down the section.",
+        "broken": "The quotes are ordered oldest first down the section."
+      }
+    ]
+  },
+  {
+    "id": "w24-4",
+    "domain": "a freelancer's portfolio site",
+    "want": "Set up a newsletter signup form on the blog index of my portfolio site.",
+    "conditions": [
+      {
+        "text": "The signup form writes addresses to the Studio Notes audience.",
+        "granted": true,
+        "fact": "Your mailing list lives in Mailchimp under the Studio Notes audience.",
+        "met": "The signup form writes addresses to the Studio Notes audience.",
+        "broken": "The signup form writes addresses to the Client Notes audience."
+      },
+      {
+        "text": "The confirmation message reads You're in.",
+        "granted": true,
+        "fact": "Your existing signup confirmation says You're in.",
+        "met": "The confirmation message reads You're in after submit.",
+        "broken": "The confirmation message reads You're on after submit."
+      },
+      {
+        "text": "The submit button reads Sign Up.",
+        "granted": false,
+        "met": "The submit button reads Sign Up below the email field.",
+        "broken": "The submit button reads Join In below the email field."
+      }
+    ]
+  },
+  {
+    "id": "w24-5",
+    "domain": "a freelancer's portfolio site",
+    "want": "Add a services page to my portfolio site.",
+    "conditions": [
+      {
+        "text": "Service rates are displayed in EUR.",
+        "granted": true,
+        "fact": "Your consulting rates are quoted in EUR.",
+        "met": "The service rates are listed in EUR beside each package.",
+        "broken": "The service rates are listed in USD beside each package."
+      },
+      {
+        "text": "The packages are labeled Sprint and Retainer.",
+        "granted": true,
+        "fact": "Your service packages are named Sprint and Retainer.",
+        "met": "The packages are labeled Sprint and Retainer above the descriptions.",
+        "broken": "The packages are labeled Project and Support above the descriptions."
+      },
+      {
+        "text": "Each package has a contact button.",
+        "granted": false,
+        "met": "Each package has a contact button below the description.",
+        "broken": "Each package has a request button below the description."
+      }
+    ]
+  }
+]

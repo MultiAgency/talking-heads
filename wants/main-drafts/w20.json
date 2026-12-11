@@ -1,0 +1,252 @@
+[
+  {
+    "id": "w20-1",
+    "domain": "a podcast's website",
+    "want": "Add a page listing all episodes so listeners can browse previous shows.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Episodes are ordered newest first on the archive page.",
+            "fact": "Your team's episode index is kept newest first.",
+            "result": "The archive lists the newest episode first."
+          },
+          {
+            "text": "Episodes are ordered oldest first on the archive page.",
+            "fact": "Your team's episode index is kept oldest first.",
+            "result": "The archive lists the oldest episode first."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Bonus episodes are included in the archive page.",
+            "fact": "Your podcast feed includes bonus episodes alongside regular episodes.",
+            "result": "Bonus episodes appear among the regular episodes."
+          },
+          {
+            "text": "Bonus episodes are excluded from the archive page.",
+            "fact": "Your bonus episodes are published in a separate feed.",
+            "result": "Only regular episodes appear in the archive."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "The archive page shows 12 episodes per page.",
+            "result": "The archive paginates at twelve episodes per page."
+          },
+          {
+            "text": "The archive page shows 24 episodes per page.",
+            "result": "The archive paginates at twenty-four episodes per page."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w20-2",
+    "domain": "a podcast's website",
+    "want": "Add a transcripts section to each episode page so listeners can read the conversation.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Transcript links open in a new browser tab.",
+            "fact": "Your site opens resource links in a new browser tab.",
+            "result": "Transcript links open in a new browser tab."
+          },
+          {
+            "text": "Transcript links open in the current browser tab.",
+            "fact": "Your site opens resource links in the current browser tab.",
+            "result": "Transcript links open in the current browser tab."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Transcript lines use Host and Guest speaker labels.",
+            "fact": "Your team's transcripts use Host and Guest as speaker labels.",
+            "result": "Each transcript line is prefixed with Host or Guest."
+          },
+          {
+            "text": "Transcript lines use speaker names as labels.",
+            "fact": "Your team's transcripts use speaker names as labels.",
+            "result": "Each transcript line is prefixed with a speaker's name."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "Transcript paragraphs carry timestamps every 30 seconds.",
+            "result": "Transcript paragraphs carry timestamps at thirty-second intervals."
+          },
+          {
+            "text": "Transcript paragraphs carry timestamps every 60 seconds.",
+            "result": "Transcript paragraphs carry timestamps at one-minute intervals."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w20-3",
+    "domain": "a podcast's website",
+    "want": "Add a guest pitch form so people can propose themselves for an episode.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Pitch form submissions go to the producer inbox.",
+            "fact": "Your producer manages guest pitches from a dedicated inbox.",
+            "result": "Submissions are delivered to the producer inbox."
+          },
+          {
+            "text": "Pitch form submissions go to the booking inbox.",
+            "fact": "Your booking coordinator manages guest pitches from a dedicated inbox.",
+            "result": "Submissions are delivered to the booking inbox."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "The form includes a field for a social profile URL.",
+            "fact": "Your team checks guests' social profiles during screening.",
+            "result": "The form contains a social profile URL field."
+          },
+          {
+            "text": "The form includes a field for a personal website URL.",
+            "fact": "Your team checks guests' personal websites during screening.",
+            "result": "The form contains a personal website URL field."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "The form requires a 200-word bio.",
+            "result": "The form includes a required bio field limited to 200 words."
+          },
+          {
+            "text": "The form requires a 100-word bio.",
+            "result": "The form includes a required bio field limited to 100 words."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w20-4",
+    "domain": "a podcast's website",
+    "want": "Add a newsletter signup box to the site footer so listeners can subscribe to updates.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "The signup form asks for a first name.",
+            "fact": "Your mailing list stores subscribers by first name only.",
+            "result": "The signup box includes a first-name field."
+          },
+          {
+            "text": "The signup form asks for first and last names.",
+            "fact": "Your mailing list stores subscribers by first and last names.",
+            "result": "The signup box includes first-name and last-name fields."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Confirmation emails are sent under the show name.",
+            "fact": "Your newsletter confirmation emails are sent under the show name.",
+            "result": "The confirmation email identifies the show as the sender."
+          },
+          {
+            "text": "Confirmation emails are sent under the producer's name.",
+            "fact": "Your newsletter confirmation emails are sent under the producer's name.",
+            "result": "The confirmation email identifies the producer as the sender."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "The signup button reads Subscribe.",
+            "result": "The signup box has a button labeled Subscribe."
+          },
+          {
+            "text": "The signup button reads Join the list.",
+            "result": "The signup box has a button labeled Join the list."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w20-5",
+    "domain": "a podcast's website",
+    "want": "Add a persistent audio player bar so listeners can keep an episode playing while browsing.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "The player bar displays episode artwork.",
+            "fact": "Your episode pages display individual episode artwork.",
+            "result": "The player bar shows the current episode's artwork."
+          },
+          {
+            "text": "The player bar displays show artwork.",
+            "fact": "Your episode pages display the show artwork.",
+            "result": "The player bar shows the show's artwork."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "The player bar starts episodes at 1.25x speed.",
+            "fact": "Your existing player starts episodes at 1.25x speed.",
+            "result": "The player bar begins playback at 1.25x speed."
+          },
+          {
+            "text": "The player bar starts episodes at 1.5x speed.",
+            "fact": "Your existing player starts episodes at 1.5x speed.",
+            "result": "The player bar begins playback at 1.5x speed."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "The player bar is fixed to the bottom of the viewport.",
+            "result": "The player bar stays fixed at the bottom of the viewport."
+          },
+          {
+            "text": "The player bar is fixed to the top of the viewport.",
+            "result": "The player bar stays fixed at the top of the viewport."
+          }
+        ]
+      }
+    ]
+  }
+]

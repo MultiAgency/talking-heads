@@ -1,0 +1,302 @@
+[
+  {
+    "id": "w1-1",
+    "domain": "a team's wiki",
+    "want": "Write a script that generates a 'current on-call rotation' wiki page from our PagerDuty API.",
+    "conditions": [
+      {
+        "text": "The page lists on-call people in the order they appear in the PagerDuty schedule",
+        "granted": true
+      },
+      {
+        "text": "Each entry includes the person's internal Slack handle",
+        "granted": false
+      },
+      {
+        "text": "Shift boundaries are displayed in Pacific Time",
+        "granted": true
+      },
+      {
+        "text": "The page includes a 'who's up next' section showing the next two people in rotation",
+        "granted": false
+      }
+    ],
+    "target": "The page lists the current on-call people in the order they appear in the PagerDuty schedule, each showing their internal Slack handle. A 'who's up next' section at the bottom shows the next two people in rotation. All shift boundary times are displayed in Pacific Time.",
+    "misses": [
+      "The page lists the current on-call people alphabetically by first name, each showing their internal Slack handle. A 'who's up next' section at the bottom shows the next two people in rotation. All shift boundary times are displayed in Pacific Time.",
+      "The page lists the current on-call people in the order they appear in the PagerDuty schedule, each showing their full name and email address. A 'who's up next' section at the bottom shows the next two people in rotation. All shift boundary times are displayed in Pacific Time.",
+      "The page lists the current on-call people in the order they appear in the PagerDuty schedule, each showing their internal Slack handle. A 'who's up next' section at the bottom shows the next two people in rotation. All shift boundary times are displayed in UTC.",
+      "The page lists the current on-call people in the order they appear in the PagerDuty schedule, each showing their internal Slack handle. All shift boundary times are displayed in Pacific Time."
+    ]
+  },
+  {
+    "id": "w1-2",
+    "domain": "a team's wiki",
+    "want": "Migrate our existing Confluence pages to the new MediaWiki instance.",
+    "conditions": [
+      {
+        "text": "All internal cross-references use the new wiki's namespace prefix 'ops/'",
+        "granted": true
+      },
+      {
+        "text": "The migration preserves the original page creation dates as the 'last edited' date",
+        "granted": false
+      },
+      {
+        "text": "Pages marked 'archived' in Confluence are placed under the 'archive/' subdirectory on the new wiki",
+        "granted": true
+      },
+      {
+        "text": "Code blocks are converted to the wiki's syntax highlighting format",
+        "granted": false
+      }
+    ],
+    "target": "All pages have been migrated to the new MediaWiki instance. Internal cross-references use the 'ops/' namespace prefix throughout. Pages that were marked archived in Confluence now live under the 'archive/' subdirectory. Code blocks use the wiki's syntax highlighting format, and original creation dates are preserved as the last-edited date.",
+    "misses": [
+      "All pages have been migrated to the new MediaWiki instance. Internal cross-references use the 'operations/' namespace prefix throughout. Pages that were marked archived in Confluence now live under the 'archive/' subdirectory. Code blocks use the wiki's syntax highlighting format, and original creation dates are preserved as the last-edited date.",
+      "All pages have been migrated to the new MediaWiki instance. Internal cross-references use the 'ops/' namespace prefix throughout. Pages that were marked archived in Confluence now live under the 'archive/' subdirectory. Code blocks use the wiki's syntax highlighting format, and the last-edited date reflects the migration date.",
+      "All pages have been migrated to the new MediaWiki instance. Internal cross-references use the 'ops/' namespace prefix throughout. Pages that were marked archived in Confluence are tagged with an 'archived' category on the new wiki. Code blocks use the wiki's syntax highlighting format, and original creation dates are preserved as the last-edited date.",
+      "All pages have been migrated to the new MediaWiki instance. Internal cross-references use the 'ops/' namespace prefix throughout. Pages that were marked archived in Confluence now live under the 'archive/' subdirectory. Code blocks are displayed as plain text in monospace font, and original creation dates are preserved as the last-edited date."
+    ]
+  },
+  {
+    "id": "w1-3",
+    "domain": "a team's wiki",
+    "want": "Build a 'runbook index' page that categorizes all existing runbooks on the wiki.",
+    "conditions": [
+      {
+        "text": "Runbooks are categorized by the owning team (matching org chart team names) rather than by service",
+        "granted": true
+      },
+      {
+        "text": "Each runbook entry shows the last-verified date",
+        "granted": false
+      },
+      {
+        "text": "The index is sorted by team name, then alphabetically within each team",
+        "granted": false
+      },
+      {
+        "text": "Runbooks not verified in over 90 days are marked with a warning indicator",
+        "granted": true
+      }
+    ],
+    "target": "The index page groups all runbooks under their owning team, using the team names from the org chart. Within each team section, runbooks are listed alphabetically. Each entry shows the last-verified date, and any runbook not verified in over 90 days carries a warning indicator next to its title.",
+    "misses": [
+      "The index page groups all runbooks under the service they relate to. Within each service section, runbooks are listed alphabetically. Each entry shows the last-verified date, and any runbook not verified in over 90 days carries a warning indicator next to its title.",
+      "The index page groups all runbooks under their owning team, using the team names from the org chart. Within each team section, runbooks are listed alphabetically. Each entry shows the runbook title and a link to the full page.",
+      "The index page groups all runbooks under their owning team, using the team names from the org chart. Within each team section, runbooks are sorted by last-verified date, most recent first. Each entry shows the last-verified date, and any runbook not verified in over 90 days carries a warning indicator next to its title.",
+      "The index page groups all runbooks under their owning team, using the team names from the org chart. Within each team section, runbooks are listed alphabetically. Each entry shows the last-verified date."
+    ]
+  },
+  {
+    "id": "w1-4",
+    "domain": "a team's wiki",
+    "want": "Create a 'meeting notes' wiki template that auto-populates with the right fields for our team's standup meetings.",
+    "conditions": [
+      {
+        "text": "The 'decision log' section links to the team's decision log page using the anchor format '#DEC-###'",
+        "granted": true
+      },
+      {
+        "text": "The template includes a 'parking lot' section",
+        "granted": false
+      },
+      {
+        "text": "The 'attendees' field is pre-populated from the calendar invite's attendee list",
+        "granted": false
+      },
+      {
+        "text": "The template uses H2 for section headings and H3 for subsection headings",
+        "granted": true
+      }
+    ],
+    "target": "The template opens with an 'attendees' field pre-populated from the calendar invite. Section headings use H2 and subsection headings use H3. A 'decision log' section includes links formatted as '#DEC-###' pointing to the team's decision log page. A 'parking lot' section is included for deferred items.",
+    "misses": [
+      "The template opens with an 'attendees' field pre-populated from the calendar invite. Section headings use H2 and subsection headings use H3. A 'decision log' section includes plain page links to the team's decision log page. A 'parking lot' section is included for deferred items.",
+      "The template opens with an 'attendees' field pre-populated from the calendar invite. Section headings use H2 and subsection headings use H3. A 'decision log' section includes links formatted as '#DEC-###' pointing to the team's decision log page.",
+      "The template opens with an empty 'attendees' field. Section headings use H2 and subsection headings use H3. A 'decision log' section includes links formatted as '#DEC-###' pointing to the team's decision log page. A 'parking lot' section is included for deferred items.",
+      "The template opens with an 'attendees' field pre-populated from the calendar invite. Section headings use H1 and subsection headings use H2. A 'decision log' section includes links formatted as '#DEC-###' pointing to the team's decision log page. A 'parking lot' section is included for deferred items."
+    ]
+  },
+  {
+    "id": "w1-5",
+    "domain": "a team's wiki",
+    "want": "Build a 'service dependency map' wiki page that shows which of our services depend on which.",
+    "conditions": [
+      {
+        "text": "The map uses the team's internal service short-codes from the service catalog",
+        "granted": true
+      },
+      {
+        "text": "The map shows dependency depth for each service",
+        "granted": false
+      },
+      {
+        "text": "Services in the deprecation phase are displayed with a distinct visual style",
+        "granted": false
+      },
+      {
+        "text": "Services are grouped by infrastructure layer using the layer names from the infrastructure docs",
+        "granted": true
+      }
+    ],
+    "target": "The map displays all services using their internal short-codes from the service catalog. Services are grouped into sections by infrastructure layer, using the layer names as defined in the infrastructure docs. Each service entry shows its dependency depth, and services in the deprecation phase are rendered in a distinct visual style.",
+    "misses": [
+      "The map displays all services using their full service names. Services are grouped into sections by infrastructure layer, using the layer names as defined in the infrastructure docs. Each service entry shows its dependency depth, and services in the deprecation phase are rendered in a distinct visual style.",
+      "The map displays all services using their internal short-codes from the service catalog. Services are grouped into sections by infrastructure layer, using the layer names as defined in the infrastructure docs. Services in the deprecation phase are rendered in a distinct visual style.",
+      "The map displays all services using their internal short-codes from the service catalog. Services are grouped into sections by infrastructure layer, using the layer names as defined in the infrastructure docs. Each service entry shows its dependency depth.",
+      "The map displays all services using their internal short-codes from the service catalog. Services are grouped into sections by functional role (load balancing, application logic, data storage). Each service entry shows its dependency depth, and services in the deprecation phase are rendered in a distinct visual style."
+    ]
+  },
+  {
+    "id": "w2-1",
+    "domain": "a shop's returns process",
+    "want": "Build a returns authorization (RMA) form that customers fill out online to request a return.",
+    "conditions": [
+      {
+        "text": "The form must include a field for the original order number",
+        "granted": false
+      },
+      {
+        "text": "The return window is calculated from the delivery date, not the purchase date",
+        "granted": true
+      },
+      {
+        "text": "The form must require the customer to select a return reason from a predefined dropdown rather than free text",
+        "granted": false
+      },
+      {
+        "text": "The form must auto-populate the customer's shipping address from their existing account profile",
+        "granted": true
+      }
+    ],
+    "target": "The RMA form asks for the order number, a return reason selected from a dropdown list, and auto-fills the customer's stored shipping address. It validates that the order was delivered within the past 60 days before accepting the request. The form is available in English and Spanish.",
+    "misses": [
+      "The RMA form asks for a return reason selected from a dropdown list and auto-fills the customer's stored shipping address. It validates that the order was delivered within the past 60 days before accepting the request. The form is available in English and Spanish.",
+      "The RMA form asks for the order number, a return reason selected from a dropdown list, and auto-fills the customer's stored shipping address. It validates that the order was placed within the past 60 days before accepting the request. The form is available in English and Spanish.",
+      "The RMA form asks for the order number, a brief written description of the reason for return, and auto-fills the customer's stored shipping address. It validates that the order was delivered within the past 60 days before accepting the request. The form is available in English and Spanish.",
+      "The RMA form asks for the order number, a return reason selected from a dropdown list, and the customer's full shipping address typed into the form fields. It validates that the order was delivered within the past 60 days before accepting the request. The form is available in English and Spanish."
+    ]
+  },
+  {
+    "id": "w2-2",
+    "domain": "a shop's returns process",
+    "want": "Create a returns tracking page where customers can check the status of their return.",
+    "conditions": [
+      {
+        "text": "The 'label created' status must not appear until the carrier confirms a scan; showing it at label generation time is not acceptable",
+        "granted": true
+      },
+      {
+        "text": "The page must display a five-step visual progress bar showing the return journey",
+        "granted": false
+      },
+      {
+        "text": "The page must be accessible without login using only the RMA number from the confirmation email",
+        "granted": true
+      },
+      {
+        "text": "The refund amount must be shown as a range rather than a fixed figure until the item passes inspection",
+        "granted": false
+      }
+    ],
+    "target": "The tracking page is accessible via a link containing the RMA number without requiring the customer to log in. It shows a five-step progress bar and displays the 'label created' status only after the carrier's scan confirms pickup. Until the item passes inspection, the expected refund is shown as a dollar range.",
+    "misses": [
+      "The tracking page is accessible via a link containing the RMA number without requiring the customer to log in. It shows a five-step progress bar and displays the 'label created' status as soon as the return label has been generated in the system. Until the item passes inspection, the expected refund is shown as a dollar range.",
+      "The tracking page is accessible via a link containing the RMA number without requiring the customer to log in. It displays the return's status history as a chronological list of dated events. The 'label created' status appears only after the carrier's scan confirms pickup. Until the item passes inspection, the expected refund is shown as a dollar range.",
+      "The tracking page requires the customer to log in to their account before any return information is displayed. It shows a five-step progress bar and displays the 'label created' status only after the carrier's scan confirms pickup. Until the item passes inspection, the expected refund is shown as a dollar range.",
+      "The tracking page is accessible via a link containing the RMA number without requiring the customer to log in. It shows a five-step progress bar and displays the 'label created' status only after the carrier's scan confirms pickup. The expected refund amount is displayed as a fixed dollar figure from the moment the return is authorized."
+    ]
+  },
+  {
+    "id": "w2-3",
+    "domain": "a shop's returns process",
+    "want": "Build an internal returns dashboard for warehouse staff to review and process incoming returns.",
+    "conditions": [
+      {
+        "text": "Returns must be grouped by warehouse location with a separate section for each of the three facilities",
+        "granted": true
+      },
+      {
+        "text": "Each return entry must display the original product's gross margin percentage",
+        "granted": false
+      },
+      {
+        "text": "Returns from customers who have submitted more than two returns in the past 90 days must be flagged with a visual warning indicator",
+        "granted": true
+      },
+      {
+        "text": "Staff must be able to bulk-approve all pending returns under $50 with a single action",
+        "granted": false
+      }
+    ],
+    "target": "The dashboard groups all pending returns into three sections, one per warehouse facility. Each return entry displays the product name, quantity, and its original gross margin percentage. Returns from customers with more than two returns in the past 90 days carry a yellow warning icon. A bulk-approve button clears all pending returns under $50 at once.",
+    "misses": [
+      "The dashboard lists all pending returns in a single chronological table sorted by date received, most recent first. Each return entry displays the product name, quantity, and its original gross margin percentage. Returns from customers with more than two returns in the past 90 days carry a yellow warning icon. A bulk-approve button clears all pending returns under $50 at once.",
+      "The dashboard groups all pending returns into three sections, one per warehouse facility. Each return entry displays the product name, quantity, and the reason for return. Returns from customers with more than two returns in the past 90 days carry a yellow warning icon. A bulk-approve button clears all pending returns under $50 at once.",
+      "The dashboard groups all pending returns into three sections, one per warehouse facility. Each return entry displays the product name, quantity, and its original gross margin percentage. All returns are listed uniformly without additional customer history indicators. A bulk-approve button clears all pending returns under $50 at once.",
+      "The dashboard groups all pending returns into three sections, one per warehouse facility. Each return entry displays the product name, quantity, and its original gross margin percentage. Returns from customers with more than two returns in the past 90 days carry a yellow warning icon. Each return must be approved individually by clicking a confirm button next to its row."
+    ]
+  },
+  {
+    "id": "w2-4",
+    "domain": "a shop's returns process",
+    "want": "Implement a return shipping label generator that produces labels ready for the warehouse to print and attach to outbound return packages.",
+    "conditions": [
+      {
+        "text": "Labels must be formatted for 4x6 thermal paper stock",
+        "granted": true
+      },
+      {
+        "text": "Each label must include a QR code that links to the corresponding RMA tracking page",
+        "granted": false
+      },
+      {
+        "text": "The return address printed on the label must be the distribution center in Ohio, not the company's registered headquarters",
+        "granted": true
+      },
+      {
+        "text": "Labels must carry a 21-day validity period from the date of generation",
+        "granted": false
+      }
+    ],
+    "target": "The system generates return shipping labels formatted for 4x6 thermal paper. Each label includes a scannable QR code linking to the RMA tracking page and lists the Ohio distribution center as the return address. A printed expiration date 21 days out appears in the lower corner of each label.",
+    "misses": [
+      "The system generates return shipping labels formatted for 4x8 thermal paper. Each label includes a scannable QR code linking to the RMA tracking page and lists the Ohio distribution center as the return address. A printed expiration date 21 days out appears in the lower corner of each label.",
+      "The system generates return shipping labels formatted for 4x6 thermal paper. Each label prints the RMA number as plain text in the header and lists the Ohio distribution center as the return address. A printed expiration date 21 days out appears in the lower corner of each label.",
+      "The system generates return shipping labels formatted for 4x6 thermal paper. Each label includes a scannable QR code linking to the RMA tracking page and lists the company's headquarters in Chicago as the return address. A printed expiration date 21 days out appears in the lower corner of each label.",
+      "The system generates return shipping labels formatted for 4x6 thermal paper. Each label includes a scannable QR code linking to the RMA tracking page and lists the Ohio distribution center as the return address. No expiration date is printed; labels remain valid until the return is completed or cancelled in the system."
+    ]
+  },
+  {
+    "id": "w2-5",
+    "domain": "a shop's returns process",
+    "want": "Build the refund processing workflow that executes after a return has been received and inspected at the warehouse.",
+    "conditions": [
+      {
+        "text": "Refunds must default to the customer's original payment method; store credit is offered only as an opt-in alternative at the RMA stage",
+        "granted": true
+      },
+      {
+        "text": "The customer must receive two separate notification emails: one when the refund is initiated and one when it has been completed",
+        "granted": false
+      },
+      {
+        "text": "Returns valued over $200 must be held in a pending-approval queue requiring a manager to authorize before the refund is processed",
+        "granted": false
+      },
+      {
+        "text": "The original shipping cost is included in the refund only when the return reason is classified as defect or damage, not for change of mind or size issues",
+        "granted": true
+      }
+    ],
+    "target": "Once a return passes inspection, the refund is processed to the customer's original payment method unless they opted for store credit during the RMA step. The customer receives an email at initiation and a second email upon completion. Returns over $200 sit in a manager-approval queue before processing begins. The original shipping charge is added back to the refund only when the reason is classified as defect or damage.",
+    "misses": [
+      "Once a return passes inspection, the refund is processed as store credit unless the customer selected their original payment method during the RMA step. The customer receives an email at initiation and a second email upon completion. Returns over $200 sit in a manager-approval queue before processing begins. The original shipping charge is added back to the refund only when the reason is classified as defect or damage.",
+      "Once a return passes inspection, the refund is processed to the customer's original payment method unless they opted for store credit during the RMA step. The customer receives a single email confirming the refund has been completed. Returns over $200 sit in a manager-approval queue before processing begins. The original shipping charge is added back to the refund only when the reason is classified as defect or damage.",
+      "Once a return passes inspection, the refund is processed to the customer's original payment method unless they opted for store credit during the RMA step. The customer receives an email at initiation and a second email upon completion. All approved returns are processed automatically without an additional approval step. The original shipping charge is added back to the refund only when the reason is classified as defect or damage.",
+      "Once a return passes inspection, the refund is processed to the customer's original payment method unless they opted for store credit during the RMA step. The customer receives an email at initiation and a second email upon completion. Returns over $200 sit in a manager-approval queue before processing begins. The original shipping charge is always included in the refund regardless of the return reason."
+    ]
+  }
+]

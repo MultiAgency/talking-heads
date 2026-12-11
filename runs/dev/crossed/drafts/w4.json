@@ -1,0 +1,137 @@
+[
+  {
+    "id": "w4-1",
+    "domain": "a data pipeline for sales reports",
+    "want": "Create a daily sales summary CSV that combines orders and returns for the sales team.",
+    "conditions": [
+      {
+        "text": "Amounts use whole euros with dot thousands separators and comma decimals.",
+        "granted": true,
+        "fact": "Your finance team reports sales amounts in euros with dot thousands separators and comma decimals.",
+        "met": "Amounts appear in whole euros with dot thousands separators and comma decimals.",
+        "broken": "Amounts appear in whole dollars with comma thousands separators and dot decimals."
+      },
+      {
+        "text": "Day labels use English three-letter weekday abbreviations.",
+        "granted": true,
+        "fact": "Your sales team labels report days with English three-letter weekday abbreviations.",
+        "met": "Day labels appear as English three-letter weekday abbreviations.",
+        "broken": "Day labels appear as English spelled-out weekday names."
+      },
+      {
+        "text": "Net sales are included after returns.",
+        "granted": false,
+        "met": "The summary includes a net sales column after returns.",
+        "broken": "The summary includes a gross sales column before returns."
+      }
+    ]
+  },
+  {
+    "id": "w4-2",
+    "domain": "a data pipeline for sales reports",
+    "want": "Add a weekly channel performance report that reads the cleaned sales table.",
+    "conditions": [
+      {
+        "text": "Channel rows use the names Direct, Distributor, and Marketplace.",
+        "granted": true,
+        "fact": "Your sales channels are named Direct, Distributor, and Marketplace.",
+        "met": "Channel rows are labeled Direct, Distributor, and Marketplace.",
+        "broken": "Channel rows are labeled Online, Partner, and Retail."
+      },
+      {
+        "text": "Week numbers follow the 4-4-5 retail calendar.",
+        "granted": true,
+        "fact": "Your company reports sales on a 4-4-5 retail calendar.",
+        "met": "Week numbers follow the 4-4-5 retail calendar.",
+        "broken": "Week numbers follow the ISO calendar week numbering."
+      },
+      {
+        "text": "The report shows revenue and order count by channel.",
+        "granted": false,
+        "met": "The report shows revenue and order count by channel.",
+        "broken": "The report shows revenue and average order value by channel."
+      }
+    ]
+  },
+  {
+    "id": "w4-3",
+    "domain": "a data pipeline for sales reports",
+    "want": "Build a daily refresh job that loads Salesforce opportunities into the sales fact table.",
+    "conditions": [
+      {
+        "text": "Stage values use Prospecting, Proposal, Negotiation, Closed Won, and Closed Lost.",
+        "granted": true,
+        "fact": "Your Salesforce opportunity stages use Prospecting, Proposal, Negotiation, Closed Won, and Closed Lost.",
+        "met": "Stage values appear as Prospecting, Proposal, Negotiation, Closed Won, and Closed Lost.",
+        "broken": "Stage values appear as Lead, Qualified, Committed, Won, and Lost."
+      },
+      {
+        "text": "The refresh completes before the daily huddle at 6:00 a.m. Central Time.",
+        "granted": true,
+        "fact": "Your sales operations team starts its daily huddle at 6:00 a.m. Central Time.",
+        "met": "The fact table is refreshed before 6:00 a.m. Central Time.",
+        "broken": "The fact table is refreshed before 7:00 a.m. Central Time."
+      },
+      {
+        "text": "Records are matched on opportunity ID.",
+        "granted": false,
+        "met": "Records are matched on opportunity ID.",
+        "broken": "Records are matched on account ID."
+      }
+    ]
+  },
+  {
+    "id": "w4-4",
+    "domain": "a data pipeline for sales reports",
+    "want": "Create a returns adjustment model for the sales fact table.",
+    "conditions": [
+      {
+        "text": "Returns land in the original order's sales month.",
+        "granted": true,
+        "fact": "Your finance team closes each sales month against returns from orders booked in that month.",
+        "met": "Returns are assigned to the original order's sales month.",
+        "broken": "Returns are assigned to the return's processing month."
+      },
+      {
+        "text": "Return reason values use Damaged, Wrong Item, and Changed Mind.",
+        "granted": true,
+        "fact": "Your returns team records return reasons as Damaged, Wrong Item, and Changed Mind.",
+        "met": "Return reason values appear as Damaged, Wrong Item, and Changed Mind.",
+        "broken": "Return reason values appear as Defective, Incorrect Item, and Customer Remorse."
+      },
+      {
+        "text": "The adjustment table includes a signed return quantity.",
+        "granted": false,
+        "met": "The adjustment table includes a signed return quantity.",
+        "broken": "The adjustment table includes an absolute return quantity."
+      }
+    ]
+  },
+  {
+    "id": "w4-5",
+    "domain": "a data pipeline for sales reports",
+    "want": "Add an email delivery step that sends the weekly sales PDF to regional managers.",
+    "conditions": [
+      {
+        "text": "The PDF filename contains the three-letter region code.",
+        "granted": true,
+        "fact": "Your regional managers use three-letter region codes in report filenames.",
+        "met": "The PDF filename contains the three-letter region code.",
+        "broken": "The PDF filename contains the full region name."
+      },
+      {
+        "text": "The email subject line starts with 'Weekly Sales'.",
+        "granted": true,
+        "fact": "Your regional managers filter weekly sales emails by a subject line starting with 'Weekly Sales'.",
+        "met": "The email subject line starts with 'Weekly Sales'.",
+        "broken": "The email subject line starts with 'Sales Weekly'."
+      },
+      {
+        "text": "The email is sent every Monday at 8:00 a.m. local time.",
+        "granted": false,
+        "met": "The email is sent every Monday at 8:00 a.m. local time.",
+        "broken": "The email is sent every Friday at 8:00 a.m. local time."
+      }
+    ]
+  }
+]

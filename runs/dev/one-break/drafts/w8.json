@@ -1,0 +1,149 @@
+[
+  {
+    "id": "w8-1",
+    "domain": "a school's timetable system",
+    "want": "Prepare a printable timetable PDF for staff noticeboards.",
+    "conditions": [
+      {
+        "text": "The PDF has separate Week A and Week B pages for each teacher.",
+        "granted": true,
+        "fact": "Your school runs a two-week timetable cycle, with Week A and Week B."
+      },
+      {
+        "text": "Room labels use the school's short codes such as M1 and Sci2.",
+        "granted": true,
+        "fact": "Staff refer to rooms by short codes such as M1 and Sci2."
+      },
+      {
+        "text": "The PDF file name includes the current date.",
+        "granted": false
+      }
+    ],
+    "target": "The printable timetable PDF has separate Week A and Week B pages for each teacher. Room labels use short codes such as M1 and Sci2. The file is named with the current date.",
+    "misses": [
+      "The printable timetable PDF has one page per teacher for the current week. Room labels use short codes such as M1 and Sci2. The file is named with the current date.",
+      "The printable timetable PDF has separate Week A and Week B pages for each teacher. Room labels use full room descriptions such as Mathematics Room 1 and Science Room 2. The file is named with the current date.",
+      "The printable timetable PDF has separate Week A and Week B pages for each teacher. Room labels use short codes such as M1 and Sci2. The file is named staff_timetable.pdf."
+    ]
+  },
+  {
+    "id": "w8-2",
+    "domain": "a school's timetable system",
+    "want": "Add an editing check that flags lessons scheduled in the same room at the same time.",
+    "conditions": [
+      {
+        "text": "The check applies to all rooms except the drama studio during the annual production week.",
+        "granted": true,
+        "fact": "The drama studio is reserved all day for the annual production week."
+      },
+      {
+        "text": "The check treats rooms marked as shared as allowing two classes at once.",
+        "granted": true,
+        "fact": "The school marks certain rooms as shared, allowing two classes in them at the same time."
+      },
+      {
+        "text": "The warning appears before the lesson is saved.",
+        "granted": false
+      }
+    ],
+    "target": "The room double-booking check flags two lessons in the same room at the same time. It applies to all rooms except the drama studio during the annual production week. It treats rooms marked as shared as allowing two classes at once. The warning appears before the lesson is saved.",
+    "misses": [
+      "The room double-booking check flags two lessons in the same room at the same time. It applies to every room, including the drama studio during the annual production week. It treats rooms marked as shared as allowing two classes at once. The warning appears before the lesson is saved.",
+      "The room double-booking check flags two lessons in the same room at the same time. It applies to all rooms except the drama studio during the annual production week. It requires every room to have no more than one class at a time. The warning appears before the lesson is saved.",
+      "The room double-booking check flags two lessons in the same room at the same time. It applies to all rooms except the drama studio during the annual production week. It treats rooms marked as shared as allowing two classes at once. The warning is displayed after the lesson is saved."
+    ]
+  },
+  {
+    "id": "w8-3",
+    "domain": "a school's timetable system",
+    "want": "Build a cover-assignment board for teachers who are absent.",
+    "conditions": [
+      {
+        "text": "Cover duties are listed under the school's P1 through P6 labels.",
+        "granted": true,
+        "fact": "Your school day is labelled P1 through P6 for cover duties."
+      },
+      {
+        "text": "Unfilled cover slots use the department colours from staff meeting agendas.",
+        "granted": true,
+        "fact": "Departments use fixed colours on staff meeting agendas."
+      },
+      {
+        "text": "The board can be filtered by date.",
+        "granted": false
+      }
+    ],
+    "target": "The cover-assignment board lists cover duties under P1 through P6. Unfilled cover slots use the department colours from staff meeting agendas. The board can be filtered by date.",
+    "misses": [
+      "The cover-assignment board lists cover duties under times such as 09:00-10:00. Unfilled cover slots use the department colours from staff meeting agendas. The board can be filtered by date.",
+      "The cover-assignment board lists cover duties under P1 through P6. Unfilled cover slots use neutral grey. The board can be filtered by date.",
+      "The cover-assignment board lists cover duties under P1 through P6. Unfilled cover slots use the department colours from staff meeting agendas. The board shows all dates in one list."
+    ]
+  },
+  {
+    "id": "w8-4",
+    "domain": "a school's timetable system",
+    "want": "Create a parent-facing timetable view for a student.",
+    "conditions": [
+      {
+        "text": "The week view shows Week A and Week B labels in the header.",
+        "granted": true,
+        "fact": "Your school runs a two-week timetable cycle, with Week A and Week B."
+      },
+      {
+        "text": "Lesson cards identify teachers by initials.",
+        "granted": true,
+        "fact": "Parents are used to seeing teachers identified by initials on school communications."
+      },
+      {
+        "text": "Room changes marked internal only are omitted from the parent view.",
+        "granted": true,
+        "fact": "Some room changes are marked internal only and are not shared with parents."
+      },
+      {
+        "text": "The layout works on phones.",
+        "granted": false
+      }
+    ],
+    "target": "The parent timetable view shows a Monday-to-Friday week with Week A and Week B labels in the header. Lesson cards identify teachers by initials. Room changes marked internal only are omitted from the parent view. The layout works on phones.",
+    "misses": [
+      "The parent timetable view shows a Monday-to-Friday week with Week 1 and Week 2 labels in the header. Lesson cards identify teachers by initials. Room changes marked internal only are omitted from the parent view. The layout works on phones.",
+      "The parent timetable view shows a Monday-to-Friday week with Week A and Week B labels in the header. Lesson cards identify teachers by full names. Room changes marked internal only are omitted from the parent view. The layout works on phones.",
+      "The parent timetable view shows a Monday-to-Friday week with Week A and Week B labels in the header. Lesson cards identify teachers by initials. Room changes marked internal only are shown in the parent view. The layout works on phones.",
+      "The parent timetable view shows a Monday-to-Friday week with Week A and Week B labels in the header. Lesson cards identify teachers by initials. Room changes marked internal only are omitted from the parent view. The layout is arranged for a desktop browser."
+    ]
+  },
+  {
+    "id": "w8-5",
+    "domain": "a school's timetable system",
+    "want": "Add an exam-clash report for the timetable system.",
+    "conditions": [
+      {
+        "text": "The report groups exams by Hall, Gym, and Drama Studio.",
+        "granted": true,
+        "fact": "Your school uses Hall, Gym, and Drama Studio as its three exam halls."
+      },
+      {
+        "text": "The report leaves Friday afternoon practical subject slots out of clash checks.",
+        "granted": true,
+        "fact": "Your school does not schedule practical subject exams on Friday afternoons."
+      },
+      {
+        "text": "The report is a CSV with one row per student.",
+        "granted": true,
+        "fact": "The exam office imports clash reports into a student-level spreadsheet."
+      },
+      {
+        "text": "Each row lists the exam date and start time.",
+        "granted": false
+      }
+    ],
+    "target": "The exam-clash report groups exams by Hall, Gym, and Drama Studio. It leaves Friday afternoon practical subject slots out of clash checks. The report is a CSV with one row per student. Each row lists the exam date and start time.",
+    "misses": [
+      "The exam-clash report groups exams by room code. It leaves Friday afternoon practical subject slots out of clash checks. The report is a CSV with one row per student. Each row lists the exam date and start time.",
+      "The exam-clash report groups exams by Hall, Gym, and Drama Studio. It includes Friday afternoon practical subject slots in clash checks. The report is a CSV with one row per student. Each row lists the exam date and start time.",
+      "The exam-clash report groups exams by Hall, Gym, and Drama Studio. It leaves Friday afternoon practical subject slots out of clash checks. The report is a CSV with one row per exam. Each row lists the exam date and start time.",
+      "The exam-clash report groups exams by Hall, Gym, and Drama Studio. It leaves Friday afternoon practical subject slots out of clash checks. The report is a CSV with one row per student. Each row lists the exam date."
+    ]
+  }
+]

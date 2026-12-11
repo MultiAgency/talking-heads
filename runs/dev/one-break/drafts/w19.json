@@ -1,0 +1,137 @@
+[
+  {
+    "id": "w19-1",
+    "domain": "a city's bike-share app",
+    "want": "Add a station detail panel that opens when a rider taps a station marker on the map.",
+    "conditions": [
+      {
+        "text": "The station detail panel shows the station's five-digit city asset ID directly beneath its name.",
+        "granted": true,
+        "fact": "Every bike-share station has a five-digit city asset ID used in maintenance tickets."
+      },
+      {
+        "text": "The panel labels battery-assisted bike availability as 'e-bikes' and pedal-bike availability as 'classic bikes'.",
+        "granted": true,
+        "fact": "Riders and staff refer to pedal bikes as classic bikes and battery-assisted bikes as e-bikes."
+      },
+      {
+        "text": "The panel includes a link to report a problem with the station.",
+        "granted": false
+      }
+    ],
+    "target": "Tapping a station marker opens a panel with the station name and its five-digit city asset ID directly beneath it. The panel shows capacity, available docks, a count labeled 'classic bikes', a count labeled 'e-bikes', and a directions link. It also includes a 'Report a problem' link.",
+    "misses": [
+      "Tapping a station marker opens a panel with the station name. The panel shows capacity, available docks, a count labeled 'classic bikes', a count labeled 'e-bikes', and a directions link. It also includes a 'Report a problem' link.",
+      "Tapping a station marker opens a panel with the station name and its five-digit city asset ID directly beneath it. The panel shows capacity, available docks, a count labeled 'regular bikes', a count labeled 'e-bikes', and a directions link. It also includes a 'Report a problem' link.",
+      "Tapping a station marker opens a panel with the station name and its five-digit city asset ID directly beneath it. The panel shows capacity, available docks, a count labeled 'classic bikes', a count labeled 'e-bikes', and a directions link."
+    ]
+  },
+  {
+    "id": "w19-2",
+    "domain": "a city's bike-share app",
+    "want": "Add a reservation timer to the bike unlock screen.",
+    "conditions": [
+      {
+        "text": "The reservation countdown starts at 10:00 and displays minutes and seconds separated by a colon.",
+        "granted": true,
+        "fact": "Reservations in the city's bike-share system are held for ten minutes."
+      },
+      {
+        "text": "At zero, the screen uses the exact phrase 'Reservation expired'.",
+        "granted": true,
+        "fact": "The kiosk app uses the exact phrase 'Reservation expired' for timed-out holds."
+      },
+      {
+        "text": "The countdown continues while the app is in the background.",
+        "granted": false
+      }
+    ],
+    "target": "The unlock screen shows a reservation countdown starting at 10:00 in minutes and seconds separated by a colon. When it reaches zero, the screen changes to 'Reservation expired'. The countdown continues while the app is in the background.",
+    "misses": [
+      "The unlock screen shows a reservation countdown starting at 15:00 in minutes and seconds separated by a colon. When it reaches zero, the screen changes to 'Reservation expired'. The countdown continues while the app is in the background.",
+      "The unlock screen shows a reservation countdown starting at 10:00 in minutes and seconds separated by a colon. When it reaches zero, the screen changes to 'Hold timed out'. The countdown continues while the app is in the background.",
+      "The unlock screen shows a reservation countdown starting at 10:00 in minutes and seconds separated by a colon. When it reaches zero, the screen changes to 'Reservation expired'. The countdown pauses while the app is in the background."
+    ]
+  },
+  {
+    "id": "w19-3",
+    "domain": "a city's bike-share app",
+    "want": "Add push notifications for dock availability at a rider's favorite stations.",
+    "conditions": [
+      {
+        "text": "Push notifications for favorite stations are sent only between 07:00 and 22:00 local time.",
+        "granted": true,
+        "fact": "The city's bike-share communications policy sends rider alerts only during 07:00–22:00 local time."
+      },
+      {
+        "text": "The notification title uses the station's short signage name.",
+        "granted": true,
+        "fact": "Station signage and rider-facing maps use shortened station names such as 'Civic Center'."
+      },
+      {
+        "text": "Each notification includes the number of available docks and bikes.",
+        "granted": false
+      }
+    ],
+    "target": "When a favorite station crosses the rider's dock threshold, the app sends a push notification titled with the station's short signage name. The notification body gives the number of available docks and bikes. Notifications for favorite stations are sent only between 07:00 and 22:00 local time.",
+    "misses": [
+      "When a favorite station crosses the rider's dock threshold, the app sends a push notification titled with the station's short signage name. The notification body gives the number of available docks and bikes. Notifications for favorite stations are sent at any hour.",
+      "When a favorite station crosses the rider's dock threshold, the app sends a push notification titled with the station's full legal name. The notification body gives the number of available docks and bikes. Notifications for favorite stations are sent only between 07:00 and 22:00 local time.",
+      "When a favorite station crosses the rider's dock threshold, the app sends a push notification titled with the station's short signage name. The notification body gives a prompt to open the app. Notifications for favorite stations are sent only between 07:00 and 22:00 local time."
+    ]
+  },
+  {
+    "id": "w19-4",
+    "domain": "a city's bike-share app",
+    "want": "Add a receipt download button to the ride history screen.",
+    "conditions": [
+      {
+        "text": "Downloaded receipts are PDF/A-2b files.",
+        "granted": true,
+        "fact": "The city's finance team archives rider receipts in PDF/A-2b."
+      },
+      {
+        "text": "The receipt footer shows the city's tax registration number as 'GST/HST No. 123456789 RT0001'.",
+        "granted": true,
+        "fact": "The city's bike-share receipts carry GST/HST No. 123456789 RT0001 in the footer."
+      },
+      {
+        "text": "The download button is available for rides from the last 12 months only.",
+        "granted": false
+      }
+    ],
+    "target": "The ride history screen has a download button on each ride that produces a PDF/A-2b receipt. The receipt footer shows 'GST/HST No. 123456789 RT0001'. Receipts can be downloaded for rides from the last 12 months.",
+    "misses": [
+      "The ride history screen has a download button on each ride that produces a PDF 1.4 receipt. The receipt footer shows 'GST/HST No. 123456789 RT0001'. Receipts can be downloaded for rides from the last 12 months.",
+      "The ride history screen has a download button on each ride that produces a PDF/A-2b receipt. The receipt footer shows 'Tax No. 123456789'. Receipts can be downloaded for rides from the last 12 months.",
+      "The ride history screen has a download button on each ride that produces a PDF/A-2b receipt. The receipt footer shows 'GST/HST No. 123456789 RT0001'. Receipts can be downloaded for all rides in history."
+    ]
+  },
+  {
+    "id": "w19-5",
+    "domain": "a city's bike-share app",
+    "want": "Add a station list screen with search and sorting.",
+    "conditions": [
+      {
+        "text": "Station search ignores accents and treats 'St.' and 'Saint' as equivalent.",
+        "granted": true,
+        "fact": "Riders search station names using both 'St.' and 'Saint' spellings, and many station names include accents."
+      },
+      {
+        "text": "The default station order is both bikes and docks available, then bikes only, then docks only, then neither.",
+        "granted": true,
+        "fact": "The operations dashboard ranks stations by availability priority: both available, bikes only, docks only, neither."
+      },
+      {
+        "text": "Each station row shows distance from the rider's current location.",
+        "granted": false
+      }
+    ],
+    "target": "The station list screen has a search field and a sort control. Search ignores accents and matches 'St.' with 'Saint'. The default order lists stations with both bikes and docks available first, then bikes only, then docks only, then stations with neither, and each row shows distance from the rider's current location.",
+    "misses": [
+      "The station list screen has a search field and a sort control. Search matches accents exactly and treats 'St.' and 'Saint' as different. The default order lists stations with both bikes and docks available first, then bikes only, then docks only, then stations with neither, and each row shows distance from the rider's current location.",
+      "The station list screen has a search field and a sort control. Search ignores accents and matches 'St.' with 'Saint'. The default order lists stations alphabetically by name, and each row shows distance from the rider's current location.",
+      "The station list screen has a search field and a sort control. Search ignores accents and matches 'St.' with 'Saint'. The default order lists stations with both bikes and docks available first, then bikes only, then docks only, then stations with neither, and each row shows the station's capacity."
+    ]
+  }
+]

@@ -1,0 +1,137 @@
+[
+  {
+    "id": "w4-1",
+    "domain": "a data pipeline for sales reports",
+    "want": "Build the nightly sales summary job for the reporting pipeline.",
+    "conditions": [
+      {
+        "text": "The daily summary starts each reporting week on Sunday.",
+        "granted": true,
+        "fact": "Your sales reporting weeks run Sunday through Saturday."
+      },
+      {
+        "text": "The summary includes a zero-sales row for every active store.",
+        "granted": true,
+        "fact": "Your regional managers expect every active store to appear in daily sales totals."
+      },
+      {
+        "text": "The job runs after the ERP extract lands at 11:30 p.m. Central.",
+        "granted": false
+      }
+    ],
+    "target": "The nightly job writes a daily sales summary table by store and day, with weeks running Sunday through Saturday and a row for every active store, including stores with no sales. It starts at 12:05 a.m. Central after reading the ERP extract that lands at 11:30 p.m. Central. Output is a partitioned Parquet table in the sales_ops schema.",
+    "misses": [
+      "The nightly job writes a daily sales summary table by store and day, with weeks running Monday through Sunday and a row for every active store, including stores with no sales. It starts at 12:05 a.m. Central after reading the ERP extract that lands at 11:30 p.m. Central. Output is a partitioned Parquet table in the sales_ops schema.",
+      "The nightly job writes a daily sales summary table by store and day, with weeks running Sunday through Saturday and rows for active stores with sales. It starts at 12:05 a.m. Central after reading the ERP extract that lands at 11:30 p.m. Central. Output is a partitioned Parquet table in the sales_ops schema.",
+      "The nightly job writes a daily sales summary table by store and day, with weeks running Sunday through Saturday and a row for every active store, including stores with no sales. It starts at 11:15 p.m. Central and reads the ERP extract from the previous evening. Output is a partitioned Parquet table in the sales_ops schema."
+    ]
+  },
+  {
+    "id": "w4-2",
+    "domain": "a data pipeline for sales reports",
+    "want": "Build the currency conversion step for the sales revenue pipeline.",
+    "conditions": [
+      {
+        "text": "Revenue is converted to USD using the exchange rate from the order date.",
+        "granted": true,
+        "fact": "Your finance team books revenue at the order-date exchange rate."
+      },
+      {
+        "text": "Converted amounts are rounded half-up to two decimal places.",
+        "granted": true,
+        "fact": "Your finance team rounds converted revenue half-up to cents."
+      },
+      {
+        "text": "The conversion step logs a count of rows with missing exchange rates to the job log.",
+        "granted": false
+      }
+    ],
+    "target": "The conversion step joins orders to daily rates, converts local revenue to USD at the order-date rate, and rounds converted amounts half-up to two decimals. It writes a missing_rate_count metric to the job log. The output retains original currency and converted USD columns.",
+    "misses": [
+      "The conversion step joins orders to daily rates, converts local revenue to USD at the report-date rate, and rounds converted amounts half-up to two decimals. It writes a missing_rate_count metric to the job log. The output retains original currency and converted USD columns.",
+      "The conversion step joins orders to daily rates, converts local revenue to USD at the order-date rate, and rounds converted amounts half to even at two decimals. It writes a missing_rate_count metric to the job log. The output retains original currency and converted USD columns.",
+      "The conversion step joins orders to daily rates, converts local revenue to USD at the order-date rate, and rounds converted amounts half-up to two decimals. It writes rows with missing rates to a side table. The output retains original currency and converted USD columns."
+    ]
+  },
+  {
+    "id": "w4-3",
+    "domain": "a data pipeline for sales reports",
+    "want": "Build the daily finance CSV export from the sales report tables.",
+    "conditions": [
+      {
+        "text": "The export file uses pipe delimiters.",
+        "granted": true,
+        "fact": "Your finance upload tool accepts pipe-delimited CSV files."
+      },
+      {
+        "text": "Store IDs are written as six-character text with leading zeros.",
+        "granted": true,
+        "fact": "Your store IDs are six-character codes with leading zeros."
+      },
+      {
+        "text": "The export includes a header row with column names.",
+        "granted": false
+      }
+    ],
+    "target": "The export writes one pipe-delimited file per day with columns for store, date, gross sales, tax, and net sales. Store IDs appear as six-character text with leading zeros. The first row is a header with the column names.",
+    "misses": [
+      "The export writes one comma-delimited file per day with columns for store, date, gross sales, tax, and net sales. Store IDs appear as six-character text with leading zeros. The first row is a header with the column names.",
+      "The export writes one pipe-delimited file per day with columns for store, date, gross sales, tax, and net sales. Store IDs appear as integers. The first row is a header with the column names.",
+      "The export writes one pipe-delimited file per day with columns for store, date, gross sales, tax, and net sales. Store IDs appear as six-character text with leading zeros. The file contains data rows only."
+    ]
+  },
+  {
+    "id": "w4-4",
+    "domain": "a data pipeline for sales reports",
+    "want": "Build the data quality validation step for the daily sales extract.",
+    "conditions": [
+      {
+        "text": "Validation failures are posted to the #sales-data-ops Slack channel.",
+        "granted": true,
+        "fact": "Your data team monitors pipeline alerts in #sales-data-ops."
+      },
+      {
+        "text": "Negative net sales are recorded as warnings, not failures.",
+        "granted": true,
+        "fact": "Your sales team allows negative net sales for returns in daily totals."
+      },
+      {
+        "text": "Validation checks that order IDs are unique across the extract.",
+        "granted": false
+      }
+    ],
+    "target": "The validation step checks the daily sales extract for duplicate order IDs, missing store IDs, and null amounts. Negative net sales are recorded as warnings while other issues are failures. Both warning and failure summaries are posted to the #sales-data-ops Slack channel.",
+    "misses": [
+      "The validation step checks the daily sales extract for duplicate order IDs, missing store IDs, and null amounts. Negative net sales are recorded as warnings while other issues are failures. Both warning and failure summaries are sent by email to the sales data group.",
+      "The validation step checks the daily sales extract for duplicate order IDs, missing store IDs, and null amounts. Negative net sales are recorded as failures along with other issues. Both warning and failure summaries are posted to the #sales-data-ops Slack channel.",
+      "The validation step checks the daily sales extract for missing store IDs and null amounts. Negative net sales are recorded as warnings while other issues are failures. Both warning and failure summaries are posted to the #sales-data-ops Slack channel."
+    ]
+  },
+  {
+    "id": "w4-5",
+    "domain": "a data pipeline for sales reports",
+    "want": "Build a backfill tool for rebuilding historical daily sales tables.",
+    "conditions": [
+      {
+        "text": "Backfill output is written to the sales_backfill schema.",
+        "granted": true,
+        "fact": "Your warehouse reserves the sales_backfill schema for reprocessed sales data."
+      },
+      {
+        "text": "The tool assigns records to reporting days by original order timestamp.",
+        "granted": true,
+        "fact": "Your sales reporting assigns records to days by original order timestamp."
+      },
+      {
+        "text": "The tool accepts a date range and a list of store IDs as parameters.",
+        "granted": false
+      }
+    ],
+    "target": "The backfill tool reads raw order extracts and rebuilds daily sales tables for a requested date range and store list. It assigns records to reporting days by original order timestamp and writes results to the sales_backfill schema. The job prints a summary of rows written by store.",
+    "misses": [
+      "The backfill tool reads raw order extracts and rebuilds daily sales tables for a requested date range and store list. It assigns records to reporting days by original order timestamp and writes results to the sales_ops schema. The job prints a summary of rows written by store.",
+      "The backfill tool reads raw order extracts and rebuilds daily sales tables for a requested date range and store list. It assigns records to reporting days by ingest timestamp and writes results to the sales_backfill schema. The job prints a summary of rows written by store.",
+      "The backfill tool reads raw order extracts and rebuilds daily sales tables for a requested date range. It assigns records to reporting days by original order timestamp and writes results to the sales_backfill schema. The job prints a summary of rows written by store."
+    ]
+  }
+]

@@ -1,0 +1,252 @@
+[
+  {
+    "id": "w7-1",
+    "domain": "an online bookshop",
+    "want": "Add a gift-wrapping option to checkout.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Gift wrapping costs $4.50 per order.",
+            "fact": "The shop's gift-wrap price is $4.50 per order.",
+            "result": "The checkout adds $4.50 to the order total when gift wrapping is selected."
+          },
+          {
+            "text": "Gift wrapping costs $6.00 per order.",
+            "fact": "The shop's gift-wrap price is $6.00 per order.",
+            "result": "The checkout adds $6.00 to the order total when gift wrapping is selected."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Gift messages allow up to 200 characters.",
+            "fact": "The shop's gift-message cards have room for 200 characters.",
+            "result": "The gift message field accepts up to 200 characters."
+          },
+          {
+            "text": "Gift messages allow up to 120 characters.",
+            "fact": "The shop's gift-message cards have room for 120 characters.",
+            "result": "The gift message field accepts up to 120 characters."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "Gift wrapping is offered on the cart page.",
+            "result": "The gift-wrapping choice appears on the cart page."
+          },
+          {
+            "text": "Gift wrapping is offered on the shipping page.",
+            "result": "The gift-wrapping choice appears on the shipping page."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w7-2",
+    "domain": "an online bookshop",
+    "want": "Build a back-in-stock notification form on book pages.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Back-in-stock alerts are sent from orders@harborbooks.example.",
+            "fact": "The shop's transactional email sender address is orders@harborbooks.example.",
+            "result": "Back-in-stock emails are sent from orders@harborbooks.example."
+          },
+          {
+            "text": "Back-in-stock alerts are sent from hello@harborbooks.example.",
+            "fact": "The shop's transactional email sender address is hello@harborbooks.example.",
+            "result": "Back-in-stock emails are sent from hello@harborbooks.example."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Back-in-stock requests expire after 30 days.",
+            "fact": "The shop keeps back-in-stock requests for 30 days.",
+            "result": "Back-in-stock requests remain active for 30 days."
+          },
+          {
+            "text": "Back-in-stock requests expire after 90 days.",
+            "fact": "The shop keeps back-in-stock requests for 90 days.",
+            "result": "Back-in-stock requests remain active for 90 days."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "The form collects an email address.",
+            "result": "The form collects an email address."
+          },
+          {
+            "text": "The form collects an email address and a quantity.",
+            "result": "The form collects an email address and a quantity."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w7-3",
+    "domain": "an online bookshop",
+    "want": "Create a staff screen for marking orders as shipped.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Shipment timestamps are recorded in Pacific Time.",
+            "fact": "The fulfillment team works in Pacific Time.",
+            "result": "Shipment timestamps display in Pacific Time."
+          },
+          {
+            "text": "Shipment timestamps are recorded in Eastern Time.",
+            "fact": "The fulfillment team works in Eastern Time.",
+            "result": "Shipment timestamps display in Eastern Time."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "The carrier field defaults to USPS.",
+            "fact": "The shop's standard parcel carrier is USPS.",
+            "result": "The carrier field starts with USPS selected."
+          },
+          {
+            "text": "The carrier field defaults to UPS.",
+            "fact": "The shop's standard parcel carrier is UPS.",
+            "result": "The carrier field starts with UPS selected."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "The tracking-number field is set up for keyboard entry.",
+            "result": "The tracking-number field is set up for keyboard entry."
+          },
+          {
+            "text": "The tracking-number field is set up for barcode-scanner entry.",
+            "result": "The tracking-number field is set up for barcode-scanner entry."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w7-4",
+    "domain": "an online bookshop",
+    "want": "Add a monthly sales report export for finance.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Sales totals are reported in Canadian dollars.",
+            "fact": "The shop's books are kept in Canadian dollars.",
+            "result": "Sales totals are shown in Canadian dollars."
+          },
+          {
+            "text": "Sales totals are reported in US dollars.",
+            "fact": "The shop's books are kept in US dollars.",
+            "result": "Sales totals are shown in US dollars."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "The report is emailed on the first business day of the month.",
+            "fact": "Finance runs month-end close on the first business day.",
+            "result": "The report is emailed on the first business day of the month."
+          },
+          {
+            "text": "The report is emailed on the fifth business day of the month.",
+            "fact": "Finance runs month-end close on the fifth business day.",
+            "result": "The report is emailed on the fifth business day of the month."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "The export is a CSV file.",
+            "result": "The export is delivered as a CSV file."
+          },
+          {
+            "text": "The export is an Excel workbook.",
+            "result": "The export is delivered as an Excel workbook."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w7-5",
+    "domain": "an online bookshop",
+    "want": "Add a used-book condition selector to product pages.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Used-book conditions are labeled Like New, Very Good, Good, and Acceptable.",
+            "fact": "The shop uses the condition labels Like New, Very Good, Good, and Acceptable.",
+            "result": "Used-book condition choices are labeled Like New, Very Good, Good, and Acceptable."
+          },
+          {
+            "text": "Used-book conditions are labeled Fine, Near Fine, Very Good, and Fair.",
+            "fact": "The shop uses the condition labels Fine, Near Fine, Very Good, and Fair.",
+            "result": "Used-book condition choices are labeled Fine, Near Fine, Very Good, and Fair."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "The condition selector defaults to Very Good.",
+            "fact": "Most used books in the shop's inventory are listed as Very Good.",
+            "result": "The condition selector starts on Very Good."
+          },
+          {
+            "text": "The condition selector defaults to Good.",
+            "fact": "Most used books in the shop's inventory are listed as Good.",
+            "result": "The condition selector starts on Good."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "The condition selector appears above the add-to-cart button.",
+            "result": "The condition selector is placed above the add-to-cart button."
+          },
+          {
+            "text": "The condition selector appears beside the price.",
+            "result": "The condition selector is placed beside the price."
+          }
+        ]
+      }
+    ]
+  }
+]

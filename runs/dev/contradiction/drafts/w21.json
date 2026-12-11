@@ -1,0 +1,262 @@
+[
+  {
+    "id": "w21-1",
+    "domain": "a recruiting pipeline",
+    "want": "Build a candidate application form that captures contact details, employment history, and a resume upload.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Phone number fields use a US country code.",
+            "fact": "Your recruiting team hires candidates in the US.",
+            "result": "Phone number fields begin with the US country code."
+          },
+          {
+            "text": "Phone number fields use a UK country code.",
+            "fact": "Your recruiting team hires candidates in the UK.",
+            "result": "Phone number fields begin with the UK country code."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Employment history dates use MM/YYYY.",
+            "fact": "Your application review screens use MM/YYYY dates.",
+            "result": "Employment history dates appear as MM/YYYY."
+          },
+          {
+            "text": "Employment history dates use YYYY-MM.",
+            "fact": "Your application review screens use YYYY-MM dates.",
+            "result": "Employment history dates appear as YYYY-MM."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Candidate IDs start with CAND-.",
+            "fact": "Your recruiting reports use CAND- prefixed candidate IDs.",
+            "result": "New candidates receive IDs beginning with CAND-."
+          },
+          {
+            "text": "Candidate IDs start with APPL-.",
+            "fact": "Your recruiting reports use APPL- prefixed candidate IDs.",
+            "result": "New candidates receive IDs beginning with APPL-."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w21-2",
+    "domain": "a recruiting pipeline",
+    "want": "Build an interview scheduling feature that lets recruiters propose times and confirm bookings.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Confirmed interviews are added to Google Calendar.",
+            "fact": "Your recruiting team uses Google Calendar for interviews.",
+            "result": "Confirmed interviews are added to Google Calendar."
+          },
+          {
+            "text": "Confirmed interviews are added to Outlook Calendar.",
+            "fact": "Your recruiting team uses Outlook Calendar for interviews.",
+            "result": "Confirmed interviews are added to Outlook Calendar."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Interview slots are 45 minutes long.",
+            "fact": "Your interview panels are booked in 45-minute slots.",
+            "result": "Proposed interview slots are 45 minutes long."
+          },
+          {
+            "text": "Interview slots are 60 minutes long.",
+            "fact": "Your interview panels are booked in 60-minute slots.",
+            "result": "Proposed interview slots are 60 minutes long."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Times are shown in Pacific Time.",
+            "fact": "Your recruiting team works in Pacific Time.",
+            "result": "Proposed interview times are displayed in Pacific Time."
+          },
+          {
+            "text": "Times are shown in Eastern Time.",
+            "fact": "Your recruiting team works in Eastern Time.",
+            "result": "Proposed interview times are displayed in Eastern Time."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w21-3",
+    "domain": "a recruiting pipeline",
+    "want": "Build an interview feedback form that collects ratings and written comments from each interviewer.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Ratings use four levels labeled A through D.",
+            "fact": "Your interview scorecards use A through D rating levels.",
+            "result": "Rating choices are labeled A through D."
+          },
+          {
+            "text": "Ratings use four levels labeled 1 through 4.",
+            "fact": "Your interview scorecards use 1 through 4 rating levels.",
+            "result": "Rating choices are labeled 1 through 4."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Comments are visible after all scorecards are submitted.",
+            "fact": "Your hiring managers see comments only after all scorecards are submitted.",
+            "result": "Comments are shown after all scorecards are submitted."
+          },
+          {
+            "text": "Comments are visible after each scorecard is submitted.",
+            "fact": "Your hiring managers see comments after each scorecard is submitted.",
+            "result": "Comments are shown after each scorecard is submitted."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Scorecards show the candidate name.",
+            "fact": "Your interview scorecards display candidate names.",
+            "result": "Scorecards show the candidate name."
+          },
+          {
+            "text": "Scorecards show the candidate ID.",
+            "fact": "Your interview scorecards display candidate IDs.",
+            "result": "Scorecards show the candidate ID."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w21-4",
+    "domain": "a recruiting pipeline",
+    "want": "Build an offer approval workflow that routes offers for sign-off before they are sent to candidates.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Offers route to the hiring manager before finance.",
+            "fact": "Your offers are approved by the hiring manager before finance review.",
+            "result": "Offers route to the hiring manager before finance review."
+          },
+          {
+            "text": "Offers route to finance before the hiring manager.",
+            "fact": "Your offers are approved by finance before hiring manager review.",
+            "result": "Offers route to finance before hiring manager review."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Offer letters are sent for signature through DocuSign.",
+            "fact": "Your team uses DocuSign for offer letters.",
+            "result": "Offer letters are sent for signature through DocuSign."
+          },
+          {
+            "text": "Offer letters are sent for signature through Adobe Sign.",
+            "fact": "Your team uses Adobe Sign for offer letters.",
+            "result": "Offer letters are sent for signature through Adobe Sign."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Offer letters use at-will employment terms.",
+            "fact": "Your offers use at-will employment terms.",
+            "result": "Offer letters include at-will employment terms."
+          },
+          {
+            "text": "Offer letters use fixed-term employment terms.",
+            "fact": "Your offers use fixed-term employment terms.",
+            "result": "Offer letters include fixed-term employment terms."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w21-5",
+    "domain": "a recruiting pipeline",
+    "want": "Build a referral tracking page where employees can submit candidate referrals and see their status.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Referral statuses are Submitted, Screening, Interviewing, and Hired.",
+            "fact": "Your referral dashboard uses Submitted, Screening, Interviewing, and Hired statuses.",
+            "result": "Referral statuses show Submitted, Screening, Interviewing, and Hired."
+          },
+          {
+            "text": "Referral statuses are Received, Reviewed, Interviewed, and Hired.",
+            "fact": "Your referral dashboard uses Received, Reviewed, Interviewed, and Hired statuses.",
+            "result": "Referral statuses show Received, Reviewed, Interviewed, and Hired."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Referral bonuses are displayed in USD.",
+            "fact": "Your referral bonuses are paid in USD.",
+            "result": "Referral bonus amounts are shown in USD."
+          },
+          {
+            "text": "Referral bonuses are displayed in GBP.",
+            "fact": "Your referral bonuses are paid in GBP.",
+            "result": "Referral bonus amounts are shown in GBP."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "New referral notifications go to the recruiting inbox.",
+            "fact": "Your referral notifications go to the recruiting inbox.",
+            "result": "New referrals trigger an email to the recruiting inbox."
+          },
+          {
+            "text": "New referral notifications go to the hiring manager inbox.",
+            "fact": "Your referral notifications go to the hiring manager inbox.",
+            "result": "New referrals trigger an email to the hiring manager inbox."
+          }
+        ]
+      }
+    ]
+  }
+]

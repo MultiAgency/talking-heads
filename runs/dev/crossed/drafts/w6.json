@@ -1,0 +1,137 @@
+[
+  {
+    "id": "w6-1",
+    "domain": "a command-line tool for developers",
+    "want": "Add a subcommand to the developer CLI that checks project configuration files.",
+    "conditions": [
+      {
+        "text": "The subcommand is registered as `check-config`.",
+        "granted": true,
+        "fact": "The team's CLI commands use kebab-case names with the verb first.",
+        "met": "The subcommand is registered as `check-config`.",
+        "broken": "The subcommand is registered as `config-check`."
+      },
+      {
+        "text": "A validation failure exits with status code 2.",
+        "granted": true,
+        "fact": "The team reserves exit code 2 for validation failures.",
+        "met": "A validation failure exits with status code 2.",
+        "broken": "A validation failure exits with status code 1."
+      },
+      {
+        "text": "The validation report is written to stdout.",
+        "granted": false,
+        "met": "The validation report is written to stdout.",
+        "broken": "The validation report is written to `validation-report.txt`."
+      }
+    ]
+  },
+  {
+    "id": "w6-2",
+    "domain": "a command-line tool for developers",
+    "want": "Add time-range filtering to the CLI's log command.",
+    "conditions": [
+      {
+        "text": "The command accepts the range through `--from` and `--to` flags.",
+        "granted": true,
+        "fact": "The team's CLI range options are named `--from` and `--to`.",
+        "met": "The command accepts the range through `--from` and `--to` flags.",
+        "broken": "The command accepts the range through `--since` and `--until` flags."
+      },
+      {
+        "text": "The time range includes records at both the start and end timestamps.",
+        "granted": true,
+        "fact": "The team's incident reviews treat time ranges as inclusive of both endpoints.",
+        "met": "The time range includes records at both the start and end timestamps.",
+        "broken": "The time range excludes records at both the start and end timestamps."
+      },
+      {
+        "text": "Filtered log lines are printed in the order they appear in the input.",
+        "granted": false,
+        "met": "Filtered log lines are printed in the order they appear in the input.",
+        "broken": "Filtered log lines are printed sorted by timestamp."
+      }
+    ]
+  },
+  {
+    "id": "w6-3",
+    "domain": "a command-line tool for developers",
+    "want": "Add shell completion generation to the developer CLI.",
+    "conditions": [
+      {
+        "text": "Completion scripts are generated for Bash and Zsh.",
+        "granted": true,
+        "fact": "The team's developer machines run Bash and Zsh.",
+        "met": "Completion scripts are generated for Bash and Zsh.",
+        "broken": "Completion scripts are generated for Fish and PowerShell."
+      },
+      {
+        "text": "Completion generation is exposed as a top-level `completion` subcommand.",
+        "granted": true,
+        "fact": "The team's CLI exposes auxiliary actions as top-level subcommands.",
+        "met": "Completion generation is exposed as a top-level `completion` subcommand.",
+        "broken": "Completion generation is exposed as a flag on the root command."
+      },
+      {
+        "text": "The generated completion script is printed to stdout.",
+        "granted": false,
+        "met": "The generated completion script is printed to stdout.",
+        "broken": "The generated completion script is written to `completion.sh`."
+      }
+    ]
+  },
+  {
+    "id": "w6-4",
+    "domain": "a command-line tool for developers",
+    "want": "Add a JSON output mode to the CLI's status command.",
+    "conditions": [
+      {
+        "text": "JSON output uses snake_case keys.",
+        "granted": true,
+        "fact": "The team's API responses use snake_case field names.",
+        "met": "JSON output uses snake_case keys.",
+        "broken": "JSON output uses camelCase keys."
+      },
+      {
+        "text": "Timestamps in JSON output use RFC 3339 format with millisecond precision.",
+        "granted": true,
+        "fact": "The team's services emit timestamps in RFC 3339 format with millisecond precision.",
+        "met": "Timestamps in JSON output use RFC 3339 format with millisecond precision.",
+        "broken": "Timestamps in JSON output use Unix epoch seconds."
+      },
+      {
+        "text": "JSON output is enabled by a `--json` flag.",
+        "granted": false,
+        "met": "JSON output is enabled by a `--json` flag.",
+        "broken": "JSON output is enabled by a `--format=json` flag."
+      }
+    ]
+  },
+  {
+    "id": "w6-5",
+    "domain": "a command-line tool for developers",
+    "want": "Add retry handling to the CLI's HTTP requests.",
+    "conditions": [
+      {
+        "text": "Failed HTTP requests are retried three times with exponential backoff.",
+        "granted": true,
+        "fact": "The team's service clients retry failed HTTP requests three times with exponential backoff.",
+        "met": "Failed HTTP requests are retried three times with exponential backoff.",
+        "broken": "Failed HTTP requests are retried two times with fixed one-second delays."
+      },
+      {
+        "text": "Only 5xx and 429 responses are retried.",
+        "granted": true,
+        "fact": "The team treats 5xx and 429 responses as retryable.",
+        "met": "Only 5xx and 429 responses are retried.",
+        "broken": "Only 408 and 429 responses are retried."
+      },
+      {
+        "text": "Retry notices are written to stderr.",
+        "granted": false,
+        "met": "Retry notices are written to stderr.",
+        "broken": "Retry notices are written to stdout."
+      }
+    ]
+  }
+]

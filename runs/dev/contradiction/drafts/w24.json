@@ -1,0 +1,252 @@
+[
+  {
+    "id": "w24-1",
+    "domain": "a freelancer's portfolio site",
+    "want": "Build a reusable case study page template for my portfolio projects.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Case study pages use a two-column desktop layout.",
+            "fact": "Your existing detail pages use a two-column desktop layout.",
+            "result": "The case study page displays content in two columns on desktop."
+          },
+          {
+            "text": "Case study pages use a one-column desktop layout.",
+            "fact": "Your existing detail pages use a one-column desktop layout.",
+            "result": "The case study page displays content in one column on desktop."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Case study headers list the client name above the project date.",
+            "fact": "Your current portfolio headers list client names above project dates.",
+            "result": "The case study header places the client name above the project date."
+          },
+          {
+            "text": "Case study headers list the project date above the client name.",
+            "fact": "Your current portfolio headers list project dates above client names.",
+            "result": "The case study header places the project date above the client name."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "The case study includes a link labeled “View live site”.",
+            "result": "The case study includes a link labeled “View live site”."
+          },
+          {
+            "text": "The case study includes a link labeled “Visit live site”.",
+            "result": "The case study includes a link labeled “Visit live site”."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w24-2",
+    "domain": "a freelancer's portfolio site",
+    "want": "Add a filterable gallery of my portfolio projects to the home page.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Gallery filters are labeled Design, Development, and Strategy.",
+            "fact": "Your CMS category names are Design, Development, and Strategy.",
+            "result": "The gallery filters are labeled Design, Development, and Strategy."
+          },
+          {
+            "text": "Gallery filters are labeled Design, Code, and Strategy.",
+            "fact": "Your CMS category names are Design, Code, and Strategy.",
+            "result": "The gallery filters are labeled Design, Code, and Strategy."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Gallery cards list the client name before the project title.",
+            "fact": "Your current project cards list client names before titles.",
+            "result": "Each gallery card places the client name before the project title."
+          },
+          {
+            "text": "Gallery cards list the project title before the client name.",
+            "fact": "Your current project cards list titles before client names.",
+            "result": "Each gallery card places the project title before the client name."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "Filtering writes the active category to the URL as a query parameter.",
+            "result": "Filtering writes the active category to the URL as a query parameter."
+          },
+          {
+            "text": "Filtering writes the active category to the URL as a hash fragment.",
+            "result": "Filtering writes the active category to the URL as a hash fragment."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w24-3",
+    "domain": "a freelancer's portfolio site",
+    "want": "Add a contact form to my portfolio site.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Contact form submissions are sent to the studio's hello@ inbox.",
+            "fact": "Your studio's public inbox is hello@.",
+            "result": "Contact form submissions are sent to the studio's hello@ inbox."
+          },
+          {
+            "text": "Contact form submissions are sent to the studio's inquiries@ inbox.",
+            "fact": "Your studio's public inbox is inquiries@.",
+            "result": "Contact form submissions are sent to the studio's inquiries@ inbox."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "The contact form lists the name field before the email field.",
+            "fact": "Your existing forms list name fields before email fields.",
+            "result": "The contact form lists the name field before the email field."
+          },
+          {
+            "text": "The contact form lists the email field before the name field.",
+            "fact": "Your existing forms list email fields before name fields.",
+            "result": "The contact form lists the email field before the name field."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "The contact form shows a success message after submission.",
+            "result": "The contact form shows a success message after submission."
+          },
+          {
+            "text": "The contact form redirects to a thank-you page after submission.",
+            "result": "The contact form redirects to a thank-you page after submission."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w24-4",
+    "domain": "a freelancer's portfolio site",
+    "want": "Add a testimonials section to my portfolio's services page.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Testimonials display in a single-column list on desktop.",
+            "fact": "Your services page uses single-column sections.",
+            "result": "The testimonials display in a single-column list on desktop."
+          },
+          {
+            "text": "Testimonials display in a two-column grid on desktop.",
+            "fact": "Your services page uses two-column sections.",
+            "result": "The testimonials display in a two-column grid on desktop."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Testimonial quotes show the client's company name.",
+            "fact": "Your existing testimonials show client company names.",
+            "result": "Each testimonial shows the client's company name."
+          },
+          {
+            "text": "Testimonial quotes show the client's role title.",
+            "fact": "Your existing testimonials show client role titles.",
+            "result": "Each testimonial shows the client's role title."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "Testimonials are sorted newest first.",
+            "result": "The testimonials are sorted newest first."
+          },
+          {
+            "text": "Testimonials are sorted oldest first.",
+            "result": "The testimonials are sorted oldest first."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w24-5",
+    "domain": "a freelancer's portfolio site",
+    "want": "Build an about page with a career timeline for my portfolio site.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Timeline entries are ordered oldest to newest.",
+            "fact": "Your current bio lists roles in chronological order.",
+            "result": "The timeline entries are ordered oldest to newest."
+          },
+          {
+            "text": "Timeline entries are ordered newest to oldest.",
+            "fact": "Your current bio lists roles in reverse chronological order.",
+            "result": "The timeline entries are ordered newest to oldest."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Timeline dates use a month-and-year format.",
+            "fact": "Your portfolio uses month-and-year dates in case studies.",
+            "result": "The timeline dates use a month-and-year format."
+          },
+          {
+            "text": "Timeline dates use a year-only format.",
+            "fact": "Your portfolio uses year-only dates in case studies.",
+            "result": "The timeline dates use a year-only format."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "Timeline entries show company logos beside each role.",
+            "result": "The timeline entries show company logos beside each role."
+          },
+          {
+            "text": "Timeline entries show company initials beside each role.",
+            "result": "The timeline entries show company initials beside each role."
+          }
+        ]
+      }
+    ]
+  }
+]

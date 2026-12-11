@@ -1,0 +1,252 @@
+[
+  {
+    "id": "w20-1",
+    "domain": "a podcast's website",
+    "want": "Build an episode archive page where listeners can browse past episodes.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Episode numbers restart at 1 with each season.",
+            "fact": "Your podcast is released in seasons, and episode numbers restart at 1 with each season.",
+            "result": "Each episode entry shows a season number and an episode number that restarts at 1 each season."
+          },
+          {
+            "text": "Episode numbers continue sequentially across all seasons.",
+            "fact": "Your podcast is released in seasons, and episode numbers continue sequentially across all seasons.",
+            "result": "Each episode entry shows a season number and an episode number that continues sequentially across seasons."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Episode durations are shown in minutes and seconds.",
+            "fact": "Your team records episode durations in minutes and seconds.",
+            "result": "Each episode entry lists its duration in minutes and seconds."
+          },
+          {
+            "text": "Episode durations are shown in hours and minutes.",
+            "fact": "Your team records episode durations in hours and minutes.",
+            "result": "Each episode entry lists its duration in hours and minutes."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "The archive shows 20 episodes per page.",
+            "result": "The archive displays 20 episodes per page."
+          },
+          {
+            "text": "The archive shows 50 episodes per page.",
+            "result": "The archive displays 50 episodes per page."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w20-2",
+    "domain": "a podcast's website",
+    "want": "Create a page for each episode that includes a transcript.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Transcript speakers are labeled by name.",
+            "fact": "Your interview transcripts identify speakers by name.",
+            "result": "The transcript labels each speaker by name."
+          },
+          {
+            "text": "Transcript speakers are labeled by role.",
+            "fact": "Your interview transcripts identify speakers by role.",
+            "result": "The transcript labels each speaker by role."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Transcript timestamps mark every paragraph.",
+            "fact": "Your transcripts include timestamps for every paragraph.",
+            "result": "The transcript shows a timestamp at every paragraph."
+          },
+          {
+            "text": "Transcript timestamps mark every speaker change.",
+            "fact": "Your transcripts include timestamps at every speaker change.",
+            "result": "The transcript shows a timestamp at every speaker change."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "The transcript is available as a plain text file.",
+            "result": "The transcript can be downloaded as a plain text file."
+          },
+          {
+            "text": "The transcript is available as a PDF file.",
+            "result": "The transcript can be downloaded as a PDF file."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w20-3",
+    "domain": "a podcast's website",
+    "want": "Build a page that lists all the ways to listen to the podcast.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Listening options are ordered alphabetically by platform name.",
+            "fact": "Your team lists listening platforms alphabetically in its internal notes.",
+            "result": "The listening options appear in alphabetical order by platform name."
+          },
+          {
+            "text": "Listening options are ordered by listener count, highest first.",
+            "fact": "Your team ranks listening platforms by listener count, highest first, in its internal notes.",
+            "result": "The listening options appear ordered by listener count, highest first."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Listening links open in a new browser tab.",
+            "fact": "Your website opens all external links in a new browser tab.",
+            "result": "Each listening link opens in a new browser tab."
+          },
+          {
+            "text": "Listening links open in the same browser tab.",
+            "fact": "Your website opens all external links in the same browser tab.",
+            "result": "Each listening link opens in the same browser tab."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "Each listening option shows the platform's icon and name.",
+            "result": "Each listening option displays the platform's icon and name."
+          },
+          {
+            "text": "Each listening option shows the platform's name only.",
+            "result": "Each listening option displays the platform's name only."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w20-4",
+    "domain": "a podcast's website",
+    "want": "Build a guest directory page that lists everyone interviewed on the podcast.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Guest names are shown as first name followed by last name.",
+            "fact": "Your guest records store names as first name followed by last name.",
+            "result": "Each guest entry shows the name as first name followed by last name."
+          },
+          {
+            "text": "Guest names are shown as last name followed by first name.",
+            "fact": "Your guest records store names as last name followed by first name.",
+            "result": "Each guest entry shows the name as last name followed by first name."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Each guest links to the most recent episode they appeared in.",
+            "fact": "Your guest records track the most recent episode each guest appeared in.",
+            "result": "Each guest entry links to the most recent episode that guest appeared in."
+          },
+          {
+            "text": "Each guest links to the first episode they appeared in.",
+            "fact": "Your guest records track the first episode each guest appeared in.",
+            "result": "Each guest entry links to the first episode that guest appeared in."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "Guests are sorted by last name.",
+            "result": "The guest directory is sorted by last name."
+          },
+          {
+            "text": "Guests are sorted by episode release date.",
+            "result": "The guest directory is sorted by episode release date."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w20-5",
+    "domain": "a podcast's website",
+    "want": "Add a search box that lets listeners find episodes.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "The search box placeholder reads 'Search episodes'.",
+            "fact": "Your site uses the label 'Search episodes' for search controls.",
+            "result": "The search box placeholder reads 'Search episodes'."
+          },
+          {
+            "text": "The search box placeholder reads 'Find an episode'.",
+            "fact": "Your site uses the label 'Find an episode' for search controls.",
+            "result": "The search box placeholder reads 'Find an episode'."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Search results show a snippet from the episode transcript.",
+            "fact": "Your episode transcripts are long enough to supply search snippets.",
+            "result": "Each search result shows a snippet from the episode transcript."
+          },
+          {
+            "text": "Search results show a snippet from the episode description.",
+            "fact": "Your episode descriptions are long enough to supply search snippets.",
+            "result": "Each search result shows a snippet from the episode description."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "Search shows up to 10 results.",
+            "result": "Search displays up to 10 results."
+          },
+          {
+            "text": "Search shows up to 25 results.",
+            "result": "Search displays up to 25 results."
+          }
+        ]
+      }
+    ]
+  }
+]

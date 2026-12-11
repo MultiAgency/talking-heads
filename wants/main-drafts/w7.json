@@ -1,0 +1,252 @@
+[
+  {
+    "id": "w7-1",
+    "domain": "an online bookshop",
+    "want": "Add a gift-wrapping choice to the checkout flow.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Gift wrapping costs $4.50 per order.",
+            "fact": "Your shop charges $4.50 for gift wrapping.",
+            "result": "The checkout shows a $4.50 gift-wrapping charge."
+          },
+          {
+            "text": "Gift wrapping costs $6.00 per order.",
+            "fact": "Your shop charges $6.00 for gift wrapping.",
+            "result": "The checkout shows a $6.00 gift-wrapping charge."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Gift messages are limited to 120 characters.",
+            "fact": "Your gift messages are limited to 120 characters.",
+            "result": "The gift-message field accepts up to 120 characters."
+          },
+          {
+            "text": "Gift messages are limited to 240 characters.",
+            "fact": "Your gift messages are limited to 240 characters.",
+            "result": "The gift-message field accepts up to 240 characters."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "Gift wrapping is offered only for in-stock items.",
+            "result": "Gift wrapping is selectable only on in-stock items."
+          },
+          {
+            "text": "Gift wrapping is offered for in-stock and preorder items.",
+            "result": "Gift wrapping is selectable on in-stock and preorder items."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w7-2",
+    "domain": "an online bookshop",
+    "want": "Create a preorder notification signup for upcoming titles.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Preorder alerts are sent by email.",
+            "fact": "Your shop sends release alerts by email.",
+            "result": "The signup collects an email address for release alerts."
+          },
+          {
+            "text": "Preorder alerts are sent by SMS.",
+            "fact": "Your shop sends release alerts by SMS.",
+            "result": "The signup collects a mobile number for release alerts."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Signups close 7 days before the release date.",
+            "fact": "Your preorder signups close 7 days before each release date.",
+            "result": "The signup closes 7 days before each release date."
+          },
+          {
+            "text": "Signups close 14 days before the release date.",
+            "fact": "Your preorder signups close 14 days before each release date.",
+            "result": "The signup closes 14 days before each release date."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "Customers sign up for a specific format.",
+            "result": "The signup includes a format choice for each title."
+          },
+          {
+            "text": "Customers sign up for the title regardless of format.",
+            "result": "The signup records the title without a format field."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w7-3",
+    "domain": "an online bookshop",
+    "want": "Add a staff picks shelf to the homepage.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "The shelf displays 6 staff picks.",
+            "fact": "Your homepage shelf is set to hold 6 staff picks.",
+            "result": "The shelf displays 6 staff picks."
+          },
+          {
+            "text": "The shelf displays 9 staff picks.",
+            "fact": "Your homepage shelf is set to hold 9 staff picks.",
+            "result": "The shelf displays 9 staff picks."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Staff picks rotate daily at 9 a.m. Pacific Time.",
+            "fact": "Your staff picks rotate daily at 9 a.m. Pacific Time.",
+            "result": "The picks refresh daily at 9 a.m. Pacific Time."
+          },
+          {
+            "text": "Staff picks rotate weekly on Monday at 9 a.m. Pacific Time.",
+            "fact": "Your staff picks rotate weekly on Monday at 9 a.m. Pacific Time.",
+            "result": "The picks refresh weekly on Monday at 9 a.m. Pacific Time."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "Each pick shows the staff member's first name.",
+            "result": "Each pick displays the staff member's first name."
+          },
+          {
+            "text": "Each pick shows the staff member's initials.",
+            "result": "Each pick displays the staff member's initials."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w7-4",
+    "domain": "an online bookshop",
+    "want": "Build an order tracking page for shipped orders.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Tracking links point to Canada Post.",
+            "fact": "Your shop ships orders through Canada Post.",
+            "result": "The tracking page links to Canada Post tracking."
+          },
+          {
+            "text": "Tracking links point to Royal Mail.",
+            "fact": "Your shop ships orders through Royal Mail.",
+            "result": "The tracking page links to Royal Mail tracking."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Statuses use the labels Packed, Shipped, and Delivered.",
+            "fact": "Your fulfillment team uses the status labels Packed, Shipped, and Delivered.",
+            "result": "The order status displays Packed, Shipped, or Delivered."
+          },
+          {
+            "text": "Statuses use the labels Preparing, In transit, and Received.",
+            "fact": "Your fulfillment team uses the status labels Preparing, In transit, and Received.",
+            "result": "The order status displays Preparing, In transit, or Received."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "Order tracking is available to guests with an order number and email.",
+            "result": "The tracking page opens for guests who enter an order number and email."
+          },
+          {
+            "text": "Order tracking is available only to signed-in customers.",
+            "result": "The tracking page opens only for signed-in customers."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w7-5",
+    "domain": "an online bookshop",
+    "want": "Add a bulk order quote request form for schools and libraries.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Quote requests are answered within 2 business days.",
+            "fact": "Your team answers bulk quote requests within 2 business days.",
+            "result": "The form confirms a 2-business-day response time."
+          },
+          {
+            "text": "Quote requests are answered within 5 business days.",
+            "fact": "Your team answers bulk quote requests within 5 business days.",
+            "result": "The form confirms a 5-business-day response time."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Bulk quotes apply discounts at 10, 25, and 50 copies.",
+            "fact": "Your bulk quote discounts start at 10, 25, and 50 copies.",
+            "result": "The quote summary applies discounts at 10, 25, and 50 copies."
+          },
+          {
+            "text": "Bulk quotes apply discounts at 20, 40, and 100 copies.",
+            "fact": "Your bulk quote discounts start at 20, 40, and 100 copies.",
+            "result": "The quote summary applies discounts at 20, 40, and 100 copies."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "The form requires a purchase order number.",
+            "result": "The form marks the purchase order number as required."
+          },
+          {
+            "text": "The form requires an institutional email address.",
+            "result": "The form marks the institutional email address as required."
+          }
+        ]
+      }
+    ]
+  }
+]

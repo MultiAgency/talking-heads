@@ -1,0 +1,252 @@
+[
+  {
+    "id": "w13-1",
+    "domain": "a warehouse inventory system",
+    "want": "Add barcode scanning to the receiving workflow so incoming cartons can be checked in against purchase orders.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Carton labels are scanned as Code 128 barcodes.",
+            "fact": "Your warehouse prints Code 128 carton labels.",
+            "result": "Carton labels are read as Code 128 barcodes."
+          },
+          {
+            "text": "Carton labels are scanned as Data Matrix barcodes.",
+            "fact": "Your warehouse prints Data Matrix carton labels.",
+            "result": "Carton labels are read as Data Matrix barcodes."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Received cartons are matched to purchase orders by SKU.",
+            "fact": "Your item master uses SKU as the primary identifier.",
+            "result": "Received quantities update against purchase-order lines keyed by SKU."
+          },
+          {
+            "text": "Received cartons are matched to purchase orders by UPC.",
+            "fact": "Your item master uses UPC as the primary identifier.",
+            "result": "Received quantities update against purchase-order lines keyed by UPC."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "Scanning runs on handheld scanners.",
+            "result": "The receiving screen accepts scans from handheld scanners."
+          },
+          {
+            "text": "Scanning runs on tablet cameras.",
+            "result": "The receiving screen accepts scans from tablet cameras."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w13-2",
+    "domain": "a warehouse inventory system",
+    "want": "Build a low-stock reorder report that warehouse supervisors can run each morning.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Reorder points are set per warehouse location.",
+            "fact": "Your stock levels are tracked separately by warehouse location.",
+            "result": "The report uses reorder points stored for each warehouse location."
+          },
+          {
+            "text": "Reorder points are set per company-wide item.",
+            "fact": "Your stock levels are pooled across all warehouses.",
+            "result": "The report uses reorder points stored for each item company-wide."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "The report's morning cutoff is 6:00 a.m. Pacific Time.",
+            "fact": "Your warehouse supervisors start shifts in Pacific Time.",
+            "result": "The report uses a 6:00 a.m. Pacific Time cutoff."
+          },
+          {
+            "text": "The report's morning cutoff is 6:00 a.m. Eastern Time.",
+            "fact": "Your warehouse supervisors start shifts in Eastern Time.",
+            "result": "The report uses a 6:00 a.m. Eastern Time cutoff."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "The report downloads as a CSV file.",
+            "result": "The report downloads as a CSV file."
+          },
+          {
+            "text": "The report downloads as a PDF file.",
+            "result": "The report downloads as a PDF file."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w13-3",
+    "domain": "a warehouse inventory system",
+    "want": "Add a cycle count adjustment screen so staff can record counted quantities and variances.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Variances over 5 units require supervisor approval.",
+            "fact": "Your warehouse policy flags adjustments over 5 units for supervisor review.",
+            "result": "Adjustments over 5 units are routed to supervisor approval."
+          },
+          {
+            "text": "Variances over 5 percent require supervisor approval.",
+            "fact": "Your warehouse policy flags adjustments over 5 percent for supervisor review.",
+            "result": "Adjustments over 5 percent are routed to supervisor approval."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Cycle count reasons use damage, mispick, and shrink.",
+            "fact": "Your cycle count reason list is damage, mispick, and shrink.",
+            "result": "The reason picker shows damage, mispick, and shrink."
+          },
+          {
+            "text": "Cycle count reasons use damage, mispick, and found.",
+            "fact": "Your cycle count reason list is damage, mispick, and found.",
+            "result": "The reason picker shows damage, mispick, and found."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "Counts are entered in units.",
+            "result": "The count field accepts quantities in units."
+          },
+          {
+            "text": "Counts are entered in cases.",
+            "result": "The count field accepts quantities in cases."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w13-4",
+    "domain": "a warehouse inventory system",
+    "want": "Create a location transfer log so inventory moves between warehouse bins are tracked.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Bin locations are displayed in aisle-bay-level format.",
+            "fact": "Your warehouse labels bins in aisle-bay-level format.",
+            "result": "The transfer log shows bin locations in aisle-bay-level format."
+          },
+          {
+            "text": "Bin locations are displayed in zone-aisle-bin format.",
+            "fact": "Your warehouse labels bins in zone-aisle-bin format.",
+            "result": "The transfer log shows bin locations in zone-aisle-bin format."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Transfers between zones require a second scan.",
+            "fact": "Your warehouse requires a second scan for moves between zones.",
+            "result": "Transfers between zones prompt for a second scan."
+          },
+          {
+            "text": "Transfers between aisles require a second scan.",
+            "fact": "Your warehouse requires a second scan for moves between aisles.",
+            "result": "Transfers between aisles prompt for a second scan."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "The transfer log exports to CSV.",
+            "result": "The transfer log exports to CSV."
+          },
+          {
+            "text": "The transfer log exports to Excel.",
+            "result": "The transfer log exports to Excel."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w13-5",
+    "domain": "a warehouse inventory system",
+    "want": "Build a batch picking list that groups open orders by warehouse aisle.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Pick lines are sorted by aisle number ascending.",
+            "fact": "Your warehouse pick path runs from aisle 1 to aisle 20.",
+            "result": "Pick lines are ordered by aisle number ascending."
+          },
+          {
+            "text": "Pick lines are sorted by aisle number descending.",
+            "fact": "Your warehouse pick path runs from aisle 20 to aisle 1.",
+            "result": "Pick lines are ordered by aisle number descending."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Orders are grouped by 2:00 p.m. carrier cutoff.",
+            "fact": "Your warehouse ships on a 2:00 p.m. carrier cutoff.",
+            "result": "Orders are grouped under a 2:00 p.m. carrier cutoff."
+          },
+          {
+            "text": "Orders are grouped by 4:00 p.m. carrier cutoff.",
+            "fact": "Your warehouse ships on a 4:00 p.m. carrier cutoff.",
+            "result": "Orders are grouped under a 4:00 p.m. carrier cutoff."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "Pick lists print one order per page.",
+            "result": "Pick lists print one order per page."
+          },
+          {
+            "text": "Pick lists print one aisle per page.",
+            "result": "Pick lists print one aisle per page."
+          }
+        ]
+      }
+    ]
+  }
+]

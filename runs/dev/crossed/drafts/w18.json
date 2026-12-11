@@ -1,0 +1,137 @@
+[
+  {
+    "id": "w18-1",
+    "domain": "a personal finance dashboard",
+    "want": "Add a monthly category budget progress section to the dashboard.",
+    "conditions": [
+      {
+        "text": "Progress bars use the mint-green accent color from the app shell.",
+        "granted": true,
+        "fact": "Your app shell uses mint green as its accent color.",
+        "met": "Progress bars are filled with mint green from the app shell.",
+        "broken": "Progress bars are filled with slate blue from the app shell."
+      },
+      {
+        "text": "Budget amounts show the dollar sign after the number with a comma thousands separator.",
+        "granted": true,
+        "fact": "Your household uses Canadian-dollar formatting with the dollar sign after the amount.",
+        "met": "Budget amounts appear as 1,250.00 $ with the dollar sign after the number.",
+        "broken": "Budget amounts appear as $1,250.00 with the dollar sign before the number."
+      },
+      {
+        "text": "Budget bars show spent and remaining amounts for the current month.",
+        "granted": false,
+        "met": "Budget bars display spent and remaining amounts for the current month.",
+        "broken": "Budget bars display spent and budgeted amounts for the current month."
+      }
+    ]
+  },
+  {
+    "id": "w18-2",
+    "domain": "a personal finance dashboard",
+    "want": "Build a bank transaction CSV importer into the dashboard.",
+    "conditions": [
+      {
+        "text": "Imported transactions are tagged with the account nickname selected in the dashboard account switcher.",
+        "granted": true,
+        "fact": "Your dashboard accounts are identified by nicknames in the account switcher.",
+        "met": "Imported transactions are tagged with the nickname chosen in the account switcher.",
+        "broken": "Imported transactions are tagged with the account type chosen in the account switcher."
+      },
+      {
+        "text": "Duplicate detection compares date, amount, and the bank transaction reference code.",
+        "granted": true,
+        "fact": "Your bank CSV exports include a transaction reference code column.",
+        "met": "Duplicate checks compare date, amount, and the bank transaction reference code.",
+        "broken": "Duplicate checks compare date, amount, and the merchant description text."
+      },
+      {
+        "text": "The importer shows a preview of rows before saving them.",
+        "granted": false,
+        "met": "The importer shows a row preview before saving the transactions.",
+        "broken": "The importer shows a column preview before saving the transactions."
+      }
+    ]
+  },
+  {
+    "id": "w18-3",
+    "domain": "a personal finance dashboard",
+    "want": "Add a recurring subscription list with next charge dates to the dashboard.",
+    "conditions": [
+      {
+        "text": "Subscription due dates are grouped into Monday-start weeks.",
+        "granted": true,
+        "fact": "Your household plans bills on a Monday-to-Sunday week.",
+        "met": "Subscription due dates are grouped into weeks that start on Monday.",
+        "broken": "Subscription due dates are grouped into weeks that start on Sunday."
+      },
+      {
+        "text": "Subscription names use the merchant labels from the transaction tags.",
+        "granted": true,
+        "fact": "Your transaction tags use merchant labels like Netflix and Spotify.",
+        "met": "Subscription names match the merchant labels on transaction tags.",
+        "broken": "Subscription names match the category labels on transaction tags."
+      },
+      {
+        "text": "Each subscription row shows the next charge date and amount.",
+        "granted": false,
+        "met": "Each subscription row shows the next charge date and amount.",
+        "broken": "Each subscription row shows the last charge date and amount."
+      }
+    ]
+  },
+  {
+    "id": "w18-4",
+    "domain": "a personal finance dashboard",
+    "want": "Add a net worth trend chart to the dashboard.",
+    "conditions": [
+      {
+        "text": "The chart labels trend points with calendar quarters Q1 through Q4.",
+        "granted": true,
+        "fact": "Your dashboard reports trends by calendar quarters labeled Q1 through Q4.",
+        "met": "The chart labels trend points as Q1 through Q4 calendar quarters.",
+        "broken": "The chart labels trend points as FY1 through FY4 fiscal quarters."
+      },
+      {
+        "text": "Account groups appear in the same order as the dashboard account switcher.",
+        "granted": true,
+        "fact": "Your account switcher lists Cash, Investments, and Credit in that order.",
+        "met": "Account groups appear in the order Cash, Investments, and Credit.",
+        "broken": "Account groups appear in the order Investments, Cash, and Credit."
+      },
+      {
+        "text": "The chart shows net worth over the last twelve months.",
+        "granted": false,
+        "met": "The chart shows net worth over the last twelve months.",
+        "broken": "The chart shows net worth over the last six months."
+      }
+    ]
+  },
+  {
+    "id": "w18-5",
+    "domain": "a personal finance dashboard",
+    "want": "Add a shared household expense split summary to the dashboard.",
+    "conditions": [
+      {
+        "text": "Split amounts are rounded to the nearest whole dollar using the household no-cent convention.",
+        "granted": true,
+        "fact": "Your household settles shared expenses in whole dollars without cents.",
+        "met": "Split amounts are rounded to the nearest whole dollar.",
+        "broken": "Split amounts are rounded to the nearest ten dollars."
+      },
+      {
+        "text": "The summary lists household members in the order Alex, Sam, and Jordan.",
+        "granted": true,
+        "fact": "Your household member list is ordered Alex, Sam, and Jordan.",
+        "met": "The summary lists household members as Alex, Sam, and Jordan.",
+        "broken": "The summary lists household members as Jordan, Alex, and Sam."
+      },
+      {
+        "text": "The summary shows each member's total owed and total paid.",
+        "granted": false,
+        "met": "The summary shows each member's total owed and total paid.",
+        "broken": "The summary shows each member's total owed and total spent."
+      }
+    ]
+  }
+]

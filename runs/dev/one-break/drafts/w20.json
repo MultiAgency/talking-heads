@@ -1,0 +1,167 @@
+[
+  {
+    "id": "w20-1",
+    "domain": "a podcast's website",
+    "want": "Create an episode page template for the podcast website.",
+    "conditions": [
+      {
+        "text": "Page title follows 'Show Name — Ep. 042: Episode Title' using a three-digit zero-padded episode number.",
+        "granted": true,
+        "fact": "The show numbers episodes with three digits and places the show name before the episode number in page titles."
+      },
+      {
+        "text": "The audio player is the existing Listen Notes iframe with the dark theme variant.",
+        "granted": true,
+        "fact": "The site's audio player is a Listen Notes iframe and the site uses its dark theme variant."
+      },
+      {
+        "text": "A transcript link appears when the episode has a transcript.",
+        "granted": false
+      },
+      {
+        "text": "Episodes stored in season 'Specials' get the header label 'Bonus', while other seasons show 'Season N'.",
+        "granted": true,
+        "fact": "The CMS stores bonus episodes in season 'Specials'."
+      }
+    ],
+    "target": "The episode page sets the browser title to 'Show Name — Ep. 042: Episode Title' with a three-digit episode number. It embeds the Listen Notes player using the dark theme. The header labels season 'Specials' episodes as 'Bonus' and other seasons as 'Season N', and it includes a transcript link when the episode has a transcript.",
+    "misses": [
+      "The episode page sets the browser title to 'Show Name — Ep. 42: Episode Title' with a two-digit episode number. It embeds the Listen Notes player using the dark theme. The header labels season 'Specials' episodes as 'Bonus' and other seasons as 'Season N', and it includes a transcript link when the episode has a transcript.",
+      "The episode page sets the browser title to 'Show Name — Ep. 042: Episode Title' with a three-digit episode number. It embeds the Listen Notes player using the default light theme. The header labels season 'Specials' episodes as 'Bonus' and other seasons as 'Season N', and it includes a transcript link when the episode has a transcript.",
+      "The episode page sets the browser title to 'Show Name — Ep. 042: Episode Title' with a three-digit episode number. It embeds the Listen Notes player using the dark theme. The header labels season 'Specials' episodes as 'Bonus' and other seasons as 'Season N', and transcript links appear on episodes tagged 'Transcript Pending'.",
+      "The episode page sets the browser title to 'Show Name — Ep. 042: Episode Title' with a three-digit episode number. It embeds the Listen Notes player using the dark theme. The header labels season 'Specials' episodes as 'Specials' and other seasons as 'Season N', and it includes a transcript link when the episode has a transcript."
+    ]
+  },
+  {
+    "id": "w20-2",
+    "domain": "a podcast's website",
+    "want": "Build a subscribe page for the podcast website.",
+    "conditions": [
+      {
+        "text": "The main RSS feed is listed first under the heading 'The Show' and the bonus feed second under 'After Hours'.",
+        "granted": true,
+        "fact": "The podcast maintains a main RSS feed and a separate After Hours bonus feed."
+      },
+      {
+        "text": "Every subscribe button opens in a new tab.",
+        "granted": false
+      },
+      {
+        "text": "RSS URLs are shown exactly as stored in the CMS, including trailing slashes.",
+        "granted": true,
+        "fact": "The CMS stores feed URLs with trailing slashes and the team copies them verbatim."
+      },
+      {
+        "text": "The email signup form posts to the Mailchimp audience 'Podcast Listeners' and shows inline confirmation 'You're on the list.'",
+        "granted": true,
+        "fact": "The site's email signup uses the Mailchimp audience named Podcast Listeners."
+      }
+    ],
+    "target": "The subscribe page lists the main RSS feed first under 'The Show' and the After Hours feed second under 'After Hours'. Every subscribe button opens in a new tab. The RSS URLs are shown exactly as stored in the CMS with trailing slashes, and the email form posts to the Mailchimp audience 'Podcast Listeners' and shows 'You're on the list.'",
+    "misses": [
+      "The subscribe page lists the After Hours feed first under 'After Hours' and the main RSS feed second under 'The Show'. Every subscribe button opens in a new tab. The RSS URLs are shown exactly as stored in the CMS with trailing slashes, and the email form posts to the Mailchimp audience 'Podcast Listeners' and shows 'You're on the list.'",
+      "The subscribe page lists the main RSS feed first under 'The Show' and the After Hours feed second under 'After Hours'. Every subscribe button opens in the same tab. The RSS URLs are shown exactly as stored in the CMS with trailing slashes, and the email form posts to the Mailchimp audience 'Podcast Listeners' and shows 'You're on the list.'",
+      "The subscribe page lists the main RSS feed first under 'The Show' and the After Hours feed second under 'After Hours'. Every subscribe button opens in a new tab. The RSS URLs are shown without the trailing slashes stored in the CMS, and the email form posts to the Mailchimp audience 'Podcast Listeners' and shows 'You're on the list.'",
+      "The subscribe page lists the main RSS feed first under 'The Show' and the After Hours feed second under 'After Hours'. Every subscribe button opens in a new tab. The RSS URLs are shown exactly as stored in the CMS with trailing slashes, and the email form posts to the Mailchimp audience 'Newsletter' and shows 'Thanks.'"
+    ]
+  },
+  {
+    "id": "w20-3",
+    "domain": "a podcast's website",
+    "want": "Add transcript search to the podcast website.",
+    "conditions": [
+      {
+        "text": "Search results show timestamps as HH:MM:SS and link to the episode page at the matching player anchor in seconds, such as #t=754.",
+        "granted": true,
+        "fact": "Episode pages use player deep links with anchors in seconds."
+      },
+      {
+        "text": "The search box appears in the header on every page.",
+        "granted": false
+      },
+      {
+        "text": "The index includes only episodes with CMS status Published and language en-US.",
+        "granted": true,
+        "fact": "The CMS holds English and Spanish episodes, and Spanish episodes belong to a separate site."
+      },
+      {
+        "text": "Result artwork comes from the square_thumb field.",
+        "granted": true,
+        "fact": "Episode artwork is stored in the square_thumb field."
+      }
+    ],
+    "target": "Search results show timestamps as HH:MM:SS and link to the episode page at the matching player anchor in seconds, such as #t=754. The search box appears in the header on every page. The index includes only episodes with CMS status Published and language en-US, and result artwork comes from the square_thumb field.",
+    "misses": [
+      "Search results show timestamps as MM:SS and link to the episode page at the matching player anchor in seconds, such as #t=754. The search box appears in the header on every page. The index includes only episodes with CMS status Published and language en-US, and result artwork comes from the square_thumb field.",
+      "Search results show timestamps as HH:MM:SS and link to the episode page at the matching player anchor in seconds, such as #t=754. The search box appears in the main content of the search page. The index includes only episodes with CMS status Published and language en-US, and result artwork comes from the square_thumb field.",
+      "Search results show timestamps as HH:MM:SS and link to the episode page at the matching player anchor in seconds, such as #t=754. The search box appears in the header on every page. The index includes episodes with CMS status Published and languages en-US and es-MX, and result artwork comes from the square_thumb field.",
+      "Search results show timestamps as HH:MM:SS and link to the episode page at the matching player anchor in seconds, such as #t=754. The search box appears in the header on every page. The index includes only episodes with CMS status Published and language en-US, and result artwork comes from the hero_image field."
+    ]
+  },
+  {
+    "id": "w20-4",
+    "domain": "a podcast's website",
+    "want": "Create a guest bio directory for the podcast website.",
+    "conditions": [
+      {
+        "text": "The pronoun line shows exactly the pronouns field when that field is non-empty.",
+        "granted": true,
+        "fact": "Guest profiles include a pronouns field maintained by the research team."
+      },
+      {
+        "text": "Guest photos are displayed as circles.",
+        "granted": false
+      },
+      {
+        "text": "The directory sorts alphabetically by the CRM sort_name field.",
+        "granted": true,
+        "fact": "The CRM exports guest names with a sort_name field used for alphabetization."
+      },
+      {
+        "text": "Episode links use three-digit zero-padded episode numbers.",
+        "granted": true,
+        "fact": "The show numbers episodes with three digits."
+      }
+    ],
+    "target": "The guest directory shows a pronoun line exactly as entered in the pronouns field when that field is non-empty. Guest photos are displayed as circles. The directory sorts alphabetically by the CRM sort_name field, and each episode link uses a three-digit zero-padded episode number.",
+    "misses": [
+      "The guest directory shows a pronoun line inferred from the guest's bio when the pronouns field is non-empty. Guest photos are displayed as circles. The directory sorts alphabetically by the CRM sort_name field, and each episode link uses a three-digit zero-padded episode number.",
+      "The guest directory shows a pronoun line exactly as entered in the pronouns field when that field is non-empty. Guest photos are displayed as rectangles. The directory sorts alphabetically by the CRM sort_name field, and each episode link uses a three-digit zero-padded episode number.",
+      "The guest directory shows a pronoun line exactly as entered in the pronouns field when that field is non-empty. Guest photos are displayed as circles. The directory sorts alphabetically by display name, and each episode link uses a three-digit zero-padded episode number.",
+      "The guest directory shows a pronoun line exactly as entered in the pronouns field when that field is non-empty. Guest photos are displayed as circles. The directory sorts alphabetically by the CRM sort_name field, and each episode link uses a two-digit episode number."
+    ]
+  },
+  {
+    "id": "w20-5",
+    "domain": "a podcast's website",
+    "want": "Build a support page for the podcast website.",
+    "conditions": [
+      {
+        "text": "The supporter tiers are named 'Friend', 'Producer's Circle', and 'Executive Producer' with that capitalization.",
+        "granted": true,
+        "fact": "The show's Patreon tiers are named Friend, Producer's Circle, and Executive Producer."
+      },
+      {
+        "text": "The page includes an FAQ section.",
+        "granted": false
+      },
+      {
+        "text": "Sponsor logos appear in grayscale and switch to color on hover.",
+        "granted": true,
+        "fact": "Sponsor brand guide requires grayscale logos on site with color on hover."
+      },
+      {
+        "text": "The monthly/annual toggle starts on monthly.",
+        "granted": true,
+        "fact": "Most current supporters are on monthly plans."
+      }
+    ],
+    "target": "The support page names the tiers 'Friend', 'Producer's Circle', and 'Executive Producer' with that capitalization. It includes an FAQ section. Sponsor logos appear in grayscale and switch to color on hover, and the monthly/annual toggle starts on monthly.",
+    "misses": [
+      "The support page names the tiers 'friend', 'producer's circle', and 'executive producer' with that capitalization. It includes an FAQ section. Sponsor logos appear in grayscale and switch to color on hover, and the monthly/annual toggle starts on monthly.",
+      "The support page names the tiers 'Friend', 'Producer's Circle', and 'Executive Producer' with that capitalization. Sponsor logos appear in grayscale and switch to color on hover, and the monthly/annual toggle starts on monthly.",
+      "The support page names the tiers 'Friend', 'Producer's Circle', and 'Executive Producer' with that capitalization. It includes an FAQ section. Sponsor logos appear in color, and the monthly/annual toggle starts on monthly.",
+      "The support page names the tiers 'Friend', 'Producer's Circle', and 'Executive Producer' with that capitalization. It includes an FAQ section. Sponsor logos appear in grayscale and switch to color on hover, and the monthly/annual toggle starts on annual."
+    ]
+  }
+]

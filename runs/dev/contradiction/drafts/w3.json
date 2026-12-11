@@ -1,0 +1,252 @@
+[
+  {
+    "id": "w3-1",
+    "domain": "a mobile fitness tracker",
+    "want": "Add a weekly activity summary screen.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Distances are shown in mi.",
+            "fact": "Your app's saved unit preference is mi.",
+            "result": "Distances appear in mi on the summary."
+          },
+          {
+            "text": "Distances are shown in km.",
+            "fact": "Your app's saved unit preference is km.",
+            "result": "Distances appear in km on the summary."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Weeks start on Monday.",
+            "fact": "Your team's calendar weeks start on Monday.",
+            "result": "Weekly totals restart on Monday."
+          },
+          {
+            "text": "Weeks start on Sunday.",
+            "fact": "Your team's calendar weeks start on Sunday.",
+            "result": "Weekly totals restart on Sunday."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "The chart plots steps.",
+            "result": "The chart plots steps."
+          },
+          {
+            "text": "The chart plots hours.",
+            "result": "The chart plots hours."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w3-2",
+    "domain": "a mobile fitness tracker",
+    "want": "Add wearable step sync for the tracker.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Steps sync every 5 min.",
+            "fact": "Your backend accepts step syncs every 5 min.",
+            "result": "Step data syncs every 5 min."
+          },
+          {
+            "text": "Steps sync every 9 min.",
+            "fact": "Your backend accepts step syncs every 9 min.",
+            "result": "Step data syncs every 9 min."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Watch steps override phone steps.",
+            "fact": "Your users treat watch steps as primary.",
+            "result": "Watch step totals replace phone step totals."
+          },
+          {
+            "text": "Phone steps override watch steps.",
+            "fact": "Your users treat phone steps as primary.",
+            "result": "Phone step totals replace watch step totals."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "Sync errors show as a toast.",
+            "result": "Sync errors show as a toast."
+          },
+          {
+            "text": "Sync errors show as a badge.",
+            "result": "Sync errors show as a badge."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w3-3",
+    "domain": "a mobile fitness tracker",
+    "want": "Add hydration reminders.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Reminders are silent from 22:00 to 07:00.",
+            "fact": "Your team's quiet hours are 22:00 to 07:00.",
+            "result": "Reminders stay silent from 22:00 to 07:00."
+          },
+          {
+            "text": "Reminders are silent from 23:00 to 08:00.",
+            "fact": "Your team's quiet hours are 23:00 to 08:00.",
+            "result": "Reminders stay silent from 23:00 to 08:00."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Reminders repeat every 60 minutes.",
+            "fact": "Your hydration plan uses 60-minute intervals.",
+            "result": "Hydration reminders repeat every 60 minutes."
+          },
+          {
+            "text": "Reminders repeat every 90 minutes.",
+            "fact": "Your hydration plan uses 90-minute intervals.",
+            "result": "Hydration reminders repeat every 90 minutes."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "Reminders arrive as OS alerts.",
+            "result": "Reminders arrive as OS alerts."
+          },
+          {
+            "text": "Reminders arrive as app alerts.",
+            "result": "Reminders arrive as app alerts."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w3-4",
+    "domain": "a mobile fitness tracker",
+    "want": "Add CSV export for activity history.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "CSV columns start with date.",
+            "fact": "Your team's exports start with date.",
+            "result": "The CSV starts with date."
+          },
+          {
+            "text": "CSV columns start with type.",
+            "fact": "Your team's exports start with type.",
+            "result": "The CSV starts with type."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Dates use YYYY-MM-DD.",
+            "fact": "Your reports use YYYY-MM-DD dates.",
+            "result": "Dates in the CSV use YYYY-MM-DD."
+          },
+          {
+            "text": "Dates use DD-MM-YYYY.",
+            "fact": "Your reports use DD-MM-YYYY dates.",
+            "result": "Dates in the CSV use DD-MM-YYYY."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "The CSV uses commas.",
+            "result": "CSV fields are comma-separated."
+          },
+          {
+            "text": "The CSV uses semicolons.",
+            "result": "CSV fields are semicolon-separated."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w3-5",
+    "domain": "a mobile fitness tracker",
+    "want": "Add a social challenge leaderboard.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Leaderboard ranks by steps.",
+            "fact": "Your challenges rank by steps.",
+            "result": "Leaderboard ranks participants by steps."
+          },
+          {
+            "text": "Leaderboard ranks by miles.",
+            "fact": "Your challenges rank by miles.",
+            "result": "Leaderboard ranks participants by miles."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Leaderboard resets on Monday.",
+            "fact": "Your challenges reset on Monday.",
+            "result": "Leaderboard resets each Monday."
+          },
+          {
+            "text": "Leaderboard resets on Sunday.",
+            "fact": "Your challenges reset on Sunday.",
+            "result": "Leaderboard resets each Sunday."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "Leaderboard shows names.",
+            "result": "Leaderboard displays names."
+          },
+          {
+            "text": "Leaderboard shows icons.",
+            "result": "Leaderboard displays icons."
+          }
+        ]
+      }
+    ]
+  }
+]

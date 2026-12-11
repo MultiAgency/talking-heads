@@ -1,0 +1,252 @@
+[
+  {
+    "id": "w10-1",
+    "domain": "a research lab's analysis scripts",
+    "want": "Write a command-line script that compiles assay readings into a summary CSV.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Dates in exported summaries use ISO 8601 format (YYYY-MM-DD).",
+            "fact": "Your lab records all sample collection dates as ISO 8601 dates in its LIMS exports.",
+            "result": "Exported summary dates appear as 2024-03-17."
+          },
+          {
+            "text": "Dates in exported summaries use US-style format (MM/DD/YYYY).",
+            "fact": "Your lab records all sample collection dates as US-style dates in its LIMS exports.",
+            "result": "Exported summary dates appear as 03/17/2024."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Missing measurements are written as NA in exported CSV files.",
+            "fact": "Your lab's existing CSV exports use NA for missing measurements.",
+            "result": "Rows with absent measurements contain NA in the measurement column."
+          },
+          {
+            "text": "Missing measurements are written as blank fields in exported CSV files.",
+            "fact": "Your lab's existing CSV exports use blank fields for missing measurements.",
+            "result": "Rows with absent measurements contain an empty field in the measurement column."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "The output CSV places sample_id before measurement_value.",
+            "result": "The output CSV has sample_id in the first column and measurement_value in the second."
+          },
+          {
+            "text": "The output CSV places measurement_value before sample_id.",
+            "result": "The output CSV has measurement_value in the first column and sample_id in the second."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w10-2",
+    "domain": "a research lab's analysis scripts",
+    "want": "Extend the plotting script to generate QC plots for microscopy image batches.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "QC plots are saved as SVG files.",
+            "fact": "Your lab's figure pipeline expects SVG files for publication drafts.",
+            "result": "QC plots are saved in SVG format."
+          },
+          {
+            "text": "QC plots are saved as PDF files.",
+            "fact": "Your lab's figure pipeline expects PDF files for publication drafts.",
+            "result": "QC plots are saved in PDF format."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "QC plots use the lab's colorblind-safe palette.",
+            "fact": "Your lab uses a colorblind-safe palette across its figure templates.",
+            "result": "QC plots are rendered with the colorblind-safe palette."
+          },
+          {
+            "text": "QC plots use the lab's grayscale palette.",
+            "fact": "Your lab uses a grayscale palette across its figure templates.",
+            "result": "QC plots are rendered with the grayscale palette."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "Plot axes label intensity in arbitrary units.",
+            "result": "Plot axes show intensity in arbitrary units."
+          },
+          {
+            "text": "Plot axes label intensity in normalized units.",
+            "result": "Plot axes show intensity in normalized units."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w10-3",
+    "domain": "a research lab's analysis scripts",
+    "want": "Add a batch-processing script that runs image segmentation over acquisition folders.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Input folders are identified by a 'raw_' prefix.",
+            "fact": "Your microscopy acquisition software prefixes raw image folders with 'raw_'.",
+            "result": "The script processes folders whose names begin with 'raw_'."
+          },
+          {
+            "text": "Input folders are identified by an 'img_' prefix.",
+            "fact": "Your microscopy acquisition software prefixes raw image folders with 'img_'.",
+            "result": "The script processes folders whose names begin with 'img_'."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Segmentation outputs go into a sibling 'masks' directory.",
+            "fact": "Your lab stores segmentation outputs in sibling directories named 'masks'.",
+            "result": "Segmentation outputs are written to a sibling 'masks' directory."
+          },
+          {
+            "text": "Segmentation outputs go into a sibling 'seg' directory.",
+            "fact": "Your lab stores segmentation outputs in sibling directories named 'seg'.",
+            "result": "Segmentation outputs are written to a sibling 'seg' directory."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "Existing output files are overwritten without prompting.",
+            "result": "Existing output files are replaced when the script runs."
+          },
+          {
+            "text": "Existing output files are skipped without prompting.",
+            "result": "Existing output files are left untouched when the script runs."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w10-4",
+    "domain": "a research lab's analysis scripts",
+    "want": "Create a script that aggregates longitudinal participant measurements into trend reports.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Participant IDs are rendered with a 'P-' prefix.",
+            "fact": "Your study registers participant IDs with a 'P-' prefix.",
+            "result": "Trend reports show participant IDs as P-104."
+          },
+          {
+            "text": "Participant IDs are rendered with an 'S-' prefix.",
+            "fact": "Your study registers participant IDs with an 'S-' prefix.",
+            "result": "Trend reports show participant IDs as S-104."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Study visits are labeled V1, V2, V3.",
+            "fact": "Your study's visit schedule uses V1, V2, V3 labels.",
+            "result": "Trend reports use V1, V2, V3 visit labels."
+          },
+          {
+            "text": "Study visits are labeled S1, S2, S3.",
+            "fact": "Your study's visit schedule uses S1, S2, S3 labels.",
+            "result": "Trend reports use S1, S2, S3 visit labels."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "Trend reports sort participants by enrollment date.",
+            "result": "Trend reports list participants in enrollment-date order."
+          },
+          {
+            "text": "Trend reports sort participants by participant ID.",
+            "result": "Trend reports list participants in participant-ID order."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w10-5",
+    "domain": "a research lab's analysis scripts",
+    "want": "Write a script that converts raw plate reader files into tidy long-format tables.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Timestamps in tidy tables are recorded in UTC.",
+            "fact": "Your plate reader exports timestamps in UTC.",
+            "result": "Tidy tables show timestamps in UTC."
+          },
+          {
+            "text": "Timestamps in tidy tables are recorded in local lab time.",
+            "fact": "Your plate reader exports timestamps in local lab time.",
+            "result": "Tidy tables show timestamps in local lab time."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Well identifiers are written in uppercase (A01).",
+            "fact": "Your lab's plate maps use uppercase well identifiers.",
+            "result": "Tidy tables show well identifiers as A01."
+          },
+          {
+            "text": "Well identifiers are written in lowercase (a01).",
+            "fact": "Your lab's plate maps use lowercase well identifiers.",
+            "result": "Tidy tables show well identifiers as a01."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "Replicate columns are named 'replicate'.",
+            "result": "The tidy table has a column named 'replicate'."
+          },
+          {
+            "text": "Replicate columns are named 'rep'.",
+            "result": "The tidy table has a column named 'rep'."
+          }
+        ]
+      }
+    ]
+  }
+]

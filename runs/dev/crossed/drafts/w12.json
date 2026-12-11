@@ -1,0 +1,137 @@
+[
+  {
+    "id": "w12-1",
+    "domain": "a newsletter platform",
+    "want": "Add a double opt-in confirmation step to the newsletter signup flow.",
+    "conditions": [
+      {
+        "text": "Confirmation links use https://dailybyte.example.",
+        "granted": true,
+        "fact": "Your publication's canonical domain is https://dailybyte.example.",
+        "met": "The confirmation link points to https://dailybyte.example/confirm.",
+        "broken": "The confirmation link points to https://www.dailybyte.example/confirm."
+      },
+      {
+        "text": "Confirmation email is sent through Mailchimp.",
+        "granted": true,
+        "fact": "Your team sends transactional email through Mailchimp.",
+        "met": "The confirmation email is sent through Mailchimp.",
+        "broken": "The confirmation email is sent through Postmark."
+      },
+      {
+        "text": "The confirmation link expires after 24 hours.",
+        "granted": false,
+        "met": "The confirmation link expires after 24 hours.",
+        "broken": "The confirmation link expires after 72 hours."
+      }
+    ]
+  },
+  {
+    "id": "w12-2",
+    "domain": "a newsletter platform",
+    "want": "Build a weekly digest scheduler for the editorial team.",
+    "conditions": [
+      {
+        "text": "Digest sends Tuesdays at 6 a.m. Australian Eastern Standard Time.",
+        "granted": true,
+        "fact": "Your team publishes the weekly digest on Tuesdays at 6 a.m. Australian Eastern Standard Time.",
+        "met": "The digest is queued for Tuesday at 6 a.m. Australian Eastern Standard Time.",
+        "broken": "The digest is queued for Wednesday at 6 a.m. Australian Eastern Standard Time."
+      },
+      {
+        "text": "Digest subject uses the format 'Vol. {volume}, Issue {issue}'.",
+        "granted": true,
+        "fact": "Your team labels each digest with volume and issue numbers in the subject line.",
+        "met": "The digest subject reads 'Vol. 12, Issue 4'.",
+        "broken": "The digest subject reads 'Volume 12, Number 4'."
+      },
+      {
+        "text": "Scheduler prevents two digests from being queued for the same send time.",
+        "granted": false,
+        "met": "The scheduler blocks a second digest from being queued for the same send time.",
+        "broken": "The scheduler blocks a second digest from being queued for the same send day."
+      }
+    ]
+  },
+  {
+    "id": "w12-3",
+    "domain": "a newsletter platform",
+    "want": "Add a reader-facing issue archive with tag filters.",
+    "conditions": [
+      {
+        "text": "Tag filter chips show tags with a leading #.",
+        "granted": true,
+        "fact": "Your team writes issue tags with a leading # in subject lines.",
+        "met": "The archive filter chips show tags with a leading #.",
+        "broken": "The archive filter chips show tags without a leading #."
+      },
+      {
+        "text": "Archive issue links use the /issues/{slug} path.",
+        "granted": true,
+        "fact": "Your existing website routes issue pages under /issues/{slug}.",
+        "met": "Archive issue links point to /issues/weekly-roundup.",
+        "broken": "Archive issue links point to /archive/weekly-roundup."
+      },
+      {
+        "text": "Archive page lists issues newest first.",
+        "granted": false,
+        "met": "The archive page lists issues newest first.",
+        "broken": "The archive page lists issues oldest first."
+      }
+    ]
+  },
+  {
+    "id": "w12-4",
+    "domain": "a newsletter platform",
+    "want": "Add CSV subscriber import with custom field mapping.",
+    "conditions": [
+      {
+        "text": "Imported records store reader_type values free, paid, and trial.",
+        "granted": true,
+        "fact": "Your subscriber records use the field reader_type with values free, paid, and trial.",
+        "met": "Imported records store reader_type as free, paid, or trial.",
+        "broken": "Imported records store reader_type as standard, premium, or trial."
+      },
+      {
+        "text": "Import rejects rows with an email address from the example.com domain.",
+        "granted": true,
+        "fact": "Your team uses @example.com addresses for internal test subscribers and excludes them from imports.",
+        "met": "The import rejects rows with an @example.com email address.",
+        "broken": "The import rejects rows with an @test.example email address."
+      },
+      {
+        "text": "Import reports row-level errors in a downloadable CSV.",
+        "granted": false,
+        "met": "The import reports row-level errors in a downloadable CSV.",
+        "broken": "The import reports row-level errors in an on-screen table."
+      }
+    ]
+  },
+  {
+    "id": "w12-5",
+    "domain": "a newsletter platform",
+    "want": "Add a preference center for subscribers to choose newsletter topics.",
+    "conditions": [
+      {
+        "text": "Preference center shows topics in the order News, Research, Product, Events.",
+        "granted": true,
+        "fact": "Your team presents newsletter topics in the order News, Research, Product, Events.",
+        "met": "The preference center lists topics in the order News, Research, Product, Events.",
+        "broken": "The preference center lists topics in the order Research, News, Events, Product."
+      },
+      {
+        "text": "Preferences are saved to the subscription_topics field as comma-separated topic slugs.",
+        "granted": true,
+        "fact": "Your subscriber records store topic choices in subscription_topics as comma-separated slugs.",
+        "met": "Saved preferences write comma-separated topic slugs to subscription_topics.",
+        "broken": "Saved preferences write a JSON array of topic slugs to subscription_topics."
+      },
+      {
+        "text": "Preference center requires an email address before showing topic choices.",
+        "granted": false,
+        "met": "The preference center requires an email address before showing topic choices.",
+        "broken": "The preference center shows topic choices before requiring an email address."
+      }
+    ]
+  }
+]

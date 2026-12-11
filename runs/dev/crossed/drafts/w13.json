@@ -1,0 +1,137 @@
+[
+  {
+    "id": "w13-1",
+    "domain": "a warehouse inventory system",
+    "want": "Add barcode scanning to the receiving screen.",
+    "conditions": [
+      {
+        "text": "Scanning a GS1-128 label fills GTIN and lot from the application identifiers.",
+        "granted": true,
+        "fact": "Your receiving team scans GS1-128 labels with GTIN and lot application identifiers.",
+        "met": "A GS1-128 scan populates the GTIN field from AI 01 and the lot field from AI 10.",
+        "broken": "A GS1-128 scan populates the item field from the first 12 digits and the lot field from the last 6 digits."
+      },
+      {
+        "text": "A received pallet is assigned to DOCK-STAGE before its final bin.",
+        "granted": true,
+        "fact": "Your receiving team stages every pallet in DOCK-STAGE before putaway.",
+        "met": "The received pallet's location is set to DOCK-STAGE until a final bin is selected.",
+        "broken": "The received pallet's location is set to the first empty bin in the aisle until a final bin is selected."
+      },
+      {
+        "text": "Case quantity and unit quantity are both displayed after a scan.",
+        "granted": false,
+        "met": "The screen shows case count and unit count side by side after a scan.",
+        "broken": "The screen shows case count and weight side by side after a scan."
+      }
+    ]
+  },
+  {
+    "id": "w13-2",
+    "domain": "a warehouse inventory system",
+    "want": "Create the cycle count task list for the warehouse.",
+    "conditions": [
+      {
+        "text": "Cycle count tasks are grouped by aisle and scheduled for Tuesday.",
+        "granted": true,
+        "fact": "Your cycle counts run by aisle on Tuesdays.",
+        "met": "Each cycle count task lists one aisle and appears in the Tuesday schedule.",
+        "broken": "Each cycle count task lists one bin and appears in the Thursday schedule."
+      },
+      {
+        "text": "The count entry screen hides the system quantity until the count is submitted.",
+        "granted": true,
+        "fact": "Your auditors perform blind cycle counts with system quantities hidden.",
+        "met": "The count entry screen shows a blank quantity field and no system quantity before submission.",
+        "broken": "The count entry screen shows the system quantity beside an editable quantity field before submission."
+      },
+      {
+        "text": "A variance greater than five units requires supervisor approval.",
+        "granted": false,
+        "met": "A variance of six units opens a supervisor approval step.",
+        "broken": "A variance of six units opens an auditor note step."
+      }
+    ]
+  },
+  {
+    "id": "w13-3",
+    "domain": "a warehouse inventory system",
+    "want": "Add replenishment alerts for pick faces.",
+    "conditions": [
+      {
+        "text": "A replenishment task is created when a pick face has fewer than two cases.",
+        "granted": true,
+        "fact": "Your pick faces hold cases and are replenished when the face has fewer than two cases.",
+        "met": "A replenishment task appears when the pick face count drops to one case.",
+        "broken": "A replenishment task appears when the pick face count drops to one pallet."
+      },
+      {
+        "text": "Replenishment pulls from a reserve location in the same aisle before another aisle.",
+        "granted": true,
+        "fact": "Your reserve stock is organized by aisle behind each pick face.",
+        "met": "The suggested source is the nearest reserve bin in the same aisle as the pick face.",
+        "broken": "The suggested source is the oldest reserve bin in the warehouse regardless of aisle."
+      },
+      {
+        "text": "The replenishment alert shows the SKU description and quantity needed.",
+        "granted": false,
+        "met": "The alert lists the SKU description and the number of cases needed.",
+        "broken": "The alert lists the SKU description and the number of pallets needed."
+      }
+    ]
+  },
+  {
+    "id": "w13-4",
+    "domain": "a warehouse inventory system",
+    "want": "Add an audit log for inventory adjustments.",
+    "conditions": [
+      {
+        "text": "An adjustment records one of the reason codes DAMAGE, CYCLE, RETURN, or SHRINK.",
+        "granted": true,
+        "fact": "Your inventory adjustments use reason codes DAMAGE, CYCLE, RETURN, and SHRINK.",
+        "met": "The adjustment form offers DAMAGE, CYCLE, RETURN, and SHRINK as the reason choices.",
+        "broken": "The adjustment form offers MISC, FOUND, LOST, and RECOUNT as the reason choices."
+      },
+      {
+        "text": "Adjustment log entries are available in a nightly CSV export for NetSuite.",
+        "granted": true,
+        "fact": "Your finance team imports adjustment logs into NetSuite each morning.",
+        "met": "The log produces a nightly CSV with adjustment ID, SKU, quantity, reason, and user.",
+        "broken": "The log produces a weekly XLSX with adjustment ID, SKU, quantity, reason, and user."
+      },
+      {
+        "text": "Only users with the inventory manager role can approve an adjustment.",
+        "granted": false,
+        "met": "The approval button is enabled for the inventory manager role.",
+        "broken": "The approval button is enabled for the receiving clerk role."
+      }
+    ]
+  },
+  {
+    "id": "w13-5",
+    "domain": "a warehouse inventory system",
+    "want": "Generate printable pick lists for outbound orders.",
+    "conditions": [
+      {
+        "text": "Pick list lines are sorted by aisle, then bay, then level ascending.",
+        "granted": true,
+        "fact": "Your pickers walk aisles in ascending aisle-bay-level order.",
+        "met": "The pick list orders lines from aisle 01 bay A level 1 to aisle 09 bay F level 4.",
+        "broken": "The pick list orders lines from aisle 09 bay F level 4 to aisle 01 bay A level 1."
+      },
+      {
+        "text": "Each pick label carries a Code 128 barcode for the bin location with the prefix LOC.",
+        "granted": true,
+        "fact": "Your pick labels encode bin locations as Code 128 barcodes prefixed LOC.",
+        "met": "Each pick label shows a Code 128 barcode whose data starts with LOC followed by the bin code.",
+        "broken": "Each pick label shows a QR code whose data starts with BIN followed by the bin code."
+      },
+      {
+        "text": "The pick list can be printed for a selected set of orders.",
+        "granted": false,
+        "met": "The print action covers the orders checked in the order list.",
+        "broken": "The print action covers the orders in the current wave."
+      }
+    ]
+  }
+]

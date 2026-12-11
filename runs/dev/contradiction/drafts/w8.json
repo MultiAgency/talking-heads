@@ -1,0 +1,262 @@
+[
+  {
+    "id": "w8-1",
+    "domain": "a school's timetable system",
+    "want": "Build a report that lists timetable conflicts for each teacher.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Week labels use Week A and Week B.",
+            "fact": "Your school operates a two-week timetable labeled Week A and Week B.",
+            "result": "The conflict report groups rows under Week A and Week B headings."
+          },
+          {
+            "text": "Week labels use Week 1 and Week 2.",
+            "fact": "Your school operates a two-week timetable labeled Week 1 and Week 2.",
+            "result": "The conflict report groups rows under Week 1 and Week 2 headings."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Conflict severity uses High, Medium, and Low.",
+            "fact": "Your school's incident reports use High, Medium, and Low severity labels.",
+            "result": "Each conflict row shows a severity of High, Medium, or Low."
+          },
+          {
+            "text": "Conflict severity uses Red, Amber, and Green.",
+            "fact": "Your school's incident reports use Red, Amber, and Green severity labels.",
+            "result": "Each conflict row shows a severity of Red, Amber, or Green."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Teachers are identified by their staff initials.",
+            "fact": "Your timetable data identifies teachers by staff initials.",
+            "result": "Each teacher conflict heading shows the teacher's staff initials."
+          },
+          {
+            "text": "Teachers are identified by their payroll number.",
+            "fact": "Your timetable data identifies teachers by payroll number.",
+            "result": "Each teacher conflict heading shows the teacher's payroll number."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w8-2",
+    "domain": "a school's timetable system",
+    "want": "Add a room double-booking alert panel to the timetable dashboard.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Rooms are labeled with building code and room number.",
+            "fact": "Your school labels rooms with a building code followed by a room number.",
+            "result": "The alert panel lists each room as a building code followed by a room number."
+          },
+          {
+            "text": "Rooms are labeled with floor and room number.",
+            "fact": "Your school labels rooms with a floor number followed by a room number.",
+            "result": "The alert panel lists each room as a floor number followed by a room number."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Alerts cover the current school week only.",
+            "fact": "Your timetable dashboard shows only the current school week.",
+            "result": "The alert panel lists double bookings for the current school week."
+          },
+          {
+            "text": "Alerts cover the current and next school week.",
+            "fact": "Your timetable dashboard shows the current and next school week.",
+            "result": "The alert panel lists double bookings for the current and next school week."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Double-booking alerts clear when a room booking is edited.",
+            "fact": "Your room booking workflow treats an edited booking as resolved.",
+            "result": "A double-booking alert disappears after the associated room booking is edited."
+          },
+          {
+            "text": "Double-booking alerts clear when a room booking is cancelled.",
+            "fact": "Your room booking workflow treats a cancelled booking as resolved.",
+            "result": "A double-booking alert disappears after the associated room booking is cancelled."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w8-3",
+    "domain": "a school's timetable system",
+    "want": "Create an export of exam-period timetable entries for the school office.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "The export is a CSV file.",
+            "fact": "Your school office imports timetable data as CSV files.",
+            "result": "The export downloads as a CSV file."
+          },
+          {
+            "text": "The export is an XLSX file.",
+            "fact": "Your school office imports timetable data as XLSX files.",
+            "result": "The export downloads as an XLSX file."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Exam sessions are labeled AM and PM.",
+            "fact": "Your exam timetable labels sessions as AM and PM.",
+            "result": "Each exported exam entry shows its session as AM or PM."
+          },
+          {
+            "text": "Exam sessions are labeled Morning and Afternoon.",
+            "fact": "Your exam timetable labels sessions as Morning and Afternoon.",
+            "result": "Each exported exam entry shows its session as Morning or Afternoon."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Dates are written as DD/MM/YYYY.",
+            "fact": "Your school office writes dates as DD/MM/YYYY.",
+            "result": "Each exported exam entry shows its date as DD/MM/YYYY."
+          },
+          {
+            "text": "Dates are written as YYYY-MM-DD.",
+            "fact": "Your school office writes dates as YYYY-MM-DD.",
+            "result": "Each exported exam entry shows its date as YYYY-MM-DD."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w8-4",
+    "domain": "a school's timetable system",
+    "want": "Add a substitute teacher assignment view to the daily timetable.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Absence reasons use the codes SICK, LEAVE, and TRAINING.",
+            "fact": "Your staff absence system uses the codes SICK, LEAVE, and TRAINING.",
+            "result": "The substitute view shows each absence reason as SICK, LEAVE, or TRAINING."
+          },
+          {
+            "text": "Absence reasons use the codes ILL, FAMILY, and COURSE.",
+            "fact": "Your staff absence system uses the codes ILL, FAMILY, and COURSE.",
+            "result": "The substitute view shows each absence reason as ILL, FAMILY, or COURSE."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Substitute assignments are listed by period number.",
+            "fact": "Your daily timetable lists classes by period number.",
+            "result": "The substitute view orders assignments by period number."
+          },
+          {
+            "text": "Substitute assignments are listed by class name.",
+            "fact": "Your daily timetable lists classes by class name.",
+            "result": "The substitute view orders assignments by class name."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Substitute teacher contact details show the school extension.",
+            "fact": "Your staff directory lists contact details as school extensions.",
+            "result": "The substitute view shows each substitute teacher's school extension."
+          },
+          {
+            "text": "Substitute teacher contact details show the mobile number.",
+            "fact": "Your staff directory lists contact details as mobile numbers.",
+            "result": "The substitute view shows each substitute teacher's mobile number."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w8-5",
+    "domain": "a school's timetable system",
+    "want": "Build a weekly timetable view for parents on the school portal.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Students are identified by their admission number.",
+            "fact": "Your school portal identifies students by admission number.",
+            "result": "The parent timetable view labels each student by admission number."
+          },
+          {
+            "text": "Students are identified by their form group and surname.",
+            "fact": "Your school portal identifies students by form group and surname.",
+            "result": "The parent timetable view labels each student by form group and surname."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Week navigation uses This Week and Next Week.",
+            "fact": "Your school portal labels timetable weeks as This Week and Next Week.",
+            "result": "The parent timetable view has navigation labeled This Week and Next Week."
+          },
+          {
+            "text": "Week navigation uses Current Week and Following Week.",
+            "fact": "Your school portal labels timetable weeks as Current Week and Following Week.",
+            "result": "The parent timetable view has navigation labeled Current Week and Following Week."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Each timetable entry shows the teacher's initials.",
+            "fact": "Your parent portal displays teachers by initials.",
+            "result": "Each parent timetable entry shows the teacher's initials."
+          },
+          {
+            "text": "Each timetable entry shows the teacher's full name.",
+            "fact": "Your parent portal displays teachers by full name.",
+            "result": "Each parent timetable entry shows the teacher's full name."
+          }
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,137 @@
+[
+  {
+    "id": "w20-1",
+    "domain": "a podcast's website",
+    "want": "Create a browsable episode archive for the podcast website.",
+    "conditions": [
+      {
+        "text": "Season headings use letters.",
+        "granted": true,
+        "fact": "Your team labels seasons with letters.",
+        "met": "Season headings use letters.",
+        "broken": "Season headings use numbers."
+      },
+      {
+        "text": "Guest filter options list names with middle initials.",
+        "granted": true,
+        "fact": "Your show notes list guests with middle initials.",
+        "met": "Guest filter options list names with middle initials.",
+        "broken": "Guest filter options list names without middle initials."
+      },
+      {
+        "text": "Each episode listing shows the publish date.",
+        "granted": false,
+        "met": "Each episode listing shows the publish date.",
+        "broken": "Each episode listing shows the episode duration."
+      }
+    ]
+  },
+  {
+    "id": "w20-2",
+    "domain": "a podcast's website",
+    "want": "Add a transcript panel to each episode page on the podcast site.",
+    "conditions": [
+      {
+        "text": "Transcript speaker labels show host initials.",
+        "granted": true,
+        "fact": "Your hosts are identified by initials in production notes.",
+        "met": "Transcript speaker labels show host initials.",
+        "broken": "Transcript speaker labels show host surnames."
+      },
+      {
+        "text": "Transcript timestamps use mm:ss.",
+        "granted": true,
+        "fact": "Your audio player displays timestamps as mm:ss.",
+        "met": "Transcript timestamps use mm:ss.",
+        "broken": "Transcript timestamps use hh:mm:ss."
+      },
+      {
+        "text": "Transcript panel includes a copy button.",
+        "granted": false,
+        "met": "Transcript panel includes a copy button.",
+        "broken": "Transcript panel includes a download button."
+      }
+    ]
+  },
+  {
+    "id": "w20-3",
+    "domain": "a podcast's website",
+    "want": "Build a newsletter signup form for the podcast site.",
+    "conditions": [
+      {
+        "text": "The form submits addresses to Buttondown.",
+        "granted": true,
+        "fact": "Your newsletter list lives in Buttondown.",
+        "met": "The form submits addresses to Buttondown.",
+        "broken": "The form submits addresses to Mailchimp."
+      },
+      {
+        "text": "The form sends a double opt-in confirmation email.",
+        "granted": true,
+        "fact": "Your newsletter list uses double opt-in.",
+        "met": "The form sends a double opt-in confirmation email.",
+        "broken": "The form sends a single opt-in welcome email."
+      },
+      {
+        "text": "The form displays a privacy policy link.",
+        "granted": false,
+        "met": "The form displays a privacy policy link.",
+        "broken": "The form displays a cookie policy link."
+      }
+    ]
+  },
+  {
+    "id": "w20-4",
+    "domain": "a podcast's website",
+    "want": "Add an upcoming live events section to the podcast website.",
+    "conditions": [
+      {
+        "text": "Event times are shown in the venue's local time zone.",
+        "granted": true,
+        "fact": "Your live shows take place in several time zones.",
+        "met": "Event times are shown in the venue's local time zone.",
+        "broken": "Event times are shown in the listener's local time zone."
+      },
+      {
+        "text": "Each event links to the Eventbrite listing.",
+        "granted": true,
+        "fact": "Your team sells live-show tickets through Eventbrite.",
+        "met": "Each event links to the Eventbrite listing.",
+        "broken": "Each event links to the Ticketmaster listing."
+      },
+      {
+        "text": "Each event shows the venue name.",
+        "granted": false,
+        "met": "Each event shows the venue name.",
+        "broken": "Each event shows the venue capacity."
+      }
+    ]
+  },
+  {
+    "id": "w20-5",
+    "domain": "a podcast's website",
+    "want": "Add a search feature to the podcast website.",
+    "conditions": [
+      {
+        "text": "Search results include transcript text matches.",
+        "granted": true,
+        "fact": "Your team publishes full transcripts for every episode.",
+        "met": "Search results include transcript text matches.",
+        "broken": "Search results include show-notes text matches."
+      },
+      {
+        "text": "Search results group matches under lettered season headings.",
+        "granted": true,
+        "fact": "Your archive is organized into seasons labeled with letters.",
+        "met": "Search results group matches under lettered season headings.",
+        "broken": "Search results group matches under numbered season headings."
+      },
+      {
+        "text": "Search results show the number of matches.",
+        "granted": false,
+        "met": "Search results show the number of matches.",
+        "broken": "Search results show the search response time."
+      }
+    ]
+  }
+]

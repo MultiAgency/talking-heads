@@ -1,0 +1,159 @@
+[
+  {
+    "id": "w13-1",
+    "domain": "a warehouse inventory system",
+    "want": "Print receiving labels for inbound pallets as they are checked in at the dock.",
+    "conditions": [
+      {
+        "text": "Labels are 4x6 ZPL labels for the dock Zebra printers.",
+        "granted": true,
+        "fact": "Your dock printers are Zebra models that accept 4x6 ZPL labels."
+      },
+      {
+        "text": "The barcode encodes the complete internal pallet ID, including the PLT- prefix.",
+        "granted": true,
+        "fact": "Internal pallet IDs are issued with a PLT- prefix."
+      },
+      {
+        "text": "The operator can set the number of copies before printing.",
+        "granted": false
+      }
+    ],
+    "target": "The receiving screen has a Print Labels button for each checked-in pallet. It sends a 4x6 ZPL label to the dock Zebra printer, with a barcode encoding the full PLT- pallet ID. The operator sets the copy count before the print job is sent.",
+    "misses": [
+      "The receiving screen has a Print Labels button for each checked-in pallet. It creates an A4 PDF label for the dock laser printer, with a barcode encoding the full PLT- pallet ID. The operator sets the copy count before the print job is sent.",
+      "The receiving screen has a Print Labels button for each checked-in pallet. It sends a 4x6 ZPL label to the dock Zebra printer, with a barcode encoding only the numeric portion of the pallet ID. The operator sets the copy count before the print job is sent.",
+      "The receiving screen has a Print Labels button for each checked-in pallet. It sends a 4x6 ZPL label to the dock Zebra printer, with a barcode encoding the full PLT- pallet ID. It prints a single label per pallet."
+    ]
+  },
+  {
+    "id": "w13-2",
+    "domain": "a warehouse inventory system",
+    "want": "Give warehouse staff a mobile cycle-count task list for a selected zone.",
+    "conditions": [
+      {
+        "text": "Counts are entered using the CS and EA unit codes.",
+        "granted": true,
+        "fact": "Your warehouse uses CS for cases and EA for eaches on count sheets."
+      },
+      {
+        "text": "Tasks are listed in serpentine aisle order.",
+        "granted": true,
+        "fact": "Your warehouse cycle-count routes run down one aisle and back the next."
+      },
+      {
+        "text": "Staff can flag a bin as inaccessible with a note.",
+        "granted": false
+      },
+      {
+        "text": "Each task shows the item description and SKU.",
+        "granted": false
+      }
+    ],
+    "target": "The mobile cycle-count screen lists tasks for the selected zone in serpentine aisle order. Each task shows the bin, item description, SKU, and entry fields using CS and EA unit codes. Staff can mark a bin inaccessible and add a note.",
+    "misses": [
+      "The mobile cycle-count screen lists tasks for the selected zone in serpentine aisle order. Each task shows the bin, item description, SKU, and entry fields with case and each unit labels. Staff can mark a bin inaccessible and add a note.",
+      "The mobile cycle-count screen lists tasks for the selected zone in straight aisle order by bin number. Each task shows the bin, item description, SKU, and entry fields using CS and EA unit codes. Staff can mark a bin inaccessible and add a note.",
+      "The mobile cycle-count screen lists tasks for the selected zone in serpentine aisle order. Each task shows the bin, item description, SKU, and entry fields using CS and EA unit codes. Staff can add a note to a task.",
+      "The mobile cycle-count screen lists tasks for the selected zone in serpentine aisle order. Each task shows the bin, item description, and entry fields using CS and EA unit codes. Staff can mark a bin inaccessible and add a note."
+    ]
+  },
+  {
+    "id": "w13-3",
+    "domain": "a warehouse inventory system",
+    "want": "Calculate reorder points for stocked items and produce a daily replenishment report.",
+    "conditions": [
+      {
+        "text": "Reorder points use the 14-day demand window and 3-day lead-time buffer.",
+        "granted": true,
+        "fact": "Your replenishment planning uses a 14-day demand window and a 3-day lead-time buffer."
+      },
+      {
+        "text": "Items are grouped under FAST, BULK, and COLD in that order.",
+        "granted": true,
+        "fact": "Your warehouse zones are named FAST, BULK, and COLD, and reports list them in that order."
+      },
+      {
+        "text": "The report exports as CSV.",
+        "granted": false
+      },
+      {
+        "text": "Items with zero on-hand are included in the report.",
+        "granted": false
+      }
+    ],
+    "target": "The daily replenishment report calculates each item's reorder point from a 14-day demand window plus a 3-day lead-time buffer. It groups items under FAST, BULK, and COLD in that order, including items with zero on-hand. The report exports as CSV.",
+    "misses": [
+      "The daily replenishment report calculates each item's reorder point from a 30-day demand window plus a 7-day lead-time buffer. It groups items under FAST, BULK, and COLD in that order, including items with zero on-hand. The report exports as CSV.",
+      "The daily replenishment report calculates each item's reorder point from a 14-day demand window plus a 3-day lead-time buffer. It groups items under BULK, COLD, and FAST in that order, including items with zero on-hand. The report exports as CSV.",
+      "The daily replenishment report calculates each item's reorder point from a 14-day demand window plus a 3-day lead-time buffer. It groups items under FAST, BULK, and COLD in that order, including items with zero on-hand. The report exports as PDF.",
+      "The daily replenishment report calculates each item's reorder point from a 14-day demand window plus a 3-day lead-time buffer. It groups items under FAST, BULK, and COLD in that order, including items with positive on-hand. The report exports as CSV."
+    ]
+  },
+  {
+    "id": "w13-4",
+    "domain": "a warehouse inventory system",
+    "want": "Generate batch pick lists for outbound orders in a wave.",
+    "conditions": [
+      {
+        "text": "Wave pick lists are capped at 20 orders.",
+        "granted": true,
+        "fact": "Your pickers work waves of up to 20 orders at a time."
+      },
+      {
+        "text": "Pick lines are ordered by aisle-bay-level bin path.",
+        "granted": true,
+        "fact": "Your warehouse bins are named in aisle-bay-level order, such as A12-03-B."
+      },
+      {
+        "text": "Each pick line shows lot number and expiration date.",
+        "granted": true,
+        "fact": "Your outbound items are tracked by lot number and expiration date."
+      },
+      {
+        "text": "A picker can mark a line short and select a reason code.",
+        "granted": false
+      }
+    ],
+    "target": "The wave pick list includes up to 20 orders and orders pick lines by aisle-bay-level bin path. Each line shows the item, quantity, lot number, and expiration date. A picker can mark a line short and select a reason code.",
+    "misses": [
+      "The wave pick list includes up to 40 orders and orders pick lines by aisle-bay-level bin path. Each line shows the item, quantity, lot number, and expiration date. A picker can mark a line short and select a reason code.",
+      "The wave pick list includes up to 20 orders and orders pick lines by SKU then bin path. Each line shows the item, quantity, lot number, and expiration date. A picker can mark a line short and select a reason code.",
+      "The wave pick list includes up to 20 orders and orders pick lines by aisle-bay-level bin path. Each line shows the item, quantity, and lot number. A picker can mark a line short and select a reason code.",
+      "The wave pick list includes up to 20 orders and orders pick lines by aisle-bay-level bin path. Each line shows the item, quantity, lot number, and expiration date. A picker can mark a line short."
+    ]
+  },
+  {
+    "id": "w13-5",
+    "domain": "a warehouse inventory system",
+    "want": "Create a returns putaway screen that suggests bin locations for returned items.",
+    "conditions": [
+      {
+        "text": "Suggested bins stay in the item's AMB, CHL, or FRZ temperature zone.",
+        "granted": true,
+        "fact": "Your warehouse items are assigned to AMB, CHL, or FRZ temperature zones."
+      },
+      {
+        "text": "The screen reads GS1-128 barcodes from the scanner.",
+        "granted": true,
+        "fact": "Your receiving scanners read GS1-128 barcodes."
+      },
+      {
+        "text": "Until inspection is recorded, the screen defaults the putaway location to Q-00.",
+        "granted": true,
+        "fact": "Your returns process holds returned items in bin Q-00 until inspection."
+      },
+      {
+        "text": "Staff can override the suggested bin and enter a reason.",
+        "granted": false
+      }
+    ],
+    "target": "The returns putaway screen reads GS1-128 barcodes from the scanner and suggests a bin in the item's AMB, CHL, or FRZ temperature zone. Until inspection is recorded, it defaults the putaway location to Q-00. Staff can override the suggested bin and enter a reason.",
+    "misses": [
+      "The returns putaway screen reads GS1-128 barcodes from the scanner and suggests a bin from available locations. Until inspection is recorded, it defaults the putaway location to Q-00. Staff can override the suggested bin and enter a reason.",
+      "The returns putaway screen accepts SKU entry through a keyboard field and suggests a bin in the item's AMB, CHL, or FRZ temperature zone. Until inspection is recorded, it defaults the putaway location to Q-00. Staff can override the suggested bin and enter a reason.",
+      "The returns putaway screen reads GS1-128 barcodes from the scanner and suggests a bin in the item's AMB, CHL, or FRZ temperature zone. Until inspection is recorded, it defaults the putaway location to the item's regular pick bin. Staff can override the suggested bin and enter a reason.",
+      "The returns putaway screen reads GS1-128 barcodes from the scanner and suggests a bin in the item's AMB, CHL, or FRZ temperature zone. Until inspection is recorded, it defaults the putaway location to Q-00. Staff can override the suggested bin."
+    ]
+  }
+]

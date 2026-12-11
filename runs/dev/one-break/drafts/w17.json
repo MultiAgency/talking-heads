@@ -1,0 +1,162 @@
+[
+  {
+    "id": "w17-1",
+    "domain": "a game studio's build tooling",
+    "want": "Add a command to the build CLI that writes a manifest for each nightly build.",
+    "conditions": [
+      {
+        "text": "The manifest's studio field is set to Northlight.",
+        "granted": true,
+        "fact": "Your studio's internal builds are tagged with the code name Northlight."
+      },
+      {
+        "text": "Asset paths in the manifest use backslashes.",
+        "granted": true,
+        "fact": "Your build agents run Windows and your tools display asset paths with backslashes."
+      },
+      {
+        "text": "The manifest is written as JSON with two-space indentation.",
+        "granted": false
+      },
+      {
+        "text": "The command exits nonzero if any asset is missing.",
+        "granted": false
+      }
+    ],
+    "target": "The command writes build-manifest.json as JSON with two-space indentation. The studio field is Northlight, and asset paths use backslashes. If any asset is missing, the command exits nonzero.",
+    "misses": [
+      "The command writes build-manifest.json as JSON with two-space indentation. The studio field is default, and asset paths use backslashes. If any asset is missing, the command exits nonzero.",
+      "The command writes build-manifest.json as JSON with two-space indentation. The studio field is Northlight, and asset paths use forward slashes. If any asset is missing, the command exits nonzero.",
+      "The command writes build-manifest.json as JSON with four-space indentation. The studio field is Northlight, and asset paths use backslashes. If any asset is missing, the command exits nonzero.",
+      "The command writes build-manifest.json as JSON with two-space indentation. The studio field is Northlight, and asset paths use backslashes. If any asset is missing, the command exits zero."
+    ]
+  },
+  {
+    "id": "w17-2",
+    "domain": "a game studio's build tooling",
+    "want": "Add a report to the build dashboard showing which assets were rebuilt in the last nightly.",
+    "conditions": [
+      {
+        "text": "The report opens with the release/console branch selected.",
+        "granted": true,
+        "fact": "Your nightly dashboard defaults to the release/console branch."
+      },
+      {
+        "text": "Rows are grouped by pack name with the PACK_ prefix stripped.",
+        "granted": true,
+        "fact": "Your asset pack names start with PACK_ and your team refers to packs without that prefix."
+      },
+      {
+        "text": "The report exports CSV encoded as UTF-8.",
+        "granted": false
+      },
+      {
+        "text": "The report shows rebuild durations in milliseconds.",
+        "granted": false
+      }
+    ],
+    "target": "The report opens with release/console selected. Rows are grouped by pack name with the PACK_ prefix stripped. It exports CSV encoded as UTF-8 and shows rebuild durations in milliseconds.",
+    "misses": [
+      "The report opens with main selected. Rows are grouped by pack name with the PACK_ prefix stripped. It exports CSV encoded as UTF-8 and shows rebuild durations in milliseconds.",
+      "The report opens with release/console selected. Rows are grouped by full pack name including the PACK_ prefix. It exports CSV encoded as UTF-8 and shows rebuild durations in milliseconds.",
+      "The report opens with release/console selected. Rows are grouped by pack name with the PACK_ prefix stripped. It exports CSV encoded as UTF-16 and shows rebuild durations in milliseconds.",
+      "The report opens with release/console selected. Rows are grouped by pack name with the PACK_ prefix stripped. It exports CSV encoded as UTF-8 and shows rebuild durations in seconds."
+    ]
+  },
+  {
+    "id": "w17-3",
+    "domain": "a game studio's build tooling",
+    "want": "Write a script that prunes the build cache on CI agents.",
+    "conditions": [
+      {
+        "text": "The script reads cache directories named by engine minor version.",
+        "granted": true,
+        "fact": "Your CI cache directories are named by engine minor version, such as 5.4."
+      },
+      {
+        "text": "The audio pack cache is left in place.",
+        "granted": true,
+        "fact": "The audio pack is rebuilt manually and its cache is kept across cleanups."
+      },
+      {
+        "text": "The script prints a summary of bytes freed.",
+        "granted": false
+      },
+      {
+        "text": "The script runs dry by default unless --apply is passed.",
+        "granted": false
+      }
+    ],
+    "target": "The script reads cache directories named by engine minor version. It leaves the audio pack cache in place. It prints a summary of bytes freed and runs dry by default unless --apply is passed.",
+    "misses": [
+      "The script reads cache directories named by engine major version. It leaves the audio pack cache in place. It prints a summary of bytes freed and runs dry by default unless --apply is passed.",
+      "The script reads cache directories named by engine minor version. It removes the audio pack cache. It prints a summary of bytes freed and runs dry by default unless --apply is passed.",
+      "The script reads cache directories named by engine minor version. It leaves the audio pack cache in place. It prints a count of cache entries removed and runs dry by default unless --apply is passed.",
+      "The script reads cache directories named by engine minor version. It leaves the audio pack cache in place. It prints a summary of bytes freed and applies changes by default unless --dry-run is passed."
+    ]
+  },
+  {
+    "id": "w17-4",
+    "domain": "a game studio's build tooling",
+    "want": "Add a tool that collects changelog fragments into the release notes.",
+    "conditions": [
+      {
+        "text": "Only fragment files named GAME-<number>.md are collected.",
+        "granted": true,
+        "fact": "Your changelog fragment files are named GAME-<number>.md."
+      },
+      {
+        "text": "Sections appear in Features, Fixes, Tech order.",
+        "granted": true,
+        "fact": "Your release notes use the section order Features, Fixes, Tech."
+      },
+      {
+        "text": "The output is written to CHANGELOG.md at the repo root.",
+        "granted": false
+      },
+      {
+        "text": "Duplicate ticket numbers are rejected with an error.",
+        "granted": false
+      }
+    ],
+    "target": "The tool collects fragment files named GAME-<number>.md. Sections appear in Features, Fixes, Tech order. It writes CHANGELOG.md at the repo root and rejects duplicate ticket numbers with an error.",
+    "misses": [
+      "The tool collects all .md fragment files. Sections appear in Features, Fixes, Tech order. It writes CHANGELOG.md at the repo root and rejects duplicate ticket numbers with an error.",
+      "The tool collects fragment files named GAME-<number>.md. Sections appear in alphabetical order. It writes CHANGELOG.md at the repo root and rejects duplicate ticket numbers with an error.",
+      "The tool collects fragment files named GAME-<number>.md. Sections appear in Features, Fixes, Tech order. It writes RELEASES.md at the repo root and rejects duplicate ticket numbers with an error.",
+      "The tool collects fragment files named GAME-<number>.md. Sections appear in Features, Fixes, Tech order. It writes CHANGELOG.md at the repo root and keeps the first entry for duplicate ticket numbers."
+    ]
+  },
+  {
+    "id": "w17-5",
+    "domain": "a game studio's build tooling",
+    "want": "Add a validator for localization string files.",
+    "conditions": [
+      {
+        "text": "The validator checks brace placeholders such as {playerName}.",
+        "granted": true,
+        "fact": "Your localization strings use brace placeholders such as {playerName}."
+      },
+      {
+        "text": "The en-US locale is skipped.",
+        "granted": true,
+        "fact": "Your source strings live in en-US and are not translated."
+      },
+      {
+        "text": "The validator exits nonzero on mismatched placeholders.",
+        "granted": false
+      },
+      {
+        "text": "The report lists file and line for each issue.",
+        "granted": false
+      }
+    ],
+    "target": "The validator checks brace placeholders such as {playerName}. It skips the en-US locale. It exits nonzero on mismatched placeholders and reports each issue with file and line.",
+    "misses": [
+      "The validator checks printf placeholders such as %s. It skips the en-US locale. It exits nonzero on mismatched placeholders and reports each issue with file and line.",
+      "The validator checks brace placeholders such as {playerName}. It includes the en-US locale. It exits nonzero on mismatched placeholders and reports each issue with file and line.",
+      "The validator checks brace placeholders such as {playerName}. It skips the en-US locale. It exits zero on mismatched placeholders and reports each issue with file and line.",
+      "The validator checks brace placeholders such as {playerName}. It skips the en-US locale. It exits nonzero on mismatched placeholders and reports each issue with the file path."
+    ]
+  }
+]

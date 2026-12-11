@@ -1,0 +1,137 @@
+[
+  {
+    "id": "w24-1",
+    "domain": "a freelancer's portfolio site",
+    "want": "Build a case-study template for my portfolio so I can publish detailed project write-ups.",
+    "conditions": [
+      {
+        "text": "Case-study pages use the site's trailing-slash URL pattern: /work/<slug>/.",
+        "granted": true,
+        "fact": "Your site publishes all pages under trailing-slash paths."
+      },
+      {
+        "text": "Case-study card and header images are cropped to 3:2.",
+        "granted": true,
+        "fact": "Your existing project thumbnails are cropped to 3:2."
+      },
+      {
+        "text": "Every image on the case-study page carries descriptive alt text.",
+        "granted": false
+      }
+    ],
+    "target": "Case-study pages are generated from project entries and published at /work/<slug>/. Each case-study card and header image is cropped to 3:2. Every image on the case-study page carries descriptive alt text.",
+    "misses": [
+      "Case-study pages are generated from project entries and published at /work/<slug>. Each case-study card and header image is cropped to 3:2. Every image on the case-study page carries descriptive alt text.",
+      "Case-study pages are generated from project entries and published at /work/<slug>/. Each case-study card and header image is cropped to 4:3. Every image on the case-study page carries descriptive alt text.",
+      "Case-study pages are generated from project entries and published at /work/<slug>/. Each case-study card and header image is cropped to 3:2. Every image on the case-study page has an empty alt attribute."
+    ]
+  },
+  {
+    "id": "w24-2",
+    "domain": "a freelancer's portfolio site",
+    "want": "Add a contact form to my portfolio site so potential clients can send project inquiries.",
+    "conditions": [
+      {
+        "text": "Contact-form submissions are written to the Notion database called Leads.",
+        "granted": true,
+        "fact": "Your client inquiries are tracked in a Notion database called Leads."
+      },
+      {
+        "text": "The Project type field offers Website audit, Design sprint, and Retainer.",
+        "granted": true,
+        "fact": "Your service menu lists Website audit, Design sprint, and Retainer."
+      },
+      {
+        "text": "The form includes a hidden honeypot field and a minimum completion-time check before a submission is accepted.",
+        "granted": false
+      }
+    ],
+    "target": "Submissions from the contact form are written to the Notion Leads database. The Project type field offers Website audit, Design sprint, and Retainer. The form includes a hidden honeypot field and a minimum completion-time check before a submission is accepted.",
+    "misses": [
+      "Submissions from the contact form are sent by email to the site owner. The Project type field offers Website audit, Design sprint, and Retainer. The form includes a hidden honeypot field and a minimum completion-time check before a submission is accepted.",
+      "Submissions from the contact form are written to the Notion Leads database. The Project type field offers Web design, Development, and Consulting. The form includes a hidden honeypot field and a minimum completion-time check before a submission is accepted.",
+      "Submissions from the contact form are written to the Notion Leads database. The Project type field offers Website audit, Design sprint, and Retainer. The form submits directly from the visible fields."
+    ]
+  },
+  {
+    "id": "w24-3",
+    "domain": "a freelancer's portfolio site",
+    "want": "Create a filterable gallery of my portfolio projects for the work page.",
+    "conditions": [
+      {
+        "text": "The default project order is Aster, Bloom, Copper.",
+        "granted": true,
+        "fact": "Your homepage features projects in the order Aster, Bloom, Copper."
+      },
+      {
+        "text": "The filter buttons are Branding, Web, and Editorial.",
+        "granted": true,
+        "fact": "Your portfolio projects are tagged Branding, Web, and Editorial."
+      },
+      {
+        "text": "The filter buttons are keyboard-focusable, and focus remains on the selected filter after activation.",
+        "granted": false
+      }
+    ],
+    "target": "The work page shows all projects in the order Aster, Bloom, Copper by default. The filter buttons are Branding, Web, and Editorial. The filter buttons are keyboard-focusable, and focus remains on the selected filter after activation.",
+    "misses": [
+      "The work page shows all projects alphabetically by default. The filter buttons are Branding, Web, and Editorial. The filter buttons are keyboard-focusable, and focus remains on the selected filter after activation.",
+      "The work page shows all projects in the order Aster, Bloom, Copper by default. The filter buttons are Design, Code, and Writing. The filter buttons are keyboard-focusable, and focus remains on the selected filter after activation.",
+      "The work page shows all projects in the order Aster, Bloom, Copper by default. The filter buttons are Branding, Web, and Editorial. The filter buttons are mouse-only controls."
+    ]
+  },
+  {
+    "id": "w24-4",
+    "domain": "a freelancer's portfolio site",
+    "want": "Add a testimonial section to my portfolio so project pages can show client quotes.",
+    "conditions": [
+      {
+        "text": "Each testimonial shows the client's first name, company, and project year.",
+        "granted": true,
+        "fact": "Your saved testimonials are formatted as first name, company, and project year."
+      },
+      {
+        "text": "The testimonial section appears on case-study pages whose testimonial field is filled in.",
+        "granted": true,
+        "fact": "Only some case studies have a testimonial field filled in."
+      },
+      {
+        "text": "The testimonial markup includes Review schema with rating and author.",
+        "granted": false
+      }
+    ],
+    "target": "Each testimonial shows the client's first name, company, and project year. The testimonial section appears on case-study pages whose testimonial field is filled in. The testimonial markup includes Review schema with rating and author.",
+    "misses": [
+      "Each testimonial shows the client's full name and company. The testimonial section appears on case-study pages whose testimonial field is filled in. The testimonial markup includes Review schema with rating and author.",
+      "Each testimonial shows the client's first name, company, and project year. The testimonial section appears on every case-study page. The testimonial markup includes Review schema with rating and author.",
+      "Each testimonial shows the client's first name, company, and project year. The testimonial section appears on case-study pages whose testimonial field is filled in. The testimonial markup uses a generic blockquote without Review schema."
+    ]
+  },
+  {
+    "id": "w24-5",
+    "domain": "a freelancer's portfolio site",
+    "want": "Add an RSS feed for the journal so readers can subscribe.",
+    "conditions": [
+      {
+        "text": "The journal RSS feed is published at /notes/feed.xml.",
+        "granted": true,
+        "fact": "Your journal section lives at /notes/."
+      },
+      {
+        "text": "The feed includes only journal entries whose public front-matter flag is true.",
+        "granted": true,
+        "fact": "Your journal entries use a public front-matter flag, with some set to false."
+      },
+      {
+        "text": "Each feed item contains the full post content.",
+        "granted": false
+      }
+    ],
+    "target": "The journal RSS feed is published at /notes/feed.xml. The feed includes only journal entries whose public front-matter flag is true. Each feed item contains the full post content.",
+    "misses": [
+      "The journal RSS feed is published at /journal/feed.xml. The feed includes only journal entries whose public front-matter flag is true. Each feed item contains the full post content.",
+      "The journal RSS feed is published at /notes/feed.xml. The feed includes every journal entry, including those with public set to false. Each feed item contains the full post content.",
+      "The journal RSS feed is published at /notes/feed.xml. The feed includes only journal entries whose public front-matter flag is true. Each feed item contains a short excerpt."
+    ]
+  }
+]

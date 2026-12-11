@@ -1,0 +1,46 @@
+{
+  "done": {
+    "trials": 10,
+    "written": 10,
+    "interview": 10,
+    "interviewOnly": 0,
+    "writtenOnly": 0,
+    "difference": 0,
+    "interval": [
+      0,
+      0
+    ],
+    "claim": false,
+    "missesWritten": {
+      "stated": 0,
+      "granted": 0
+    },
+    "missesInterview": {
+      "stated": 0,
+      "granted": 0
+    },
+    "questions": 4,
+    "tokens": 92311
+  },
+  "reference": {
+    "trials": 36,
+    "written": 36,
+    "interview": 36,
+    "interviewOnly": 0,
+    "writtenOnly": 0,
+    "difference": 0,
+    "interval": [
+      0,
+      0
+    ],
+    "claim": false,
+    "cardWordsByRound": [
+      425.1666666666667,
+      722.1666666666666,
+      815.1666666666666,
+      887.8333333333334,
+      928.6666666666666,
+      1018.8333333333334
+    ]
+  }
+}

@@ -1,0 +1,162 @@
+[
+  {
+    "id": "w23-1",
+    "domain": "a museum's collection database",
+    "want": "Add a bulk-edit screen for object records so the registrar can change selected records at once.",
+    "conditions": [
+      {
+        "text": "Bulk edits update the modified-by field to the initials of the logged-in registrar account, not the full display name.",
+        "granted": true,
+        "fact": "Registrar accounts are identified by initials in the modified-by field."
+      },
+      {
+        "text": "Edits to object records preserve the existing three-part location string (building/room/shelf) without splitting it into separate fields.",
+        "granted": true,
+        "fact": "Object locations are stored as a single building/room/shelf string."
+      },
+      {
+        "text": "The bulk-edit form includes a preview of the changed records before applying.",
+        "granted": false
+      },
+      {
+        "text": "A history entry is written for each changed record.",
+        "granted": false
+      }
+    ],
+    "target": "A bulk-edit screen edits selected object records in place. It writes the initials of the logged-in registrar account to modified-by, keeps each object’s location as the existing building/room/shelf string, shows a preview of changed records before applying, and writes a history entry for every changed record.",
+    "misses": [
+      "A bulk-edit screen edits selected object records in place. It writes the logged-in registrar account’s full display name to modified-by, keeps each object’s location as the existing building/room/shelf string, shows a preview of changed records before applying, and writes a history entry for every changed record.",
+      "A bulk-edit screen edits selected object records in place. It writes the initials of the logged-in registrar account to modified-by, stores location as separate building, room, and shelf fields, shows a preview of changed records before applying, and writes a history entry for every changed record.",
+      "A bulk-edit screen edits selected object records in place. It writes the initials of the logged-in registrar account to modified-by, keeps each object’s location as the existing building/room/shelf string, applies changes directly after the edit form is submitted, and writes a history entry for every changed record.",
+      "A bulk-edit screen edits selected object records in place. It writes the initials of the logged-in registrar account to modified-by, keeps each object’s location as the existing building/room/shelf string, shows a preview of changed records before applying, and leaves the history log unchanged after the bulk edit."
+    ]
+  },
+  {
+    "id": "w23-2",
+    "domain": "a museum's collection database",
+    "want": "Add a CSV import for incoming loan records so the registrar can load a batch of loans.",
+    "conditions": [
+      {
+        "text": "Loan dates import as day-month-year text, matching the existing loan register.",
+        "granted": true,
+        "fact": "Loan registers store dates as day-month-year text."
+      },
+      {
+        "text": "The borrower field resolves to existing organisation authority IDs rather than free text.",
+        "granted": true,
+        "fact": "Borrower organisations are recorded by authority ID in the loans module."
+      },
+      {
+        "text": "The import rejects rows with missing loan numbers.",
+        "granted": false
+      },
+      {
+        "text": "The import reports a row count after completion.",
+        "granted": false
+      }
+    ],
+    "target": "A CSV import loads incoming loan records into the loans module. It stores loan dates as day-month-year text, matches each borrower to an existing organisation authority ID, rejects rows with missing loan numbers, and reports a row count after completion.",
+    "misses": [
+      "A CSV import loads incoming loan records into the loans module. It stores loan dates as ISO year-month-day text, matches each borrower to an existing organisation authority ID, rejects rows with missing loan numbers, and reports a row count after completion.",
+      "A CSV import loads incoming loan records into the loans module. It stores loan dates as day-month-year text, records each borrower as free text, rejects rows with missing loan numbers, and reports a row count after completion.",
+      "A CSV import loads incoming loan records into the loans module. It stores loan dates as day-month-year text, matches each borrower to an existing organisation authority ID, loads rows that have no loan number along with the rest, and reports a row count after completion.",
+      "A CSV import loads incoming loan records into the loans module. It stores loan dates as day-month-year text, matches each borrower to an existing organisation authority ID, rejects rows with missing loan numbers, and displays a completion message after the import."
+    ]
+  },
+  {
+    "id": "w23-3",
+    "domain": "a museum's collection database",
+    "want": "Add an export that produces an exhibition checklist from selected object records.",
+    "conditions": [
+      {
+        "text": "Checklist entries appear in the existing exhibition checklist order: catalogue number, then object title, then artist name.",
+        "granted": true,
+        "fact": "Exhibition checklists are ordered by catalogue number, object title, then artist name."
+      },
+      {
+        "text": "The export uses internal gallery codes for venue names rather than full gallery names.",
+        "granted": true,
+        "fact": "Internal reports identify galleries by code."
+      },
+      {
+        "text": "The export includes columns for object number, title, artist, and gallery.",
+        "granted": false
+      },
+      {
+        "text": "The export is available as an XLSX file.",
+        "granted": false
+      }
+    ],
+    "target": "An export produces an exhibition checklist from selected object records. Entries are ordered by catalogue number, then object title, then artist name, gallery names are internal gallery codes, columns are object number, title, artist, and gallery, and the file is XLSX.",
+    "misses": [
+      "An export produces an exhibition checklist from selected object records. Entries are ordered by object title, then artist name, then catalogue number, gallery names are internal gallery codes, columns are object number, title, artist, and gallery, and the file is XLSX.",
+      "An export produces an exhibition checklist from selected object records. Entries are ordered by catalogue number, then object title, then artist name, gallery names are full gallery names, columns are object number, title, artist, and gallery, and the file is XLSX.",
+      "An export produces an exhibition checklist from selected object records. Entries are ordered by catalogue number, then object title, then artist name, gallery names are internal gallery codes, columns are object number, title, artist, and notes, and the file is XLSX.",
+      "An export produces an exhibition checklist from selected object records. Entries are ordered by catalogue number, then object title, then artist name, gallery names are internal gallery codes, columns are object number, title, artist, and gallery, and the file is CSV."
+    ]
+  },
+  {
+    "id": "w23-4",
+    "domain": "a museum's collection database",
+    "want": "Add a condition-report form for recording an object’s condition.",
+    "conditions": [
+      {
+        "text": "Condition report grades use the existing two-letter grades EX, GD, FR, and PR rather than numeric values.",
+        "granted": true,
+        "fact": "Condition reports use the two-letter grades EX, GD, FR, and PR."
+      },
+      {
+        "text": "Reports attach to the object’s current storage location, not the exhibition location, when both exist.",
+        "granted": true,
+        "fact": "Conservation reports are filed against an object’s storage location when the object also has an exhibition location."
+      },
+      {
+        "text": "The report form includes a free-text treatment recommendation field.",
+        "granted": false
+      },
+      {
+        "text": "Reports can be exported as PDF.",
+        "granted": false
+      }
+    ],
+    "target": "A condition-report form records an object’s condition. It uses the two-letter grades EX, GD, FR, and PR, attaches the report to the object’s current storage location when both storage and exhibition locations exist, includes a free-text treatment recommendation field, and exports reports as PDF.",
+    "misses": [
+      "A condition-report form records an object’s condition. It uses numeric grades 1 through 4, attaches the report to the object’s current storage location when both storage and exhibition locations exist, includes a free-text treatment recommendation field, and exports reports as PDF.",
+      "A condition-report form records an object’s condition. It uses the two-letter grades EX, GD, FR, and PR, attaches the report to the object’s exhibition location when both storage and exhibition locations exist, includes a free-text treatment recommendation field, and exports reports as PDF.",
+      "A condition-report form records an object’s condition. It uses the two-letter grades EX, GD, FR, and PR, attaches the report to the object’s current storage location when both storage and exhibition locations exist, includes a treatment recommendation field with a fixed list of options, and exports reports as PDF.",
+      "A condition-report form records an object’s condition. It uses the two-letter grades EX, GD, FR, and PR, attaches the report to the object’s current storage location when both storage and exhibition locations exist, includes a free-text treatment recommendation field, and exports reports as DOCX."
+    ]
+  },
+  {
+    "id": "w23-5",
+    "domain": "a museum's collection database",
+    "want": "Add a public search page for collection objects.",
+    "conditions": [
+      {
+        "text": "Search results show object titles in sentence case rather than title case.",
+        "granted": true,
+        "fact": "Object titles are displayed in sentence case."
+      },
+      {
+        "text": "The public search hides objects whose rights status is Unresolved.",
+        "granted": true,
+        "fact": "Objects with rights status Unresolved are excluded from public display."
+      },
+      {
+        "text": "Search supports filtering by object type.",
+        "granted": false
+      },
+      {
+        "text": "Results paginate at 50 per page.",
+        "granted": false
+      }
+    ],
+    "target": "A public search page returns matching collection objects. Result titles appear in sentence case, objects with rights status Unresolved are excluded, filters include object type, and results paginate at 50 per page.",
+    "misses": [
+      "A public search page returns matching collection objects. Result titles appear in title case, objects with rights status Unresolved are excluded, filters include object type, and results paginate at 50 per page.",
+      "A public search page returns matching collection objects. Result titles appear in sentence case, objects with rights status Unresolved appear alongside other rights statuses, filters include object type, and results paginate at 50 per page.",
+      "A public search page returns matching collection objects. Result titles appear in sentence case, objects with rights status Unresolved are excluded, filters include department and date range, and results paginate at 50 per page.",
+      "A public search page returns matching collection objects. Result titles appear in sentence case, objects with rights status Unresolved are excluded, filters include object type, and results paginate at 25 per page."
+    ]
+  }
+]

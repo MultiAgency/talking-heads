@@ -1,0 +1,252 @@
+[
+  {
+    "id": "w23-1",
+    "domain": "a museum's collection database",
+    "want": "Add a provenance entry form to the collection database so staff can record an ownership transfer for an object.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Provenance dates are entered to the day.",
+            "fact": "Your team records provenance dates to the day.",
+            "result": "Provenance date fields accept day-level dates."
+          },
+          {
+            "text": "Provenance dates are entered to the month.",
+            "fact": "Your team records provenance dates to the month.",
+            "result": "Provenance date fields accept month-level dates."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Ownership transfer entries list the donor before the recipient.",
+            "fact": "Your registrar's transfer forms list the donor before the recipient.",
+            "result": "The transfer form shows donor fields before recipient fields."
+          },
+          {
+            "text": "Ownership transfer entries list the recipient before the donor.",
+            "fact": "Your registrar's transfer forms list the recipient before the donor.",
+            "result": "The transfer form shows recipient fields before donor fields."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "Each provenance entry includes a source reference.",
+            "result": "The provenance form has a source-reference field."
+          },
+          {
+            "text": "Each provenance entry includes an appraisal reference.",
+            "result": "The provenance form has an appraisal-reference field."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w23-2",
+    "domain": "a museum's collection database",
+    "want": "Build a search screen for collection objects that staff can use to find records by storage location.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Storage locations are labeled with the room code first.",
+            "fact": "Your storage labels begin with the room code.",
+            "result": "Location search matches labels with the room code first."
+          },
+          {
+            "text": "Storage locations are labeled with the cabinet code first.",
+            "fact": "Your storage labels begin with the cabinet code.",
+            "result": "Location search matches labels with the cabinet code first."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Search results are sorted by accession number.",
+            "fact": "Your collection records are filed by accession number.",
+            "result": "Search results list objects by accession number."
+          },
+          {
+            "text": "Search results are sorted by object title.",
+            "fact": "Your collection records are filed by object title.",
+            "result": "Search results list objects by object title."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "Search results include deaccessioned object records.",
+            "result": "Search results include deaccessioned object records."
+          },
+          {
+            "text": "Search results omit deaccessioned object records.",
+            "result": "Search results omit deaccessioned object records."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w23-3",
+    "domain": "a museum's collection database",
+    "want": "Create a CSV export of object records for a rights and reproductions review.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "The export uses the rights statuses Public Domain and In Copyright.",
+            "fact": "Your rights records use the statuses Public Domain and In Copyright.",
+            "result": "The rights status column contains Public Domain and In Copyright values."
+          },
+          {
+            "text": "The export uses the rights statuses Open Access and Rights Restricted.",
+            "fact": "Your rights records use the statuses Open Access and Rights Restricted.",
+            "result": "The rights status column contains Open Access and Rights Restricted values."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "The export places the object ID in the first column.",
+            "fact": "Your collection spreadsheet places the object ID in the first column.",
+            "result": "Object ID appears in the first export column."
+          },
+          {
+            "text": "The export places the object title in the first column.",
+            "fact": "Your collection spreadsheet places the object title in the first column.",
+            "result": "Object title appears in the first export column."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "The export includes a thumbnail URL column.",
+            "result": "The export includes a thumbnail URL column."
+          },
+          {
+            "text": "The export includes a IIIF manifest URL column.",
+            "result": "The export includes a IIIF manifest URL column."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w23-4",
+    "domain": "a museum's collection database",
+    "want": "Add a bulk location update tool for moving a set of objects after a gallery rotation.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Location updates take effect at the start of the selected day.",
+            "fact": "Your gallery rotations take effect at the start of the day.",
+            "result": "Updated locations apply from the start of the selected day."
+          },
+          {
+            "text": "Location updates take effect at the end of the selected day.",
+            "fact": "Your gallery rotations take effect at the end of the day.",
+            "result": "Updated locations apply from the end of the selected day."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "The bulk update log records staff initials.",
+            "fact": "Your collection staff sign updates with initials.",
+            "result": "The update log shows staff initials."
+          },
+          {
+            "text": "The bulk update log records staff full names.",
+            "fact": "Your collection staff sign updates with full names.",
+            "result": "The update log shows staff full names."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "The bulk update form requires a reason note.",
+            "result": "The bulk update form requires a reason note."
+          },
+          {
+            "text": "The bulk update form requires a project code.",
+            "result": "The bulk update form requires a project code."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w23-5",
+    "domain": "a museum's collection database",
+    "want": "Build a dashboard for conservation staff showing objects with open treatment requests.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Treatment requests are labeled Urgent and Routine.",
+            "fact": "Your conservation team uses priority labels Urgent and Routine.",
+            "result": "Treatment priority labels show Urgent and Routine."
+          },
+          {
+            "text": "Treatment requests are labeled High and Normal.",
+            "fact": "Your conservation team uses priority labels High and Normal.",
+            "result": "Treatment priority labels show High and Normal."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Treatment requests are grouped by storage room.",
+            "fact": "Your conservation requests are grouped by storage room.",
+            "result": "The dashboard groups treatment requests by storage room."
+          },
+          {
+            "text": "Treatment requests are grouped by curator.",
+            "fact": "Your conservation requests are grouped by curator.",
+            "result": "The dashboard groups treatment requests by curator."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "Request age is shown in days.",
+            "result": "Request age is shown in days."
+          },
+          {
+            "text": "Request age is shown in weeks.",
+            "result": "Request age is shown in weeks."
+          }
+        ]
+      }
+    ]
+  }
+]

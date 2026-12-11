@@ -1,0 +1,11 @@
+{
+  "project": "a team's wiki",
+  "issues": [
+    "When a user changes notification preferences for a workspace, the save action currently updates all workspaces. Make the save apply only to the selected workspace and show a confirmation that names that workspace.",
+    "Notification preference changes made from mobile are not reflected on web until a full reload. Sync the preference state after save so both clients show the same selected options.",
+    "The notification preferences page allows saving with no channels selected, which silently disables all alerts. Add inline validation and prevent saving until at least one channel is chosen.",
+    "Users cannot tell whether notification preference changes are inherited from account defaults or set for the workspace. Show the source beside each option and let them reset an inherited option to the default.",
+    "Notification preference changes fail for users with more than one role and show a generic error. Make the update handle multiple roles and return a specific message when a role prevents a channel.",
+    "The notification preferences audit log records the save but not which options changed. Include before-and-after values for each changed preference so reviewers can trace the update."
+  ]
+}

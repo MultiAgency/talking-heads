@@ -1,0 +1,252 @@
+[
+  {
+    "id": "w12-1",
+    "domain": "a newsletter platform",
+    "want": "Add a subscriber preference center where readers can choose which newsletter lists they receive.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Preference changes show dates as Month D, YYYY.",
+            "fact": "Your support team writes dates as Month D, YYYY.",
+            "result": "The preference center shows last-updated dates as Month D, YYYY."
+          },
+          {
+            "text": "Preference changes show dates as D Mon YYYY.",
+            "fact": "Your support team writes dates as D Mon YYYY.",
+            "result": "The preference center shows last-updated dates as D Mon YYYY."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Lists appear in the order defined in the list settings.",
+            "fact": "Your team maintains an ordered list of newsletter names.",
+            "result": "The preference center lists newsletter choices in the order defined in the list settings."
+          },
+          {
+            "text": "Lists appear in alphabetical order by display name.",
+            "fact": "Your team keeps newsletter names alphabetized.",
+            "result": "The preference center lists newsletter choices alphabetically by display name."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "Saving preferences shows a confirmation message.",
+            "result": "Saving preferences displays a confirmation message."
+          },
+          {
+            "text": "Saving preferences sends a confirmation email.",
+            "result": "Saving preferences sends a confirmation email."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w12-2",
+    "domain": "a newsletter platform",
+    "want": "Build a CSV import screen for subscriber lists with a validation summary before import.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Duplicate addresses are matched case-insensitively.",
+            "fact": "Your subscriber database treats email addresses case-insensitively.",
+            "result": "The import validation treats duplicate addresses as case-insensitive matches."
+          },
+          {
+            "text": "Duplicate addresses are matched case-sensitively.",
+            "fact": "Your subscriber database treats email addresses case-sensitively.",
+            "result": "The import validation treats duplicate addresses as case-sensitive matches."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Import report dates use MM/DD/YYYY.",
+            "fact": "Your team writes report dates as MM/DD/YYYY.",
+            "result": "The import report shows dates as MM/DD/YYYY."
+          },
+          {
+            "text": "Import report dates use DD/MM/YYYY.",
+            "fact": "Your team writes report dates as DD/MM/YYYY.",
+            "result": "The import report shows dates as DD/MM/YYYY."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "The validation summary lists rejected rows before accepted rows.",
+            "result": "The validation summary places rejected rows ahead of accepted rows."
+          },
+          {
+            "text": "The validation summary lists accepted rows before rejected rows.",
+            "result": "The validation summary places accepted rows ahead of rejected rows."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w12-3",
+    "domain": "a newsletter platform",
+    "want": "Add an archive page listing past newsletter issues.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Issue links use /issues/ in the path.",
+            "fact": "Your site already uses /issues/ for past editions.",
+            "result": "Archive issue links contain /issues/ in the URL path."
+          },
+          {
+            "text": "Issue links use /newsletters/ in the path.",
+            "fact": "Your site already uses /newsletters/ for past editions.",
+            "result": "Archive issue links contain /newsletters/ in the URL path."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Issue dates include the weekday.",
+            "fact": "Your editorial archive includes weekday names in issue dates.",
+            "result": "Archive issue dates show the weekday name."
+          },
+          {
+            "text": "Issue dates exclude the weekday.",
+            "fact": "Your editorial archive omits weekday names in issue dates.",
+            "result": "Archive issue dates hide the weekday name."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "Issues are sorted newest first.",
+            "result": "The archive lists issues newest first."
+          },
+          {
+            "text": "Issues are sorted oldest first.",
+            "result": "The archive lists issues oldest first."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w12-4",
+    "domain": "a newsletter platform",
+    "want": "Create a dashboard showing open and click rates by campaign.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Weekly charts start on Monday.",
+            "fact": "Your reporting calendar starts weeks on Monday.",
+            "result": "Weekly dashboard charts begin on Monday."
+          },
+          {
+            "text": "Weekly charts start on Sunday.",
+            "fact": "Your reporting calendar starts weeks on Sunday.",
+            "result": "Weekly dashboard charts begin on Sunday."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Rates are shown to one decimal place.",
+            "fact": "Your team reports rates to one decimal place.",
+            "result": "The dashboard displays open and click rates with one decimal place."
+          },
+          {
+            "text": "Rates are shown as whole percentages.",
+            "fact": "Your team reports rates as whole percentages.",
+            "result": "The dashboard displays open and click rates as whole percentages."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "The dashboard exports CSV.",
+            "result": "The dashboard provides a CSV export."
+          },
+          {
+            "text": "The dashboard exports XLSX.",
+            "result": "The dashboard provides an XLSX export."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w12-5",
+    "domain": "a newsletter platform",
+    "want": "Add a test-send feature for a newsletter issue.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Test sends use [TEST] at the start of the subject.",
+            "fact": "Your team marks test emails with [TEST] at the start of the subject.",
+            "result": "Test emails show [TEST] at the start of the subject line."
+          },
+          {
+            "text": "Test sends use [PREVIEW] at the start of the subject.",
+            "fact": "Your team marks test emails with [PREVIEW] at the start of the subject.",
+            "result": "Test emails show [PREVIEW] at the start of the subject line."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Test sends show the sender's personal name in the From field.",
+            "fact": "Your test emails show the sender's personal name in the From field.",
+            "result": "Test emails display the sender's personal name in the From field."
+          },
+          {
+            "text": "Test sends show the newsletter name in the From field.",
+            "fact": "Your test emails show the newsletter name in the From field.",
+            "result": "Test emails display the newsletter name in the From field."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "The test-send button asks for one recipient address.",
+            "result": "The test-send control accepts one recipient address."
+          },
+          {
+            "text": "The test-send button asks for multiple recipient addresses.",
+            "result": "The test-send control accepts multiple recipient addresses."
+          }
+        ]
+      }
+    ]
+  }
+]

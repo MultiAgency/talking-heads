@@ -1,0 +1,252 @@
+[
+  {
+    "id": "w18-1",
+    "domain": "a personal finance dashboard",
+    "want": "Build a recurring expense detector for my dashboard.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Recurring items are grouped by statement-cycle dates.",
+            "fact": "Your account statements close on the 25th of each month.",
+            "result": "Each recurring group is aligned to statement-cycle boundaries."
+          },
+          {
+            "text": "Recurring items are grouped by calendar-month dates.",
+            "fact": "Your account statements close on the last day of each month.",
+            "result": "Each recurring group is aligned to calendar-month boundaries."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Recurring amounts are rounded to whole dollars.",
+            "fact": "Your household tracks recurring costs in whole-dollar increments.",
+            "result": "Recurring amounts appear as whole-dollar figures."
+          },
+          {
+            "text": "Recurring amounts are rounded to cents.",
+            "fact": "Your household tracks recurring costs down to cents.",
+            "result": "Recurring amounts appear with cents."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "Recurring items are labeled with the merchant name.",
+            "result": "Each recurring item carries the merchant name as its label."
+          },
+          {
+            "text": "Recurring items are labeled with the category name.",
+            "result": "Each recurring item carries the category name as its label."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w18-2",
+    "domain": "a personal finance dashboard",
+    "want": "Add a monthly budget category editor to my dashboard.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Budget categories are listed in spreadsheet order.",
+            "fact": "Your household spreadsheet lists budget categories in a set order.",
+            "result": "Budget categories appear in the spreadsheet's established order."
+          },
+          {
+            "text": "Budget categories are listed in alphabetical order.",
+            "fact": "Your household spreadsheet lists budget categories alphabetically.",
+            "result": "Budget categories appear alphabetically."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Category totals include pending transactions.",
+            "fact": "Your household treats pending charges as already spent.",
+            "result": "Category totals count pending transactions."
+          },
+          {
+            "text": "Category totals exclude pending transactions.",
+            "fact": "Your household treats pending charges as not yet spent.",
+            "result": "Category totals omit pending transactions."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "Categories can be deleted without reassigning their transactions.",
+            "result": "Categories delete without a transaction reassignment step."
+          },
+          {
+            "text": "Categories can be deleted only after reassigning their transactions.",
+            "result": "Categories require transaction reassignment before deletion."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w18-3",
+    "domain": "a personal finance dashboard",
+    "want": "Build a CSV import mapping screen for my transaction data.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Imported dates are read as DD/MM/YYYY.",
+            "fact": "Your bank exports transaction dates as DD/MM/YYYY.",
+            "result": "Dates in the import preview are parsed in DD/MM/YYYY format."
+          },
+          {
+            "text": "Imported dates are read as MM/DD/YYYY.",
+            "fact": "Your bank exports transaction dates as MM/DD/YYYY.",
+            "result": "Dates in the import preview are parsed in MM/DD/YYYY format."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Debits appear as positive amounts in the import preview.",
+            "fact": "Your bank exports debits as positive amounts.",
+            "result": "Debits display as positive values in the import preview."
+          },
+          {
+            "text": "Debits appear as negative amounts in the import preview.",
+            "fact": "Your bank exports debits as negative amounts.",
+            "result": "Debits display as negative values in the import preview."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "Duplicate rows are skipped by matching date and amount.",
+            "result": "Duplicate rows are skipped when date and amount match."
+          },
+          {
+            "text": "Duplicate rows are skipped by matching date, amount, and description.",
+            "result": "Duplicate rows are skipped when date, amount, and description match."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w18-4",
+    "domain": "a personal finance dashboard",
+    "want": "Add a savings goal progress widget to my dashboard.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Goal progress counts transfers made from the checking account.",
+            "fact": "Your household moves goal money out of checking.",
+            "result": "Goal progress counts transfers from checking."
+          },
+          {
+            "text": "Goal progress counts transfers made from the savings account.",
+            "fact": "Your household moves goal money out of savings.",
+            "result": "Goal progress counts transfers from savings."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Goal progress is shown as a percentage of the target.",
+            "fact": "Your household reviews goals by percentage complete.",
+            "result": "Goal progress appears as a percentage of the target."
+          },
+          {
+            "text": "Goal progress is shown as a dollar amount remaining.",
+            "fact": "Your household reviews goals by dollars remaining.",
+            "result": "Goal progress appears as a dollar amount remaining."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "The widget shows the goal target date.",
+            "result": "The widget displays the goal target date."
+          },
+          {
+            "text": "The widget shows the monthly contribution needed.",
+            "result": "The widget displays the monthly contribution needed."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w18-5",
+    "domain": "a personal finance dashboard",
+    "want": "Add an account balance summary panel to my dashboard.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Balances are shown as of the previous business day's close.",
+            "fact": "Your household reconciles balances after the business day closes.",
+            "result": "Balances appear as of the previous business day's close."
+          },
+          {
+            "text": "Balances are shown as of the current business day's open.",
+            "fact": "Your household reconciles balances before the business day opens.",
+            "result": "Balances appear as of the current business day's open."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Accounts are ordered by account type.",
+            "fact": "Your household reviews accounts grouped by account type.",
+            "result": "Accounts appear ordered by account type."
+          },
+          {
+            "text": "Accounts are ordered by institution.",
+            "fact": "Your household reviews accounts grouped by institution.",
+            "result": "Accounts appear ordered by institution."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "The panel shows a combined net worth total.",
+            "result": "The panel displays a combined net worth total."
+          },
+          {
+            "text": "The panel shows separate asset and debt totals.",
+            "result": "The panel displays separate asset and debt totals."
+          }
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,114 @@
+{
+  "version": 1,
+  "specs": {
+    "spec/index.md": {
+      "@document": [
+        "c119ff29dcb2"
+      ],
+      "## Story: Set up a trial": [
+        "b2e6ba22d805"
+      ],
+      "Story: Set up a trial / A trial has between two and eight candidates and one target among them": [
+        "9a2423c8b240",
+        "d4dfb545bfbf"
+      ],
+      "Story: Set up a trial / Nothing is written or played before the trial begins": [
+        "e3b0c44298fc",
+        "420ef374b27d",
+        "b5eeb92f240c"
+      ],
+      "## Story: Write the card": [
+        "314a6e3b758c"
+      ],
+      "Story: Write the card / Both plays read the same card, written once": [
+        "943e1383a9b3",
+        "63ed2062a3de",
+        "b5eeb92f240c"
+      ],
+      "Story: Write the card / In the done game the customer never sees the candidates": [
+        "942313a6af23",
+        "523fb1a8d6a8",
+        "b5eeb92f240c"
+      ],
+      "## Story: Interview the customer": [
+        "0d39f1b1882f"
+      ],
+      "Story: Interview the customer / The interview play asks at most four questions, and the written play none": [
+        "e0c98662212b",
+        "9def51d008b3",
+        "b5eeb92f240c"
+      ],
+      "Story: Interview the customer / The interviewer sees the card and the answers, never the target or the candidates": [
+        "03e7030b372c",
+        "c0b70db3ca05",
+        "b5eeb92f240c"
+      ],
+      "## Story: Build": [
+        "1bda147412cf"
+      ],
+      "Story: Build / No builder ever sees the target": [
+        "e3b0c44298fc",
+        "1608e939a8e5",
+        "b5eeb92f240c"
+      ],
+      "Story: Build / The written play's builder never sees the interview's answers": [
+        "73760bf26b3f",
+        "5edc5ce5e14d",
+        "b5eeb92f240c"
+      ],
+      "Story: Build / A builder picks one of the candidates, having seen them and the card": [
+        "e3b0c44298fc",
+        "f86786718883",
+        "b5eeb92f240c"
+      ],
+      "## Story: Review": [
+        "b2cf1395bd75"
+      ],
+      "Story: Review / A play is accepted exactly when its builder picked the target": [
+        "e3b0c44298fc",
+        "02d363493cd5",
+        "b5eeb92f240c"
+      ],
+      "Story: Review / A scored trial pairs its two plays for the paired comparison": [
+        "01edf82460a1",
+        "53a9d4914cfd",
+        "b5eeb92f240c"
+      ]
+    },
+    "spec/pilot.md": {
+      "@document": [
+        "c7dd69d73f90"
+      ],
+      "## Story: Take part": [
+        "ad65bf8e3749"
+      ],
+      "Story: Take part / No interview begins before the baseline is written, and the baseline never changes": [
+        "e3b0c44298fc",
+        "8dbbb07ba96d"
+      ],
+      "Story: Take part / Each topic is interviewed once, and only before the analysis": [
+        "e3b0c44298fc",
+        "b584834471d8",
+        "bc22540364b2"
+      ],
+      "## Story: Check the view": [
+        "2c6de5f5147c"
+      ],
+      "Story: Check the view / The analysis covers all three topics, and the check comes after it": [
+        "e3b0c44298fc",
+        "721f5544772a",
+        "bc22540364b2"
+      ],
+      "## Story: Post the job": [
+        "64435cac7004"
+      ],
+      "Story: Post the job / The job is posted only after the check, and reviewed once": [
+        "e3b0c44298fc",
+        "bfa4a883db2c",
+        "bc22540364b2"
+      ]
+    }
+  },
+  "contracts": {},
+  "unproved": {}
+}

@@ -1,0 +1,137 @@
+[
+  {
+    "id": "w10-1",
+    "domain": "a research lab's analysis scripts",
+    "want": "Add a QC summary script for RNA-seq count matrices that writes a per-sample CSV.",
+    "conditions": [
+      {
+        "text": "The output CSV has columns sample_id, total_counts, and genes_detected.",
+        "granted": true,
+        "fact": "Your lab's QC summary tables use the column names sample_id, total_counts, and genes_detected.",
+        "met": "The output CSV has columns sample_id, total_counts, and genes_detected.",
+        "broken": "The output CSV has columns sample, read_total, and detected_genes."
+      },
+      {
+        "text": "Sample IDs in the output use the S- prefix followed by four digits.",
+        "granted": true,
+        "fact": "Your lab assigns sample IDs as S- plus four digits.",
+        "met": "Sample IDs in the output use the S- prefix followed by four digits.",
+        "broken": "Sample IDs in the output use the Sample_ prefix followed by four digits."
+      },
+      {
+        "text": "The script writes the CSV to /mnt/labshare/analysis/qc/<run_label>/.",
+        "granted": false,
+        "met": "The script writes the CSV to /mnt/labshare/analysis/qc/<run_label>/.",
+        "broken": "The script writes the CSV to /mnt/labshare/analysis/qc/<project_code>/."
+      }
+    ]
+  },
+  {
+    "id": "w10-2",
+    "domain": "a research lab's analysis scripts",
+    "want": "Extend the differential expression plotting script to produce a volcano plot for each contrast.",
+    "conditions": [
+      {
+        "text": "Points are colored with #D55E00 for up, #0072B2 for down, and #999999 for ns.",
+        "granted": true,
+        "fact": "Your lab's standard differential-expression plot colors are #D55E00 for up, #0072B2 for down, and #999999 for ns.",
+        "met": "Points are colored with #D55E00 for up, #0072B2 for down, and #999999 for ns.",
+        "broken": "Points are colored with #E69F00 for up, #56B4E9 for down, and #CCCCCC for ns."
+      },
+      {
+        "text": "Genes listed in /mnt/labshare/reference/markers.txt receive text labels on the plot.",
+        "granted": true,
+        "fact": "Your lab maintains a marker-gene list at /mnt/labshare/reference/markers.txt.",
+        "met": "Genes listed in /mnt/labshare/reference/markers.txt receive text labels on the plot.",
+        "broken": "Genes listed in /mnt/labshare/reference/housekeeping.txt receive text labels on the plot."
+      },
+      {
+        "text": "The plot image is saved as PDF.",
+        "granted": false,
+        "met": "The plot image is saved as PDF.",
+        "broken": "The plot image is saved as SVG."
+      }
+    ]
+  },
+  {
+    "id": "w10-3",
+    "domain": "a research lab's analysis scripts",
+    "want": "Create a script that merges plate reader OD600 readings with sample metadata into one CSV.",
+    "conditions": [
+      {
+        "text": "Sample IDs from the plate reader are matched to metadata after adding the S- prefix.",
+        "granted": true,
+        "fact": "Your plate reader exports sample IDs without the S- prefix, while metadata uses the S- prefix.",
+        "met": "Sample IDs from the plate reader are matched to metadata after adding the S- prefix.",
+        "broken": "Sample IDs from the plate reader are matched to metadata after adding the P- prefix."
+      },
+      {
+        "text": "The output includes an od600_mean column computed across three technical replicates.",
+        "granted": true,
+        "fact": "Your plate reader records three technical replicates per sample.",
+        "met": "The output includes an od600_mean column computed across three technical replicates.",
+        "broken": "The output includes an od600_mean column computed across two technical replicates."
+      },
+      {
+        "text": "The merged CSV has one row per sample.",
+        "granted": false,
+        "met": "The merged CSV has one row per sample.",
+        "broken": "The merged CSV has one row per technical replicate."
+      }
+    ]
+  },
+  {
+    "id": "w10-4",
+    "domain": "a research lab's analysis scripts",
+    "want": "Build a script that generates the weekly qPCR analysis report as a PDF.",
+    "conditions": [
+      {
+        "text": "The report title uses week labels in the format 2024-W07.",
+        "granted": true,
+        "fact": "Your lab labels reporting weeks as four-digit year, hyphen, W, and two-digit week number.",
+        "met": "The report title uses week labels in the format 2024-W07.",
+        "broken": "The report title uses week labels in the format 2024_Week7."
+      },
+      {
+        "text": "Only samples with PASS in qc_flags.csv are included in the report.",
+        "granted": true,
+        "fact": "Your lab records sample QC status in qc_flags.csv with PASS and FAIL values.",
+        "met": "Only samples with PASS in qc_flags.csv are included in the report.",
+        "broken": "Only samples with OK in qc_flags.csv are included in the report."
+      },
+      {
+        "text": "The PDF is written to /mnt/labshare/reports/qpcr/.",
+        "granted": false,
+        "met": "The PDF is written to /mnt/labshare/reports/qpcr/.",
+        "broken": "The PDF is written to /mnt/labshare/reports/qpcr/weekly/."
+      }
+    ]
+  },
+  {
+    "id": "w10-5",
+    "domain": "a research lab's analysis scripts",
+    "want": "Add a script that archives analysis outputs into a tar.gz file with a checksum manifest.",
+    "conditions": [
+      {
+        "text": "The manifest lists SHA-256 checksums and paths relative to /mnt/labshare/analysis.",
+        "granted": true,
+        "fact": "Your lab's archive manifests use SHA-256 checksums and paths relative to /mnt/labshare/analysis.",
+        "met": "The manifest lists SHA-256 checksums and paths relative to /mnt/labshare/analysis.",
+        "broken": "The manifest lists MD5 checksums and paths relative to /mnt/labshare/analysis."
+      },
+      {
+        "text": "Files under any tmp/ subdirectory are excluded from the archive.",
+        "granted": true,
+        "fact": "Your analysis scripts write scratch files under tmp/ subdirectories.",
+        "met": "Files under any tmp/ subdirectory are excluded from the archive.",
+        "broken": "Files under any scratch/ subdirectory are excluded from the archive."
+      },
+      {
+        "text": "The archive file is named with the project code and ISO date.",
+        "granted": false,
+        "met": "The archive file is named with the project code and ISO date.",
+        "broken": "The archive file is named with the project code and run label."
+      }
+    ]
+  }
+]

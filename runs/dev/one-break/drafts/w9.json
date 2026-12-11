@@ -1,0 +1,162 @@
+[
+  {
+    "id": "w9-1",
+    "domain": "a restaurant's ordering app",
+    "want": "Add a pickup or delivery choice to checkout and carry it through the order summary.",
+    "conditions": [
+      {
+        "text": "Pickup readiness time reflects the kitchen's live prep queue rather than a fixed estimate.",
+        "granted": true,
+        "fact": "The kitchen estimates pickup readiness from its live prep queue."
+      },
+      {
+        "text": "Delivery addresses are accepted only when their ZIP code is on the restaurant's existing delivery zone list.",
+        "granted": true,
+        "fact": "The restaurant delivers only to ZIP codes on its existing zone list."
+      },
+      {
+        "text": "The fulfillment choice remains selected after the customer edits the cart.",
+        "granted": false
+      },
+      {
+        "text": "The order summary displays the fulfillment method as Pickup or Delivery.",
+        "granted": false
+      }
+    ],
+    "target": "Checkout offers Pickup and Delivery. Pickup shows the kitchen's live prep-queue readiness estimate, Delivery accepts addresses whose ZIP code is on the existing delivery zone list, the choice remains after cart edits, and the order summary shows Pickup or Delivery.",
+    "misses": [
+      "Checkout offers Pickup and Delivery. Pickup shows a fixed 20-minute readiness estimate, Delivery accepts addresses whose ZIP code is on the existing delivery zone list, the choice remains after cart edits, and the order summary shows Pickup or Delivery.",
+      "Checkout offers Pickup and Delivery. Pickup shows the kitchen's live prep-queue readiness estimate, Delivery accepts addresses within a five-mile radius, the choice remains after cart edits, and the order summary shows Pickup or Delivery.",
+      "Checkout offers Pickup and Delivery. Pickup shows the kitchen's live prep-queue readiness estimate, Delivery accepts addresses whose ZIP code is on the existing delivery zone list, the choice resets to Pickup after cart edits, and the order summary shows Pickup or Delivery.",
+      "Checkout offers Pickup and Delivery. Pickup shows the kitchen's live prep-queue readiness estimate, Delivery accepts addresses whose ZIP code is on the existing delivery zone list, the choice remains after cart edits, and the order summary lists items, taxes, and totals."
+    ]
+  },
+  {
+    "id": "w9-2",
+    "domain": "a restaurant's ordering app",
+    "want": "Add item modifier selection for sides and cooking preferences to menu items that need them.",
+    "conditions": [
+      {
+        "text": "Side selections default to house salad for entrées that include a side.",
+        "granted": true,
+        "fact": "House salad is the default side for entrées that include a side."
+      },
+      {
+        "text": "Steak temperature choices use the grill's six-level scale, including Pink between Medium Rare and Medium.",
+        "granted": true,
+        "fact": "The grill uses a six-level temperature scale that includes Pink between Medium Rare and Medium."
+      },
+      {
+        "text": "Required modifiers must be chosen before the item can be added to the cart.",
+        "granted": false
+      },
+      {
+        "text": "Chosen modifiers appear in both the cart and the kitchen ticket.",
+        "granted": false
+      }
+    ],
+    "target": "Menu items with sides show a side selector. It defaults to house salad, steak items show the grill's six-level temperature scale including Pink, required modifiers must be chosen before add-to-cart, and chosen modifiers appear in the cart and on the kitchen ticket.",
+    "misses": [
+      "Menu items with sides show a side selector. It defaults to fries, steak items show the grill's six-level temperature scale including Pink, required modifiers must be chosen before add-to-cart, and chosen modifiers appear in the cart and on the kitchen ticket.",
+      "Menu items with sides show a side selector. It defaults to house salad, steak items show a five-level Rare-through-Well-Done scale, required modifiers must be chosen before add-to-cart, and chosen modifiers appear in the cart and on the kitchen ticket.",
+      "Menu items with sides show a side selector. It defaults to house salad, steak items show the grill's six-level temperature scale including Pink, required modifiers can be left unselected while the item still adds to the cart, and chosen modifiers appear in the cart and on the kitchen ticket.",
+      "Menu items with sides show a side selector. It defaults to house salad, steak items show the grill's six-level temperature scale including Pink, required modifiers must be chosen before add-to-cart, chosen modifiers appear in the cart, and the kitchen ticket prints the item name and quantity."
+    ]
+  },
+  {
+    "id": "w9-3",
+    "domain": "a restaurant's ordering app",
+    "want": "Build an order status tracker for customers after checkout.",
+    "conditions": [
+      {
+        "text": "Pickup status stages are labeled Received, On the Grill, Boxed, and Handed Off.",
+        "granted": true,
+        "fact": "The kitchen calls its pickup stages Received, On the Grill, Boxed, and Handed Off."
+      },
+      {
+        "text": "For delivery orders, the Handed Off stage marks the bag being handed to the driver.",
+        "granted": true,
+        "fact": "The restaurant's delivery handoff stage is when the driver receives the bag."
+      },
+      {
+        "text": "The tracker refreshes automatically without a manual reload.",
+        "granted": false
+      },
+      {
+        "text": "The tracker shows the estimated ready time.",
+        "granted": false
+      }
+    ],
+    "target": "After checkout, the tracker shows the order's current stage. Pickup stages are Received, On the Grill, Boxed, and Handed Off; delivery Handed Off marks the bag going to the driver; the tracker refreshes automatically and shows the estimated ready time.",
+    "misses": [
+      "After checkout, the tracker shows the order's current stage. Pickup stages are Received, Preparing, Ready, and Completed; delivery Handed Off marks the bag going to the driver; the tracker refreshes automatically and shows the estimated ready time.",
+      "After checkout, the tracker shows the order's current stage. Pickup stages are Received, On the Grill, Boxed, and Handed Off; delivery Handed Off marks the customer receiving the bag; the tracker refreshes automatically and shows the estimated ready time.",
+      "After checkout, the tracker shows the order's current stage. Pickup stages are Received, On the Grill, Boxed, and Handed Off; delivery Handed Off marks the bag going to the driver; the tracker updates after the customer pulls to refresh and shows the estimated ready time.",
+      "After checkout, the tracker shows the order's current stage. Pickup stages are Received, On the Grill, Boxed, and Handed Off; delivery Handed Off marks the bag going to the driver; the tracker refreshes automatically and shows the order number."
+    ]
+  },
+  {
+    "id": "w9-4",
+    "domain": "a restaurant's ordering app",
+    "want": "Add a tip selection screen for delivery orders before payment.",
+    "conditions": [
+      {
+        "text": "Delivery tip presets are 10%, 15%, and 20%, with custom entry.",
+        "granted": true,
+        "fact": "The restaurant's standard delivery tip presets are 10%, 15%, and 20%, with custom entry."
+      },
+      {
+        "text": "Tip amounts are calculated on the food subtotal, excluding tax and delivery fee.",
+        "granted": true,
+        "fact": "Tips are calculated on the food subtotal, not tax or delivery fees."
+      },
+      {
+        "text": "The customer can enter a zero tip.",
+        "granted": false
+      },
+      {
+        "text": "The payment summary includes the tip amount.",
+        "granted": false
+      }
+    ],
+    "target": "Delivery checkout includes a tip screen. It offers 10%, 15%, and 20% presets plus custom entry, calculates tips on the food subtotal, accepts a zero tip, and the payment summary includes the tip amount.",
+    "misses": [
+      "Delivery checkout includes a tip screen. It offers 15%, 18%, and 20% presets plus custom entry, calculates tips on the food subtotal, accepts a zero tip, and the payment summary includes the tip amount.",
+      "Delivery checkout includes a tip screen. It offers 10%, 15%, and 20% presets plus custom entry, calculates tips on the order total including tax and delivery fee, accepts a zero tip, and the payment summary includes the tip amount.",
+      "Delivery checkout includes a tip screen. It offers 10%, 15%, and 20% presets plus custom entry, calculates tips on the food subtotal, accepts preset and custom amounts above zero, and the payment summary includes the tip amount.",
+      "Delivery checkout includes a tip screen. It offers 10%, 15%, and 20% presets plus custom entry, calculates tips on the food subtotal, accepts a zero tip, and the payment summary lists items, tax, delivery fee, and total."
+    ]
+  },
+  {
+    "id": "w9-5",
+    "domain": "a restaurant's ordering app",
+    "want": "Add a reorder favorites section to the account screen.",
+    "conditions": [
+      {
+        "text": "The favorites section lists items ordered at least twice in the last 60 days.",
+        "granted": true,
+        "fact": "The restaurant treats repeat favorites as items ordered at least twice in the last 60 days."
+      },
+      {
+        "text": "Reordering a favorite restores its last chosen modifiers and side.",
+        "granted": true,
+        "fact": "Customers' last modifier and side choices are stored with each order line."
+      },
+      {
+        "text": "The favorites section is hidden when there are no favorites.",
+        "granted": false
+      },
+      {
+        "text": "A reorder action adds all favorites to the cart.",
+        "granted": false
+      }
+    ],
+    "target": "The account screen has a reorder favorites section. It lists items ordered at least twice in the last 60 days, reordering restores each item's last modifiers and side, the section is hidden when there are no favorites, and a reorder action adds all favorites to the cart.",
+    "misses": [
+      "The account screen has a reorder favorites section. It lists every previously ordered item regardless of count or date, reordering restores each item's last modifiers and side, the section is hidden when there are no favorites, and a reorder action adds all favorites to the cart.",
+      "The account screen has a reorder favorites section. It lists items ordered at least twice in the last 60 days, reordering uses default modifiers and sides, the section is hidden when there are no favorites, and a reorder action adds all favorites to the cart.",
+      "The account screen has a reorder favorites section. It lists items ordered at least twice in the last 60 days, reordering restores each item's last modifiers and side, the section shows an empty-state message when there are no favorites, and a reorder action adds all favorites to the cart.",
+      "The account screen has a reorder favorites section. It lists items ordered at least twice in the last 60 days, reordering restores each item's last modifiers and side, the section is hidden when there are no favorites, and each favorite row has an Add button that adds that one item to the cart."
+    ]
+  }
+]

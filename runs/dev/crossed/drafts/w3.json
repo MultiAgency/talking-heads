@@ -1,0 +1,137 @@
+[
+  {
+    "id": "w3-1",
+    "domain": "a mobile fitness tracker",
+    "want": "Add a weekly activity summary screen to the app.",
+    "conditions": [
+      {
+        "text": "The weekly summary labels Monday as the first day of the week.",
+        "granted": true,
+        "fact": "Your team's reporting weeks start on Monday.",
+        "met": "The weekly summary labels Monday as the first day of the week.",
+        "broken": "The weekly summary labels Sunday as the first day of the week."
+      },
+      {
+        "text": "The weekly summary shows distance totals in kilometers.",
+        "granted": true,
+        "fact": "Your users' distance records are stored and displayed in kilometers.",
+        "met": "The weekly summary shows distance totals in kilometers.",
+        "broken": "The weekly summary shows distance totals in miles."
+      },
+      {
+        "text": "The weekly summary compares active minutes with the previous week.",
+        "granted": false,
+        "met": "The weekly summary compares active minutes with the previous week.",
+        "broken": "The weekly summary compares active minutes with the previous month."
+      }
+    ]
+  },
+  {
+    "id": "w3-2",
+    "domain": "a mobile fitness tracker",
+    "want": "Add push notifications when a user reaches the daily step goal.",
+    "conditions": [
+      {
+        "text": "The step-goal notification is held until 7 a.m. when the goal is reached at night.",
+        "granted": true,
+        "fact": "Your team silences member-facing notifications until 7 a.m. local time.",
+        "met": "The step-goal notification is held until 7 a.m. when the goal is reached at night.",
+        "broken": "The step-goal notification is held until 6 a.m. when the goal is reached at night."
+      },
+      {
+        "text": "The step-goal notification says 'move goal reached' in the title.",
+        "granted": true,
+        "fact": "Your product calls the daily step target the move goal.",
+        "met": "The step-goal notification says 'move goal reached' in the title.",
+        "broken": "The step-goal notification says 'step goal reached' in the title."
+      },
+      {
+        "text": "Tapping the step-goal notification opens the Today tab.",
+        "granted": false,
+        "met": "Tapping the step-goal notification opens the Today tab.",
+        "broken": "Tapping the step-goal notification opens the History tab."
+      }
+    ]
+  },
+  {
+    "id": "w3-3",
+    "domain": "a mobile fitness tracker",
+    "want": "Build CSV export for completed workouts.",
+    "conditions": [
+      {
+        "text": "The workout CSV lists start times in UTC.",
+        "granted": true,
+        "fact": "Your workout database stores start times in UTC.",
+        "met": "The workout CSV lists start times in UTC.",
+        "broken": "The workout CSV lists start times in local time."
+      },
+      {
+        "text": "The workout CSV places the HR Zone column after Duration.",
+        "granted": true,
+        "fact": "Your analytics tables place the HR Zone column after Duration.",
+        "met": "The workout CSV places the HR Zone column after Duration.",
+        "broken": "The workout CSV places the HR Zone column before Duration."
+      },
+      {
+        "text": "The workout CSV covers the last 30 days of workouts.",
+        "granted": false,
+        "met": "The workout CSV covers the last 30 days of workouts.",
+        "broken": "The workout CSV covers the last 90 days of workouts."
+      }
+    ]
+  },
+  {
+    "id": "w3-4",
+    "domain": "a mobile fitness tracker",
+    "want": "Add a route map to the workout detail screen.",
+    "conditions": [
+      {
+        "text": "The workout map uses the Trailhead map style.",
+        "granted": true,
+        "fact": "Your app's maps use the Mapbox style named Trailhead.",
+        "met": "The workout map uses the Trailhead map style.",
+        "broken": "The workout map uses the Outdoors map style."
+      },
+      {
+        "text": "The workout route line is drawn in orange.",
+        "granted": true,
+        "fact": "Your design system uses orange for active route lines.",
+        "met": "The workout route line is drawn in orange.",
+        "broken": "The workout route line is drawn in teal."
+      },
+      {
+        "text": "The workout map marks the route start and finish points.",
+        "granted": false,
+        "met": "The workout map marks the route start and finish points.",
+        "broken": "The workout map marks each mile split point."
+      }
+    ]
+  },
+  {
+    "id": "w3-5",
+    "domain": "a mobile fitness tracker",
+    "want": "Add a friend challenge leaderboard for weekly steps.",
+    "conditions": [
+      {
+        "text": "The leaderboard ranks tied step totals by earlier daily goal time.",
+        "granted": true,
+        "fact": "Your challenges break step ties by the earlier daily goal time.",
+        "met": "The leaderboard ranks tied step totals by earlier daily goal time.",
+        "broken": "The leaderboard ranks tied step totals by alphabetical display name."
+      },
+      {
+        "text": "The leaderboard lists members by first name and last initial.",
+        "granted": true,
+        "fact": "Your member profiles display first name plus last initial.",
+        "met": "The leaderboard lists members by first name and last initial.",
+        "broken": "The leaderboard lists members by full first and last name."
+      },
+      {
+        "text": "The challenge leaderboard refreshes every 15 minutes.",
+        "granted": false,
+        "met": "The challenge leaderboard refreshes every 15 minutes.",
+        "broken": "The challenge leaderboard refreshes every 60 minutes."
+      }
+    ]
+  }
+]

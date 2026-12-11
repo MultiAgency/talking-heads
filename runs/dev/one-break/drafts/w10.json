@@ -1,0 +1,162 @@
+[
+  {
+    "id": "w10-1",
+    "domain": "a research lab's analysis scripts",
+    "want": "Write a Python script that turns plate-reader absorbance exports into a per-sample summary table.",
+    "conditions": [
+      {
+        "text": "The output sample_id column keeps sample IDs in uppercase LAB-##### format.",
+        "granted": true,
+        "fact": "Your lab assigns sample IDs as uppercase LAB- followed by five digits."
+      },
+      {
+        "text": "Blank wells are excluded from sample means using the plate template's BLANK role rather than by reading empty cells.",
+        "granted": true,
+        "fact": "Your plate templates mark blank wells in a role column named BLANK."
+      },
+      {
+        "text": "The QC flag column is named qc_flag.",
+        "granted": false
+      },
+      {
+        "text": "The script writes summary.csv to the output directory passed on the command line.",
+        "granted": false
+      }
+    ],
+    "target": "The script reads plate-reader exports, uses the BLANK role in the plate template to exclude blank wells from sample means, and keeps sample IDs in uppercase LAB-##### form. It writes a table with a qc_flag column to summary.csv in the output directory given on the command line.",
+    "misses": [
+      "The script reads plate-reader exports, uses the BLANK role in the plate template to exclude blank wells from sample means, and keeps sample IDs in lowercase lab-##### form. It writes a table with a qc_flag column to summary.csv in the output directory given on the command line.",
+      "The script reads plate-reader exports, uses empty absorbance cells to exclude blank wells from sample means, and keeps sample IDs in uppercase LAB-##### form. It writes a table with a qc_flag column to summary.csv in the output directory given on the command line.",
+      "The script reads plate-reader exports, uses the BLANK role in the plate template to exclude blank wells from sample means, and keeps sample IDs in uppercase LAB-##### form. It writes a table with a QC column to summary.csv in the output directory given on the command line.",
+      "The script reads plate-reader exports, uses the BLANK role in the plate template to exclude blank wells from sample means, and keeps sample IDs in uppercase LAB-##### form. It writes a table with a qc_flag column to summary.tsv in the output directory given on the command line."
+    ]
+  },
+  {
+    "id": "w10-2",
+    "domain": "a research lab's analysis scripts",
+    "want": "Write a script that converts microscopy image metadata into a CSV index.",
+    "conditions": [
+      {
+        "text": "Image filenames are parsed with the lab's YYYYMMDD_sample_field_channel.tif convention, where channel is one of DAPI, FITC, TRITC, or Cy5.",
+        "granted": true,
+        "fact": "Your microscopy files are named as YYYYMMDD_sample_field_channel.tif with channel values DAPI, FITC, TRITC, or Cy5."
+      },
+      {
+        "text": "The output includes a scope_id column populated from the folder name, using the lab's two-letter scope codes.",
+        "granted": true,
+        "fact": "Your image folders are named with two-letter microscope codes such as IX or CZ."
+      },
+      {
+        "text": "Rows are sorted by acquisition date and then sample name.",
+        "granted": false
+      },
+      {
+        "text": "Missing channels are listed in a column named missing_channels, semicolon-separated.",
+        "granted": false
+      }
+    ],
+    "target": "The script parses TIFF filenames into date, sample, field, and channel fields using the YYYYMMDD_sample_field_channel pattern and accepts DAPI, FITC, TRITC, and Cy5 as channel values. It adds a scope_id column from the two-letter folder code and writes a CSV index sorted by acquisition date and then sample name. A missing_channels column lists absent channels separated by semicolons.",
+    "misses": [
+      "The script parses TIFF filenames into date, sample, field, and channel fields using a sample_date_field_channel pattern and accepts DAPI, FITC, TRITC, and Cy5 as channel values. It adds a scope_id column from the two-letter folder code and writes a CSV index sorted by acquisition date and then sample name. A missing_channels column lists absent channels separated by semicolons.",
+      "The script parses TIFF filenames into date, sample, field, and channel fields using the YYYYMMDD_sample_field_channel pattern and accepts DAPI, FITC, TRITC, and Cy5 as channel values. It adds a scope_id column containing the full folder name and writes a CSV index sorted by acquisition date and then sample name. A missing_channels column lists absent channels separated by semicolons.",
+      "The script parses TIFF filenames into date, sample, field, and channel fields using the YYYYMMDD_sample_field_channel pattern and accepts DAPI, FITC, TRITC, and Cy5 as channel values. It adds a scope_id column from the two-letter folder code and writes a CSV index sorted by sample name and then acquisition date. A missing_channels column lists absent channels separated by semicolons.",
+      "The script parses TIFF filenames into date, sample, field, and channel fields using the YYYYMMDD_sample_field_channel pattern and accepts DAPI, FITC, TRITC, and Cy5 as channel values. It adds a scope_id column from the two-letter folder code and writes a CSV index sorted by acquisition date and then sample name. A missing_channels column lists absent channels separated by commas."
+    ]
+  },
+  {
+    "id": "w10-3",
+    "domain": "a research lab's analysis scripts",
+    "want": "Write a script that generates an instrument usage report from calendar exports for the shared confocal and flow cytometers.",
+    "conditions": [
+      {
+        "text": "The report uses the lab's fiscal week labels, which run Monday through Sunday and are named W01-W52.",
+        "granted": true,
+        "fact": "Your lab labels fiscal weeks Monday through Sunday as W01-W52."
+      },
+      {
+        "text": "Instrument names are mapped to the lab's short codes CONF and FLOW in the report.",
+        "granted": true,
+        "fact": "Your calendars use the short instrument codes CONF and FLOW."
+      },
+      {
+        "text": "The report includes total booked hours per instrument per week.",
+        "granted": false
+      },
+      {
+        "text": "The output is written as an Excel workbook with one sheet per week.",
+        "granted": false
+      }
+    ],
+    "target": "The script reads calendar exports, assigns bookings to Monday-Sunday fiscal weeks labeled W01-W52, and maps instruments to CONF and FLOW. It writes an Excel workbook with one sheet per week. Each sheet reports total booked hours per instrument per week.",
+    "misses": [
+      "The script reads calendar exports, assigns bookings to ISO week labels, and maps instruments to CONF and FLOW. It writes an Excel workbook with one sheet per week. Each sheet reports total booked hours per instrument per week.",
+      "The script reads calendar exports, assigns bookings to Monday-Sunday fiscal weeks labeled W01-W52, and maps instruments to full names Confocal and Flow Cytometer. It writes an Excel workbook with one sheet per week. Each sheet reports total booked hours per instrument per week.",
+      "The script reads calendar exports, assigns bookings to Monday-Sunday fiscal weeks labeled W01-W52, and maps instruments to CONF and FLOW. It writes an Excel workbook with one sheet per week. Each sheet reports booking counts per instrument per week.",
+      "The script reads calendar exports, assigns bookings to Monday-Sunday fiscal weeks labeled W01-W52, and maps instruments to CONF and FLOW. It writes an Excel workbook with one sheet containing all weeks. Each sheet reports total booked hours per instrument per week."
+    ]
+  },
+  {
+    "id": "w10-4",
+    "domain": "a research lab's analysis scripts",
+    "want": "Write a script that merges longitudinal sample tracking sheets with assay result tables and produces a combined analysis table.",
+    "conditions": [
+      {
+        "text": "Participant codes are normalized by removing the lab's PT- prefix and leading zeros before matching.",
+        "granted": true,
+        "fact": "Your participant codes are written with a PT- prefix and variable leading zeros across sheets."
+      },
+      {
+        "text": "Visit order follows the lab's V1, V2, V10, V12 sequence rather than alphabetical sorting.",
+        "granted": true,
+        "fact": "Your study visits are labeled V1, V2, V10, and V12."
+      },
+      {
+        "text": "The combined table includes a column named visit.",
+        "granted": false
+      },
+      {
+        "text": "Rows with assay results but no tracking record are retained and marked with source='assay_only'.",
+        "granted": false
+      }
+    ],
+    "target": "The script merges tracking sheets and assay tables after normalizing participant codes by removing the PT- prefix and leading zeros. It orders visits as V1, V2, V10, V12 and includes a visit column. Rows with assay results but no tracking record are retained and marked source='assay_only'.",
+    "misses": [
+      "The script merges tracking sheets and assay tables after matching participant codes exactly as written, including the PT- prefix and leading zeros. It orders visits as V1, V2, V10, V12 and includes a visit column. Rows with assay results but no tracking record are retained and marked source='assay_only'.",
+      "The script merges tracking sheets and assay tables after normalizing participant codes by removing the PT- prefix and leading zeros. It orders visits alphabetically as V1, V10, V12, V2 and includes a visit column. Rows with assay results but no tracking record are retained and marked source='assay_only'.",
+      "The script merges tracking sheets and assay tables after normalizing participant codes by removing the PT- prefix and leading zeros. It orders visits as V1, V2, V10, V12 and includes a timepoint column. Rows with assay results but no tracking record are retained and marked source='assay_only'.",
+      "The script merges tracking sheets and assay tables after normalizing participant codes by removing the PT- prefix and leading zeros. It orders visits as V1, V2, V10, V12 and includes a visit column. Only rows with matching tracking records are included in the combined table."
+    ]
+  },
+  {
+    "id": "w10-5",
+    "domain": "a research lab's analysis scripts",
+    "want": "Write a script that plots dose-response curves from assay CSVs and exports publication figures.",
+    "conditions": [
+      {
+        "text": "Curves use the lab's fixed color order: control gray, low blue, mid orange, high red.",
+        "granted": true,
+        "fact": "Your dose groups are always control, low, mid, and high, and your figures use gray, blue, orange, and red in that order."
+      },
+      {
+        "text": "Figure panels are sized 85 mm wide for the lab's two-column journal template.",
+        "granted": true,
+        "fact": "Your lab's journal template uses 85 mm-wide single panels."
+      },
+      {
+        "text": "The script fits a four-parameter logistic curve and reports EC50.",
+        "granted": false
+      },
+      {
+        "text": "It exports both PDF and PNG at 300 dpi.",
+        "granted": false
+      }
+    ],
+    "target": "The script fits a four-parameter logistic curve to each dose group, reports EC50, and colors curves in the order control gray, low blue, mid orange, high red. It exports PDF and PNG files at 300 dpi. Figure panels are 85 mm wide for the lab's two-column journal template.",
+    "misses": [
+      "The script fits a four-parameter logistic curve to each dose group, reports EC50, and colors curves with the plotting library's default palette. It exports PDF and PNG files at 300 dpi. Figure panels are 85 mm wide for the lab's two-column journal template.",
+      "The script fits a four-parameter logistic curve to each dose group, reports EC50, and colors curves in the order control gray, low blue, mid orange, high red. It exports PDF and PNG files at 300 dpi. Figure panels are 100 mm wide for the lab's two-column journal template.",
+      "The script fits a four-parameter logistic curve to each dose group, reports the top asymptote, and colors curves in the order control gray, low blue, mid orange, high red. It exports PDF and PNG files at 300 dpi. Figure panels are 85 mm wide for the lab's two-column journal template.",
+      "The script fits a four-parameter logistic curve to each dose group, reports EC50, and colors curves in the order control gray, low blue, mid orange, high red. It exports PDF and SVG files at 300 dpi. Figure panels are 85 mm wide for the lab's two-column journal template."
+    ]
+  }
+]

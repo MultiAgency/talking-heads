@@ -1,0 +1,252 @@
+[
+  {
+    "id": "w17-1",
+    "domain": "a game studio's build tooling",
+    "want": "Add a build manifest step that records every asset bundle produced by a build.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Manifests are written under `Builds/Manifests`.",
+            "fact": "Your build outputs are collected under a top-level `Builds` folder.",
+            "result": "The build writes a manifest under `Builds/Manifests`."
+          },
+          {
+            "text": "Manifests are written under `Artifacts/Manifests`.",
+            "fact": "Your build outputs are collected under a top-level `Artifacts` folder.",
+            "result": "The build writes a manifest under `Artifacts/Manifests`."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Manifest entries use `assetId` as the asset identifier field.",
+            "fact": "Your asset pipeline uses `assetId` as the asset identifier field.",
+            "result": "Each bundle entry uses `assetId` as the asset identifier field."
+          },
+          {
+            "text": "Manifest entries use `assetGuid` as the asset identifier field.",
+            "fact": "Your asset pipeline uses `assetGuid` as the asset identifier field.",
+            "result": "Each bundle entry uses `assetGuid` as the asset identifier field."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "The manifest includes a SHA-256 hash for each bundle.",
+            "result": "Each bundle entry includes a SHA-256 hash."
+          },
+          {
+            "text": "The manifest includes an MD5 hash for each bundle.",
+            "result": "Each bundle entry includes an MD5 hash."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w17-2",
+    "domain": "a game studio's build tooling",
+    "want": "Add a Slack notification when a build finishes.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Notifications go to `#game-builds`.",
+            "fact": "Your build notifications are posted in `#game-builds`.",
+            "result": "Build completion notifications are posted in `#game-builds`."
+          },
+          {
+            "text": "Notifications go to `#studio-builds`.",
+            "fact": "Your build notifications are posted in `#studio-builds`.",
+            "result": "Build completion notifications are posted in `#studio-builds`."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Notification messages label the platform as `Win64`.",
+            "fact": "Your Windows build target is named `Win64`.",
+            "result": "The notification labels the platform as `Win64`."
+          },
+          {
+            "text": "Notification messages label the platform as `Windows64`.",
+            "fact": "Your Windows build target is named `Windows64`.",
+            "result": "The notification labels the platform as `Windows64`."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "Notifications are sent for every completed build.",
+            "result": "A notification is sent for every completed build."
+          },
+          {
+            "text": "Notifications are sent only for failed builds.",
+            "result": "A notification is sent only when a build fails."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w17-3",
+    "domain": "a game studio's build tooling",
+    "want": "Add a clean-cache command to the build tool.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "The cache root is `%LOCALAPPDATA%\\StudioBuildCache`.",
+            "fact": "Your Windows build agents store local caches under `%LOCALAPPDATA%`.",
+            "result": "The clean command removes files under `%LOCALAPPDATA%\\StudioBuildCache`."
+          },
+          {
+            "text": "The cache root is `%APPDATA%\\StudioBuildCache`.",
+            "fact": "Your Windows build agents store local caches under `%APPDATA%`.",
+            "result": "The clean command removes files under `%APPDATA%\\StudioBuildCache`."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "The clean command preserves cache entries for editor builds.",
+            "fact": "Your build agents run editor builds between packaging jobs.",
+            "result": "Cache entries for editor builds are left in place."
+          },
+          {
+            "text": "The clean command preserves cache entries for dedicated-server builds.",
+            "fact": "Your build agents run dedicated-server builds between packaging jobs.",
+            "result": "Cache entries for dedicated-server builds are left in place."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "The clean command prompts before deleting cache files.",
+            "result": "The clean command prompts before deleting cache files."
+          },
+          {
+            "text": "The clean command deletes cache files without prompting.",
+            "result": "The clean command deletes cache files without prompting."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w17-4",
+    "domain": "a game studio's build tooling",
+    "want": "Add log archiving for completed builds.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Build logs are archived under `NOVA/logs`.",
+            "fact": "Your project code is `NOVA`.",
+            "result": "Build logs are archived under `NOVA/logs`."
+          },
+          {
+            "text": "Build logs are archived under `ORBIT/logs`.",
+            "fact": "Your project code is `ORBIT`.",
+            "result": "Build logs are archived under `ORBIT/logs`."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Archived logs are retained for 14 days.",
+            "fact": "Your studio keeps build logs for 14 days.",
+            "result": "Archived logs are deleted after 14 days."
+          },
+          {
+            "text": "Archived logs are retained for 30 days.",
+            "fact": "Your studio keeps build logs for 30 days.",
+            "result": "Archived logs are deleted after 30 days."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "Archived logs are compressed as `.zip` files.",
+            "result": "Archived logs are written as `.zip` files."
+          },
+          {
+            "text": "Archived logs are compressed as `.tar.gz` files.",
+            "result": "Archived logs are written as `.tar.gz` files."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w17-5",
+    "domain": "a game studio's build tooling",
+    "want": "Add a per-platform packaging step for builds.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Windows packages are built for `x64`.",
+            "fact": "Your Windows player builds target `x64`.",
+            "result": "Windows packages are produced for `x64`."
+          },
+          {
+            "text": "Windows packages are built for `arm64`.",
+            "fact": "Your Windows player builds target `arm64`.",
+            "result": "Windows packages are produced for `arm64`."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Linux packages use the `linux-server` suffix.",
+            "fact": "Your Linux builds are dedicated-server builds.",
+            "result": "Linux packages are named with the `linux-server` suffix."
+          },
+          {
+            "text": "Linux packages use the `linux-client` suffix.",
+            "fact": "Your Linux builds are client builds.",
+            "result": "Linux packages are named with the `linux-client` suffix."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "Packages include debug symbol files.",
+            "result": "Packages contain debug symbol files."
+          },
+          {
+            "text": "Packages exclude debug symbol files.",
+            "result": "Packages do not contain debug symbol files."
+          }
+        ]
+      }
+    ]
+  }
+]

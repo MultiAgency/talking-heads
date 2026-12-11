@@ -1,0 +1,167 @@
+[
+  {
+    "id": "w11-1",
+    "domain": "a customer-support inbox",
+    "want": "Let agents insert saved reply snippets into the ticket composer.",
+    "conditions": [
+      {
+        "text": "Snippet placeholders use double-brace tokens such as {{ticket_id}}.",
+        "granted": true,
+        "fact": "Your helpdesk macros use double-brace placeholders."
+      },
+      {
+        "text": "The snippet picker lists snippets in the team's escalation order: billing, technical, account, legal.",
+        "granted": true,
+        "fact": "Your support team's escalation path is billing, technical, account, then legal."
+      },
+      {
+        "text": "Inserted snippets keep line breaks as hard paragraph breaks in outbound email.",
+        "granted": true,
+        "fact": "Your outbound email template renders single newlines as spaces."
+      },
+      {
+        "text": "Snippet search matches titles only, not body text.",
+        "granted": false
+      }
+    ],
+    "target": "The ticket composer includes a saved-reply picker. Choosing a snippet inserts its text at the cursor and leaves the rest of the draft in place. The picker lists snippets in the order billing, technical, account, legal and searches titles as agents type. Inserted line breaks appear as separate paragraphs in the sent email, and placeholders appear as double-brace tokens such as {{ticket_id}}.",
+    "misses": [
+      "The ticket composer includes a saved-reply picker. Choosing a snippet inserts its text at the cursor and leaves the rest of the draft in place. The picker lists snippets in the order billing, technical, account, legal and searches titles as agents type. Inserted line breaks appear as separate paragraphs in the sent email, and placeholders appear as percent tokens such as %ticket_id%.",
+      "The ticket composer includes a saved-reply picker. Choosing a snippet inserts its text at the cursor and leaves the rest of the draft in place. The picker lists snippets alphabetically and searches titles as agents type. Inserted line breaks appear as separate paragraphs in the sent email, and placeholders appear as double-brace tokens such as {{ticket_id}}.",
+      "The ticket composer includes a saved-reply picker. Choosing a snippet inserts its text at the cursor and leaves the rest of the draft in place. The picker lists snippets in the order billing, technical, account, legal and searches titles as agents type. Inserted line breaks appear as single newlines in the sent email, and placeholders appear as double-brace tokens such as {{ticket_id}}.",
+      "The ticket composer includes a saved-reply picker. Choosing a snippet inserts its text at the cursor and leaves the rest of the draft in place. The picker lists snippets in the order billing, technical, account, legal and searches titles and body text as agents type. Inserted line breaks appear as separate paragraphs in the sent email, and placeholders appear as double-brace tokens such as {{ticket_id}}."
+    ]
+  },
+  {
+    "id": "w11-2",
+    "domain": "a customer-support inbox",
+    "want": "Show an SLA overdue badge on tickets in the support inbox.",
+    "conditions": [
+      {
+        "text": "Overdue time counts only during Monday-Friday 9:00-17:00 Eastern coverage and skips published holidays.",
+        "granted": true,
+        "fact": "Support coverage is Monday-Friday 9:00-17:00 Eastern with published holidays off."
+      },
+      {
+        "text": "First-response overdue badges are amber and resolution overdue badges are red.",
+        "granted": true,
+        "fact": "Your support dashboard colors first-response breaches amber and resolution breaches red."
+      },
+      {
+        "text": "Badged rows sort longest overdue first within the active filter.",
+        "granted": false
+      },
+      {
+        "text": "Badges appear only on tickets in the viewing agent's team queue.",
+        "granted": true,
+        "fact": "Your inbox is shared by three teams, and each team handles only its own queue."
+      }
+    ],
+    "target": "The ticket list displays an SLA badge on rows. First-response overdue badges are amber and resolution overdue badges are red. Overdue time counts only during Monday-Friday 9:00-17:00 Eastern coverage and skips published holidays. Badged rows sort longest overdue first within the active filter, and badges appear only on tickets in the viewing agent's team queue.",
+    "misses": [
+      "The ticket list displays an SLA badge on rows. First-response overdue badges are amber and resolution overdue badges are red. Overdue time counts continuously around the clock and skips published holidays. Badged rows sort longest overdue first within the active filter, and badges appear only on tickets in the viewing agent's team queue.",
+      "The ticket list displays an SLA badge on rows. First-response overdue badges are red and resolution overdue badges are amber. Overdue time counts only during Monday-Friday 9:00-17:00 Eastern coverage and skips published holidays. Badged rows sort longest overdue first within the active filter, and badges appear only on tickets in the viewing agent's team queue.",
+      "The ticket list displays an SLA badge on rows. First-response overdue badges are amber and resolution overdue badges are red. Overdue time counts only during Monday-Friday 9:00-17:00 Eastern coverage and skips published holidays. Badged rows sort newest overdue first within the active filter, and badges appear only on tickets in the viewing agent's team queue.",
+      "The ticket list displays an SLA badge on rows. First-response overdue badges are amber and resolution overdue badges are red. Overdue time counts only during Monday-Friday 9:00-17:00 Eastern coverage and skips published holidays. Badged rows sort longest overdue first within the active filter, and badges appear on every ticket row in the active filter."
+    ]
+  },
+  {
+    "id": "w11-3",
+    "domain": "a customer-support inbox",
+    "want": "Add a customer-context side panel to the ticket view.",
+    "conditions": [
+      {
+        "text": "The panel stays pinned above the conversation while the agent scrolls.",
+        "granted": true,
+        "fact": "Your ticket view uses a two-column layout with the conversation in a long scrolling column."
+      },
+      {
+        "text": "Account tiers display as T1, T2, and T3.",
+        "granted": true,
+        "fact": "Your CRM exports account tiers as T1, T2, and T3."
+      },
+      {
+        "text": "Past tickets stop at the 180-day archive cutoff.",
+        "granted": true,
+        "fact": "Your helpdesk archives tickets after 180 days."
+      },
+      {
+        "text": "The panel lists the five most recent prior tickets.",
+        "granted": false
+      }
+    ],
+    "target": "The ticket view has a side panel with customer context. The panel stays pinned above the conversation while the agent scrolls. Account tiers display as T1, T2, and T3, and past tickets stop at the 180-day archive cutoff. The panel lists the five most recent prior tickets.",
+    "misses": [
+      "The ticket view has a side panel with customer context. The panel scrolls with the conversation. Account tiers display as T1, T2, and T3, and past tickets stop at the 180-day archive cutoff. The panel lists the five most recent prior tickets.",
+      "The ticket view has a side panel with customer context. The panel stays pinned above the conversation while the agent scrolls. Account tiers display as Gold, Silver, and Bronze, and past tickets stop at the 180-day archive cutoff. The panel lists the five most recent prior tickets.",
+      "The ticket view has a side panel with customer context. The panel stays pinned above the conversation while the agent scrolls. Account tiers display as T1, T2, and T3, and past tickets include archived tickets from before 180 days. The panel lists the five most recent prior tickets.",
+      "The ticket view has a side panel with customer context. The panel stays pinned above the conversation while the agent scrolls. Account tiers display as T1, T2, and T3, and past tickets stop at the 180-day archive cutoff. The panel lists the ten most recent prior tickets."
+    ]
+  },
+  {
+    "id": "w11-4",
+    "domain": "a customer-support inbox",
+    "want": "Let agents apply tags to selected tickets in bulk.",
+    "conditions": [
+      {
+        "text": "Bulk-applied tags use lowercase kebab-case.",
+        "granted": true,
+        "fact": "Your reporting taxonomy stores tags in lowercase kebab-case."
+      },
+      {
+        "text": "The bulk tag action is available only to team leads.",
+        "granted": true,
+        "fact": "Only team leads have permission to change ticket tags in your helpdesk."
+      },
+      {
+        "text": "After applying, the selection clears and the list stays on the same page and filter.",
+        "granted": true,
+        "fact": "Your triage queue is filtered to unassigned tickets and agents work through pages in order."
+      },
+      {
+        "text": "A confirmation prompt appears when more than 20 tickets are selected.",
+        "granted": false
+      }
+    ],
+    "target": "The inbox supports selecting multiple tickets and applying tags to them. Bulk-applied tags use lowercase kebab-case. The bulk tag action is available only to team leads. After applying, the selection clears and the list stays on the same page and filter, and a confirmation prompt appears when more than 20 tickets are selected.",
+    "misses": [
+      "The inbox supports selecting multiple tickets and applying tags to them. Bulk-applied tags use Title Case. The bulk tag action is available only to team leads. After applying, the selection clears and the list stays on the same page and filter, and a confirmation prompt appears when more than 20 tickets are selected.",
+      "The inbox supports selecting multiple tickets and applying tags to them. Bulk-applied tags use lowercase kebab-case. The bulk tag action is available to all agents. After applying, the selection clears and the list stays on the same page and filter, and a confirmation prompt appears when more than 20 tickets are selected.",
+      "The inbox supports selecting multiple tickets and applying tags to them. Bulk-applied tags use lowercase kebab-case. The bulk tag action is available only to team leads. After applying, the selection clears and the list returns to the first page of the active filter, and a confirmation prompt appears when more than 20 tickets are selected.",
+      "The inbox supports selecting multiple tickets and applying tags to them. Bulk-applied tags use lowercase kebab-case. The bulk tag action is available only to team leads. After applying, the selection clears and the list stays on the same page and filter, and a confirmation prompt appears when more than 50 tickets are selected."
+    ]
+  },
+  {
+    "id": "w11-5",
+    "domain": "a customer-support inbox",
+    "want": "Send a daily support digest email to managers.",
+    "conditions": [
+      {
+        "text": "Each digest sends at 8:00 AM in the recipient manager's local time.",
+        "granted": true,
+        "fact": "Your support managers are spread across three time zones and each starts at 8:00 local time."
+      },
+      {
+        "text": "The digest includes counts for open, pending, solved, and breached only.",
+        "granted": true,
+        "fact": "Your weekly manager report uses the categories open, pending, solved, and breached."
+      },
+      {
+        "text": "Digest links open the inbox filtered to the manager's teams.",
+        "granted": true,
+        "fact": "Each manager oversees a fixed set of teams in the helpdesk."
+      },
+      {
+        "text": "The subject line includes the date as YYYY-MM-DD.",
+        "granted": false
+      }
+    ],
+    "target": "A daily digest email goes to each support manager. Each digest sends at 8:00 AM in the recipient manager's local time. The digest includes counts for open, pending, solved, and breached only, and its links open the inbox filtered to the manager's teams. The subject line includes the date as YYYY-MM-DD.",
+    "misses": [
+      "A daily digest email goes to each support manager. Each digest sends at 8:00 AM UTC. The digest includes counts for open, pending, solved, and breached only, and its links open the inbox filtered to the manager's teams. The subject line includes the date as YYYY-MM-DD.",
+      "A daily digest email goes to each support manager. Each digest sends at 8:00 AM in the recipient manager's local time. The digest includes counts for open, pending, solved, breached, and new, and its links open the inbox filtered to the manager's teams. The subject line includes the date as YYYY-MM-DD.",
+      "A daily digest email goes to each support manager. Each digest sends at 8:00 AM in the recipient manager's local time. The digest includes counts for open, pending, solved, and breached only, and its links open the inbox filtered to all tickets. The subject line includes the date as YYYY-MM-DD.",
+      "A daily digest email goes to each support manager. Each digest sends at 8:00 AM in the recipient manager's local time. The digest includes counts for open, pending, solved, and breached only, and its links open the inbox filtered to the manager's teams. The subject line includes the date as DD/MM/YYYY."
+    ]
+  }
+]

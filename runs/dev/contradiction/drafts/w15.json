@@ -1,0 +1,252 @@
+[
+  {
+    "id": "w15-1",
+    "domain": "an open-source library's documentation",
+    "want": "Write a quickstart page for the library.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Quickstart code samples target Python 3.10 and later.",
+            "fact": "The library supports Python 3.10 and later.",
+            "result": "Every quickstart code sample uses syntax available in Python 3.10."
+          },
+          {
+            "text": "Quickstart code samples target Python 3.9 and later.",
+            "fact": "The library supports Python 3.9 and later.",
+            "result": "Every quickstart code sample uses syntax available in Python 3.9."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Quickstart prose uses American English spelling.",
+            "fact": "The documentation team writes in American English.",
+            "result": "The page's prose uses American English spelling throughout."
+          },
+          {
+            "text": "Quickstart prose uses British English spelling.",
+            "fact": "The documentation team writes in British English.",
+            "result": "The page's prose uses British English spelling throughout."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "Installation instructions use pip.",
+            "result": "The installation section gives a pip command for installing the library."
+          },
+          {
+            "text": "Installation instructions use conda.",
+            "result": "The installation section gives a conda command for installing the library."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w15-2",
+    "domain": "an open-source library's documentation",
+    "want": "Write a reference page for the library's configuration options.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Option names use snake_case.",
+            "fact": "The library's configuration keys are snake_case.",
+            "result": "Every option name in the reference appears in snake_case."
+          },
+          {
+            "text": "Option names use camelCase.",
+            "fact": "The library's configuration keys are camelCase.",
+            "result": "Every option name in the reference appears in camelCase."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Default values appear in a dedicated column.",
+            "fact": "Your configuration reference template has a dedicated Default column.",
+            "result": "Each option row includes a separate Default column."
+          },
+          {
+            "text": "Default values appear in the option description.",
+            "fact": "Your configuration reference template places defaults in the option description.",
+            "result": "Each option's description includes its default value."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "The page groups options by feature area.",
+            "result": "Options are grouped under feature-area headings."
+          },
+          {
+            "text": "The page lists options alphabetically.",
+            "result": "Options are listed in alphabetical order."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w15-3",
+    "domain": "an open-source library's documentation",
+    "want": "Write a migration guide for the library's latest major release.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Code examples use the package's top-level import.",
+            "fact": "The library exposes its public API from the top-level package.",
+            "result": "Every example imports from the package root."
+          },
+          {
+            "text": "Code examples use the package's submodule import.",
+            "fact": "The library exposes its public API from submodules.",
+            "result": "Every example imports from a submodule."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Migration notes call the old release v1.",
+            "fact": "Your release notes label the previous line as v1.",
+            "result": "The guide refers to the old release as v1."
+          },
+          {
+            "text": "Migration notes call the old release 1.x.",
+            "fact": "Your release notes label the previous line as 1.x.",
+            "result": "The guide refers to the old release as 1.x."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "The guide includes a deprecation timeline.",
+            "result": "A deprecation timeline table appears in the guide."
+          },
+          {
+            "text": "The guide includes a removal checklist.",
+            "result": "A removal checklist appears in the guide."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w15-4",
+    "domain": "an open-source library's documentation",
+    "want": "Write an API reference page for the library's client module.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Function signatures show type annotations.",
+            "fact": "The client module's source includes type annotations.",
+            "result": "Each function signature includes type annotations."
+          },
+          {
+            "text": "Function signatures omit type annotations.",
+            "fact": "The client module's source omits type annotations.",
+            "result": "Each function signature omits type annotations."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Parameters are listed in signature order.",
+            "fact": "Your API docs template follows signature order for parameters.",
+            "result": "Parameters appear in the order they occur in each signature."
+          },
+          {
+            "text": "Parameters are listed alphabetically.",
+            "fact": "Your API docs template lists parameters alphabetically.",
+            "result": "Parameters appear in alphabetical order."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "The page includes examples using synchronous calls.",
+            "result": "Each example uses synchronous calls."
+          },
+          {
+            "text": "The page includes examples using asynchronous calls.",
+            "result": "Each example uses asynchronous calls."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w15-5",
+    "domain": "an open-source library's documentation",
+    "want": "Write a troubleshooting page for common errors when using the library.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Error messages are quoted exactly as emitted.",
+            "fact": "Your error messages use stable text with variable values inserted.",
+            "result": "Each error heading quotes the full message text."
+          },
+          {
+            "text": "Error messages are quoted with placeholders for variable parts.",
+            "fact": "Your error messages vary with runtime values.",
+            "result": "Each error heading uses placeholders for variable values."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "The page uses the library's logging level names.",
+            "fact": "The library defines its own logging level names.",
+            "result": "Log-level references use the library's level names."
+          },
+          {
+            "text": "The page uses the application's logging level names.",
+            "fact": "The library uses the host application's logging level names.",
+            "result": "Log-level references use the application's level names."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "The page groups errors by error code.",
+            "result": "Errors are grouped under error-code headings."
+          },
+          {
+            "text": "The page groups errors by module.",
+            "result": "Errors are grouped under module headings."
+          }
+        ]
+      }
+    ]
+  }
+]
