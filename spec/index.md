@@ -168,10 +168,12 @@ got here. None counts toward any result.
 - `deepseek`: the checks and self-play on this design's dev wants.
 - `unbounded`: the reference game before questions and answers had a limit.
 
-**Next.** How the human pilot checks this with people is in [Pilot](./pilot.md). The next study puts a customer with
-real project memory in the done game: a Hermes agent that has worked with the team. Given only the facts that
-decided its want, a model customer wrote them all into its card. A customer that gathered its own facts may leave
-out what it takes for granted, as people do.
+**Next.** The next run has 300 new wants, enough to test the interview's effect with about 85% power, and a reference
+game on boards of near-twin issues, so that it can fail. Its design will be public before it is frozen. After it, the
+next study puts a customer with real project memory in the done game: a Hermes agent that has worked with the team.
+Given only the facts that decided its want, a model customer wrote them all into its card. A customer that gathered
+its own facts may leave out what it takes for granted, as people do. How the human pilot checks this with people is in
+[Pilot](./pilot.md).
 
 ## Story: Set up a trial
 
