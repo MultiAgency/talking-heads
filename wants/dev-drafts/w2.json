@@ -2,20 +2,20 @@
   {
     "id": "w2-1",
     "domain": "a shop's returns process",
-    "want": "Build the customer-facing form that shoppers use to start a return on the storefront.",
+    "want": "Build a self-service returns request form in the customer account that lets a shopper select items from an order and submit the return.",
     "conditions": [
       {
         "granted": true,
         "options": [
           {
-            "text": "Return reasons use US sizing terms.",
-            "fact": "Your catalog lists apparel in US sizes.",
-            "result": "The return reason menu shows US sizing terms."
+            "text": "The return window is 30 days from delivery.",
+            "fact": "Your return window is 30 days from delivery.",
+            "result": "Eligibility is checked against a 30-day window from the delivery date."
           },
           {
-            "text": "Return reasons use UK sizing terms.",
-            "fact": "Your catalog lists apparel in UK sizes.",
-            "result": "The return reason menu shows UK sizing terms."
+            "text": "The return window is 45 days from delivery.",
+            "fact": "Your return window is 45 days from delivery.",
+            "result": "Eligibility is checked against a 45-day window from the delivery date."
           }
         ]
       },
@@ -23,14 +23,14 @@
         "granted": true,
         "options": [
           {
-            "text": "Eligibility is calculated from the delivery date.",
-            "fact": "Your orders are tracked by delivery date.",
-            "result": "The form calculates return eligibility from the delivery date."
+            "text": "The reason menu lists sizing reasons before all other reasons.",
+            "fact": "Your support team handles sizing questions before other return questions.",
+            "result": "The reason menu lists sizing reasons before all other reasons."
           },
           {
-            "text": "Eligibility is calculated from the shipment date.",
-            "fact": "Your orders are tracked by shipment date.",
-            "result": "The form calculates return eligibility from the shipment date."
+            "text": "The reason menu lists quality reasons before all other reasons.",
+            "fact": "Your support team handles quality questions before other return questions.",
+            "result": "The reason menu lists quality reasons before all other reasons."
           }
         ]
       },
@@ -38,34 +38,44 @@
         "granted": false,
         "options": [
           {
-            "text": "Shoppers look up an order with order number and email address.",
-            "result": "The order lookup form asks for an order number and email address."
+            "text": "Damaged-item returns require a photo upload.",
+            "result": "Damaged-item returns include a required photo upload field."
           },
           {
-            "text": "Shoppers look up an order with order number and ZIP code.",
-            "result": "The order lookup form asks for an order number and ZIP code."
+            "text": "Damaged-item returns do not require a photo upload.",
+            "result": "Damaged-item returns include no photo upload field."
           }
         ]
       }
+    ],
+    "background": [
+      "Your storefront runs on Shopify Plus.",
+      "Your support agents work from Zendesk tickets.",
+      "Your catalog uses SKU codes with a two-letter department prefix.",
+      "Your warehouse team scans order barcodes at packing.",
+      "Your customer accounts show order history from the last two years.",
+      "Your shop sells apparel and accessories.",
+      "Most shoppers reach the account area on mobile web.",
+      "Your order emails are sent under the name \"North Loop Outfitters\"."
     ]
   },
   {
     "id": "w2-2",
     "domain": "a shop's returns process",
-    "want": "Build the staff dashboard where support agents review and approve incoming return requests.",
+    "want": "Build an eligibility rules service that decides whether each item in an order can be returned.",
     "conditions": [
       {
         "granted": true,
         "options": [
           {
-            "text": "The queue lists requests oldest first.",
-            "fact": "Your support team works returns in the order they arrive.",
-            "result": "The queue lists return requests oldest first."
+            "text": "Final-sale items are excluded from returns.",
+            "fact": "Your product feed marks final-sale items with the tag final_sale.",
+            "result": "The service rejects final-sale items before window checks."
           },
           {
-            "text": "The queue lists requests newest first.",
-            "fact": "Your support team triages returns newest first.",
-            "result": "The queue lists return requests newest first."
+            "text": "Final-sale items are included in returns.",
+            "fact": "Your product feed does not treat final-sale items as non-returnable.",
+            "result": "The service sends final-sale items through the standard window checks."
           }
         ]
       },
@@ -73,14 +83,14 @@
         "granted": true,
         "options": [
           {
-            "text": "Approved returns are refunded to the original payment method.",
-            "fact": "Your returns are refunded to the original payment method.",
-            "result": "Approved returns are refunded to the original payment method."
+            "text": "Items bought as a bundle can be returned individually.",
+            "fact": "Your catalog sells some products only as fixed bundles.",
+            "result": "The service evaluates bundle items one by one for return eligibility."
           },
           {
-            "text": "Approved returns are refunded as store credit.",
-            "fact": "Your returns are refunded as store credit.",
-            "result": "Approved returns are refunded as store credit."
+            "text": "Items bought as a bundle must be returned as a set.",
+            "fact": "Your catalog records bundle components under one parent SKU.",
+            "result": "The service evaluates all items in a bundle together for return eligibility."
           }
         ]
       },
@@ -88,34 +98,44 @@
         "granted": false,
         "options": [
           {
-            "text": "Agents select a rejection reason from a fixed list.",
-            "result": "The decline action offers a fixed list of rejection reasons."
+            "text": "Eligibility uses the order's shipping country.",
+            "result": "Eligibility checks the shipping country on the order."
           },
           {
-            "text": "Agents enter a rejection reason as free text.",
-            "result": "The decline action offers a free-text rejection reason field."
+            "text": "Eligibility uses the customer's account country.",
+            "result": "Eligibility checks the country on the customer account."
           }
         ]
       }
+    ],
+    "background": [
+      "Your order data is stored in Shopify.",
+      "Your product catalog syncs nightly from an ERP.",
+      "Your support team has read-only access to order notes.",
+      "Your warehouse is in Reno.",
+      "Your returns team reviews escalations in Zendesk.",
+      "Your SKU codes include color and size suffixes.",
+      "Your order IDs use an eight-digit numeric format.",
+      "Your product feed includes inventory quantities per variant."
     ]
   },
   {
     "id": "w2-3",
     "domain": "a shop's returns process",
-    "want": "Build the service that generates and emails return shipping labels after a return is approved.",
+    "want": "Build automated return label emails for approved returns.",
     "conditions": [
       {
         "granted": true,
         "options": [
           {
-            "text": "Return labels are issued through USPS.",
-            "fact": "Your return labels are issued through USPS.",
-            "result": "The return label is a USPS label."
+            "text": "Return labels use UPS.",
+            "fact": "Your warehouse has a daily UPS pickup.",
+            "result": "The email attaches a UPS return label."
           },
           {
-            "text": "Return labels are issued through UPS.",
-            "fact": "Your return labels are issued through UPS.",
-            "result": "The return label is a UPS label."
+            "text": "Return labels use FedEx.",
+            "fact": "Your warehouse has a daily FedEx pickup.",
+            "result": "The email attaches a FedEx return label."
           }
         ]
       },
@@ -123,14 +143,14 @@
         "granted": true,
         "options": [
           {
-            "text": "Labels are generated as PDF files.",
-            "fact": "Your warehouse printers accept PDF files.",
-            "result": "The return label is generated as a PDF file."
+            "text": "Labels are sent as PDF attachments.",
+            "fact": "Your support team saves return-label attachments into Zendesk tickets.",
+            "result": "The email includes the label as a PDF attachment."
           },
           {
-            "text": "Labels are generated as PNG files.",
-            "fact": "Your warehouse printers accept PNG files.",
-            "result": "The return label is generated as a PNG file."
+            "text": "Labels are sent as links to PDF files.",
+            "fact": "Your support team saves return-label links into Zendesk tickets.",
+            "result": "The email includes a link to the label PDF."
           }
         ]
       },
@@ -138,34 +158,44 @@
         "granted": false,
         "options": [
           {
-            "text": "The label email includes a QR code for drop-off.",
-            "result": "The label email includes a QR code for drop-off."
+            "text": "The email subject line includes the RMA number.",
+            "result": "The email subject line contains the RMA number."
           },
           {
-            "text": "The label email includes a barcode for drop-off.",
-            "result": "The label email includes a barcode for drop-off."
+            "text": "The email body includes the RMA number.",
+            "result": "The email body contains the RMA number."
           }
         ]
       }
+    ],
+    "background": [
+      "Your transactional emails are sent through SendGrid.",
+      "Your support team monitors a shared returns inbox.",
+      "Your order numbers are eight digits.",
+      "Your brand name in emails is \"North Loop Outfitters\".",
+      "Your returns are approved in batches each weekday morning.",
+      "Your warehouse prints packing slips from a Windows workstation.",
+      "Your email templates use a single-column layout.",
+      "Your engineering team keeps email copy in a CMS."
     ]
   },
   {
     "id": "w2-4",
     "domain": "a shop's returns process",
-    "want": "Build the rules service that decides whether an order is eligible for return.",
+    "want": "Build a returns status tracking page in the customer account.",
     "conditions": [
       {
         "granted": true,
         "options": [
           {
-            "text": "Orders are eligible for return within 30 days.",
-            "fact": "Your standard return window is 30 days.",
-            "result": "The eligibility check allows returns within 30 days."
+            "text": "The page shows the status stages Requested, Approved, Received, and Refunded.",
+            "fact": "Your returns team approves requests before items arrive at the warehouse.",
+            "result": "The status page displays Requested, Approved, Received, and Refunded as its four stages."
           },
           {
-            "text": "Orders are eligible for return within 45 days.",
-            "fact": "Your standard return window is 45 days.",
-            "result": "The eligibility check allows returns within 45 days."
+            "text": "The page shows the status stages Requested, Received, Inspected, and Refunded.",
+            "fact": "Your returns team inspects items before issuing refunds.",
+            "result": "The status page displays Requested, Received, Inspected, and Refunded as its four stages."
           }
         ]
       },
@@ -173,14 +203,14 @@
         "granted": true,
         "options": [
           {
-            "text": "Final-sale items are excluded from return eligibility.",
-            "fact": "Your final-sale items are marked non-returnable.",
-            "result": "The eligibility check excludes final-sale items."
+            "text": "Status timestamps are shown in Pacific Time.",
+            "fact": "Your returns team works in Pacific Time.",
+            "result": "Status timestamps are displayed in Pacific Time."
           },
           {
-            "text": "Final-sale items are eligible for store-credit returns.",
-            "fact": "Your final-sale items are marked store-credit returnable.",
-            "result": "The eligibility check allows final-sale items for store credit."
+            "text": "Status timestamps are shown in Eastern Time.",
+            "fact": "Your returns team works in Eastern Time.",
+            "result": "Status timestamps are displayed in Eastern Time."
           }
         ]
       },
@@ -188,34 +218,44 @@
         "granted": false,
         "options": [
           {
-            "text": "Eligibility rules are applied at the SKU level.",
-            "result": "The eligibility check applies rules at the SKU level."
+            "text": "The page shows the refund amount for each return.",
+            "result": "Each return row shows the refund amount."
           },
           {
-            "text": "Eligibility rules are applied at the product-category level.",
-            "result": "The eligibility check applies rules at the product-category level."
+            "text": "The page omits the refund amount for each return.",
+            "result": "Each return row omits the refund amount."
           }
         ]
       }
+    ],
+    "background": [
+      "Your customer accounts are hosted on Shopify Plus.",
+      "Your support team uses Zendesk.",
+      "Your order history page lists orders from the last two years.",
+      "Your shop sells apparel and accessories.",
+      "Your customers mostly use mobile web.",
+      "Your order IDs use an eight-digit numeric format.",
+      "Your storefront theme uses a blue and white palette.",
+      "Your engineering team deploys the storefront with GitHub Actions."
     ]
   },
   {
     "id": "w2-5",
     "domain": "a shop's returns process",
-    "want": "Build the returns report that summarizes return volume and refunds for the operations team.",
+    "want": "Build a returns reconciliation export for the finance team.",
     "conditions": [
       {
         "granted": true,
         "options": [
           {
-            "text": "Return totals are grouped by week starting Monday.",
-            "fact": "Your operations calendar runs Monday through Sunday.",
-            "result": "The report groups return totals by week starting Monday."
+            "text": "The export is a CSV file.",
+            "fact": "Your finance team imports reconciliation files as CSV.",
+            "result": "The export downloads as a CSV file."
           },
           {
-            "text": "Return totals are grouped by week starting Sunday.",
-            "fact": "Your operations calendar runs Sunday through Saturday.",
-            "result": "The report groups return totals by week starting Sunday."
+            "text": "The export is an XLSX file.",
+            "fact": "Your finance team imports reconciliation files as XLSX.",
+            "result": "The export downloads as an XLSX file."
           }
         ]
       },
@@ -223,14 +263,14 @@
         "granted": true,
         "options": [
           {
-            "text": "Refund totals are shown in USD.",
-            "fact": "Your shop records refunds in USD.",
-            "result": "The report shows refund totals in USD."
+            "text": "Refund records use the date the refund was issued.",
+            "fact": "Your finance team reconciles refunds by issuance date.",
+            "result": "Refund records carry the refund issuance date."
           },
           {
-            "text": "Refund totals are shown in CAD.",
-            "fact": "Your shop records refunds in CAD.",
-            "result": "The report shows refund totals in CAD."
+            "text": "Refund records use the date the return was received.",
+            "fact": "Your finance team reconciles refunds by return receipt date.",
+            "result": "Refund records carry the return receipt date."
           }
         ]
       },
@@ -238,15 +278,25 @@
         "granted": false,
         "options": [
           {
-            "text": "The report ranks the top return reasons.",
-            "result": "The report ranks the top return reasons."
+            "text": "The export includes the customer's email address.",
+            "result": "Each export row includes the customer email address."
           },
           {
-            "text": "The report ranks the top returned SKUs.",
-            "result": "The report ranks the top returned SKUs."
+            "text": "The export includes the customer's order number.",
+            "result": "Each export row includes the customer order number."
           }
         ]
       }
+    ],
+    "background": [
+      "Your finance team closes the books on the fifth business day.",
+      "Your finance team has four analysts.",
+      "Your returns are processed in batches each weekday morning.",
+      "Your order IDs use an eight-digit numeric format.",
+      "Your SKU codes include color and size suffixes.",
+      "Your warehouse is in Reno.",
+      "Your support team records return notes in Zendesk.",
+      "Your engineering team stores reports in an S3 bucket."
     ]
   }
 ]

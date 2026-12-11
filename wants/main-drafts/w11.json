@@ -2,20 +2,20 @@
   {
     "id": "w11-1",
     "domain": "a customer-support inbox",
-    "want": "Add a saved-reply picker to the inbox composer.",
+    "want": "Add a canned-response picker to the ticket reply composer so agents can insert saved replies.",
     "conditions": [
       {
         "granted": true,
         "options": [
           {
-            "text": "Saved replies are grouped by product line.",
-            "fact": "Your support team files saved replies by product line.",
-            "result": "Saved replies appear under product-line headings."
+            "text": "Canned replies are grouped by product line.",
+            "fact": "Your saved replies are organized by product line.",
+            "result": "The picker lists saved replies under product-line headings."
           },
           {
-            "text": "Saved replies are grouped by support topic.",
-            "fact": "Your support team files saved replies by support topic.",
-            "result": "Saved replies appear under support-topic headings."
+            "text": "Canned replies are grouped by customer tier.",
+            "fact": "Your saved replies are organized by customer tier.",
+            "result": "The picker lists saved replies under customer-tier headings."
           }
         ]
       },
@@ -23,14 +23,14 @@
         "granted": true,
         "options": [
           {
-            "text": "Saved replies insert the contact's first name.",
-            "fact": "Your saved replies address contacts by first name.",
-            "result": "Inserted replies address the recipient by first name."
+            "text": "Canned replies show placeholders in square brackets.",
+            "fact": "Your saved reply templates use square-bracket placeholders.",
+            "result": "Saved replies in the picker display placeholders in square brackets."
           },
           {
-            "text": "Saved replies insert the contact's full name.",
-            "fact": "Your saved replies address contacts by full name.",
-            "result": "Inserted replies address the recipient by full name."
+            "text": "Canned replies show placeholders in double braces.",
+            "fact": "Your saved reply templates use double-brace placeholders.",
+            "result": "Saved replies in the picker display placeholders in double braces."
           }
         ]
       },
@@ -38,36 +38,46 @@
         "granted": true,
         "options": [
           {
-            "text": "The picker opens with Ctrl+J.",
-            "fact": "Your support team's saved-reply shortcut is Ctrl+J.",
-            "result": "The saved-reply picker opens with Ctrl+J."
+            "text": "The canned-response picker opens with Ctrl+Shift+R.",
+            "fact": "Your support agents work on Windows laptops.",
+            "result": "The picker opens with Ctrl+Shift+R."
           },
           {
-            "text": "The picker opens with Alt+J.",
-            "fact": "Your support team's saved-reply shortcut is Alt+J.",
-            "result": "The saved-reply picker opens with Alt+J."
+            "text": "The canned-response picker opens with Cmd+Shift+R.",
+            "fact": "Your support agents work on MacBooks.",
+            "result": "The picker opens with Cmd+Shift+R."
           }
         ]
       }
+    ],
+    "background": [
+      "Your support inbox has a reply composer below each ticket.",
+      "Your support team has five agents.",
+      "Your agents handle between 80 and 120 tickets per day.",
+      "Your saved replies are stored in a shared support library.",
+      "Your tickets are assigned from a shared queue.",
+      "Your reply composer supports rich text formatting.",
+      "Your agents can attach files to ticket replies.",
+      "Your support lead reviews saved-reply changes before they are published."
     ]
   },
   {
     "id": "w11-2",
     "domain": "a customer-support inbox",
-    "want": "Add a bulk action that assigns selected conversations to a teammate.",
+    "want": "Add overdue SLA highlighting to the support ticket list.",
     "conditions": [
       {
         "granted": true,
         "options": [
           {
-            "text": "Assignment alerts go to the assignee in Slack.",
-            "fact": "Your support team receives assignment alerts in Slack.",
-            "result": "Assignment alerts arrive in the assignee's Slack."
+            "text": "SLA clocks start when a ticket is created.",
+            "fact": "Your SLA policy measures from ticket creation.",
+            "result": "Overdue highlighting is based on the time since the ticket was created."
           },
           {
-            "text": "Assignment alerts go to the assignee by email.",
-            "fact": "Your support team receives assignment alerts by email.",
-            "result": "Assignment alerts arrive in the assignee's email."
+            "text": "SLA clocks start when a ticket is first assigned.",
+            "fact": "Your SLA policy measures from first assignment.",
+            "result": "Overdue highlighting is based on the time since the ticket was first assigned."
           }
         ]
       },
@@ -75,14 +85,14 @@
         "granted": true,
         "options": [
           {
-            "text": "Bulk assignment distributes conversations round-robin across online agents.",
-            "fact": "Your support team assigns new conversations round-robin across online agents.",
-            "result": "Bulk-assigned conversations are distributed round-robin across online agents."
+            "text": "Overdue tickets are marked in red.",
+            "fact": "Your ticket list uses red for urgent states.",
+            "result": "Overdue tickets show a red status marker in the list."
           },
           {
-            "text": "Bulk assignment distributes conversations evenly across all agents.",
-            "fact": "Your support team assigns new conversations evenly across all agents.",
-            "result": "Bulk-assigned conversations are distributed evenly across all agents."
+            "text": "Overdue tickets are marked in amber.",
+            "fact": "Your ticket list uses amber for urgent states.",
+            "result": "Overdue tickets show an amber status marker in the list."
           }
         ]
       },
@@ -90,36 +100,46 @@
         "granted": true,
         "options": [
           {
-            "text": "Assigned conversations remain in the shared support inbox.",
-            "fact": "Your agents work from a shared support inbox.",
-            "result": "Assigned conversations remain visible in the shared support inbox."
+            "text": "Overdue highlighting uses a four-business-hour SLA.",
+            "fact": "Your support team's first-response SLA is four business hours.",
+            "result": "Tickets past four business hours are highlighted as overdue."
           },
           {
-            "text": "Assigned conversations move to the assignee's personal inbox.",
-            "fact": "Your agents work from personal support inboxes.",
-            "result": "Assigned conversations appear in the assignee's personal inbox."
+            "text": "Overdue highlighting uses an eight-business-hour SLA.",
+            "fact": "Your support team's first-response SLA is eight business hours.",
+            "result": "Tickets past eight business hours are highlighted as overdue."
           }
         ]
       }
+    ],
+    "background": [
+      "Your support inbox has separate queues for billing and technical tickets.",
+      "Your support team uses priority levels Low, Normal, and High.",
+      "Your support inbox shows customer company names in the ticket list.",
+      "Your support inbox includes a column for the assigned agent.",
+      "Your support team handles about 300 tickets per week.",
+      "Your support inbox has a filter for ticket source.",
+      "Your support team uses a shared view for all open tickets.",
+      "Your support inbox includes a customer plan field."
     ]
   },
   {
     "id": "w11-3",
     "domain": "a customer-support inbox",
-    "want": "Add a priority field to the conversation sidebar.",
+    "want": "Add a customer context panel to the ticket sidebar that shows the requester's most recent orders and account tier.",
     "conditions": [
       {
         "granted": true,
         "options": [
           {
-            "text": "Priorities are labeled P1, P2, and P3.",
-            "fact": "Your team uses P1, P2, and P3 priority labels.",
-            "result": "The priority field shows P1, P2, and P3."
+            "text": "Recent order dates are shown in MM/DD/YYYY format.",
+            "fact": "Your support team writes dates in MM/DD/YYYY format.",
+            "result": "Recent order dates appear as 03/14/2025."
           },
           {
-            "text": "Priorities are labeled Urgent, High, and Normal.",
-            "fact": "Your team uses Urgent, High, and Normal priority labels.",
-            "result": "The priority field shows Urgent, High, and Normal."
+            "text": "Recent order dates are shown in DD/MM/YYYY format.",
+            "fact": "Your support team writes dates in DD/MM/YYYY format.",
+            "result": "Recent order dates appear as 14/03/2025."
           }
         ]
       },
@@ -127,51 +147,59 @@
         "granted": true,
         "options": [
           {
-            "text": "New conversations start at P3.",
-            "fact": "New conversations enter your queue at P3.",
-            "result": "New conversations start with P3 selected."
+            "text": "Account tiers are shown using the labels Standard, Plus, and Pro.",
+            "fact": "Your plan names are Standard, Plus, and Pro.",
+            "result": "Account tiers appear with the labels Standard, Plus, and Pro."
           },
           {
-            "text": "New conversations start at P2.",
-            "fact": "New conversations enter your queue at P2.",
-            "result": "New conversations start with P2 selected."
+            "text": "Account tiers are shown using the labels Basic, Growth, and Enterprise.",
+            "fact": "Your plan names are Basic, Growth, and Enterprise.",
+            "result": "Account tiers appear with the labels Basic, Growth, and Enterprise."
           }
         ]
       },
       {
-        "granted": true,
+        "granted": false,
         "options": [
           {
-            "text": "Priority is shown in the customer portal.",
-            "fact": "Your customer portal displays ticket priority.",
-            "result": "Priority is visible in the portal."
+            "text": "Each recent order row shows the order total.",
+            "result": "Each recent order row includes the order total."
           },
           {
-            "text": "Priority is hidden in the customer portal.",
-            "fact": "Your customer portal hides ticket priority.",
-            "result": "Priority is hidden in the portal."
+            "text": "Each recent order row shows the item count.",
+            "result": "Each recent order row includes the item count."
           }
         ]
       }
+    ],
+    "background": [
+      "Your support team has 18 agents working across two shifts.",
+      "Your tickets are routed into separate queues for billing, shipping, and returns.",
+      "Your customer records are synced from your CRM every ten minutes.",
+      "Your agents typically keep the ticket sidebar open while handling a ticket.",
+      "Your support inbox handles around 700 tickets per week.",
+      "Your customer accounts can have several contacts listed.",
+      "Your agents use desktop browsers on 24-inch monitors.",
+      "Your internal escalation notes are kept in a separate Slack channel."
     ]
   },
   {
     "id": "w11-4",
     "domain": "a customer-support inbox",
-    "want": "Add a customer-history panel to the conversation view.",
+    "want": "Add a bulk assignment action for selected tickets in the support inbox.",
     "conditions": [
       {
         "granted": true,
         "options": [
           {
-            "text": "The history panel shows the last 30 days of activity.",
-            "fact": "Your support policy reviews the last 30 days of activity.",
-            "result": "The history panel shows the last 30 days of activity."
+            "text": "Bulk-assigned tickets are distributed round-robin across the Billing group.",
+            "fact": "Your billing tickets are distributed round-robin across the Billing group.",
+            "result": "Selected tickets are assigned in rotation across the Billing group."
           },
           {
-            "text": "The history panel shows the last 90 days of activity.",
-            "fact": "Your support policy reviews the last 90 days of activity.",
-            "result": "The history panel shows the last 90 days of activity."
+            "text": "Bulk-assigned tickets are assigned together to a single agent in the Billing group.",
+            "fact": "Your billing tickets are assigned together to a single agent in the Billing group.",
+            "result": "Selected tickets are assigned together to one Billing group agent."
           }
         ]
       },
@@ -179,14 +207,14 @@
         "granted": true,
         "options": [
           {
-            "text": "History is matched by account ID.",
-            "fact": "Your customer records are keyed by account ID.",
-            "result": "History entries are matched by account ID."
+            "text": "Bulk-assigned tickets remain in the team queue after assignment.",
+            "fact": "Your agents work assigned tickets while they remain in the team queue.",
+            "result": "Assigned tickets remain visible in the team queue."
           },
           {
-            "text": "History is matched by email address.",
-            "fact": "Your customer records are keyed by email address.",
-            "result": "History entries are matched by email address."
+            "text": "Bulk-assigned tickets leave the team queue after assignment.",
+            "fact": "Your agents work assigned tickets after they leave the team queue.",
+            "result": "Assigned tickets are removed from the team queue."
           }
         ]
       },
@@ -194,36 +222,46 @@
         "granted": true,
         "options": [
           {
-            "text": "The history panel lists oldest entries first.",
-            "fact": "Your team reviews history oldest first.",
-            "result": "History entries are listed oldest first."
+            "text": "Bulk assignment applies immediately without a confirmation step.",
+            "fact": "Your agents expect bulk inbox actions to apply immediately.",
+            "result": "The bulk assignment takes effect as soon as the action is chosen."
           },
           {
-            "text": "The history panel lists newest entries first.",
-            "fact": "Your team reviews history newest first.",
-            "result": "History entries are listed newest first."
+            "text": "Bulk assignment requires a confirmation step before applying.",
+            "fact": "Your agents expect bulk inbox actions to ask for confirmation before applying.",
+            "result": "The bulk assignment takes effect after the action is confirmed."
           }
         ]
       }
+    ],
+    "background": [
+      "Your team's support inbox lists tickets in pages of 50.",
+      "Your team selects tickets in the inbox with checkboxes in the list.",
+      "Your team filters the ticket list by status before working a queue.",
+      "Your team has a saved inbox view called My Team's Open Tickets.",
+      "Your team uses keyboard shortcuts to move between ticket list rows.",
+      "Your team's ticket list shows a priority column for every ticket.",
+      "Your team has a separate inbox view for tickets awaiting customer reply.",
+      "Your team sorts the ticket list by last updated time."
     ]
   },
   {
     "id": "w11-5",
     "domain": "a customer-support inbox",
-    "want": "Add tag filters to the conversation list.",
+    "want": "Add ticket tags to the support inbox ticket list with filtering.",
     "conditions": [
       {
         "granted": true,
         "options": [
           {
-            "text": "Tag filters use product-area tags.",
-            "fact": "Your team tags conversations by product area.",
-            "result": "The tag filter lists product-area tags."
+            "text": "Tags use a fixed palette assigned by tag group.",
+            "fact": "Your tag groups are organized by workflow stage.",
+            "result": "Tags display colors from a fixed palette based on their group."
           },
           {
-            "text": "Tag filters use issue-type tags.",
-            "fact": "Your team tags conversations by issue type.",
-            "result": "The tag filter lists issue-type tags."
+            "text": "Tags use a custom hex color per tag.",
+            "fact": "Your tags have individually chosen colors.",
+            "result": "Tags display individually configured hex colors."
           }
         ]
       },
@@ -231,14 +269,14 @@
         "granted": true,
         "options": [
           {
-            "text": "Selected tag filters combine with AND.",
-            "fact": "Your team expects selected tag filters to narrow by every tag.",
-            "result": "Selected tags are combined with AND."
+            "text": "Tag filters match tickets with any selected tag.",
+            "fact": "Your support team reviews tickets across related tags together.",
+            "result": "Selecting multiple tag filters shows tickets with any selected tag."
           },
           {
-            "text": "Selected tag filters combine with OR.",
-            "fact": "Your team expects selected tag filters to broaden by any tag.",
-            "result": "Selected tags are combined with OR."
+            "text": "Tag filters match tickets with all selected tags.",
+            "fact": "Your support team reviews tickets that share multiple tags.",
+            "result": "Selecting multiple tag filters shows tickets with all selected tags."
           }
         ]
       },
@@ -246,17 +284,27 @@
         "granted": true,
         "options": [
           {
-            "text": "Tag filters appear above the conversation list.",
-            "fact": "Your team keeps filters above the conversation list.",
-            "result": "Tag filters appear above the conversation list."
+            "text": "Tags appear in a dedicated ticket-list column.",
+            "fact": "Your ticket list has a dedicated column for tags.",
+            "result": "Tags appear in a dedicated column in the ticket list."
           },
           {
-            "text": "Tag filters appear in the sidebar.",
-            "fact": "Your team keeps filters in the sidebar.",
-            "result": "Tag filters appear in the sidebar."
+            "text": "Tags appear beneath the ticket subject.",
+            "fact": "Your ticket list places tags under the subject.",
+            "result": "Tags appear beneath the subject in the ticket list."
           }
         ]
       }
+    ],
+    "background": [
+      "Your support inbox has tickets from three product lines.",
+      "Your support team uses saved views for daily triage.",
+      "Your support inbox includes a customer company field.",
+      "Your support team has 12 agents.",
+      "Your support inbox stores ticket creation dates.",
+      "Your support team uses a shared queue for unassigned tickets.",
+      "Your support inbox includes a satisfaction rating field.",
+      "Your support team reviews backlog every Friday."
     ]
   }
 ]

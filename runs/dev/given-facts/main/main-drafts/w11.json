@@ -1,0 +1,262 @@
+[
+  {
+    "id": "w11-1",
+    "domain": "a customer-support inbox",
+    "want": "Add a saved-reply picker to the inbox composer.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Saved replies are grouped by product line.",
+            "fact": "Your support team files saved replies by product line.",
+            "result": "Saved replies appear under product-line headings."
+          },
+          {
+            "text": "Saved replies are grouped by support topic.",
+            "fact": "Your support team files saved replies by support topic.",
+            "result": "Saved replies appear under support-topic headings."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Saved replies insert the contact's first name.",
+            "fact": "Your saved replies address contacts by first name.",
+            "result": "Inserted replies address the recipient by first name."
+          },
+          {
+            "text": "Saved replies insert the contact's full name.",
+            "fact": "Your saved replies address contacts by full name.",
+            "result": "Inserted replies address the recipient by full name."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "The picker opens with Ctrl+J.",
+            "fact": "Your support team's saved-reply shortcut is Ctrl+J.",
+            "result": "The saved-reply picker opens with Ctrl+J."
+          },
+          {
+            "text": "The picker opens with Alt+J.",
+            "fact": "Your support team's saved-reply shortcut is Alt+J.",
+            "result": "The saved-reply picker opens with Alt+J."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w11-2",
+    "domain": "a customer-support inbox",
+    "want": "Add a bulk action that assigns selected conversations to a teammate.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Assignment alerts go to the assignee in Slack.",
+            "fact": "Your support team receives assignment alerts in Slack.",
+            "result": "Assignment alerts arrive in the assignee's Slack."
+          },
+          {
+            "text": "Assignment alerts go to the assignee by email.",
+            "fact": "Your support team receives assignment alerts by email.",
+            "result": "Assignment alerts arrive in the assignee's email."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Bulk assignment distributes conversations round-robin across online agents.",
+            "fact": "Your support team assigns new conversations round-robin across online agents.",
+            "result": "Bulk-assigned conversations are distributed round-robin across online agents."
+          },
+          {
+            "text": "Bulk assignment distributes conversations evenly across all agents.",
+            "fact": "Your support team assigns new conversations evenly across all agents.",
+            "result": "Bulk-assigned conversations are distributed evenly across all agents."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Assigned conversations remain in the shared support inbox.",
+            "fact": "Your agents work from a shared support inbox.",
+            "result": "Assigned conversations remain visible in the shared support inbox."
+          },
+          {
+            "text": "Assigned conversations move to the assignee's personal inbox.",
+            "fact": "Your agents work from personal support inboxes.",
+            "result": "Assigned conversations appear in the assignee's personal inbox."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w11-3",
+    "domain": "a customer-support inbox",
+    "want": "Add a priority field to the conversation sidebar.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Priorities are labeled P1, P2, and P3.",
+            "fact": "Your team uses P1, P2, and P3 priority labels.",
+            "result": "The priority field shows P1, P2, and P3."
+          },
+          {
+            "text": "Priorities are labeled Urgent, High, and Normal.",
+            "fact": "Your team uses Urgent, High, and Normal priority labels.",
+            "result": "The priority field shows Urgent, High, and Normal."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "New conversations start at P3.",
+            "fact": "New conversations enter your queue at P3.",
+            "result": "New conversations start with P3 selected."
+          },
+          {
+            "text": "New conversations start at P2.",
+            "fact": "New conversations enter your queue at P2.",
+            "result": "New conversations start with P2 selected."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Priority is shown in the customer portal.",
+            "fact": "Your customer portal displays ticket priority.",
+            "result": "Priority is visible in the portal."
+          },
+          {
+            "text": "Priority is hidden in the customer portal.",
+            "fact": "Your customer portal hides ticket priority.",
+            "result": "Priority is hidden in the portal."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w11-4",
+    "domain": "a customer-support inbox",
+    "want": "Add a customer-history panel to the conversation view.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "The history panel shows the last 30 days of activity.",
+            "fact": "Your support policy reviews the last 30 days of activity.",
+            "result": "The history panel shows the last 30 days of activity."
+          },
+          {
+            "text": "The history panel shows the last 90 days of activity.",
+            "fact": "Your support policy reviews the last 90 days of activity.",
+            "result": "The history panel shows the last 90 days of activity."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "History is matched by account ID.",
+            "fact": "Your customer records are keyed by account ID.",
+            "result": "History entries are matched by account ID."
+          },
+          {
+            "text": "History is matched by email address.",
+            "fact": "Your customer records are keyed by email address.",
+            "result": "History entries are matched by email address."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "The history panel lists oldest entries first.",
+            "fact": "Your team reviews history oldest first.",
+            "result": "History entries are listed oldest first."
+          },
+          {
+            "text": "The history panel lists newest entries first.",
+            "fact": "Your team reviews history newest first.",
+            "result": "History entries are listed newest first."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w11-5",
+    "domain": "a customer-support inbox",
+    "want": "Add tag filters to the conversation list.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Tag filters use product-area tags.",
+            "fact": "Your team tags conversations by product area.",
+            "result": "The tag filter lists product-area tags."
+          },
+          {
+            "text": "Tag filters use issue-type tags.",
+            "fact": "Your team tags conversations by issue type.",
+            "result": "The tag filter lists issue-type tags."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Selected tag filters combine with AND.",
+            "fact": "Your team expects selected tag filters to narrow by every tag.",
+            "result": "Selected tags are combined with AND."
+          },
+          {
+            "text": "Selected tag filters combine with OR.",
+            "fact": "Your team expects selected tag filters to broaden by any tag.",
+            "result": "Selected tags are combined with OR."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Tag filters appear above the conversation list.",
+            "fact": "Your team keeps filters above the conversation list.",
+            "result": "Tag filters appear above the conversation list."
+          },
+          {
+            "text": "Tag filters appear in the sidebar.",
+            "fact": "Your team keeps filters in the sidebar.",
+            "result": "Tag filters appear in the sidebar."
+          }
+        ]
+      }
+    ]
+  }
+]

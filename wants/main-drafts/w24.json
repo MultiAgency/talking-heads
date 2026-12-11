@@ -2,20 +2,20 @@
   {
     "id": "w24-1",
     "domain": "a freelancer's portfolio site",
-    "want": "Add a case-study detail page for each portfolio project.",
+    "want": "Add a filterable project gallery to my portfolio site.",
     "conditions": [
       {
         "granted": true,
         "options": [
           {
-            "text": "The portfolio runs on Next.js.",
-            "fact": "Your portfolio runs on Next.js.",
-            "result": "Case-study pages are rendered through Next.js."
+            "text": "The filter bar lists categories alphabetically.",
+            "fact": "Your current project spreadsheet lists categories alphabetically.",
+            "result": "The filter bar lists categories alphabetically."
           },
           {
-            "text": "The portfolio runs on Astro.",
-            "fact": "Your portfolio runs on Astro.",
-            "result": "Case-study pages are rendered through Astro."
+            "text": "The filter bar lists categories by project count.",
+            "fact": "Your current project spreadsheet lists categories by project count.",
+            "result": "The filter bar lists categories by project count."
           }
         ]
       },
@@ -23,51 +23,59 @@
         "granted": true,
         "options": [
           {
-            "text": "Case-study copy lives in Markdown files.",
-            "fact": "Your case-study copy lives in Markdown files.",
-            "result": "Each case-study page reads its body copy from a Markdown file."
+            "text": "The selected filter is stored in the URL as a query parameter.",
+            "fact": "Your site's existing view controls store state in query parameters.",
+            "result": "The selected filter is stored in the URL as a query parameter."
           },
           {
-            "text": "Case-study copy lives in MDX files.",
-            "fact": "Your case-study copy lives in MDX files.",
-            "result": "Each case-study page reads its body copy from an MDX file."
+            "text": "The selected filter is stored in the URL as a path segment.",
+            "fact": "Your site's existing view controls store state in path segments.",
+            "result": "The selected filter is stored in the URL as a path segment."
           }
         ]
       },
       {
-        "granted": true,
+        "granted": false,
         "options": [
           {
-            "text": "Project images are stored in /public/projects.",
-            "fact": "Your project images are stored in /public/projects.",
-            "result": "Case-study pages load project images from /public/projects."
+            "text": "Filtered results update in the same view.",
+            "result": "Filtered results update in the same view."
           },
           {
-            "text": "Project images are stored in Cloudinary.",
-            "fact": "Your project images are stored in Cloudinary.",
-            "result": "Case-study pages load project images from Cloudinary."
+            "text": "Filtered results open in a new view.",
+            "result": "Filtered results open in a new view."
           }
         ]
       }
+    ],
+    "background": [
+      "Your portfolio has 42 published projects.",
+      "Your project thumbnails are stored as WebP files.",
+      "Your site is built with Astro.",
+      "Your project write-ups are kept in Markdown files.",
+      "Your work spans branding, packaging, and editorial projects.",
+      "Your gallery currently shows all projects in one grid.",
+      "Your project images use a 4:3 aspect ratio.",
+      "Your site's gallery page is linked from the main navigation."
     ]
   },
   {
     "id": "w24-2",
     "domain": "a freelancer's portfolio site",
-    "want": "Build a contact form that sends messages to my inbox.",
+    "want": "Build a contact inquiry form for my portfolio site.",
     "conditions": [
       {
         "granted": true,
         "options": [
           {
-            "text": "Contact submissions go through Netlify Forms.",
-            "fact": "Your site uses Netlify Forms for contact submissions.",
-            "result": "The contact form posts to Netlify Forms."
+            "text": "The budget field offers fixed ranges.",
+            "fact": "Your proposal template uses fixed budget ranges.",
+            "result": "The budget field offers fixed ranges."
           },
           {
-            "text": "Contact submissions go through Formspree.",
-            "fact": "Your site uses Formspree for contact submissions.",
-            "result": "The contact form posts to Formspree."
+            "text": "The budget field accepts free-form text.",
+            "fact": "Your proposal template uses free-form budget text.",
+            "result": "The budget field accepts free-form text."
           }
         ]
       },
@@ -75,51 +83,59 @@
         "granted": true,
         "options": [
           {
-            "text": "Contact messages are routed to hello@yourdomain.com.",
-            "fact": "Your contact inbox is hello@yourdomain.com.",
-            "result": "Contact submissions are addressed to hello@yourdomain.com."
+            "text": "The success message appears inline above the submit button.",
+            "fact": "Your existing signup forms show success messages inline above the submit button.",
+            "result": "The success message appears inline above the submit button."
           },
           {
-            "text": "Contact messages are routed to work@yourdomain.com.",
-            "fact": "Your contact inbox is work@yourdomain.com.",
-            "result": "Contact submissions are addressed to work@yourdomain.com."
+            "text": "The success message appears in a modal dialog.",
+            "fact": "Your existing signup forms show success messages in a modal dialog.",
+            "result": "The success message appears in a modal dialog."
           }
         ]
       },
       {
-        "granted": true,
+        "granted": false,
         "options": [
           {
-            "text": "The site has a /thanks page used after form submissions.",
-            "fact": "Your site has a /thanks page used after form submissions.",
-            "result": "The form redirects to /thanks after a successful submission."
+            "text": "The phone number field is required.",
+            "result": "The phone number field is marked required."
           },
           {
-            "text": "The site shows an inline success message after form submissions.",
-            "fact": "Your site shows an inline success message after form submissions.",
-            "result": "The form displays an inline success message after a successful submission."
+            "text": "The phone number field is optional.",
+            "result": "The phone number field is marked optional."
           }
         ]
       }
+    ],
+    "background": [
+      "Your contact page currently uses a Netlify form.",
+      "Your form submissions are stored in a Google Sheet.",
+      "Your site's forms send notifications to a shared inbox.",
+      "Your inquiry responses are handled by you and one studio assistant.",
+      "Your typical project inquiries arrive from referral partners.",
+      "Your site's privacy notice links from the contact section.",
+      "Your site uses reCAPTCHA on all forms.",
+      "Your contact page is linked from the main navigation."
     ]
   },
   {
     "id": "w24-3",
     "domain": "a freelancer's portfolio site",
-    "want": "Add a filterable gallery of portfolio projects.",
+    "want": "Create a reusable case study page template for my portfolio site.",
     "conditions": [
       {
         "granted": true,
         "options": [
           {
-            "text": "Projects are tagged by service type.",
-            "fact": "Your projects are tagged by service type.",
-            "result": "The gallery filters projects by service type."
+            "text": "Case study headings use sentence case.",
+            "fact": "Your existing blog headings use sentence case.",
+            "result": "Case study headings use sentence case."
           },
           {
-            "text": "Projects are tagged by industry.",
-            "fact": "Your projects are tagged by industry.",
-            "result": "The gallery filters projects by industry."
+            "text": "Case study headings use title case.",
+            "fact": "Your existing blog headings use title case.",
+            "result": "Case study headings use title case."
           }
         ]
       },
@@ -127,51 +143,59 @@
         "granted": true,
         "options": [
           {
-            "text": "Project grids use a left sidebar for filters.",
-            "fact": "Your project grids use a left sidebar for filters.",
-            "result": "Filter controls appear in a left sidebar."
+            "text": "Case study metadata appears in a sidebar.",
+            "fact": "Your current project pages place metadata in a sidebar.",
+            "result": "Case study metadata appears in a sidebar."
           },
           {
-            "text": "Project grids use a top bar for filters.",
-            "fact": "Your project grids use a top bar for filters.",
-            "result": "Filter controls appear in a top bar."
+            "text": "Case study metadata appears in a top bar.",
+            "fact": "Your current project pages place metadata in a top bar.",
+            "result": "Case study metadata appears in a top bar."
           }
         ]
       },
       {
-        "granted": true,
+        "granted": false,
         "options": [
           {
-            "text": "Project filters are reflected in the URL query string.",
-            "fact": "Your project filters are reflected in the URL query string.",
-            "result": "Selecting a filter updates the URL query string."
+            "text": "Case study body text uses a serif typeface.",
+            "result": "Case study body text is set in a serif typeface."
           },
           {
-            "text": "Project filters stay in client-side state.",
-            "fact": "Your project filters stay in client-side state.",
-            "result": "Selecting a filter updates only client-side state."
+            "text": "Case study body text uses a sans-serif typeface.",
+            "result": "Case study body text is set in a sans-serif typeface."
           }
         ]
       }
+    ],
+    "background": [
+      "Your case studies average 1,200 words.",
+      "Your case study images are exported at 1600px wide.",
+      "Your case study pages include a client quote block.",
+      "Your case studies are organized under /work/.",
+      "Your case study drafts are reviewed by a copy editor.",
+      "Your case studies include before-and-after diagrams.",
+      "Your site currently has six published case studies.",
+      "Your case study pages use a two-column image grid."
     ]
   },
   {
     "id": "w24-4",
     "domain": "a freelancer's portfolio site",
-    "want": "Add a testimonials section to the homepage.",
+    "want": "Add a testimonials section to my portfolio site.",
     "conditions": [
       {
         "granted": true,
         "options": [
           {
-            "text": "Homepage sections use three-column grids.",
-            "fact": "Your homepage sections use three-column grids.",
-            "result": "Testimonials are arranged in a three-column grid."
+            "text": "Testimonials carry company-only attribution.",
+            "fact": "Your client agreements generally allow company names but not individual names to be published.",
+            "result": "Each testimonial displays company-only attribution."
           },
           {
-            "text": "Homepage sections use single-column stacks.",
-            "fact": "Your homepage sections use single-column stacks.",
-            "result": "Testimonials are arranged in a single-column stack."
+            "text": "Testimonials carry person-and-company attribution.",
+            "fact": "Your client agreements generally allow both individual names and company names to be published.",
+            "result": "Each testimonial displays person-and-company attribution."
           }
         ]
       },
@@ -179,14 +203,14 @@
         "granted": true,
         "options": [
           {
-            "text": "Testimonials are maintained in a JSON file.",
-            "fact": "Your testimonials are maintained in a JSON file.",
-            "result": "Testimonial content is read from a JSON file."
+            "text": "Testimonials show the client star rating.",
+            "fact": "Your testimonials are collected through Upwork and carry 5-star ratings.",
+            "result": "Each testimonial shows the client star rating."
           },
           {
-            "text": "Testimonials are maintained in a CMS.",
-            "fact": "Your testimonials are maintained in a CMS.",
-            "result": "Testimonial content is read from a CMS."
+            "text": "Testimonials omit the client star rating.",
+            "fact": "Your testimonials are collected through email and carry no star ratings.",
+            "result": "Each testimonial omits the client star rating."
           }
         ]
       },
@@ -194,36 +218,46 @@
         "granted": true,
         "options": [
           {
-            "text": "Testimonials include client headshots.",
-            "fact": "Your testimonials include client headshots.",
-            "result": "Each testimonial displays a client headshot."
+            "text": "Testimonials are ordered by manual priority.",
+            "fact": "Your testimonials are ranked in a manual priority list.",
+            "result": "Testimonials are ordered by manual priority."
           },
           {
-            "text": "Testimonials include client initials.",
-            "fact": "Your testimonials include client initials.",
-            "result": "Each testimonial displays client initials."
+            "text": "Testimonials are ordered by newest date.",
+            "fact": "Your testimonials are dated by when they were received.",
+            "result": "Testimonials are ordered by newest date."
           }
         ]
       }
+    ],
+    "background": [
+      "Your portfolio site is built with Astro and deployed to Netlify.",
+      "Your site's pages share a component library for section headings.",
+      "Your portfolio uses the Inter typeface for body text.",
+      "Your site's primary accent color is a deep green.",
+      "Your project screenshots are stored as WebP images.",
+      "Your site currently has five links in the main navigation.",
+      "You manage site changes through GitHub pull requests.",
+      "Your site uses Plausible Analytics for page views."
     ]
   },
   {
     "id": "w24-5",
     "domain": "a freelancer's portfolio site",
-    "want": "Set up page-view analytics for the portfolio site.",
+    "want": "Add an availability calendar to my portfolio contact page.",
     "conditions": [
       {
         "granted": true,
         "options": [
           {
-            "text": "Site analytics are collected with Plausible.",
-            "fact": "Your site analytics are collected with Plausible.",
-            "result": "Page views are sent to Plausible."
+            "text": "Available weeks are marked with a filled dot.",
+            "fact": "Your current scheduling document marks available weeks with filled dots.",
+            "result": "Available weeks are marked with a filled dot."
           },
           {
-            "text": "Site analytics are collected with Fathom.",
-            "fact": "Your site analytics are collected with Fathom.",
-            "result": "Page views are sent to Fathom."
+            "text": "Available weeks are marked with an outline dot.",
+            "fact": "Your current scheduling document marks available weeks with outline dots.",
+            "result": "Available weeks are marked with an outline dot."
           }
         ]
       },
@@ -231,32 +265,40 @@
         "granted": true,
         "options": [
           {
-            "text": "Analytics track every page on the site.",
-            "fact": "Your analytics track every page on your site.",
-            "result": "Page views are recorded for every page."
+            "text": "The calendar week starts on Monday.",
+            "fact": "Your studio's planning calendar starts weeks on Monday.",
+            "result": "The calendar week starts on Monday."
           },
           {
-            "text": "Analytics track only the homepage and contact page.",
-            "fact": "Your analytics track only the homepage and contact page.",
-            "result": "Page views are recorded only for the homepage and contact page."
+            "text": "The calendar week starts on Sunday.",
+            "fact": "Your studio's planning calendar starts weeks on Sunday.",
+            "result": "The calendar week starts on Sunday."
           }
         ]
       },
       {
-        "granted": true,
+        "granted": false,
         "options": [
           {
-            "text": "Analytics load without a cookie consent banner.",
-            "fact": "Your site loads analytics without a cookie consent banner.",
-            "result": "Analytics scripts load without a consent banner."
+            "text": "The calendar shows availability for the next three months.",
+            "result": "The calendar shows availability for the next three months."
           },
           {
-            "text": "Analytics load only after cookie consent.",
-            "fact": "Your site loads analytics only after cookie consent.",
-            "result": "Analytics scripts load after a visitor grants cookie consent."
+            "text": "The calendar shows availability for the next six months.",
+            "result": "The calendar shows availability for the next six months."
           }
         ]
       }
+    ],
+    "background": [
+      "Your booking enquiries are handled over email.",
+      "Your studio closes for two weeks each August.",
+      "Your calendar is displayed on the contact page.",
+      "Your current availability notes are updated every Friday.",
+      "Your site's contact page uses a two-column layout.",
+      "Your availability is managed in a shared Google Calendar.",
+      "Your client calls are scheduled in 30-minute slots.",
+      "Your studio takes on two projects per month."
     ]
   }
 ]

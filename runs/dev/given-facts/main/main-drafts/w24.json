@@ -1,0 +1,262 @@
+[
+  {
+    "id": "w24-1",
+    "domain": "a freelancer's portfolio site",
+    "want": "Add a case-study detail page for each portfolio project.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "The portfolio runs on Next.js.",
+            "fact": "Your portfolio runs on Next.js.",
+            "result": "Case-study pages are rendered through Next.js."
+          },
+          {
+            "text": "The portfolio runs on Astro.",
+            "fact": "Your portfolio runs on Astro.",
+            "result": "Case-study pages are rendered through Astro."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Case-study copy lives in Markdown files.",
+            "fact": "Your case-study copy lives in Markdown files.",
+            "result": "Each case-study page reads its body copy from a Markdown file."
+          },
+          {
+            "text": "Case-study copy lives in MDX files.",
+            "fact": "Your case-study copy lives in MDX files.",
+            "result": "Each case-study page reads its body copy from an MDX file."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Project images are stored in /public/projects.",
+            "fact": "Your project images are stored in /public/projects.",
+            "result": "Case-study pages load project images from /public/projects."
+          },
+          {
+            "text": "Project images are stored in Cloudinary.",
+            "fact": "Your project images are stored in Cloudinary.",
+            "result": "Case-study pages load project images from Cloudinary."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w24-2",
+    "domain": "a freelancer's portfolio site",
+    "want": "Build a contact form that sends messages to my inbox.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Contact submissions go through Netlify Forms.",
+            "fact": "Your site uses Netlify Forms for contact submissions.",
+            "result": "The contact form posts to Netlify Forms."
+          },
+          {
+            "text": "Contact submissions go through Formspree.",
+            "fact": "Your site uses Formspree for contact submissions.",
+            "result": "The contact form posts to Formspree."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Contact messages are routed to hello@yourdomain.com.",
+            "fact": "Your contact inbox is hello@yourdomain.com.",
+            "result": "Contact submissions are addressed to hello@yourdomain.com."
+          },
+          {
+            "text": "Contact messages are routed to work@yourdomain.com.",
+            "fact": "Your contact inbox is work@yourdomain.com.",
+            "result": "Contact submissions are addressed to work@yourdomain.com."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "The site has a /thanks page used after form submissions.",
+            "fact": "Your site has a /thanks page used after form submissions.",
+            "result": "The form redirects to /thanks after a successful submission."
+          },
+          {
+            "text": "The site shows an inline success message after form submissions.",
+            "fact": "Your site shows an inline success message after form submissions.",
+            "result": "The form displays an inline success message after a successful submission."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w24-3",
+    "domain": "a freelancer's portfolio site",
+    "want": "Add a filterable gallery of portfolio projects.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Projects are tagged by service type.",
+            "fact": "Your projects are tagged by service type.",
+            "result": "The gallery filters projects by service type."
+          },
+          {
+            "text": "Projects are tagged by industry.",
+            "fact": "Your projects are tagged by industry.",
+            "result": "The gallery filters projects by industry."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Project grids use a left sidebar for filters.",
+            "fact": "Your project grids use a left sidebar for filters.",
+            "result": "Filter controls appear in a left sidebar."
+          },
+          {
+            "text": "Project grids use a top bar for filters.",
+            "fact": "Your project grids use a top bar for filters.",
+            "result": "Filter controls appear in a top bar."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Project filters are reflected in the URL query string.",
+            "fact": "Your project filters are reflected in the URL query string.",
+            "result": "Selecting a filter updates the URL query string."
+          },
+          {
+            "text": "Project filters stay in client-side state.",
+            "fact": "Your project filters stay in client-side state.",
+            "result": "Selecting a filter updates only client-side state."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w24-4",
+    "domain": "a freelancer's portfolio site",
+    "want": "Add a testimonials section to the homepage.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Homepage sections use three-column grids.",
+            "fact": "Your homepage sections use three-column grids.",
+            "result": "Testimonials are arranged in a three-column grid."
+          },
+          {
+            "text": "Homepage sections use single-column stacks.",
+            "fact": "Your homepage sections use single-column stacks.",
+            "result": "Testimonials are arranged in a single-column stack."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Testimonials are maintained in a JSON file.",
+            "fact": "Your testimonials are maintained in a JSON file.",
+            "result": "Testimonial content is read from a JSON file."
+          },
+          {
+            "text": "Testimonials are maintained in a CMS.",
+            "fact": "Your testimonials are maintained in a CMS.",
+            "result": "Testimonial content is read from a CMS."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Testimonials include client headshots.",
+            "fact": "Your testimonials include client headshots.",
+            "result": "Each testimonial displays a client headshot."
+          },
+          {
+            "text": "Testimonials include client initials.",
+            "fact": "Your testimonials include client initials.",
+            "result": "Each testimonial displays client initials."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w24-5",
+    "domain": "a freelancer's portfolio site",
+    "want": "Set up page-view analytics for the portfolio site.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Site analytics are collected with Plausible.",
+            "fact": "Your site analytics are collected with Plausible.",
+            "result": "Page views are sent to Plausible."
+          },
+          {
+            "text": "Site analytics are collected with Fathom.",
+            "fact": "Your site analytics are collected with Fathom.",
+            "result": "Page views are sent to Fathom."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Analytics track every page on the site.",
+            "fact": "Your analytics track every page on your site.",
+            "result": "Page views are recorded for every page."
+          },
+          {
+            "text": "Analytics track only the homepage and contact page.",
+            "fact": "Your analytics track only the homepage and contact page.",
+            "result": "Page views are recorded only for the homepage and contact page."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Analytics load without a cookie consent banner.",
+            "fact": "Your site loads analytics without a cookie consent banner.",
+            "result": "Analytics scripts load without a consent banner."
+          },
+          {
+            "text": "Analytics load only after cookie consent.",
+            "fact": "Your site loads analytics only after cookie consent.",
+            "result": "Analytics scripts load after a visitor grants cookie consent."
+          }
+        ]
+      }
+    ]
+  }
+]

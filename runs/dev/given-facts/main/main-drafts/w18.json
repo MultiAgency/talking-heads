@@ -1,0 +1,252 @@
+[
+  {
+    "id": "w18-1",
+    "domain": "a personal finance dashboard",
+    "want": "Add a recurring-bill calendar to the personal finance dashboard.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Calendar weeks start on Monday.",
+            "fact": "Your household budget week runs Monday through Sunday.",
+            "result": "The bill calendar columns begin with Monday."
+          },
+          {
+            "text": "Calendar weeks start on Sunday.",
+            "fact": "Your household budget week runs Sunday through Saturday.",
+            "result": "The bill calendar columns begin with Sunday."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Recurring bills are grouped by calendar month.",
+            "fact": "Your household plans bills by calendar month.",
+            "result": "Bills are listed in sections for each calendar month."
+          },
+          {
+            "text": "Recurring bills are grouped by pay period.",
+            "fact": "Your household plans bills by pay period.",
+            "result": "Bills are listed in sections for each pay period."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "Weekend due dates stay on their weekend day.",
+            "result": "Bills due on Saturday or Sunday remain on that day."
+          },
+          {
+            "text": "Weekend due dates move to the prior Friday.",
+            "result": "Bills due on Saturday or Sunday appear on the prior Friday."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w18-2",
+    "domain": "a personal finance dashboard",
+    "want": "Add a spending-by-category chart to the dashboard.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "The chart uses custom category names.",
+            "fact": "Your household tracks spending with custom category names.",
+            "result": "The chart labels slices with custom category names."
+          },
+          {
+            "text": "The chart uses bank category names.",
+            "fact": "Your household tracks spending with bank category names.",
+            "result": "The chart labels slices with bank category names."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "The chart shows the five largest categories.",
+            "fact": "Your monthly review focuses on the five largest spending categories.",
+            "result": "The chart displays five category slices."
+          },
+          {
+            "text": "The chart shows the eight largest categories.",
+            "fact": "Your monthly review focuses on the eight largest spending categories.",
+            "result": "The chart displays eight category slices."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "Transfers between accounts are included in category totals.",
+            "result": "Transfer transactions appear in category totals."
+          },
+          {
+            "text": "Transfers between accounts are excluded from category totals.",
+            "result": "Transfer transactions are omitted from category totals."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w18-3",
+    "domain": "a personal finance dashboard",
+    "want": "Add a monthly cash-flow forecast to the dashboard.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "The forecast covers the next six months.",
+            "fact": "Your household planning cycle looks six months ahead.",
+            "result": "The forecast chart spans six months."
+          },
+          {
+            "text": "The forecast covers the next twelve months.",
+            "fact": "Your household planning cycle looks twelve months ahead.",
+            "result": "The forecast chart spans twelve months."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Income is projected on biweekly paydays.",
+            "fact": "Your salary arrives every other Friday.",
+            "result": "Income entries repeat every two weeks."
+          },
+          {
+            "text": "Income is projected on semi-monthly paydays.",
+            "fact": "Your salary arrives on the 15th and the last day.",
+            "result": "Income entries repeat twice per month."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "Pending transactions are included in the forecast.",
+            "result": "Pending transactions affect forecast balances."
+          },
+          {
+            "text": "Pending transactions are excluded from the forecast.",
+            "result": "Pending transactions do not affect forecast balances."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w18-4",
+    "domain": "a personal finance dashboard",
+    "want": "Add account balance summary cards to the dashboard.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Account cards are ordered by bank name.",
+            "fact": "Your accounts are organized by bank name.",
+            "result": "The balance cards are grouped by bank name."
+          },
+          {
+            "text": "Account cards are ordered by account type.",
+            "fact": "Your accounts are organized by account type.",
+            "result": "The balance cards are grouped by account type."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Combined balances are shown in US dollars.",
+            "fact": "Your primary household currency is US dollars.",
+            "result": "The combined balance total is displayed in US dollars."
+          },
+          {
+            "text": "Combined balances are shown in Canadian dollars.",
+            "fact": "Your primary household currency is Canadian dollars.",
+            "result": "The combined balance total is displayed in Canadian dollars."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "Zero-balance accounts are shown on the dashboard.",
+            "result": "Cards for zero-balance accounts appear in the summary."
+          },
+          {
+            "text": "Zero-balance accounts are hidden from the dashboard.",
+            "result": "Cards for zero-balance accounts are omitted from the summary."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w18-5",
+    "domain": "a personal finance dashboard",
+    "want": "Add a budget-versus-actual table to the dashboard.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Budget rows are grouped by calendar month.",
+            "fact": "Your household budget is set by calendar month.",
+            "result": "The table groups budget rows by calendar month."
+          },
+          {
+            "text": "Budget rows are grouped by pay period.",
+            "fact": "Your household budget is set by pay period.",
+            "result": "The table groups budget rows by pay period."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Categories are sorted by budget amount.",
+            "fact": "Your budget review sorts categories by budget amount.",
+            "result": "Category rows are ordered by budget amount."
+          },
+          {
+            "text": "Categories are sorted by category name.",
+            "fact": "Your budget review sorts categories by category name.",
+            "result": "Category rows are ordered by category name."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "Over-budget rows are shaded amber.",
+            "result": "Rows over budget have an amber background."
+          },
+          {
+            "text": "Over-budget rows are shaded red.",
+            "result": "Rows over budget have a red background."
+          }
+        ]
+      }
+    ]
+  }
+]

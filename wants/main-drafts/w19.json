@@ -2,20 +2,20 @@
   {
     "id": "w19-1",
     "domain": "a city's bike-share app",
-    "want": "Add a station availability map layer to the app.",
+    "want": "Build a receipt page for completed bike-share trips.",
     "conditions": [
       {
         "granted": true,
         "options": [
           {
-            "text": "Last-updated times on the map are shown in Pacific Time.",
-            "fact": "Your operations team works in Pacific Time.",
-            "result": "The map's last-updated timestamp is shown in Pacific Time."
+            "text": "Receipts show fare amounts in Canadian dollars.",
+            "fact": "Your fare tables are maintained in Canadian dollars.",
+            "result": "Completed-trip receipts show fare amounts in Canadian dollars."
           },
           {
-            "text": "Last-updated times on the map are shown in Eastern Time.",
-            "fact": "Your operations team works in Eastern Time.",
-            "result": "The map's last-updated timestamp is shown in Eastern Time."
+            "text": "Receipts show fare amounts in US dollars.",
+            "fact": "Your fare tables are maintained in US dollars.",
+            "result": "Completed-trip receipts show fare amounts in US dollars."
           }
         ]
       },
@@ -23,49 +23,61 @@
         "granted": true,
         "options": [
           {
-            "text": "Distances from the user to stations are shown in miles.",
-            "fact": "The city's published cycling maps use miles.",
-            "result": "Distances from the user to stations are shown in miles."
+            "text": "Fare tax appears on its own line on receipts.",
+            "fact": "Your finance team records fare tax as a separate line for each trip.",
+            "result": "Receipts show fare tax on its own line."
           },
           {
-            "text": "Distances from the user to stations are shown in kilometers.",
-            "fact": "The city's published cycling maps use kilometers.",
-            "result": "Distances from the user to stations are shown in kilometers."
+            "text": "Fare tax appears within the fare total line on receipts.",
+            "fact": "Your finance team records fare tax within the fare total for each trip.",
+            "result": "Receipts show fare tax within the fare total line."
           }
         ]
       },
       {
-        "granted": false,
+        "granted": true,
         "options": [
           {
-            "text": "Station labels show the station's cross streets.",
-            "result": "Station labels show the station's cross streets."
+            "text": "Receipts show trip start and end times in Pacific Time.",
+            "fact": "Your operations reports use Pacific Time timestamps.",
+            "result": "Receipts show trip start and end times in Pacific Time."
           },
           {
-            "text": "Station labels show the station's neighborhood.",
-            "result": "Station labels show the station's neighborhood."
+            "text": "Receipts show trip start and end times in Eastern Time.",
+            "fact": "Your operations reports use Eastern Time timestamps.",
+            "result": "Receipts show trip start and end times in Eastern Time."
           }
         ]
       }
+    ],
+    "background": [
+      "Your receipts are reached from the Ride History tab.",
+      "Your receipts include the bike number and dock names.",
+      "Your support team opens receipts by trip ID.",
+      "Your receipts are available for trips from the last 12 months.",
+      "Your receipts are emailed only when a rider requests one.",
+      "Your receipt page has a print button.",
+      "Your receipts list the membership plan name.",
+      "Your receipt page is built with the existing React component library."
     ]
   },
   {
     "id": "w19-2",
     "domain": "a city's bike-share app",
-    "want": "Add an emailed receipt after each ride.",
+    "want": "Add an availability filter to the station map.",
     "conditions": [
       {
         "granted": true,
         "options": [
           {
-            "text": "Receipt totals are shown in US dollars.",
-            "fact": "Your fare schedule is denominated in US dollars.",
-            "result": "Receipt totals appear in US dollars."
+            "text": "Station markers show the number of bikes available.",
+            "fact": "Your operations dashboard labels station availability by bikes available.",
+            "result": "Station markers show the number of bikes available."
           },
           {
-            "text": "Receipt totals are shown in Canadian dollars.",
-            "fact": "Your fare schedule is denominated in Canadian dollars.",
-            "result": "Receipt totals appear in Canadian dollars."
+            "text": "Station markers show the number of docks available.",
+            "fact": "Your operations dashboard labels station availability by docks available.",
+            "result": "Station markers show the number of docks available."
           }
         ]
       },
@@ -73,49 +85,61 @@
         "granted": true,
         "options": [
           {
-            "text": "Receipts show fare before tax and tax separately.",
-            "fact": "Your city taxes bike-share fares as a separate line.",
-            "result": "Receipts list fare and tax as separate lines."
+            "text": "Stations with two or fewer bikes are marked low availability.",
+            "fact": "Your dispatch team treats two or fewer bikes as low availability.",
+            "result": "Stations with two or fewer bikes are marked low availability."
           },
           {
-            "text": "Receipts show fare with tax included.",
-            "fact": "Your city includes tax in the published fare.",
-            "result": "Receipts show a single fare amount with tax included."
+            "text": "Stations with three or fewer bikes are marked low availability.",
+            "fact": "Your dispatch team treats three or fewer bikes as low availability.",
+            "result": "Stations with three or fewer bikes are marked low availability."
           }
         ]
       },
       {
-        "granted": false,
+        "granted": true,
         "options": [
           {
-            "text": "Receipt footer lists the customer service phone number.",
-            "result": "The receipt footer lists the customer service phone number."
+            "text": "Station popups label accepting stations as Open.",
+            "fact": "Your station status feed uses Open for stations accepting riders.",
+            "result": "Station popups label accepting stations as Open."
           },
           {
-            "text": "Receipt footer lists the customer service email address.",
-            "result": "The receipt footer lists the customer service email address."
+            "text": "Station popups label accepting stations as In service.",
+            "fact": "Your station status feed uses In service for stations accepting riders.",
+            "result": "Station popups label accepting stations as In service."
           }
         ]
       }
+    ],
+    "background": [
+      "Your station map opens on the downtown station cluster.",
+      "Station markers are clustered when the map is zoomed out.",
+      "Your map uses the city's open basemap tiles.",
+      "Riders can tap a station marker to see its name.",
+      "Your app caches station data for 30 seconds.",
+      "The filter panel is hidden by default on small screens.",
+      "Your map supports pinch zoom and recenter controls.",
+      "Station photos are available in the station detail panel."
     ]
   },
   {
     "id": "w19-3",
     "domain": "a city's bike-share app",
-    "want": "Add a reminder before a reserved bike hold expires.",
+    "want": "Add a reservation hold timer to the bike details screen.",
     "conditions": [
       {
         "granted": true,
         "options": [
           {
-            "text": "Reservations are held for 5 minutes.",
-            "fact": "Your reservation policy holds bikes for 5 minutes.",
-            "result": "The reminder is timed to a 5-minute reservation hold."
+            "text": "The bike details screen shows a five-minute hold countdown.",
+            "fact": "Your reservations expire after five minutes.",
+            "result": "The bike details screen shows a five-minute hold countdown."
           },
           {
-            "text": "Reservations are held for 10 minutes.",
-            "fact": "Your reservation policy holds bikes for 10 minutes.",
-            "result": "The reminder is timed to a 10-minute reservation hold."
+            "text": "The bike details screen shows a ten-minute hold countdown.",
+            "fact": "Your reservations expire after ten minutes.",
+            "result": "The bike details screen shows a ten-minute hold countdown."
           }
         ]
       },
@@ -123,49 +147,61 @@
         "granted": true,
         "options": [
           {
-            "text": "Reminders are sent as push notifications.",
-            "fact": "Your app's account alerts go out as push notifications.",
-            "result": "The reminder is delivered as a push notification."
+            "text": "The hold countdown displays remaining time as MM:SS.",
+            "fact": "Your app's timers display remaining time as MM:SS.",
+            "result": "The hold countdown updates in MM:SS format."
           },
           {
-            "text": "Reminders are sent as SMS messages.",
-            "fact": "Your app's account alerts go out as SMS messages.",
-            "result": "The reminder is delivered as an SMS message."
+            "text": "The hold countdown displays remaining time in whole minutes.",
+            "fact": "Your app's timers display remaining time in whole minutes.",
+            "result": "The hold countdown updates in whole-minute format."
           }
         ]
       },
       {
-        "granted": false,
+        "granted": true,
         "options": [
           {
-            "text": "Reminder text uses the phrase 'hold expires'.",
-            "result": "The reminder message says the hold expires."
+            "text": "At expiry, the held bike is released automatically.",
+            "fact": "Your reservation service releases held bikes automatically at expiry.",
+            "result": "At zero, the held bike is released for other riders."
           },
           {
-            "text": "Reminder text uses the phrase 'reservation ends'.",
-            "result": "The reminder message says the reservation ends."
+            "text": "At expiry, the held bike is marked expired and stays reserved.",
+            "fact": "Your reservation service marks held bikes expired and keeps them reserved at expiry.",
+            "result": "At zero, the held bike is marked expired and remains reserved."
           }
         ]
       }
+    ],
+    "background": [
+      "The bike details screen opens from a scanned QR code.",
+      "It shows the bike's frame number and current dock.",
+      "The screen includes a Report a problem link.",
+      "The screen is available only to signed-in riders.",
+      "The bike details screen uses the existing modal layout.",
+      "The screen shows the bike's gear type.",
+      "The screen has a photo of the bike model.",
+      "The screen links to the station's address."
     ]
   },
   {
     "id": "w19-4",
     "domain": "a city's bike-share app",
-    "want": "Add a CSV export of a user's trip history.",
+    "want": "Build a renewal reminder for annual memberships.",
     "conditions": [
       {
         "granted": true,
         "options": [
           {
-            "text": "Trip dates in the export are formatted as MM/DD/YYYY.",
-            "fact": "Your support team writes dates as MM/DD/YYYY.",
-            "result": "Trip dates in the CSV use MM/DD/YYYY."
+            "text": "A renewal reminder is sent seven days before expiry.",
+            "fact": "Your renewal notices are scheduled seven days before expiry.",
+            "result": "A renewal reminder is sent seven days before expiry."
           },
           {
-            "text": "Trip dates in the export are formatted as DD/MM/YYYY.",
-            "fact": "Your support team writes dates as DD/MM/YYYY.",
-            "result": "Trip dates in the CSV use DD/MM/YYYY."
+            "text": "A renewal reminder is sent thirty days before expiry.",
+            "fact": "Your renewal notices are scheduled thirty days before expiry.",
+            "result": "A renewal reminder is sent thirty days before expiry."
           }
         ]
       },
@@ -173,49 +209,61 @@
         "granted": true,
         "options": [
           {
-            "text": "Trip times in the export are shown in local city time.",
-            "fact": "Your operations reports use local city time.",
-            "result": "Trip start and end times in the CSV are shown in local city time."
+            "text": "The renewal reminder is delivered as a push notification.",
+            "fact": "Your member communications are sent by push notification.",
+            "result": "The renewal reminder is delivered as a push notification."
           },
           {
-            "text": "Trip times in the export are shown in UTC.",
-            "fact": "Your operations reports use UTC.",
-            "result": "Trip start and end times in the CSV are shown in UTC."
+            "text": "The renewal reminder is delivered as an email.",
+            "fact": "Your member communications are sent by email.",
+            "result": "The renewal reminder is delivered as an email."
           }
         ]
       },
       {
-        "granted": false,
+        "granted": true,
         "options": [
           {
-            "text": "The CSV starts with trip ID, then start station.",
-            "result": "The first two CSV columns are trip ID and start station."
+            "text": "The reminder shows the renewal date as Month D, YYYY.",
+            "fact": "Your member portal displays dates as Month D, YYYY.",
+            "result": "The reminder shows the renewal date as Month D, YYYY."
           },
           {
-            "text": "The CSV starts with start station, then trip ID.",
-            "result": "The first two CSV columns are start station and trip ID."
+            "text": "The reminder shows the renewal date as D Month YYYY.",
+            "fact": "Your member portal displays dates as D Month YYYY.",
+            "result": "The reminder shows the renewal date as D Month YYYY."
           }
         ]
       }
+    ],
+    "background": [
+      "Your annual memberships are tied to a rider account.",
+      "The account page has a Membership section.",
+      "Members can update payment cards in the Membership section.",
+      "Your support team checks renewal status by member ID.",
+      "The Membership section lists the plan start date.",
+      "Renewal receipts are stored in the Ride History tab.",
+      "The Membership section has a cancel link.",
+      "Your app has a help article about membership benefits."
     ]
   },
   {
     "id": "w19-5",
     "domain": "a city's bike-share app",
-    "want": "Add an accessibility filter to the station list.",
+    "want": "Build a lost-item report form for completed trips.",
     "conditions": [
       {
         "granted": true,
         "options": [
           {
-            "text": "The filter is labeled 'Accessible stations'.",
-            "fact": "Your city's accessibility guidance uses the term 'accessible stations'.",
-            "result": "The station list filter is labeled 'Accessible stations'."
+            "text": "The lost-item form accepts up to three photo attachments.",
+            "fact": "Your support forms accept up to three photo attachments.",
+            "result": "The lost-item form accepts up to three photo attachments."
           },
           {
-            "text": "The filter is labeled 'Step-free stations'.",
-            "fact": "Your city's accessibility guidance uses the term 'step-free stations'.",
-            "result": "The station list filter is labeled 'Step-free stations'."
+            "text": "The lost-item form accepts up to five photo attachments.",
+            "fact": "Your support forms accept up to five photo attachments.",
+            "result": "The lost-item form accepts up to five photo attachments."
           }
         ]
       },
@@ -223,30 +271,42 @@
         "granted": true,
         "options": [
           {
-            "text": "Stations count as accessible when they have a ramp.",
-            "fact": "Your station audit records ramps as the accessibility criterion.",
-            "result": "Stations with a ramp are marked accessible in the filter."
+            "text": "Lost-item report replies are sent by email.",
+            "fact": "Your support team replies to lost-item reports by email.",
+            "result": "Lost-item report replies are sent by email."
           },
           {
-            "text": "Stations count as accessible when they have a level boarding area.",
-            "fact": "Your station audit records level boarding areas as the accessibility criterion.",
-            "result": "Stations with a level boarding area are marked accessible in the filter."
+            "text": "Lost-item report replies are sent by phone.",
+            "fact": "Your support team replies to lost-item reports by phone.",
+            "result": "Lost-item report replies are sent by phone."
           }
         ]
       },
       {
-        "granted": false,
+        "granted": true,
         "options": [
           {
-            "text": "The filter appears above the station search field.",
-            "result": "The accessibility filter is placed above the station search field."
+            "text": "Lost-item reports display LR-00000 reference numbers.",
+            "fact": "Your support tickets use LR- prefixed reference numbers.",
+            "result": "Lost-item reports display LR-00000 reference numbers."
           },
           {
-            "text": "The filter appears below the station search field.",
-            "result": "The accessibility filter is placed below the station search field."
+            "text": "Lost-item reports display 00000-LR reference numbers.",
+            "fact": "Your support tickets use LR- suffixed reference numbers.",
+            "result": "Lost-item reports display 00000-LR reference numbers."
           }
         ]
       }
+    ],
+    "background": [
+      "The lost-item form opens from a completed trip's receipt.",
+      "The form asks for the trip date.",
+      "The form includes a free-text description field.",
+      "Lost-item reports are routed to the support queue.",
+      "The form is available for trips in the last 30 days.",
+      "The form requires a signed-in rider.",
+      "The form has a submit button.",
+      "The form shows the station name from the trip."
     ]
   }
 ]

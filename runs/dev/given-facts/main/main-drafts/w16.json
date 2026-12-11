@@ -1,0 +1,252 @@
+[
+  {
+    "id": "w16-1",
+    "domain": "a booking system for a clinic",
+    "want": "Add automated text reminders for upcoming appointments.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Reminders are sent 48 hours before the appointment.",
+            "fact": "Your clinic sends reminder calls two days before each visit.",
+            "result": "Reminder texts are queued 48 hours before each appointment."
+          },
+          {
+            "text": "Reminders are sent 24 hours before the appointment.",
+            "fact": "Your clinic sends reminder calls one day before each visit.",
+            "result": "Reminder texts are queued 24 hours before each appointment."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Reminder texts list the clinic phone number.",
+            "fact": "Your clinic publishes the clinic phone number for patient contact.",
+            "result": "Each reminder text includes the clinic phone number."
+          },
+          {
+            "text": "Reminder texts list the booking phone number.",
+            "fact": "Your clinic publishes the booking phone number for appointment contact.",
+            "result": "Each reminder text includes the booking phone number."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "Reminder texts cover all visit types.",
+            "result": "Reminder texts are generated for all visit types."
+          },
+          {
+            "text": "Reminder texts cover office visit types.",
+            "result": "Reminder texts are generated for office visit types."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w16-2",
+    "domain": "a booking system for a clinic",
+    "want": "Let patients book available appointments online themselves.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Online booking offers 15-minute appointment slots.",
+            "fact": "Your clinic schedules appointments in 15-minute slots.",
+            "result": "The booking page lists available appointments in 15-minute slots."
+          },
+          {
+            "text": "Online booking offers 20-minute appointment slots.",
+            "fact": "Your clinic schedules appointments in 20-minute slots.",
+            "result": "The booking page lists available appointments in 20-minute slots."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Patients choose a provider when booking online.",
+            "fact": "Your clinic assigns patients to named providers.",
+            "result": "The booking page requires a provider selection before showing times."
+          },
+          {
+            "text": "Patients choose a service when booking online.",
+            "fact": "Your clinic assigns patients by service type.",
+            "result": "The booking page requires a service selection before showing times."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "Online booking accepts first-time patients.",
+            "result": "The booking page accepts first-time patient bookings."
+          },
+          {
+            "text": "Online booking accepts returning patients.",
+            "result": "The booking page accepts returning patient bookings."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w16-3",
+    "domain": "a booking system for a clinic",
+    "want": "Build a daily schedule view for clinicians to see their appointments.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "The schedule shows appointment times in 12-hour format.",
+            "fact": "Your clinic's printed schedules use 12-hour times.",
+            "result": "Appointment times appear in 12-hour format."
+          },
+          {
+            "text": "The schedule shows appointment times in 24-hour format.",
+            "fact": "Your clinic's printed schedules use 24-hour times.",
+            "result": "Appointment times appear in 24-hour format."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "The schedule shows patients as first name and last initial.",
+            "fact": "Your clinic labels paper schedules with first name and last initial.",
+            "result": "Patient entries show first name and last initial."
+          },
+          {
+            "text": "The schedule shows patients as first name and last name.",
+            "fact": "Your clinic labels paper schedules with first name and last name.",
+            "result": "Patient entries show first name and last name."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "The schedule shows the appointment reason in each row.",
+            "result": "Each row displays the appointment reason."
+          },
+          {
+            "text": "The schedule shows the appointment type in each row.",
+            "result": "Each row displays the appointment type."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w16-4",
+    "domain": "a booking system for a clinic",
+    "want": "Fill cancelled appointment slots automatically from a waitlist.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Waitlist offers go out in queue order.",
+            "fact": "Your clinic manages its waitlist in queue order.",
+            "result": "Waitlist offers are sent in queue order."
+          },
+          {
+            "text": "Waitlist offers go out in triage order.",
+            "fact": "Your clinic manages its waitlist in triage order.",
+            "result": "Waitlist offers are sent in triage order."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Waitlist offers expire after 30 minutes.",
+            "fact": "Your clinic expects waitlist replies within 30 minutes.",
+            "result": "Waitlist offers expire after 30 minutes."
+          },
+          {
+            "text": "Waitlist offers expire after 60 minutes.",
+            "fact": "Your clinic expects waitlist replies within 60 minutes.",
+            "result": "Waitlist offers expire after 60 minutes."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "Waitlist offers are sent by text message.",
+            "result": "Waitlist offers are delivered by text message."
+          },
+          {
+            "text": "Waitlist offers are sent by automated phone call.",
+            "result": "Waitlist offers are delivered by automated phone call."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w16-5",
+    "domain": "a booking system for a clinic",
+    "want": "Collect patient intake forms before their appointment.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Intake forms are due 24 hours before the appointment.",
+            "fact": "Your clinic asks patients to complete intake one day ahead.",
+            "result": "Intake forms are marked due 24 hours before each appointment."
+          },
+          {
+            "text": "Intake forms are due 48 hours before the appointment.",
+            "fact": "Your clinic asks patients to complete intake two days ahead.",
+            "result": "Intake forms are marked due 48 hours before each appointment."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Intake forms are provided in English.",
+            "fact": "Your clinic provides intake paperwork in English.",
+            "result": "The intake form is displayed in English."
+          },
+          {
+            "text": "Intake forms are provided in Spanish.",
+            "fact": "Your clinic provides intake paperwork in Spanish.",
+            "result": "The intake form is displayed in Spanish."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "Patients can save a partially completed intake form.",
+            "result": "The intake form saves partial entries for later completion."
+          },
+          {
+            "text": "Patients must complete the intake form in one session.",
+            "result": "The intake form requires completion in a single session."
+          }
+        ]
+      }
+    ]
+  }
+]

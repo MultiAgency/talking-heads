@@ -10,26 +10,65 @@ export type Outcome = {
   readonly writtenOnly: number;
   readonly difference: number;
   readonly interval: readonly [number, number];
+  readonly p: number;
   readonly claim: boolean;
 };
+
+const Z = 1.959964;
+
+function wilson(hits: number, n: number): [number, number] {
+  const share = hits / n;
+  const centre = share + (Z * Z) / (2 * n);
+  const spread = Z * Math.sqrt((share * (1 - share)) / n + (Z * Z) / (4 * n * n));
+  const scale = 1 + (Z * Z) / n;
+  return [(centre - spread) / scale, (centre + spread) / scale];
+}
+
+export function mcnemar(b: number, c: number): number {
+  const n = b + c;
+  if (n === 0) return 1;
+  let tail = 0;
+  for (let k = 0; k <= Math.min(b, c); k++) {
+    let term = n * Math.log(0.5);
+    for (let m = 1; m <= k; m++) term += Math.log((n - k + m) / m);
+    tail += Math.exp(term);
+  }
+  return Math.min(1, 2 * tail);
+}
+
+export function newcombe(both: number, b: number, c: number, neither: number): [number, number] {
+  const n = both + b + c + neither;
+  const interview = (both + b) / n;
+  const written = (both + c) / n;
+  const [l1, u1] = wilson(both + b, n);
+  const [l2, u2] = wilson(both + c, n);
+  const product = (both + b) * (c + neither) * (both + c) * (b + neither);
+  const cross = both * neither - b * c;
+  const phi = product === 0 ? 0 : (cross > 0 ? Math.max(cross - n / 2, 0) : cross) / Math.sqrt(product);
+  const difference = interview - written;
+  const lower = Math.sqrt(Math.max(0, (interview - l1) ** 2 - 2 * phi * (interview - l1) * (u2 - written) + (u2 - written) ** 2));
+  const upper = Math.sqrt(Math.max(0, (u1 - interview) ** 2 - 2 * phi * (u1 - interview) * (written - l2) + (written - l2) ** 2));
+  return [difference - lower, difference + upper];
+}
 
 export function outcome(played: readonly Played[]): Outcome {
   const n = played.length;
   const count = (test: (p: Played) => boolean) => played.filter(test).length;
+  const both = count((p) => p.pairing === "Both");
   const b = count((p) => p.pairing === "InterviewOnly");
   const c = count((p) => p.pairing === "WrittenOnly");
-  const difference = n === 0 ? 0 : (b - c) / n;
-  const spread = n === 0 ? 0 : (1.96 * Math.sqrt(Math.max(0, b + c - (b - c) ** 2 / n))) / n;
-  const interval: [number, number] = [difference - spread, difference + spread];
+  const neither = count((p) => p.pairing === "Neither");
+  const p = mcnemar(b, c);
   return {
     trials: n,
-    written: count((p) => p.written.accepted),
-    interview: count((p) => p.interview.accepted),
+    written: count((x) => x.written.accepted),
+    interview: count((x) => x.interview.accepted),
     interviewOnly: b,
     writtenOnly: c,
-    difference,
-    interval,
-    claim: n > 0 && (interval[0] > 0 || interval[1] < 0),
+    difference: n === 0 ? 0 : (b - c) / n,
+    interval: n === 0 ? [0, 0] : newcombe(both, b, c, neither),
+    p,
+    claim: n > 0 && p < 0.05,
   };
 }
 

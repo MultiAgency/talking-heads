@@ -2,20 +2,20 @@
   {
     "id": "w10-1",
     "domain": "a research lab's analysis scripts",
-    "want": "Build a Python script that summarizes absorbance readings from plate-reader CSV files into one CSV table.",
+    "want": "Write a script that aggregates daily instrument readings into weekly summary CSV files.",
     "conditions": [
       {
         "granted": true,
         "options": [
           {
-            "text": "Plate numbers are written with leading zeros in the summary.",
-            "fact": "Your plate-reader filenames use plate numbers with leading zeros.",
-            "result": "Plate numbers appear with leading zeros in the summary."
+            "text": "Weekly summaries use Pacific Time for timestamps.",
+            "fact": "Your team works in Pacific Time.",
+            "result": "Timestamps in the weekly summary are written in Pacific Time."
           },
           {
-            "text": "Plate numbers are written without leading zeros in the summary.",
-            "fact": "Your plate-reader filenames use plate numbers without leading zeros.",
-            "result": "Plate numbers appear without leading zeros in the summary."
+            "text": "Weekly summaries use Eastern Time for timestamps.",
+            "fact": "Your team works in Eastern Time.",
+            "result": "Timestamps in the weekly summary are written in Eastern Time."
           }
         ]
       },
@@ -23,49 +23,61 @@
         "granted": true,
         "options": [
           {
-            "text": "Blank wells are marked -999 in the summary.",
-            "fact": "Your plate-reader exports blank wells as -999.",
-            "result": "Blank wells appear as -999 in the summary."
+            "text": "Weeks start on Monday.",
+            "fact": "Your team's reporting weeks start on Monday.",
+            "result": "Weekly summaries group dates into Monday-start weeks."
           },
           {
-            "text": "Blank wells are marked blank in the summary.",
-            "fact": "Your plate-reader exports blank wells as blank cells.",
-            "result": "Blank wells appear as blank cells in the summary."
+            "text": "Weeks start on Sunday.",
+            "fact": "Your team's reporting weeks start on Sunday.",
+            "result": "Weekly summaries group dates into Sunday-start weeks."
           }
         ]
       },
       {
-        "granted": false,
+        "granted": true,
         "options": [
           {
-            "text": "Rows are sorted by plate number, then well position.",
-            "result": "Rows are sorted by plate number, then well position."
+            "text": "Replicate columns are ordered by sample ID.",
+            "fact": "Your team lists replicate columns by sample ID.",
+            "result": "Replicate columns in the weekly summary are ordered by sample ID."
           },
           {
-            "text": "Rows are sorted by well position, then plate number.",
-            "result": "Rows are sorted by well position, then plate number."
+            "text": "Replicate columns are ordered by run order.",
+            "fact": "Your team lists replicate columns by run order.",
+            "result": "Replicate columns in the weekly summary are ordered by run order."
           }
         ]
       }
+    ],
+    "background": [
+      "Your team collects readings from six benchtop spectrophotometers.",
+      "Your team stores raw readings in daily CSV files.",
+      "Your team runs this aggregation on a shared Linux server.",
+      "Your team checks weekly summaries against a spreadsheet kept by the lab manager.",
+      "Your team processes about 120 samples each week.",
+      "Your team names raw files with the instrument serial number.",
+      "Your team archives each week’s raw files after processing.",
+      "Your team uses Python scripts for routine data handling."
     ]
   },
   {
     "id": "w10-2",
     "domain": "a research lab's analysis scripts",
-    "want": "Create a script that renames microscopy image files according to the sample sheet and writes a manifest.",
+    "want": "Create a script that plots normalized signal traces for each experimental run.",
     "conditions": [
       {
         "granted": true,
         "options": [
           {
-            "text": "Renamed files use hyphens between fields.",
-            "fact": "Your microscopy filenames use hyphens between fields.",
-            "result": "Renamed files separate fields with hyphens."
+            "text": "Control traces are solid and treatment traces are dashed.",
+            "fact": "Your team draws control traces solid and treatment traces dashed.",
+            "result": "Control traces are drawn solid and treatment traces dashed."
           },
           {
-            "text": "Renamed files use underscores between fields.",
-            "fact": "Your microscopy filenames use underscores between fields.",
-            "result": "Renamed files separate fields with underscores."
+            "text": "Control traces are dashed and treatment traces are solid.",
+            "fact": "Your team draws control traces dashed and treatment traces solid.",
+            "result": "Control traces are drawn dashed and treatment traces solid."
           }
         ]
       },
@@ -73,49 +85,61 @@
         "granted": true,
         "options": [
           {
-            "text": "Channel fields are ordered DAPI then GFP in filenames.",
-            "fact": "Your microscope saves channels in DAPI-then-GFP order.",
-            "result": "Channel fields appear in DAPI-then-GFP order in filenames."
+            "text": "The y-axis uses a log10 scale.",
+            "fact": "Your team plots signal traces on a log10 y-axis.",
+            "result": "The y-axis is drawn on a log10 scale."
           },
           {
-            "text": "Channel fields are ordered GFP then DAPI in filenames.",
-            "fact": "Your microscope saves channels in GFP-then-DAPI order.",
-            "result": "Channel fields appear in GFP-then-DAPI order in filenames."
+            "text": "The y-axis uses a linear scale.",
+            "fact": "Your team plots signal traces on a linear y-axis.",
+            "result": "The y-axis is drawn on a linear scale."
           }
         ]
       },
       {
-        "granted": false,
+        "granted": true,
         "options": [
           {
-            "text": "The manifest includes a SHA-256 checksum column.",
-            "result": "The manifest records a SHA-256 checksum for each file."
+            "text": "The legend sits in the upper-left.",
+            "fact": "Your team places figure legends in the upper-left.",
+            "result": "The legend is placed in the upper-left."
           },
           {
-            "text": "The manifest includes an MD5 checksum column.",
-            "result": "The manifest records an MD5 checksum for each file."
+            "text": "The legend sits in the lower-left.",
+            "fact": "Your team places figure legends in the lower-left.",
+            "result": "The legend is placed in the lower-left."
           }
         ]
       }
+    ],
+    "background": [
+      "Your team generates figures with matplotlib.",
+      "Your team exports figures as SVG files for manuscripts.",
+      "Your team plots four replicate traces per run.",
+      "Your team runs plotting scripts on a shared Linux server.",
+      "Your team keeps figure scripts in the same repository as analysis code.",
+      "Your team reviews figures in a weekly lab meeting.",
+      "Your team names run folders by experiment date.",
+      "Your team plots traces after baseline correction."
     ]
   },
   {
     "id": "w10-3",
     "domain": "a research lab's analysis scripts",
-    "want": "Write an R script that merges survey response CSVs and computes scale scores for each participant.",
+    "want": "Write a script that combines plate-reader exports from a multi-plate assay into a single run-level QC report.",
     "conditions": [
       {
         "granted": true,
         "options": [
           {
-            "text": "Participant IDs keep the P prefix in the merged output.",
-            "fact": "Your participant IDs include a P prefix.",
-            "result": "Participant IDs include the P prefix in the merged output."
+            "text": "Sample IDs are formatted with the project prefix first, then the plate number, then the well.",
+            "fact": "Your lab's sample IDs place the project prefix before the plate number and well.",
+            "result": "Sample IDs appear with the project prefix before the plate number and well."
           },
           {
-            "text": "Participant IDs keep the S prefix in the merged output.",
-            "fact": "Your participant IDs include an S prefix.",
-            "result": "Participant IDs include the S prefix in the merged output."
+            "text": "Sample IDs are formatted with the plate number first, then the project prefix, then the well.",
+            "fact": "Your lab's sample IDs place the plate number before the project prefix and well.",
+            "result": "Sample IDs appear with the plate number before the project prefix and well."
           }
         ]
       },
@@ -123,49 +147,61 @@
         "granted": true,
         "options": [
           {
-            "text": "Wave labels appear as T1 and T2 in the merged output.",
-            "fact": "Your survey waves are labeled T1 and T2.",
-            "result": "Wave labels appear as T1 and T2 in the merged output."
+            "text": "Missing plate-reader values are represented as -999 in the combined output.",
+            "fact": "Your plate-reader exports use -999 for missing values.",
+            "result": "Missing values appear as -999 in the combined output."
           },
           {
-            "text": "Wave labels appear as Wave1 and Wave2 in the merged output.",
-            "fact": "Your survey waves are labeled Wave1 and Wave2.",
-            "result": "Wave labels appear as Wave1 and Wave2 in the merged output."
+            "text": "Missing plate-reader values are represented as blank cells in the combined output.",
+            "fact": "Your plate-reader exports use blank cells for missing values.",
+            "result": "Missing values appear as blank cells in the combined output."
           }
         ]
       },
       {
-        "granted": false,
+        "granted": true,
         "options": [
           {
-            "text": "Scale scores are rounded to two decimal places.",
-            "result": "Scale scores are rounded to two decimal places."
+            "text": "Replicate wells are flagged when their coefficient of variation exceeds 5%.",
+            "fact": "Your lab's assay SOP flags replicate wells above 5% coefficient of variation.",
+            "result": "Replicate wells with coefficient of variation above 5% are flagged."
           },
           {
-            "text": "Scale scores are rounded to one decimal place.",
-            "result": "Scale scores are rounded to one decimal place."
+            "text": "Replicate wells are flagged when their coefficient of variation exceeds 10%.",
+            "fact": "Your lab's assay SOP flags replicate wells above 10% coefficient of variation.",
+            "result": "Replicate wells with coefficient of variation above 10% are flagged."
           }
         ]
       }
+    ],
+    "background": [
+      "Your lab runs the multi-plate assay on a SpectraMax i3x plate reader.",
+      "Each assay run produces one plate-reader export file per plate.",
+      "The assay uses 96-well plates with two replicate wells per sample.",
+      "Each plate includes positive and negative control wells in columns 1 and 12.",
+      "The plate-reader exports include raw absorbance and a calculated concentration column.",
+      "Your team stores run-level analysis outputs in a shared project folder on the lab server.",
+      "The assay is performed by two rotating analysts across weekday shifts.",
+      "The assay protocol is versioned in the lab's electronic notebook."
     ]
   },
   {
     "id": "w10-4",
     "domain": "a research lab's analysis scripts",
-    "want": "Build a pipeline that converts EEG recordings into fixed-length epochs for analysis.",
+    "want": "Build a utility that extracts microscope image metadata into a tabular file.",
     "conditions": [
       {
         "granted": true,
         "options": [
           {
-            "text": "Epoch files are saved as .fif files.",
-            "fact": "Your EEG files are stored as .fif files.",
-            "result": "Epoch files are saved with a .fif extension."
+            "text": "Image filenames use underscores between fields.",
+            "fact": "Your team names image files with underscores between fields.",
+            "result": "Metadata fields are split from filenames on underscores."
           },
           {
-            "text": "Epoch files are saved as .set files.",
-            "fact": "Your EEG files are stored as .set files.",
-            "result": "Epoch files are saved with a .set extension."
+            "text": "Image filenames use hyphens between fields.",
+            "fact": "Your team names image files with hyphens between fields.",
+            "result": "Metadata fields are split from filenames on hyphens."
           }
         ]
       },
@@ -173,49 +209,61 @@
         "granted": true,
         "options": [
           {
-            "text": "Stimulus events are selected by marker codes 1 and 2.",
-            "fact": "Your stimulus markers use codes 1 and 2.",
-            "result": "Stimulus events are selected with marker codes 1 and 2."
+            "text": "Channel names are DAPI, FITC, and TRITC.",
+            "fact": "Your team stores channels in DAPI, FITC, TRITC order.",
+            "result": "Channel columns appear in DAPI, FITC, TRITC order."
           },
           {
-            "text": "Stimulus events are selected by marker codes 10 and 20.",
-            "fact": "Your stimulus markers use codes 10 and 20.",
-            "result": "Stimulus events are selected with marker codes 10 and 20."
+            "text": "Channel names are TRITC, FITC, and DAPI.",
+            "fact": "Your team stores channels in TRITC, FITC, DAPI order.",
+            "result": "Channel columns appear in TRITC, FITC, DAPI order."
           }
         ]
       },
       {
-        "granted": false,
+        "granted": true,
         "options": [
           {
-            "text": "Epochs span -200 to 800 ms around each event.",
-            "result": "Epochs span -200 to 800 ms around each event."
+            "text": "Dates are written as YYYY-MM-DD.",
+            "fact": "Your team writes acquisition dates as YYYY-MM-DD.",
+            "result": "Acquisition dates are written as YYYY-MM-DD."
           },
           {
-            "text": "Epochs span -100 to 1000 ms around each event.",
-            "result": "Epochs span -100 to 1000 ms around each event."
+            "text": "Dates are written as DD-MM-YYYY.",
+            "fact": "Your team writes acquisition dates as DD-MM-YYYY.",
+            "result": "Acquisition dates are written as DD-MM-YYYY."
           }
         ]
       }
+    ],
+    "background": [
+      "Your team acquires images on a confocal microscope.",
+      "Your team saves images as TIFF files.",
+      "Your team stores images in per-experiment folders.",
+      "Your team captures three channels per field of view.",
+      "Your team uses a Python environment for image handling.",
+      "Your team runs metadata extraction on a workstation with 32 GB RAM.",
+      "Your team shares extracted tables with collaborators.",
+      "Your team keeps microscope logs in a separate spreadsheet."
     ]
   },
   {
     "id": "w10-5",
     "domain": "a research lab's analysis scripts",
-    "want": "Create a plotting script that generates figures from qPCR results.",
+    "want": "Write a script that computes calibration curves for analyte standards and flags test samples outside the curve range.",
     "conditions": [
       {
         "granted": true,
         "options": [
           {
-            "text": "Control samples are labeled WT in figures.",
-            "fact": "Your control group is labeled WT.",
-            "result": "Control samples appear as WT in figures."
+            "text": "Calibration fits are linear.",
+            "fact": "Your team fits calibration curves linearly.",
+            "result": "Calibration curves are fitted linearly."
           },
           {
-            "text": "Control samples are labeled Wild Type in figures.",
-            "fact": "Your control group is labeled Wild Type.",
-            "result": "Control samples appear as Wild Type in figures."
+            "text": "Calibration fits are spline.",
+            "fact": "Your team fits calibration curves with a spline.",
+            "result": "Calibration curves are fitted with a spline."
           }
         ]
       },
@@ -223,30 +271,42 @@
         "granted": true,
         "options": [
           {
-            "text": "Error bars show standard deviation.",
-            "fact": "Your lab reports standard deviation in summary tables.",
-            "result": "Error bars represent standard deviation."
+            "text": "Concentrations are reported in mM.",
+            "fact": "Your team reports analyte concentrations in mM.",
+            "result": "Concentration values are reported in mM."
           },
           {
-            "text": "Error bars show standard error.",
-            "fact": "Your lab reports standard error in summary tables.",
-            "result": "Error bars represent standard error."
+            "text": "Concentrations are reported in µM.",
+            "fact": "Your team reports analyte concentrations in µM.",
+            "result": "Concentration values are reported in µM."
           }
         ]
       },
       {
-        "granted": false,
+        "granted": true,
         "options": [
           {
-            "text": "Figures are saved as PDF files.",
-            "result": "Figures are saved with a PDF extension."
+            "text": "Out-of-range samples are labeled 'OOR'.",
+            "fact": "Your team labels out-of-range samples as OOR.",
+            "result": "Out-of-range samples are labeled OOR."
           },
           {
-            "text": "Figures are saved as PNG files.",
-            "result": "Figures are saved with a PNG extension."
+            "text": "Out-of-range samples are labeled 'EXT'.",
+            "fact": "Your team labels out-of-range samples as EXT.",
+            "result": "Out-of-range samples are labeled EXT."
           }
         ]
       }
+    ],
+    "background": [
+      "Your team runs calibration assays with eight standard concentrations.",
+      "Your team reads absorbance on a plate reader.",
+      "Your team processes calibration data in Python.",
+      "Your team keeps standard concentrations in a run sheet.",
+      "Your team runs batches of up to 30 test samples.",
+      "Your team reviews calibration curves before releasing results.",
+      "Your team archives calibration outputs with the run sheet.",
+      "Your team shares results with the chemistry group."
     ]
   }
 ]

@@ -2,20 +2,20 @@
   {
     "id": "w6-1",
     "domain": "a command-line tool for developers",
-    "want": "Build a command-line tool that generates changelog entries from the commits between two Git refs.",
+    "want": "Add a `logs` subcommand to the deployment CLI that prints recent entries for a named service, with a line limit and a case-insensitive text filter.",
     "conditions": [
       {
         "granted": true,
         "options": [
           {
-            "text": "Commit dates are shown in Pacific Time.",
-            "fact": "Your team works in Pacific Time.",
-            "result": "Commit dates appear in Pacific Time."
+            "text": "Log timestamps are displayed in UTC using ISO 8601 with a trailing `Z`.",
+            "fact": "Your deployment logs record timestamps in UTC.",
+            "result": "Log lines show timestamps in ISO 8601 UTC format with a trailing `Z`."
           },
           {
-            "text": "Commit dates are shown in Eastern Time.",
-            "fact": "Your team works in Eastern Time.",
-            "result": "Commit dates appear in Eastern Time."
+            "text": "Log timestamps are displayed in the office's local time using ISO 8601 with an offset.",
+            "fact": "Your deployment logs record timestamps in the office's local time zone.",
+            "result": "Log lines show timestamps in ISO 8601 local-time format with an offset."
           }
         ]
       },
@@ -23,49 +23,61 @@
         "granted": true,
         "options": [
           {
-            "text": "Entries are grouped under Added, Changed, Fixed, and Removed headings.",
-            "fact": "Your changelog uses Added, Changed, Fixed, and Removed headings.",
-            "result": "Entries are grouped under Added, Changed, Fixed, and Removed headings."
+            "text": "Matching log lines are printed newest first.",
+            "fact": "Your team's incident reviews start from the most recent log entry.",
+            "result": "Matching log lines print with the newest entry first."
           },
           {
-            "text": "Entries are grouped under Features, Improvements, Bug Fixes, and Removals headings.",
-            "fact": "Your changelog uses Features, Improvements, Bug Fixes, and Removals headings.",
-            "result": "Entries are grouped under Features, Improvements, Bug Fixes, and Removals headings."
+            "text": "Matching log lines are printed oldest first.",
+            "fact": "Your team's incident reviews start from the oldest log entry in the selected window.",
+            "result": "Matching log lines print with the oldest entry first."
           }
         ]
       },
       {
-        "granted": false,
+        "granted": true,
         "options": [
           {
-            "text": "Each entry ends with the short commit hash in parentheses.",
-            "result": "Each changelog entry ends with the short commit hash in parentheses."
+            "text": "The text filter matches whole words only.",
+            "fact": "Your log messages contain service names as standalone words.",
+            "result": "The text filter includes lines where the filter appears as a whole word."
           },
           {
-            "text": "Each entry ends with the full commit hash in parentheses.",
-            "result": "Each changelog entry ends with the full commit hash in parentheses."
+            "text": "The text filter matches substrings anywhere in a line.",
+            "fact": "Your log messages contain service names inside longer identifiers.",
+            "result": "The text filter includes lines where the filter appears anywhere in the line."
           }
         ]
       }
+    ],
+    "background": [
+      "Your deployment CLI reads service definitions from a `services.yaml` file in each repository.",
+      "Your team runs the deployment CLI from both macOS laptops and Linux build agents.",
+      "The deployment CLI already has subcommands named `deploy`, `status`, and `rollback`.",
+      "Your services write log entries to stdout in newline-delimited JSON.",
+      "Your team keeps service names in lowercase with hyphens.",
+      "The deployment CLI loads environment-specific settings from a `config/` directory.",
+      "Your team uses shell completion for the deployment CLI in Bash and Zsh.",
+      "The deployment CLI prints command help through a shared help formatter."
     ]
   },
   {
     "id": "w6-2",
     "domain": "a command-line tool for developers",
-    "want": "Create a command-line tool that checks JSON configuration files against a schema and reports validation errors.",
+    "want": "Add a `changelog` command to the release CLI that builds a Markdown changelog from commits since the last tag, grouped by commit type.",
     "conditions": [
       {
         "granted": true,
         "options": [
           {
-            "text": "The tool exits with status 2 when validation fails.",
-            "fact": "Your CI scripts treat exit status 1 as a tool crash.",
-            "result": "Validation failures produce exit status 2."
+            "text": "Commit-type group headings are written in Title Case.",
+            "fact": "Your release notes use Title Case for section headings.",
+            "result": "Commit-type groups appear under Title Case headings."
           },
           {
-            "text": "The tool exits with status 1 when validation fails.",
-            "fact": "Your CI scripts treat exit status 2 as a tool crash.",
-            "result": "Validation failures produce exit status 1."
+            "text": "Commit-type group headings are written in sentence case.",
+            "fact": "Your release notes use sentence case for section headings.",
+            "result": "Commit-type groups appear under sentence-case headings."
           }
         ]
       },
@@ -73,49 +85,61 @@
         "granted": true,
         "options": [
           {
-            "text": "Schemas are interpreted as JSON Schema draft 2020-12.",
-            "fact": "Your configuration schemas declare draft 2020-12.",
-            "result": "Schemas are interpreted using draft 2020-12."
+            "text": "Changelog entries use hyphen bullet markers.",
+            "fact": "Your repository's Markdown files use hyphen bullet markers.",
+            "result": "Changelog entries appear with hyphen bullet markers."
           },
           {
-            "text": "Schemas are interpreted as JSON Schema draft-07.",
-            "fact": "Your configuration schemas declare draft-07.",
-            "result": "Schemas are interpreted using draft-07."
+            "text": "Changelog entries use asterisk bullet markers.",
+            "fact": "Your repository's Markdown files use asterisk bullet markers.",
+            "result": "Changelog entries appear with asterisk bullet markers."
           }
         ]
       },
       {
-        "granted": false,
+        "granted": true,
         "options": [
           {
-            "text": "File paths in errors are relative to the repository root.",
-            "result": "Error messages show paths relative to the repository root."
+            "text": "Commits typed `chore` are omitted from the changelog.",
+            "fact": "Your team treats `chore` commits as internal-only changes.",
+            "result": "Changelog output omits commits typed `chore`."
           },
           {
-            "text": "File paths in errors are relative to the current working directory.",
-            "result": "Error messages show paths relative to the current working directory."
+            "text": "Commits typed `chore` are included in the changelog.",
+            "fact": "Your team treats `chore` commits as release-relevant changes.",
+            "result": "Changelog output includes commits typed `chore`."
           }
         ]
       }
+    ],
+    "background": [
+      "Your release CLI runs from the repository root.",
+      "Your team tags releases with annotated Git tags.",
+      "Commit messages follow Conventional Commits with types and optional scopes.",
+      "Your repositories keep changelog drafts in `docs/changelog/`.",
+      "Your release CLI has existing commands named `prepare` and `publish`.",
+      "The release CLI reads its version from a `VERSION` file.",
+      "Your team runs the release CLI in CI before creating a GitHub release.",
+      "The release CLI writes generated files with a trailing newline."
     ]
   },
   {
     "id": "w6-3",
     "domain": "a command-line tool for developers",
-    "want": "Build a command-line tool that creates a new service directory from a template and fills in initial project files.",
+    "want": "Add a `gen-api` command to the developer CLI that generates a TypeScript client from the project's OpenAPI spec and writes it to a target directory.",
     "conditions": [
       {
         "granted": true,
         "options": [
           {
-            "text": "Templates are read from the `templates` directory in the current repository.",
-            "fact": "Your templates live in a `templates` directory in each repository.",
-            "result": "Templates are loaded from the `templates` directory in the current repository."
+            "text": "Generated files use kebab-case names.",
+            "fact": "Your team names generated TypeScript files in kebab-case.",
+            "result": "The generated client files are named in kebab-case."
           },
           {
-            "text": "Templates are read from the `~/.config/service-templates` directory.",
-            "fact": "Your templates live in `~/.config/service-templates`.",
-            "result": "Templates are loaded from `~/.config/service-templates`."
+            "text": "Generated files use camelCase names.",
+            "fact": "Your team names generated TypeScript files in camelCase.",
+            "result": "The generated client files are named in camelCase."
           }
         ]
       },
@@ -123,14 +147,14 @@
         "granted": true,
         "options": [
           {
-            "text": "Generated source files start with the Apache 2.0 license header.",
-            "fact": "Your repositories use Apache 2.0 license headers.",
-            "result": "Generated source files begin with the Apache 2.0 license header."
+            "text": "The client is written to `src/generated/api` by default.",
+            "fact": "Your team keeps generated API clients under `src/generated/api`.",
+            "result": "The generated client is written under `src/generated/api`."
           },
           {
-            "text": "Generated source files start with the MIT license header.",
-            "fact": "Your repositories use MIT license headers.",
-            "result": "Generated source files begin with the MIT license header."
+            "text": "The client is written to `src/api/generated` by default.",
+            "fact": "Your team keeps generated API clients under `src/api/generated`.",
+            "result": "The generated client is written under `src/api/generated`."
           }
         ]
       },
@@ -138,34 +162,44 @@
         "granted": false,
         "options": [
           {
-            "text": "Service directories are named in kebab-case.",
-            "result": "Service directory names use kebab-case."
+            "text": "When the target directory is not empty, existing files are overwritten without prompting.",
+            "result": "Existing files in a non-empty target directory are overwritten without prompting."
           },
           {
-            "text": "Service directories are named in snake_case.",
-            "result": "Service directory names use snake_case."
+            "text": "When the target directory is not empty, the command exits with an error.",
+            "result": "The command exits with an error when the target directory is not empty."
           }
         ]
       }
+    ],
+    "background": [
+      "Your team runs the developer CLI with Node.js 20.",
+      "Your OpenAPI spec is stored at `openapi/service.yaml` in the repository.",
+      "Your team uses pnpm workspaces for package management.",
+      "The developer CLI is written in TypeScript and bundled with esbuild.",
+      "Your team runs CLI commands from the repository root.",
+      "The generated client is consumed by a React app in `apps/web`.",
+      "Your team requires generated code to pass ESLint before committing.",
+      "The OpenAPI spec marks internal endpoints with the `x-internal` extension."
     ]
   },
   {
     "id": "w6-4",
     "domain": "a command-line tool for developers",
-    "want": "Create a command-line tool that streams application logs and filters lines by severity and text pattern.",
+    "want": "Add a `db-reset` command to the developer CLI that resets a named local database to its seeded state and reports when it finishes.",
     "conditions": [
       {
         "granted": true,
         "options": [
           {
-            "text": "Severity labels are printed as DEBUG, INFO, WARN, ERROR.",
-            "fact": "Your dashboards parse the full severity labels.",
-            "result": "Severity labels appear as DEBUG, INFO, WARN, and ERROR."
+            "text": "The local database is reached through Docker on port 5433.",
+            "fact": "Your local development database runs in Docker on port 5433.",
+            "result": "The reset command connects to the local Postgres instance on port 5433."
           },
           {
-            "text": "Severity labels are printed as DBG, INF, WRN, ERR.",
-            "fact": "Your dashboards parse the abbreviated severity labels.",
-            "result": "Severity labels appear as DBG, INF, WRN, and ERR."
+            "text": "The local database is reached through Homebrew on port 5432.",
+            "fact": "Your local development database is a Homebrew service on port 5432.",
+            "result": "The reset command connects to the local Postgres instance on port 5432."
           }
         ]
       },
@@ -173,49 +207,61 @@
         "granted": true,
         "options": [
           {
-            "text": "Timestamps are rendered in Pacific Time.",
-            "fact": "Your team works in Pacific Time.",
-            "result": "Timestamps appear in Pacific Time."
+            "text": "Local seed data is loaded from `db/seeds/development.rb`.",
+            "fact": "Your team keeps local seed data in `db/seeds/development.rb`.",
+            "result": "The reset loads seed data from `db/seeds/development.rb`."
           },
           {
-            "text": "Timestamps are rendered in Eastern Time.",
-            "fact": "Your team works in Eastern Time.",
-            "result": "Timestamps appear in Eastern Time."
+            "text": "Local seed data is loaded from `db/seeds/local.rb`.",
+            "fact": "Your team keeps local seed data in `db/seeds/local.rb`.",
+            "result": "The reset loads seed data from `db/seeds/local.rb`."
           }
         ]
       },
       {
-        "granted": false,
+        "granted": true,
         "options": [
           {
-            "text": "Text patterns match case-sensitively.",
-            "result": "Pattern matching is case-sensitive."
+            "text": "The reset leaves the local database's tables in the `core` schema.",
+            "fact": "Your team keeps local database tables in the `core` schema.",
+            "result": "The reset leaves the local database's tables in the `core` schema."
           },
           {
-            "text": "Text patterns match case-insensitively.",
-            "result": "Pattern matching is case-insensitive."
+            "text": "The reset leaves the local database's tables in the `app` schema.",
+            "fact": "Your team keeps local database tables in the `app` schema.",
+            "result": "The reset leaves the local database's tables in the `app` schema."
           }
         ]
       }
+    ],
+    "background": [
+      "Your team writes developer CLI commands in Ruby with Thor.",
+      "The CLI source lives under `lib/dev_cli/commands`.",
+      "Developers invoke the CLI through `bin/dev`.",
+      "The service uses Rails 7.1.",
+      "Local environment variables are loaded with `dotenv`.",
+      "The team runs `bundle exec rspec` for tests.",
+      "Command documentation is kept in `docs/developer-cli.md`.",
+      "Your team uses `rubocop` for Ruby style checks."
     ]
   },
   {
     "id": "w6-5",
     "domain": "a command-line tool for developers",
-    "want": "Build a command-line tool that scans project dependencies and reports their licenses.",
+    "want": "Add a `deps-graph` command to the build CLI that prints a DOT graph of a named workspace package's dependencies, with flags for depth and filtering.",
     "conditions": [
       {
         "granted": true,
         "options": [
           {
-            "text": "Findings are printed as a CSV table.",
-            "fact": "Your compliance team imports license reports as CSV.",
-            "result": "License findings are emitted as a CSV table."
+            "text": "Nodes are labeled with the package name and resolved version.",
+            "fact": "Your team labels dependency diagrams with package names and resolved versions.",
+            "result": "Graph nodes show package names and resolved versions."
           },
           {
-            "text": "Findings are printed as a Markdown table.",
-            "fact": "Your compliance team pastes license reports into Markdown tickets.",
-            "result": "License findings are emitted as a Markdown table."
+            "text": "Nodes are labeled with the package name and no version.",
+            "fact": "Your team labels dependency diagrams with package names only.",
+            "result": "Graph nodes show package names and no versions."
           }
         ]
       },
@@ -223,30 +269,42 @@
         "granted": true,
         "options": [
           {
-            "text": "The allowlist includes MIT, Apache-2.0, and BSD-3-Clause.",
-            "fact": "Your legal team's approved license list includes MIT, Apache-2.0, and BSD-3-Clause.",
-            "result": "License checks allow MIT, Apache-2.0, and BSD-3-Clause."
+            "text": "Edges point from a package to its dependencies.",
+            "fact": "Your team reads dependency graphs with arrows from a package to its dependencies.",
+            "result": "Edges point from a package to its dependencies."
           },
           {
-            "text": "The allowlist includes MIT, Apache-2.0, and ISC.",
-            "fact": "Your legal team's approved license list includes MIT, Apache-2.0, and ISC.",
-            "result": "License checks allow MIT, Apache-2.0, and ISC."
+            "text": "Edges point from a package to its dependents.",
+            "fact": "Your team reads dependency graphs with arrows from a package to its dependents.",
+            "result": "Edges point from a package to its dependents."
           }
         ]
       },
       {
-        "granted": false,
+        "granted": true,
         "options": [
           {
-            "text": "The tool exits with status 1 when it finds a disallowed license.",
-            "result": "A disallowed license produces exit status 1."
+            "text": "With no depth flag, the graph includes only direct dependencies.",
+            "fact": "Your team's build reviews focus on direct dependency changes.",
+            "result": "Without a depth flag, the graph shows only direct dependencies."
           },
           {
-            "text": "The tool exits with status 0 when it finds a disallowed license.",
-            "result": "A disallowed license produces exit status 0."
+            "text": "With no depth flag, the graph includes all transitive dependencies.",
+            "fact": "Your team's build reviews cover the full transitive dependency tree.",
+            "result": "Without a depth flag, the graph shows all transitive dependencies."
           }
         ]
       }
+    ],
+    "background": [
+      "Your team keeps the build CLI source under `tools/build-cli`.",
+      "Your workspace packages live under `packages/`.",
+      "Your team uses pnpm workspaces for the repository.",
+      "The build CLI is installed through the repository's dev dependencies.",
+      "Your CI runs the build CLI on Linux runners.",
+      "The build CLI currently provides `build`, `clean`, and `inspect` commands.",
+      "Your team stores command usage notes under `docs/cli`.",
+      "Your team names workspace packages with a shared `@acme/` prefix."
     ]
   }
 ]

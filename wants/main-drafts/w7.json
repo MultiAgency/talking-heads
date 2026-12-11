@@ -2,20 +2,20 @@
   {
     "id": "w7-1",
     "domain": "an online bookshop",
-    "want": "Add a gift-wrapping choice to the checkout flow.",
+    "want": "Add a public order status page where customers can follow an order after checkout.",
     "conditions": [
       {
         "granted": true,
         "options": [
           {
-            "text": "Gift wrapping costs $4.50 per order.",
-            "fact": "Your shop charges $4.50 for gift wrapping.",
-            "result": "The checkout shows a $4.50 gift-wrapping charge."
+            "text": "Order timestamps are shown in Pacific Time.",
+            "fact": "Your operations team works in Pacific Time.",
+            "result": "Order timestamps appear in Pacific Time."
           },
           {
-            "text": "Gift wrapping costs $6.00 per order.",
-            "fact": "Your shop charges $6.00 for gift wrapping.",
-            "result": "The checkout shows a $6.00 gift-wrapping charge."
+            "text": "Order timestamps are shown in Eastern Time.",
+            "fact": "Your operations team works in Eastern Time.",
+            "result": "Order timestamps appear in Eastern Time."
           }
         ]
       },
@@ -23,14 +23,14 @@
         "granted": true,
         "options": [
           {
-            "text": "Gift messages are limited to 120 characters.",
-            "fact": "Your gift messages are limited to 120 characters.",
-            "result": "The gift-message field accepts up to 120 characters."
+            "text": "Order stages are labeled Processing, Packed, Shipped, and Delivered.",
+            "fact": "Your support team uses Processing, Packed, Shipped, and Delivered in its order macros.",
+            "result": "The status page uses the labels Processing, Packed, Shipped, and Delivered."
           },
           {
-            "text": "Gift messages are limited to 240 characters.",
-            "fact": "Your gift messages are limited to 240 characters.",
-            "result": "The gift-message field accepts up to 240 characters."
+            "text": "Order stages are labeled Received, Preparing, In transit, and Completed.",
+            "fact": "Your support team uses Received, Preparing, In transit, and Completed in its order macros.",
+            "result": "The status page uses the labels Received, Preparing, In transit, and Completed."
           }
         ]
       },
@@ -38,34 +38,44 @@
         "granted": false,
         "options": [
           {
-            "text": "Gift wrapping is offered only for in-stock items.",
-            "result": "Gift wrapping is selectable only on in-stock items."
+            "text": "Customers look up an order with the order number and the checkout email address.",
+            "result": "The order lookup form asks for the order number and the checkout email address."
           },
           {
-            "text": "Gift wrapping is offered for in-stock and preorder items.",
-            "result": "Gift wrapping is selectable on in-stock and preorder items."
+            "text": "Customers look up an order with the order number and the shipping ZIP code.",
+            "result": "The order lookup form asks for the order number and the shipping ZIP code."
           }
         ]
       }
+    ],
+    "background": [
+      "Your fulfillment center sends shipment updates to the storefront through a webhook.",
+      "Your support team links to the order status page from its email replies.",
+      "Your orders can contain multiple books in one parcel.",
+      "Your warehouse scans each parcel before handoff to the carrier.",
+      "Your site shows the order status page on a separate public URL.",
+      "Your team reviews the support inbox every weekday morning.",
+      "Your storefront uses a shared header and footer on public pages.",
+      "Your order data is stored in the same database as the catalog."
     ]
   },
   {
     "id": "w7-2",
     "domain": "an online bookshop",
-    "want": "Create a preorder notification signup for upcoming titles.",
+    "want": "Add a gift wrapping choice to checkout with a gift message field.",
     "conditions": [
       {
         "granted": true,
         "options": [
           {
-            "text": "Preorder alerts are sent by email.",
-            "fact": "Your shop sends release alerts by email.",
-            "result": "The signup collects an email address for release alerts."
+            "text": "Gift wrapping costs $4.95 per order.",
+            "fact": "Your store charges $4.95 for gift wrapping on manual orders.",
+            "result": "Gift wrapping is priced at $4.95 per order."
           },
           {
-            "text": "Preorder alerts are sent by SMS.",
-            "fact": "Your shop sends release alerts by SMS.",
-            "result": "The signup collects a mobile number for release alerts."
+            "text": "Gift wrapping costs $6.95 per order.",
+            "fact": "Your store charges $6.95 for gift wrapping on manual orders.",
+            "result": "Gift wrapping is priced at $6.95 per order."
           }
         ]
       },
@@ -73,14 +83,14 @@
         "granted": true,
         "options": [
           {
-            "text": "Signups close 7 days before the release date.",
-            "fact": "Your preorder signups close 7 days before each release date.",
-            "result": "The signup closes 7 days before each release date."
+            "text": "Gift messages are limited to 200 characters.",
+            "fact": "Your customer service guidelines cap gift messages at 200 characters.",
+            "result": "The gift message field accepts up to 200 characters."
           },
           {
-            "text": "Signups close 14 days before the release date.",
-            "fact": "Your preorder signups close 14 days before each release date.",
-            "result": "The signup closes 14 days before each release date."
+            "text": "Gift messages are limited to 500 characters.",
+            "fact": "Your customer service guidelines cap gift messages at 500 characters.",
+            "result": "The gift message field accepts up to 500 characters."
           }
         ]
       },
@@ -88,34 +98,44 @@
         "granted": false,
         "options": [
           {
-            "text": "Customers sign up for a specific format.",
-            "result": "The signup includes a format choice for each title."
+            "text": "The gift message is printed on a separate gift card.",
+            "result": "The gift message is printed on a separate gift card."
           },
           {
-            "text": "Customers sign up for the title regardless of format.",
-            "result": "The signup records the title without a format field."
+            "text": "The gift message is printed on the packing slip.",
+            "result": "The gift message is printed on the packing slip."
           }
         ]
       }
+    ],
+    "background": [
+      "Your checkout has three steps: cart, shipping, and payment.",
+      "Your warehouse stocks two gift-wrap paper designs.",
+      "Your support team handles gift-wrap requests manually today.",
+      "Your orders can include multiple shipping addresses.",
+      "Your checkout uses a single-page layout on mobile.",
+      "Your payment provider supports order-level surcharges.",
+      "Your storefront shows order totals in a summary panel before payment.",
+      "Your team updates checkout copy through a translation file."
     ]
   },
   {
     "id": "w7-3",
     "domain": "an online bookshop",
-    "want": "Add a staff picks shelf to the homepage.",
+    "want": "Add a reading-level filter to the book catalog page.",
     "conditions": [
       {
         "granted": true,
         "options": [
           {
-            "text": "The shelf displays 6 staff picks.",
-            "fact": "Your homepage shelf is set to hold 6 staff picks.",
-            "result": "The shelf displays 6 staff picks."
+            "text": "Reading levels are labeled Ages 4–8, Ages 9–12, and Ages 13+.",
+            "fact": "Your children's section uses the age bands 4–8, 9–12, and 13+.",
+            "result": "The filter uses the labels Ages 4–8, Ages 9–12, and Ages 13+."
           },
           {
-            "text": "The shelf displays 9 staff picks.",
-            "fact": "Your homepage shelf is set to hold 9 staff picks.",
-            "result": "The shelf displays 9 staff picks."
+            "text": "Reading levels are labeled Early Reader, Middle Grade, and Young Adult.",
+            "fact": "Your children's section uses the bands Early Reader, Middle Grade, and Young Adult.",
+            "result": "The filter uses the labels Early Reader, Middle Grade, and Young Adult."
           }
         ]
       },
@@ -123,14 +143,14 @@
         "granted": true,
         "options": [
           {
-            "text": "Staff picks rotate daily at 9 a.m. Pacific Time.",
-            "fact": "Your staff picks rotate daily at 9 a.m. Pacific Time.",
-            "result": "The picks refresh daily at 9 a.m. Pacific Time."
+            "text": "Reading-level options are ordered from youngest to oldest.",
+            "fact": "Your catalog team lists reading levels from youngest to oldest in its spreadsheets.",
+            "result": "The reading-level options are ordered from youngest to oldest."
           },
           {
-            "text": "Staff picks rotate weekly on Monday at 9 a.m. Pacific Time.",
-            "fact": "Your staff picks rotate weekly on Monday at 9 a.m. Pacific Time.",
-            "result": "The picks refresh weekly on Monday at 9 a.m. Pacific Time."
+            "text": "Reading-level options are ordered from oldest to youngest.",
+            "fact": "Your catalog team lists reading levels from oldest to youngest in its spreadsheets.",
+            "result": "The reading-level options are ordered from oldest to youngest."
           }
         ]
       },
@@ -138,34 +158,44 @@
         "granted": false,
         "options": [
           {
-            "text": "Each pick shows the staff member's first name.",
-            "result": "Each pick displays the staff member's first name."
+            "text": "Customers can select one reading level at a time.",
+            "result": "The reading-level filter allows one selection at a time."
           },
           {
-            "text": "Each pick shows the staff member's initials.",
-            "result": "Each pick displays the staff member's initials."
+            "text": "Customers can select multiple reading levels.",
+            "result": "The reading-level filter allows multiple selections."
           }
         ]
       }
+    ],
+    "background": [
+      "Your catalog page currently shows 24 books per page.",
+      "Your book records include a children's category flag.",
+      "Your team maintains catalog metadata in a shared spreadsheet.",
+      "Your catalog page has a sidebar on desktop and a drawer on mobile.",
+      "Your book covers are served from a CDN.",
+      "Your team adds new titles every Tuesday.",
+      "Your catalog search index updates nightly.",
+      "Your catalog page URL includes the selected category."
     ]
   },
   {
     "id": "w7-4",
     "domain": "an online bookshop",
-    "want": "Build an order tracking page for shipped orders.",
+    "want": "Add a preorder badge and release date to book product pages.",
     "conditions": [
       {
         "granted": true,
         "options": [
           {
-            "text": "Tracking links point to Canada Post.",
-            "fact": "Your shop ships orders through Canada Post.",
-            "result": "The tracking page links to Canada Post tracking."
+            "text": "Release dates are shown as Month Day, Year.",
+            "fact": "Your editorial calendar writes release dates as Month Day, Year.",
+            "result": "Release dates appear as Month Day, Year."
           },
           {
-            "text": "Tracking links point to Royal Mail.",
-            "fact": "Your shop ships orders through Royal Mail.",
-            "result": "The tracking page links to Royal Mail tracking."
+            "text": "Release dates are shown as Day Month Year.",
+            "fact": "Your editorial calendar writes release dates as Day Month Year.",
+            "result": "Release dates appear as Day Month Year."
           }
         ]
       },
@@ -173,14 +203,14 @@
         "granted": true,
         "options": [
           {
-            "text": "Statuses use the labels Packed, Shipped, and Delivered.",
-            "fact": "Your fulfillment team uses the status labels Packed, Shipped, and Delivered.",
-            "result": "The order status displays Packed, Shipped, or Delivered."
+            "text": "The preorder badge appears above the book title.",
+            "fact": "Your product page template places status badges above the book title.",
+            "result": "The preorder badge appears above the book title."
           },
           {
-            "text": "Statuses use the labels Preparing, In transit, and Received.",
-            "fact": "Your fulfillment team uses the status labels Preparing, In transit, and Received.",
-            "result": "The order status displays Preparing, In transit, or Received."
+            "text": "The preorder badge appears beside the book title.",
+            "fact": "Your product page template places status badges beside the book title.",
+            "result": "The preorder badge appears beside the book title."
           }
         ]
       },
@@ -188,34 +218,44 @@
         "granted": false,
         "options": [
           {
-            "text": "Order tracking is available to guests with an order number and email.",
-            "result": "The tracking page opens for guests who enter an order number and email."
+            "text": "The release date appears above the price.",
+            "result": "The release date appears above the price."
           },
           {
-            "text": "Order tracking is available only to signed-in customers.",
-            "result": "The tracking page opens only for signed-in customers."
+            "text": "The release date appears below the price.",
+            "result": "The release date appears below the price."
           }
         ]
       }
+    ],
+    "background": [
+      "Your product pages show author, format, and ISBN in a details block.",
+      "Your product page template is shared by print and ebook editions.",
+      "Your book cover images are square on product pages.",
+      "Your product pages include a customer reviews section.",
+      "Your inventory sync runs every hour.",
+      "Your product page URLs use the ISBN.",
+      "Your team publishes product pages in batches on Thursdays.",
+      "Your product pages use a shared metadata file for title and author."
     ]
   },
   {
     "id": "w7-5",
     "domain": "an online bookshop",
-    "want": "Add a bulk order quote request form for schools and libraries.",
+    "want": "Add a staff picks carousel to the homepage.",
     "conditions": [
       {
         "granted": true,
         "options": [
           {
-            "text": "Quote requests are answered within 2 business days.",
-            "fact": "Your team answers bulk quote requests within 2 business days.",
-            "result": "The form confirms a 2-business-day response time."
+            "text": "The staff picks carousel advances every 8 seconds.",
+            "fact": "Your homepage banners rotate every 8 seconds.",
+            "result": "The staff picks carousel advances every 8 seconds."
           },
           {
-            "text": "Quote requests are answered within 5 business days.",
-            "fact": "Your team answers bulk quote requests within 5 business days.",
-            "result": "The form confirms a 5-business-day response time."
+            "text": "The staff picks carousel advances every 12 seconds.",
+            "fact": "Your homepage banners rotate every 12 seconds.",
+            "result": "The staff picks carousel advances every 12 seconds."
           }
         ]
       },
@@ -223,14 +263,14 @@
         "granted": true,
         "options": [
           {
-            "text": "Bulk quotes apply discounts at 10, 25, and 50 copies.",
-            "fact": "Your bulk quote discounts start at 10, 25, and 50 copies.",
-            "result": "The quote summary applies discounts at 10, 25, and 50 copies."
+            "text": "The carousel heading reads Staff Picks.",
+            "fact": "Your marketing team calls this section Staff Picks in its homepage plan.",
+            "result": "The carousel heading reads Staff Picks."
           },
           {
-            "text": "Bulk quotes apply discounts at 20, 40, and 100 copies.",
-            "fact": "Your bulk quote discounts start at 20, 40, and 100 copies.",
-            "result": "The quote summary applies discounts at 20, 40, and 100 copies."
+            "text": "The carousel heading reads Books We Love.",
+            "fact": "Your marketing team calls this section Books We Love in its homepage plan.",
+            "result": "The carousel heading reads Books We Love."
           }
         ]
       },
@@ -238,15 +278,25 @@
         "granted": false,
         "options": [
           {
-            "text": "The form requires a purchase order number.",
-            "result": "The form marks the purchase order number as required."
+            "text": "The carousel shows 12 staff picks.",
+            "result": "The carousel contains 12 staff picks."
           },
           {
-            "text": "The form requires an institutional email address.",
-            "result": "The form marks the institutional email address as required."
+            "text": "The carousel shows 20 staff picks.",
+            "result": "The carousel contains 20 staff picks."
           }
         ]
       }
+    ],
+    "background": [
+      "Your homepage currently has a hero banner and a new arrivals row.",
+      "Your homepage is built from reusable content blocks.",
+      "Your marketing team updates homepage content every Monday.",
+      "Your homepage uses a 12-column grid on desktop.",
+      "Your homepage images are served in WebP format.",
+      "Your homepage has a newsletter signup below the main content.",
+      "Your homepage is cached for five minutes.",
+      "Your homepage content blocks are ordered in a CMS."
     ]
   }
 ]

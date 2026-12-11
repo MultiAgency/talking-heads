@@ -2,20 +2,20 @@
   {
     "id": "w4-1",
     "domain": "a data pipeline for sales reports",
-    "want": "Create a weekly sales summary that shows booked revenue by sales region.",
+    "want": "Build a scheduled job that produces daily regional sales totals for the sales dashboard.",
     "conditions": [
       {
         "granted": true,
         "options": [
           {
-            "text": "Fiscal weeks start on Sunday.",
-            "fact": "Your sales team's fiscal weeks start on Sunday.",
-            "result": "Fiscal weeks in the summary begin on Sunday."
+            "text": "Daily totals are grouped by Pacific Time calendar days.",
+            "fact": "Your reporting calendars follow Pacific Time.",
+            "result": "Daily totals are grouped by Pacific Time calendar day."
           },
           {
-            "text": "Fiscal weeks start on Monday.",
-            "fact": "Your sales team's fiscal weeks start on Monday.",
-            "result": "Fiscal weeks in the summary begin on Monday."
+            "text": "Daily totals are grouped by Eastern Time calendar days.",
+            "fact": "Your reporting calendars follow Eastern Time.",
+            "result": "Daily totals are grouped by Eastern Time calendar day."
           }
         ]
       },
@@ -23,14 +23,14 @@
         "granted": true,
         "options": [
           {
-            "text": "Regions are labeled AMER, EMEA, and APAC.",
-            "fact": "Your sales organization uses AMER, EMEA, and APAC as its region labels.",
-            "result": "Regions appear as AMER, EMEA, and APAC."
+            "text": "Region labels come from the CRM account region field.",
+            "fact": "Your sales team keeps account regions in the CRM.",
+            "result": "Region labels are populated from the CRM account region field."
           },
           {
-            "text": "Regions are labeled Americas, Europe, and Asia.",
-            "fact": "Your sales organization uses Americas, Europe, and Asia as its region labels.",
-            "result": "Regions appear as Americas, Europe, and Asia."
+            "text": "Region labels come from the finance cost-center region field.",
+            "fact": "Your finance team keeps cost-center regions in the finance system.",
+            "result": "Region labels are populated from the finance cost-center region field."
           }
         ]
       },
@@ -38,34 +38,44 @@
         "granted": false,
         "options": [
           {
-            "text": "The summary is delivered in CSV format.",
-            "result": "The summary is delivered in CSV format."
+            "text": "Sales totals include tax.",
+            "result": "Sales totals include tax."
           },
           {
-            "text": "The summary is delivered in XLSX format.",
-            "result": "The summary is delivered in XLSX format."
+            "text": "Sales totals exclude tax.",
+            "result": "Sales totals exclude tax."
           }
         ]
       }
+    ],
+    "background": [
+      "The sales fact table is named fct_sales_orders.",
+      "The reporting dashboard is built in Looker.",
+      "The pipeline is orchestrated with Airflow.",
+      "The data warehouse runs on Snowflake.",
+      "The raw sales orders land in the raw_sales schema.",
+      "The dashboard is used by the sales leadership team.",
+      "Your analytics team reviews pipeline changes in pull requests.",
+      "The sales orders source includes a deal_id column."
     ]
   },
   {
     "id": "w4-2",
     "domain": "a data pipeline for sales reports",
-    "want": "Build a pipeline that joins sales orders to product catalog records for the monthly sales report.",
+    "want": "Build a daily refresh job that loads the previous day's closed sales deals into the sales fact table.",
     "conditions": [
       {
         "granted": true,
         "options": [
           {
-            "text": "Product catalog records are keyed by SKU.",
-            "fact": "Your product catalog is keyed by SKU.",
-            "result": "Product joins use SKU as the catalog key."
+            "text": "The reporting day rolls over at midnight Pacific Time.",
+            "fact": "Your operations team runs on Pacific Time.",
+            "result": "The job selects deals closed after midnight Pacific Time."
           },
           {
-            "text": "Product catalog records are keyed by manufacturer part number.",
-            "fact": "Your product catalog is keyed by manufacturer part number.",
-            "result": "Product joins use manufacturer part number as the catalog key."
+            "text": "The reporting day rolls over at midnight UTC.",
+            "fact": "Your operations team runs on UTC.",
+            "result": "The job selects deals closed after midnight UTC."
           }
         ]
       },
@@ -73,14 +83,14 @@
         "granted": true,
         "options": [
           {
-            "text": "Sales counts include orders with Booked or Shipped status.",
-            "fact": "Your sales team treats Booked and Shipped as the active sales statuses.",
-            "result": "Sales counts include orders with Booked or Shipped status."
+            "text": "Deals count as closed on their CRM Closed Won date.",
+            "fact": "Your sales team records deal closures in the CRM.",
+            "result": "The job loads deals dated by their CRM Closed Won timestamp."
           },
           {
-            "text": "Sales counts include orders with Closed Won or Invoiced status.",
-            "fact": "Your sales team treats Closed Won and Invoiced as the active sales statuses.",
-            "result": "Sales counts include orders with Closed Won or Invoiced status."
+            "text": "Deals count as closed on their ERP invoice date.",
+            "fact": "Your finance team records revenue on ERP invoices.",
+            "result": "The job loads deals dated by their ERP invoice date."
           }
         ]
       },
@@ -88,34 +98,44 @@
         "granted": false,
         "options": [
           {
-            "text": "Currency conversion uses the monthly average rate.",
-            "result": "Currency conversion uses the monthly average rate."
+            "text": "A failed run posts an alert to the data team's Slack channel.",
+            "result": "Failed runs post a message to the team's Slack channel."
           },
           {
-            "text": "Currency conversion uses the daily exchange rate.",
-            "result": "Currency conversion uses the daily exchange rate."
+            "text": "A failed run sends an alert to the data team's email list.",
+            "result": "Failed runs send an email to the team's distribution list."
           }
         ]
       }
+    ],
+    "background": [
+      "Your sales fact table feeds the monthly commission calculation.",
+      "Your CRM is Salesforce and holds all opportunity records.",
+      "Your ERP is NetSuite, and invoices are posted within a day of fulfillment.",
+      "Your warehouse has raw, staging, and reporting schemas.",
+      "Your team uses dbt for all staging transformations.",
+      "Your warehouse stores about three years of sales history.",
+      "Your sales fact table is queried by the weekly pipeline health dashboard.",
+      "Your deal amounts are stored in USD for domestic deals and in local currency for international deals."
     ]
   },
   {
     "id": "w4-3",
     "domain": "a data pipeline for sales reports",
-    "want": "Add data quality checks to the sales reporting pipeline before publication.",
+    "want": "Create a data-quality check that flags sales orders with missing territory codes before they reach the reporting layer.",
     "conditions": [
       {
         "granted": true,
         "options": [
           {
-            "text": "Quality alerts are posted to the #sales-ops Slack channel.",
-            "fact": "Your sales operations team uses #sales-ops for pipeline alerts.",
-            "result": "Quality alerts are posted to #sales-ops."
+            "text": "An order counts as missing a territory code when the field is blank.",
+            "fact": "Your CRM leaves the territory field blank when no territory is assigned.",
+            "result": "Orders with a blank territory code are flagged."
           },
           {
-            "text": "Quality alerts are sent to the sales-ops email list.",
-            "fact": "Your sales operations team uses a sales-ops email list for pipeline alerts.",
-            "result": "Quality alerts are sent to the sales-ops email list."
+            "text": "An order counts as missing a territory code when the field is blank or set to UNKNOWN.",
+            "fact": "Your CRM sets unassigned territories to the value UNKNOWN.",
+            "result": "Orders with a blank or UNKNOWN territory code are flagged."
           }
         ]
       },
@@ -123,49 +143,61 @@
         "granted": true,
         "options": [
           {
-            "text": "Revenue checks compare values at the order-line level.",
-            "fact": "Your sales data is stored at the order-line level.",
-            "result": "Revenue checks compare values at the order-line level."
+            "text": "Flagged orders are kept in a quarantine table.",
+            "fact": "Your data team reviews quarantined records each morning.",
+            "result": "Flagged orders are written to a quarantine table."
           },
           {
-            "text": "Revenue checks compare values at the order level.",
-            "fact": "Your sales data is stored at the order level.",
-            "result": "Revenue checks compare values at the order level."
+            "text": "Flagged orders are kept in staging with a flag column set.",
+            "fact": "Your data team reviews flagged staging records each morning.",
+            "result": "Flagged orders remain in staging with a flag column set."
           }
         ]
       },
       {
-        "granted": false,
+        "granted": true,
         "options": [
           {
-            "text": "Quality failures block report publication.",
-            "result": "Quality failures block report publication."
+            "text": "Territory codes are looked up from the account's billing address.",
+            "fact": "Your sales team assigns territories from billing addresses.",
+            "result": "The check resolves territory codes from the billing address."
           },
           {
-            "text": "Quality failures warn but allow publication.",
-            "result": "Quality failures warn but allow publication."
+            "text": "Territory codes are looked up from the account's shipping address.",
+            "fact": "Your sales team assigns territories from shipping addresses.",
+            "result": "The check resolves territory codes from the shipping address."
           }
         ]
       }
+    ],
+    "background": [
+      "Your order data arrives from three channels: direct, partner, and online.",
+      "Your reporting layer is built from dbt models in the reporting schema.",
+      "Your data team triages pipeline issues in a weekly stand-up.",
+      "Your warehouse contains about 500,000 order rows.",
+      "Your CRM is the system of record for account addresses.",
+      "Your reporting layer feeds the sales operations dashboard.",
+      "Your orders are loaded hourly from the order management system.",
+      "Your team documents pipeline checks in a Confluence space."
     ]
   },
   {
     "id": "w4-4",
     "domain": "a data pipeline for sales reports",
-    "want": "Create a historical sales report covering three years of transaction data.",
+    "want": "Build a reconciliation report that compares sales totals in the reporting warehouse with totals from the CRM and lists differences for the sales operations team.",
     "conditions": [
       {
         "granted": true,
         "options": [
           {
-            "text": "Fiscal years begin in February.",
-            "fact": "Your company's fiscal years begin in February.",
-            "result": "Fiscal years in the report begin in February."
+            "text": "The discrepancy list is ordered by absolute variance, largest first.",
+            "fact": "Your sales operations team reviews discrepancies by absolute variance, largest first.",
+            "result": "The delivered discrepancy list is ordered by absolute variance, largest first."
           },
           {
-            "text": "Fiscal years begin in July.",
-            "fact": "Your company's fiscal years begin in July.",
-            "result": "Fiscal years in the report begin in July."
+            "text": "The discrepancy list is ordered by sales rep name, A to Z.",
+            "fact": "Your sales operations team reviews discrepancies by sales rep name, A to Z.",
+            "result": "The delivered discrepancy list is ordered by sales rep name, A to Z."
           }
         ]
       },
@@ -173,49 +205,61 @@
         "granted": true,
         "options": [
           {
-            "text": "Historical transactions come from the SALES_HIST table in Snowflake.",
-            "fact": "Your historical transactions are stored in the SALES_HIST table in Snowflake.",
-            "result": "Historical transactions come from the SALES_HIST table in Snowflake."
+            "text": "CRM totals are counted by booking date.",
+            "fact": "Your sales operations team attributes CRM revenue to booking date.",
+            "result": "The CRM totals in the reconciliation are counted by booking date."
           },
           {
-            "text": "Historical transactions come from the sales_history table in BigQuery.",
-            "fact": "Your historical transactions are stored in the sales_history table in BigQuery.",
-            "result": "Historical transactions come from the sales_history table in BigQuery."
+            "text": "CRM totals are counted by closed-won date.",
+            "fact": "Your sales operations team attributes CRM revenue to closed-won date.",
+            "result": "The CRM totals in the reconciliation are counted by closed-won date."
           }
         ]
       },
       {
-        "granted": false,
+        "granted": true,
         "options": [
           {
-            "text": "The report includes returns and cancellations.",
-            "result": "The report includes returns and cancellations."
+            "text": "Differences below $1 in absolute value are omitted from the report.",
+            "fact": "Your sales operations team treats differences below $1 in absolute value as immaterial.",
+            "result": "The report omits differences below $1 in absolute value."
           },
           {
-            "text": "The report excludes returns and cancellations.",
-            "result": "The report excludes returns and cancellations."
+            "text": "Differences below $10 in absolute value are omitted from the report.",
+            "fact": "Your sales operations team treats differences below $10 in absolute value as immaterial.",
+            "result": "The report omits differences below $10 in absolute value."
           }
         ]
       }
+    ],
+    "background": [
+      "Your reporting warehouse stores sales totals in a schema owned by the analytics team.",
+      "Your CRM exports reach the warehouse as nightly CSV files.",
+      "Your sales operations team reviews reconciliation output every Monday morning.",
+      "Your sales reps are organized into four regional teams.",
+      "Your reporting warehouse runs on PostgreSQL.",
+      "Your sales dashboard reads from a semantic layer maintained by the analytics team.",
+      "Your CRM contains a custom employee ID field for each sales rep.",
+      "Your sales operations team keeps a spreadsheet of known reconciliation exceptions."
     ]
   },
   {
     "id": "w4-5",
     "domain": "a data pipeline for sales reports",
-    "want": "Build an export of sales report data for the finance team's month-end close.",
+    "want": "Build a monthly sales summary job that aggregates order-line revenue into the sales reporting mart.",
     "conditions": [
       {
         "granted": true,
         "options": [
           {
-            "text": "Month-end close completes on the fifth business day.",
-            "fact": "Your finance team completes month-end close on the fifth business day.",
-            "result": "Month-end close data is finalized on the fifth business day."
+            "text": "Fiscal periods start on the 1st of each month.",
+            "fact": "Your finance team's fiscal periods start on the 1st of each month.",
+            "result": "Monthly summary rows are keyed to fiscal periods starting on the 1st."
           },
           {
-            "text": "Month-end close completes on the third business day.",
-            "fact": "Your finance team completes month-end close on the third business day.",
-            "result": "Month-end close data is finalized on the third business day."
+            "text": "Fiscal periods start on the 15th of each month.",
+            "fact": "Your finance team's fiscal periods start on the 15th of each month.",
+            "result": "Monthly summary rows are keyed to fiscal periods starting on the 15th."
           }
         ]
       },
@@ -223,14 +267,14 @@
         "granted": true,
         "options": [
           {
-            "text": "Cost center codes use a four-digit prefix.",
-            "fact": "Your finance team's cost center codes use a four-digit prefix.",
-            "result": "Cost center codes appear with a four-digit prefix."
+            "text": "Revenue amounts are reported in USD.",
+            "fact": "Your sales reporting mart stores revenue amounts in USD.",
+            "result": "Revenue amounts are stored in USD."
           },
           {
-            "text": "Cost center codes use a six-digit prefix.",
-            "fact": "Your finance team's cost center codes use a six-digit prefix.",
-            "result": "Cost center codes appear with a six-digit prefix."
+            "text": "Revenue amounts are reported in EUR.",
+            "fact": "Your sales reporting mart stores revenue amounts in EUR.",
+            "result": "Revenue amounts are stored in EUR."
           }
         ]
       },
@@ -238,15 +282,25 @@
         "granted": false,
         "options": [
           {
-            "text": "The export includes rep commission columns.",
-            "result": "The export includes rep commission columns."
+            "text": "The monthly summary includes product category labels.",
+            "result": "Summary rows include product category labels."
           },
           {
-            "text": "The export excludes rep commission columns.",
-            "result": "The export excludes rep commission columns."
+            "text": "The monthly summary includes product subcategory labels.",
+            "result": "Summary rows include product subcategory labels."
           }
         ]
       }
+    ],
+    "background": [
+      "Your sales dashboard reads from the reporting warehouse's monthly_sales_mart table.",
+      "Your CRM exports closed sales deals to the landing zone as CSV files every night.",
+      "Your sales operations team reviews the monthly sales report after the nightly warehouse load completes.",
+      "Your reporting warehouse runs on PostgreSQL.",
+      "Your sales orders are keyed by order_id and line_id.",
+      "Your order-line records include discount amounts.",
+      "Your sales data includes returns recorded as separate order lines.",
+      "Your reporting warehouse keeps a separate schema for sales marts."
     ]
   }
 ]

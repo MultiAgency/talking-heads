@@ -1,0 +1,252 @@
+[
+  {
+    "id": "w1-1",
+    "domain": "an invoicing app",
+    "want": "Add automatic recurring invoices to the app.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Recurring invoices are dated on the 15th of each month.",
+            "fact": "Your retainers start on the 15th of each month.",
+            "result": "Each recurring invoice is dated on the 15th of the month."
+          },
+          {
+            "text": "Recurring invoices are dated on the last day of each month.",
+            "fact": "Your retainers are billed at month end.",
+            "result": "Each recurring invoice is dated on the last day of the month."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Recurring invoices use the same invoice-number sequence as one-off invoices.",
+            "fact": "Your invoice numbers run in a single sequence across all billing.",
+            "result": "Recurring invoices draw from the main invoice-number sequence."
+          },
+          {
+            "text": "Recurring invoices use a separate invoice-number sequence from one-off invoices.",
+            "fact": "Your invoice numbers run in a separate sequence for recurring billing.",
+            "result": "Recurring invoices draw from a dedicated recurring invoice-number sequence."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "Recurring invoices use Net 15 payment terms.",
+            "result": "Recurring invoices show a due date 15 days after issue."
+          },
+          {
+            "text": "Recurring invoices use Net 30 payment terms.",
+            "result": "Recurring invoices show a due date 30 days after issue."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w1-2",
+    "domain": "an invoicing app",
+    "want": "Add partial payment tracking to invoices.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Incoming partial payments are applied to the oldest open invoice.",
+            "fact": "Your bookkeeper applies payments to the oldest open invoice.",
+            "result": "Partial payments reduce the oldest open invoice balance."
+          },
+          {
+            "text": "Incoming partial payments are applied to the selected open invoice.",
+            "fact": "Your bookkeeper applies payments to the invoice selected at entry.",
+            "result": "Partial payments reduce the selected invoice balance."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Invoice PDFs show the remaining balance after partial payments.",
+            "fact": "Your invoice copies are filed with the remaining balance visible.",
+            "result": "Invoice PDFs display the remaining balance after partial payments."
+          },
+          {
+            "text": "Invoice PDFs show the paid-to-date amount after partial payments.",
+            "fact": "Your invoice copies are filed with the paid-to-date amount visible.",
+            "result": "Invoice PDFs display the paid-to-date amount after partial payments."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "Overpayments are held as a credit balance on the account.",
+            "result": "Overpayments are held as a credit balance on the account."
+          },
+          {
+            "text": "Overpayments are recorded as a refundable amount on the account.",
+            "result": "Overpayments are recorded as a refundable amount on the account."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w1-3",
+    "domain": "an invoicing app",
+    "want": "Add a customer portal where clients can view and pay invoices.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Portal access uses an emailed one-time link.",
+            "fact": "Your clients expect passwordless links for portal access.",
+            "result": "Portal sign-in uses an emailed one-time link."
+          },
+          {
+            "text": "Portal access uses a username and password.",
+            "fact": "Your clients expect username-and-password accounts for portal access.",
+            "result": "Portal sign-in uses a username and password."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "The portal lists invoices by due date, oldest first.",
+            "fact": "Your clients review open invoices in due-date order.",
+            "result": "The portal lists invoices by due date, oldest first."
+          },
+          {
+            "text": "The portal lists invoices by issue date, newest first.",
+            "fact": "Your clients review invoices in newest-first order.",
+            "result": "The portal lists invoices by issue date, newest first."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "The portal accepts card payments.",
+            "result": "The portal accepts card payments."
+          },
+          {
+            "text": "The portal accepts bank-transfer payments.",
+            "result": "The portal accepts bank-transfer payments."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w1-4",
+    "domain": "an invoicing app",
+    "want": "Add multi-currency support to invoices.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Invoices record the exchange rate from the invoice issue date.",
+            "fact": "Your finance team books foreign-currency revenue at the invoice issue-date rate.",
+            "result": "Each foreign-currency invoice stores the exchange rate from its issue date."
+          },
+          {
+            "text": "Invoices record the exchange rate from the invoice payment date.",
+            "fact": "Your finance team books foreign-currency revenue at the invoice payment-date rate.",
+            "result": "Each foreign-currency invoice stores the exchange rate from its payment date."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Invoice amounts place the currency symbol before the number.",
+            "fact": "Your invoices format all currencies with the symbol before the number.",
+            "result": "Invoice amounts show the currency symbol before the number."
+          },
+          {
+            "text": "Invoice amounts place the currency symbol after the number.",
+            "fact": "Your invoices format all currencies with the symbol after the number.",
+            "result": "Invoice amounts show the currency symbol after the number."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "Currency amounts are rounded at the line-item level.",
+            "result": "Currency amounts are rounded at the line-item level."
+          },
+          {
+            "text": "Currency amounts are rounded at the invoice-total level.",
+            "result": "Currency amounts are rounded at the invoice-total level."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w1-5",
+    "domain": "an invoicing app",
+    "want": "Add export of invoices to an accounting ledger file.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "The ledger export uses semicolon-delimited CSV.",
+            "fact": "Your accounting import expects semicolon-delimited CSV.",
+            "result": "The ledger export is a semicolon-delimited CSV file."
+          },
+          {
+            "text": "The ledger export uses tab-delimited CSV.",
+            "fact": "Your accounting import expects tab-delimited CSV.",
+            "result": "The ledger export is a tab-delimited CSV file."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Ledger export dates use DD/MM/YYYY.",
+            "fact": "Your accounting team enters dates as DD/MM/YYYY.",
+            "result": "Ledger export dates appear as DD/MM/YYYY."
+          },
+          {
+            "text": "Ledger export dates use MM/DD/YYYY.",
+            "fact": "Your accounting team enters dates as MM/DD/YYYY.",
+            "result": "Ledger export dates appear as MM/DD/YYYY."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "The ledger export includes draft invoices.",
+            "result": "Draft invoices are included in the ledger export."
+          },
+          {
+            "text": "The ledger export excludes draft invoices.",
+            "result": "Draft invoices are omitted from the ledger export."
+          }
+        ]
+      }
+    ]
+  }
+]

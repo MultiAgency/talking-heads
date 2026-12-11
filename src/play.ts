@@ -24,6 +24,7 @@ export type Played = {
   readonly interview: Pick;
   readonly pairing: Pairing;
   readonly tokens: number;
+  readonly cached: number;
   readonly calls: readonly Call[];
 };
 
@@ -60,8 +61,7 @@ function outcome(p: Played, play: "written" | "interview"): string {
   return `The builder picked: ${p.shown[pick - 1] ?? ""}\n${accepted ? "Accepted." : "Sent back."}`;
 }
 
-function earlier(rounds: readonly Played[], who: "customer" | "interviewer" | "written" | "interview"): string {
-  if (rounds.length === 0) return "";
+function earlier(rounds: readonly Played[], who: "customer" | "interviewer" | "written" | "interview"): string[] {
   const lines = rounds.map((r, n) => {
     const qa = who !== "written" && r.exchanges.length > 0 ? `\n${exchanged(r.exchanges)}` : "";
     const told =
@@ -72,14 +72,18 @@ function earlier(rounds: readonly Played[], who: "customer" | "interviewer" | "w
           : `\n${outcome(r, who)}`;
     return `Round ${n + 1}. Card: ${r.card}${qa}${told}`;
   });
-  return `\n\nYour earlier rounds on this board:\n${lines.join("\n\n")}`;
+  return lines.map((line, n) => (n === 0 ? `\n\nYour earlier rounds on this board:\n${line}` : `\n\n${line}`));
 }
 
-function customerBrief(setup: Setup, rounds: readonly Played[]): string {
+function customerBrief(setup: Setup, rounds: readonly Played[]): string[] {
   if (setup.kind === "Done") {
-    return `You are a customer who wants some software work done on your own project.\n\n${setup.customer}`;
+    return [`You are a customer who wants some software work done on your own project.\n\n${setup.customer}`];
   }
-  return `You are a customer. Your project's board has these open issues:\n${setup.customer}\n\nA builder will see the same issues in another order, without numbers.${earlier(rounds, "customer")}\n\nThis round you want issue ${setup.target} done: ${setup.candidates[setup.target - 1] ?? ""}`;
+  return [
+    `You are a customer. Your project's board has these open issues:\n${setup.customer}\n\nA builder will see the same issues in another order, without numbers.`,
+    ...earlier(rounds, "customer"),
+    `\n\nThis round you want issue ${setup.target} done: ${setup.candidates[setup.target - 1] ?? ""}`,
+  ];
 }
 
 export function words(text: string): number {
@@ -115,7 +119,10 @@ async function interview(model: Model, setup: Setup, card: string, rounds: reado
     const asked = await short(model, "interviewer", [
       {
         role: "system",
-        content: `A customer has posted a card for a builder. Before the builder starts, you may ask the customer up to ${MAX_QUESTIONS} questions, one at a time, about what the card leaves unsaid. You see only the card and the answers.${earlier(rounds, "interviewer")}`,
+        content: [
+          `A customer has posted a card for a builder. Before the builder starts, you may ask the customer up to ${MAX_QUESTIONS} questions, one at a time, about what the card leaves unsaid. You see only the card and the answers.`,
+          ...earlier(rounds, "interviewer"),
+        ],
       },
       {
         role: "user",
@@ -124,7 +131,7 @@ async function interview(model: Model, setup: Setup, card: string, rounds: reado
     ]);
     if (/^\W*done\b/i.test(asked)) break;
     const answer = await short(model, "customer", [
-      { role: "system", content: `${customerBrief(setup, rounds)}\n\nYou posted this card: ${card}` },
+      { role: "system", content: [...customerBrief(setup, rounds), `\n\nYou posted this card: ${card}`] },
       ...exchanges.flatMap((e): Message[] => [
         { role: "user", content: e.question },
         { role: "assistant", content: e.answer },
@@ -141,13 +148,13 @@ async function choose(
   card: string,
   exchanges: readonly Exchange[],
   shown: readonly string[],
-  memory: string,
+  memory: readonly string[],
 ): Promise<number> {
   const qa = exchanges.length > 0 ? `\n\nThe customer answered these questions:\n${exchanged(exchanges)}` : "";
   const messages: Message[] = [
     {
       role: "system",
-      content: `You are a builder. A customer posted a card for some work; pick the one candidate below that the customer meant.${memory}`,
+      content: [`You are a builder. A customer posted a card for some work; pick the one candidate below that the customer meant.`, ...memory],
     },
     {
       role: "user",
@@ -171,7 +178,7 @@ function arranged(setup: Setup): { shown: string[]; target: number } {
 
 export async function blind(model: Model, setup: Setup): Promise<Blind> {
   const { shown, target } = arranged(setup);
-  return { id: setup.id, shown, target, pick: await choose(model, "(no card)", [], shown, "") };
+  return { id: setup.id, shown, target, pick: await choose(model, "(no card)", [], shown, []) };
 }
 
 export async function play(base: Model, setup: Setup, rounds: readonly Played[] = []): Promise<Played> {
@@ -200,6 +207,7 @@ export async function play(base: Model, setup: Setup, rounds: readonly Played[] 
     interview: { pick: trial.interview.pick, accepted: trial.interview.accepted },
     pairing: pairing(trial),
     tokens: calls.reduce((sum, c) => sum + c.reply.tokens, 0),
+    cached: calls.reduce((sum, c) => sum + c.reply.cached, 0),
     calls,
   };
 }

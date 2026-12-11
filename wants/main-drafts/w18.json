@@ -2,20 +2,20 @@
   {
     "id": "w18-1",
     "domain": "a personal finance dashboard",
-    "want": "Add a recurring-bill calendar to the personal finance dashboard.",
+    "want": "Add a recurring-transaction review screen that lists detected subscriptions and bills.",
     "conditions": [
       {
         "granted": true,
         "options": [
           {
-            "text": "Calendar weeks start on Monday.",
-            "fact": "Your household budget week runs Monday through Sunday.",
-            "result": "The bill calendar columns begin with Monday."
+            "text": "Recurring items are evaluated over a trailing 3-month window.",
+            "fact": "Your household reviews spending patterns on a rolling three-month basis.",
+            "result": "Recurring items are evaluated over a trailing three-month window."
           },
           {
-            "text": "Calendar weeks start on Sunday.",
-            "fact": "Your household budget week runs Sunday through Saturday.",
-            "result": "The bill calendar columns begin with Sunday."
+            "text": "Recurring items are evaluated over a trailing 6-month window.",
+            "fact": "Your household reviews spending patterns on a rolling six-month basis.",
+            "result": "Recurring items are evaluated over a trailing six-month window."
           }
         ]
       },
@@ -23,49 +23,61 @@
         "granted": true,
         "options": [
           {
-            "text": "Recurring bills are grouped by calendar month.",
-            "fact": "Your household plans bills by calendar month.",
-            "result": "Bills are listed in sections for each calendar month."
+            "text": "Detected items use the status labels 'Active' and 'Dismissed'.",
+            "fact": "Your budget process uses 'Active' and 'Dismissed' as its item status terms.",
+            "result": "Detected items carry the status labels 'Active' and 'Dismissed'."
           },
           {
-            "text": "Recurring bills are grouped by pay period.",
-            "fact": "Your household plans bills by pay period.",
-            "result": "Bills are listed in sections for each pay period."
+            "text": "Detected items use the status labels 'Confirmed' and 'Ignored'.",
+            "fact": "Your budget process uses 'Confirmed' and 'Ignored' as its item status terms.",
+            "result": "Detected items carry the status labels 'Confirmed' and 'Ignored'."
           }
         ]
       },
       {
-        "granted": false,
+        "granted": true,
         "options": [
           {
-            "text": "Weekend due dates stay on their weekend day.",
-            "result": "Bills due on Saturday or Sunday remain on that day."
+            "text": "The review list is sorted by next due date.",
+            "fact": "Your household checks upcoming bills in due-date order.",
+            "result": "The review list is sorted by next due date."
           },
           {
-            "text": "Weekend due dates move to the prior Friday.",
-            "result": "Bills due on Saturday or Sunday appear on the prior Friday."
+            "text": "The review list is sorted by merchant name.",
+            "fact": "Your household checks upcoming bills in merchant-name order.",
+            "result": "The review list is sorted by merchant name."
           }
         ]
       }
+    ],
+    "background": [
+      "Your dashboard already lists detected subscriptions in a separate card.",
+      "Your recurring bills include rent, internet, and a streaming bundle.",
+      "Your dashboard groups recurring bills by account.",
+      "Your product team uses compact table rows in review screens.",
+      "Your dashboard shows merchant logos beside recurring items.",
+      "Your household checks the recurring list on Sunday evenings.",
+      "Your dashboard's review screens have a right-side detail panel.",
+      "Your team keeps five sample recurring transactions in test fixtures."
     ]
   },
   {
     "id": "w18-2",
     "domain": "a personal finance dashboard",
-    "want": "Add a spending-by-category chart to the dashboard.",
+    "want": "Build a monthly budget category comparison chart for the insights page.",
     "conditions": [
       {
         "granted": true,
         "options": [
           {
-            "text": "The chart uses custom category names.",
-            "fact": "Your household tracks spending with custom category names.",
-            "result": "The chart labels slices with custom category names."
+            "text": "The budget month runs from the 25th to the 24th.",
+            "fact": "Your household's pay cycle resets on the 25th.",
+            "result": "The budget month runs from the 25th to the 24th."
           },
           {
-            "text": "The chart uses bank category names.",
-            "fact": "Your household tracks spending with bank category names.",
-            "result": "The chart labels slices with bank category names."
+            "text": "The budget month runs from the 5th to the 4th.",
+            "fact": "Your household's pay cycle resets on the 5th.",
+            "result": "The budget month runs from the 5th to the 4th."
           }
         ]
       },
@@ -73,49 +85,61 @@
         "granted": true,
         "options": [
           {
-            "text": "The chart shows the five largest categories.",
-            "fact": "Your monthly review focuses on the five largest spending categories.",
-            "result": "The chart displays five category slices."
+            "text": "Categories are labeled 'Food', 'Eating Out', and 'Travel'.",
+            "fact": "Your budget template uses the category names 'Food', 'Eating Out', and 'Travel'.",
+            "result": "Categories are labeled 'Food', 'Eating Out', and 'Travel'."
           },
           {
-            "text": "The chart shows the eight largest categories.",
-            "fact": "Your monthly review focuses on the eight largest spending categories.",
-            "result": "The chart displays eight category slices."
+            "text": "Categories are labeled 'Groceries', 'Dining', and 'Transport'.",
+            "fact": "Your budget template uses the category names 'Groceries', 'Dining', and 'Transport'.",
+            "result": "Categories are labeled 'Groceries', 'Dining', and 'Transport'."
           }
         ]
       },
       {
-        "granted": false,
+        "granted": true,
         "options": [
           {
-            "text": "Transfers between accounts are included in category totals.",
-            "result": "Transfer transactions appear in category totals."
+            "text": "Over-budget amounts are shown as positive numbers.",
+            "fact": "Your household records overspending as a positive variance.",
+            "result": "Over-budget amounts appear as positive numbers."
           },
           {
-            "text": "Transfers between accounts are excluded from category totals.",
-            "result": "Transfer transactions are omitted from category totals."
+            "text": "Over-budget amounts are shown as negative numbers.",
+            "fact": "Your household records overspending as a negative variance.",
+            "result": "Over-budget amounts appear as negative numbers."
           }
         ]
       }
+    ],
+    "background": [
+      "Your dashboard has four top-level spending categories.",
+      "Your insights page uses stacked bar charts.",
+      "Your budget page has a legend below the chart.",
+      "Your household reconciles the budget every other Friday.",
+      "Your dashboard includes one joint account and two personal accounts.",
+      "Your product team supports a dark mode theme on charts.",
+      "Your budget page loads in under two seconds on mobile.",
+      "Your household keeps a separate annual budget spreadsheet."
     ]
   },
   {
     "id": "w18-3",
     "domain": "a personal finance dashboard",
-    "want": "Add a monthly cash-flow forecast to the dashboard.",
+    "want": "Create a CSV import mapping screen for bank exports.",
     "conditions": [
       {
         "granted": true,
         "options": [
           {
-            "text": "The forecast covers the next six months.",
-            "fact": "Your household planning cycle looks six months ahead.",
-            "result": "The forecast chart spans six months."
+            "text": "Imported dates are read as MM/DD/YYYY.",
+            "fact": "Your bank exports dates in month-first order.",
+            "result": "Imported dates are read as MM/DD/YYYY."
           },
           {
-            "text": "The forecast covers the next twelve months.",
-            "fact": "Your household planning cycle looks twelve months ahead.",
-            "result": "The forecast chart spans twelve months."
+            "text": "Imported dates are read as DD/MM/YYYY.",
+            "fact": "Your bank exports dates in day-first order.",
+            "result": "Imported dates are read as DD/MM/YYYY."
           }
         ]
       },
@@ -123,49 +147,61 @@
         "granted": true,
         "options": [
           {
-            "text": "Income is projected on biweekly paydays.",
-            "fact": "Your salary arrives every other Friday.",
-            "result": "Income entries repeat every two weeks."
+            "text": "Expenses appear as negative amounts.",
+            "fact": "Your bank exports expenses as negative amounts.",
+            "result": "Expenses appear as negative amounts."
           },
           {
-            "text": "Income is projected on semi-monthly paydays.",
-            "fact": "Your salary arrives on the 15th and the last day.",
-            "result": "Income entries repeat twice per month."
+            "text": "Expenses appear as positive amounts.",
+            "fact": "Your bank exports expenses as positive amounts.",
+            "result": "Expenses appear as positive amounts."
           }
         ]
       },
       {
-        "granted": false,
+        "granted": true,
         "options": [
           {
-            "text": "Pending transactions are included in the forecast.",
-            "result": "Pending transactions affect forecast balances."
+            "text": "Duplicate rows are matched on date, amount, and merchant.",
+            "fact": "Your household's import routine treats date, amount, and merchant as the row identity.",
+            "result": "Duplicate rows are matched on date, amount, and merchant."
           },
           {
-            "text": "Pending transactions are excluded from the forecast.",
-            "result": "Pending transactions do not affect forecast balances."
+            "text": "Duplicate rows are matched on date, amount, and account.",
+            "fact": "Your household's import routine treats date, amount, and account as the row identity.",
+            "result": "Duplicate rows are matched on date, amount, and account."
           }
         ]
       }
+    ],
+    "background": [
+      "Your bank exports CSV files with a header row.",
+      "Your dashboard has an import history table.",
+      "Your import screen uses a three-step wizard.",
+      "Your household downloads statements on the first weekend of each month.",
+      "Your dashboard displays imported files in a compact table.",
+      "Your team keeps sample bank files in the test fixtures.",
+      "Your import screen has a drag-and-drop zone.",
+      "Your product team supports keyboard navigation on setup screens."
     ]
   },
   {
     "id": "w18-4",
     "domain": "a personal finance dashboard",
-    "want": "Add account balance summary cards to the dashboard.",
+    "want": "Add a tag management panel to the transactions page.",
     "conditions": [
       {
         "granted": true,
         "options": [
           {
-            "text": "Account cards are ordered by bank name.",
-            "fact": "Your accounts are organized by bank name.",
-            "result": "The balance cards are grouped by bank name."
+            "text": "Tag names render in lowercase.",
+            "fact": "Your team stores all transaction tags in lowercase.",
+            "result": "Tag names render in lowercase in the panel and on transaction rows."
           },
           {
-            "text": "Account cards are ordered by account type.",
-            "fact": "Your accounts are organized by account type.",
-            "result": "The balance cards are grouped by account type."
+            "text": "Tag names render with entered capitalization.",
+            "fact": "Your team stores transaction tags with the capitalization entered by users.",
+            "result": "Tag names render with the capitalization entered in the panel and on transaction rows."
           }
         ]
       },
@@ -173,14 +209,14 @@
         "granted": true,
         "options": [
           {
-            "text": "Combined balances are shown in US dollars.",
-            "fact": "Your primary household currency is US dollars.",
-            "result": "The combined balance total is displayed in US dollars."
+            "text": "Deleting a tag removes it from every transaction.",
+            "fact": "Your team treats deleting a tag as removing it from all historical transaction rows.",
+            "result": "Deleting a tag removes it from the tag list and from all transaction rows."
           },
           {
-            "text": "Combined balances are shown in Canadian dollars.",
-            "fact": "Your primary household currency is Canadian dollars.",
-            "result": "The combined balance total is displayed in Canadian dollars."
+            "text": "Deleting a tag retires it from future selection while keeping it on transactions.",
+            "fact": "Your team treats deleting a tag as retiring it from future use while keeping it on historical transaction rows.",
+            "result": "Deleting a tag removes it from the tag list and suggestions while transaction rows keep the tag label."
           }
         ]
       },
@@ -188,34 +224,44 @@
         "granted": false,
         "options": [
           {
-            "text": "Zero-balance accounts are shown on the dashboard.",
-            "result": "Cards for zero-balance accounts appear in the summary."
+            "text": "The tag management panel sits above the transaction table.",
+            "result": "The tag management panel appears above the transaction table."
           },
           {
-            "text": "Zero-balance accounts are hidden from the dashboard.",
-            "result": "Cards for zero-balance accounts are omitted from the summary."
+            "text": "The tag management panel sits in a side drawer beside the transaction table.",
+            "result": "The tag management panel appears in a side drawer beside the transaction table."
           }
         ]
       }
+    ],
+    "background": [
+      "Your team reconciles new transactions every Monday morning.",
+      "Your dashboard supports three linked bank accounts in the transactions view.",
+      "Your transactions page shows 50 rows per page.",
+      "Your team uses keyboard shortcuts to select multiple transaction rows.",
+      "Your product displays transaction amounts in each account's currency.",
+      "Your QA suite runs against a staging dataset with recurring coffee-shop purchases.",
+      "Your team marks internal builds with sprint numbers in the footer.",
+      "Your dashboard has a global search field in the top navigation."
     ]
   },
   {
     "id": "w18-5",
     "domain": "a personal finance dashboard",
-    "want": "Add a budget-versus-actual table to the dashboard.",
+    "want": "Add a savings goal projection widget to the goals page.",
     "conditions": [
       {
         "granted": true,
         "options": [
           {
-            "text": "Budget rows are grouped by calendar month.",
-            "fact": "Your household budget is set by calendar month.",
-            "result": "The table groups budget rows by calendar month."
+            "text": "Projections assume monthly contributions.",
+            "fact": "Your household funds savings goals every month.",
+            "result": "Projections assume monthly contributions."
           },
           {
-            "text": "Budget rows are grouped by pay period.",
-            "fact": "Your household budget is set by pay period.",
-            "result": "The table groups budget rows by pay period."
+            "text": "Projections assume biweekly contributions.",
+            "fact": "Your household funds savings goals every two weeks.",
+            "result": "Projections assume biweekly contributions."
           }
         ]
       },
@@ -223,30 +269,42 @@
         "granted": true,
         "options": [
           {
-            "text": "Categories are sorted by budget amount.",
-            "fact": "Your budget review sorts categories by budget amount.",
-            "result": "Category rows are ordered by budget amount."
+            "text": "Projections show the balance after 12 months.",
+            "fact": "Your household plans savings goals on a one-year horizon.",
+            "result": "Projections show the balance after 12 months."
           },
           {
-            "text": "Categories are sorted by category name.",
-            "fact": "Your budget review sorts categories by category name.",
-            "result": "Category rows are ordered by category name."
+            "text": "Projections show the balance after 24 months.",
+            "fact": "Your household plans savings goals on a two-year horizon.",
+            "result": "Projections show the balance after 24 months."
           }
         ]
       },
       {
-        "granted": false,
+        "granted": true,
         "options": [
           {
-            "text": "Over-budget rows are shaded amber.",
-            "result": "Rows over budget have an amber background."
+            "text": "Projected interest compounds monthly.",
+            "fact": "Your savings account compounds interest monthly.",
+            "result": "Projected interest compounds monthly."
           },
           {
-            "text": "Over-budget rows are shaded red.",
-            "result": "Rows over budget have a red background."
+            "text": "Projected interest compounds annually.",
+            "fact": "Your savings account compounds interest annually.",
+            "result": "Projected interest compounds annually."
           }
         ]
       }
+    ],
+    "background": [
+      "Your goals page has three active savings goals.",
+      "Your goal cards include a sparkline.",
+      "Your household's emergency fund is the largest goal.",
+      "Your goals page shows progress as a percentage.",
+      "Your widgets use rounded cards.",
+      "Your household reviews goals during the first week of the quarter.",
+      "Your goals page supports drag-and-drop ordering.",
+      "Your team tests goal widgets on mobile screens."
     ]
   }
 ]

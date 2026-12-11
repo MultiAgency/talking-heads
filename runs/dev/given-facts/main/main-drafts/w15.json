@@ -1,0 +1,252 @@
+[
+  {
+    "id": "w15-1",
+    "domain": "an open-source library's documentation",
+    "want": "Write a migration guide page for the 3.0 release.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Code samples open the client with an async context manager.",
+            "fact": "Your integration tests open the client with `async with`.",
+            "result": "Code samples open the client with an async context manager."
+          },
+          {
+            "text": "Code samples open the client explicitly and close it with `aclose()`.",
+            "fact": "Your integration tests create the client explicitly and close it in a fixture.",
+            "result": "Code samples open the client explicitly and close it with `aclose()`."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Install commands invoke `uv`.",
+            "fact": "Your CI installs dependencies with `uv sync`.",
+            "result": "Install commands invoke `uv`."
+          },
+          {
+            "text": "Install commands invoke `pip`.",
+            "fact": "Your CI installs dependencies with `pip install -r requirements.txt`.",
+            "result": "Install commands invoke `pip`."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "Section headings use Title Case.",
+            "result": "Section headings use Title Case."
+          },
+          {
+            "text": "Section headings use sentence case.",
+            "result": "Section headings use sentence case."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w15-2",
+    "domain": "an open-source library's documentation",
+    "want": "Add a quickstart tutorial for the new cache feature.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Tutorial snippets use the synchronous cache API.",
+            "fact": "Your README examples use the synchronous cache API.",
+            "result": "Tutorial snippets use the synchronous cache API."
+          },
+          {
+            "text": "Tutorial snippets use the asynchronous cache API.",
+            "fact": "Your README examples use the asynchronous cache API.",
+            "result": "Tutorial snippets use the asynchronous cache API."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Tutorial starts from a package installed from PyPI.",
+            "fact": "Your onboarding docs start from a published wheel.",
+            "result": "Tutorial starts from a package installed from PyPI."
+          },
+          {
+            "text": "Tutorial starts from a package installed from a local checkout.",
+            "fact": "Your onboarding docs start from a source checkout.",
+            "result": "Tutorial starts from a package installed from a local checkout."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "Example commands run with `python -m`.",
+            "result": "Example commands run with `python -m`."
+          },
+          {
+            "text": "Example commands run as plain scripts.",
+            "result": "Example commands run as plain scripts."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w15-3",
+    "domain": "an open-source library's documentation",
+    "want": "Add a page documenting environment variables.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Variables are listed in alphabetical order.",
+            "fact": "Your existing config reference lists settings alphabetically.",
+            "result": "Variables are listed in alphabetical order."
+          },
+          {
+            "text": "Variables are listed grouped by subsystem.",
+            "fact": "Your existing config reference groups settings by subsystem.",
+            "result": "Variables are listed grouped by subsystem."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Defaults appear in a `Default` column in the variable table.",
+            "fact": "Your existing config tables include a `Default` column.",
+            "result": "Defaults appear in a `Default` column in the variable table."
+          },
+          {
+            "text": "Defaults appear in each variable's description paragraph.",
+            "fact": "Your existing config pages state defaults inside descriptions.",
+            "result": "Defaults appear in each variable's description paragraph."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "Secret variables are marked with a warning callout.",
+            "result": "Secret variables are marked with a warning callout."
+          },
+          {
+            "text": "Secret variables are marked with a `secret` badge.",
+            "result": "Secret variables are marked with a `secret` badge."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w15-4",
+    "domain": "an open-source library's documentation",
+    "want": "Write a contribution guide section for adding new API methods.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Notes use reStructuredText directives.",
+            "fact": "Your docs source files are in reStructuredText.",
+            "result": "Notes use reStructuredText directives."
+          },
+          {
+            "text": "Notes use Markdown admonitions.",
+            "fact": "Your docs source files are in Markdown.",
+            "result": "Notes use Markdown admonitions."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Issue references appear as `#123`.",
+            "fact": "Your changelog links issues as `#123`.",
+            "result": "Issue references appear as `#123`."
+          },
+          {
+            "text": "Issue references appear as full URLs.",
+            "fact": "Your changelog links issues with full URLs.",
+            "result": "Issue references appear as full URLs."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "The contributor checklist appears at the top of the section.",
+            "result": "The contributor checklist appears at the top of the section."
+          },
+          {
+            "text": "The contributor checklist appears at the bottom of the section.",
+            "result": "The contributor checklist appears at the bottom of the section."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w15-5",
+    "domain": "an open-source library's documentation",
+    "want": "Add a changelog entry for the upcoming release.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Entries are grouped under Added, Changed, and Fixed headings.",
+            "fact": "Your changelog uses Added, Changed, and Fixed headings.",
+            "result": "Entries are grouped under Added, Changed, and Fixed headings."
+          },
+          {
+            "text": "Entries are grouped under component headings.",
+            "fact": "Your changelog uses component headings.",
+            "result": "Entries are grouped under component headings."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Each entry links to its pull request.",
+            "fact": "Your release notes link entries to pull requests.",
+            "result": "Each entry links to its pull request."
+          },
+          {
+            "text": "Each entry links to its issue.",
+            "fact": "Your release notes link entries to issues.",
+            "result": "Each entry links to its issue."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "Entries are written in the past tense.",
+            "result": "Entries are written in the past tense."
+          },
+          {
+            "text": "Entries are written in the imperative mood.",
+            "result": "Entries are written in the imperative mood."
+          }
+        ]
+      }
+    ]
+  }
+]

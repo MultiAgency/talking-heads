@@ -1,0 +1,262 @@
+[
+  {
+    "id": "w23-1",
+    "domain": "a museum's collection database",
+    "want": "Build a provenance timeline for each object record in the collection database.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Provenance event dates are displayed as DD/MM/YYYY.",
+            "fact": "Your registrar's paper accession files record dates as day-month-year.",
+            "result": "Provenance event dates appear as 14/03/2024."
+          },
+          {
+            "text": "Provenance event dates are displayed as MM/DD/YYYY.",
+            "fact": "Your registrar's paper accession files record dates as month-day-year.",
+            "result": "Provenance event dates appear as 03/14/2024."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Provenance events are listed oldest first.",
+            "fact": "Your registrar's provenance binders are ordered from oldest event to newest.",
+            "result": "The provenance timeline starts with the oldest event and ends with the most recent."
+          },
+          {
+            "text": "Provenance events are listed newest first.",
+            "fact": "Your registrar's provenance binders are ordered from newest event to oldest.",
+            "result": "The provenance timeline starts with the most recent event and ends with the oldest."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Provenance entries call sellers 'vendors'.",
+            "fact": "Your department's intake forms label sellers as vendors.",
+            "result": "Seller names are labeled 'Vendor' in provenance entries."
+          },
+          {
+            "text": "Provenance entries call sellers 'dealers'.",
+            "fact": "Your department's intake forms label sellers as dealers.",
+            "result": "Seller names are labeled 'Dealer' in provenance entries."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w23-2",
+    "domain": "a museum's collection database",
+    "want": "Add advanced search filters to the collection database.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "The search filter is labeled 'Object Name'.",
+            "fact": "Your collections staff use 'Object Name' as the standard field label.",
+            "result": "The search filter displays the label 'Object Name'."
+          },
+          {
+            "text": "The search filter is labeled 'Object Type'.",
+            "fact": "Your collections staff use 'Object Type' as the standard field label.",
+            "result": "The search filter displays the label 'Object Type'."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Search results place object thumbnails on the left.",
+            "fact": "Your public catalog pages place object thumbnails on the left of each record.",
+            "result": "Search result rows show object thumbnails on the left."
+          },
+          {
+            "text": "Search results place object thumbnails on the right.",
+            "fact": "Your public catalog pages place object thumbnails on the right of each record.",
+            "result": "Search result rows show object thumbnails on the right."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Multi-term searches require 'AND' between terms.",
+            "fact": "Your collections staff write search strings with 'AND' between terms.",
+            "result": "The search parser joins multiple terms with 'AND'."
+          },
+          {
+            "text": "Multi-term searches require '&' between terms.",
+            "fact": "Your collections staff write search strings with '&' between terms.",
+            "result": "The search parser joins multiple terms with '&'."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w23-3",
+    "domain": "a museum's collection database",
+    "want": "Create a condition report tracking module for the collection database.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Condition reports use a 1-5 grade scale.",
+            "fact": "Your conservation team grades condition on a 1-5 scale.",
+            "result": "Condition report grades are shown as 1-5."
+          },
+          {
+            "text": "Condition reports use an A-E grade scale.",
+            "fact": "Your conservation team grades condition on an A-E scale.",
+            "result": "Condition report grades are shown as A-E."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Condition report photos are stored as TIFF files.",
+            "fact": "Your conservation team captures condition photos as TIFF files.",
+            "result": "Condition report photos are saved as TIFF files."
+          },
+          {
+            "text": "Condition report photos are stored as JPEG files.",
+            "fact": "Your conservation team captures condition photos as JPEG files.",
+            "result": "Condition report photos are saved as JPEG files."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Condition report due dates show days remaining before loan.",
+            "fact": "Your conservation lab schedules condition checks by counting days remaining before a loan.",
+            "result": "The condition report shows the number of days remaining before the loan."
+          },
+          {
+            "text": "Condition report due dates show the calendar date of loan.",
+            "fact": "Your conservation lab schedules condition checks by recording the calendar date of a loan.",
+            "result": "The condition report shows the calendar date of the loan."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w23-4",
+    "domain": "a museum's collection database",
+    "want": "Build a public online gallery page for selected collection objects.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Object captions place credit lines before dimensions.",
+            "fact": "Your public gallery labels place credit lines before dimensions.",
+            "result": "Object captions list the credit line before the dimensions."
+          },
+          {
+            "text": "Object captions place credit lines after dimensions.",
+            "fact": "Your public gallery labels place credit lines after dimensions.",
+            "result": "Object captions list the credit line after the dimensions."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Rights statements use the label 'Public Domain'.",
+            "fact": "Your rights team marks unrestricted images as 'Public Domain'.",
+            "result": "Unrestricted images show the rights label 'Public Domain'."
+          },
+          {
+            "text": "Rights statements use the label 'CC0'.",
+            "fact": "Your rights team marks unrestricted images as 'CC0'.",
+            "result": "Unrestricted images show the rights label 'CC0'."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Gallery images open high-resolution views in a new tab.",
+            "fact": "Your public site opens high-resolution images in a new tab.",
+            "result": "High-resolution gallery images open in a new browser tab."
+          },
+          {
+            "text": "Gallery images open high-resolution views in an in-page overlay.",
+            "fact": "Your public site opens high-resolution images in an in-page overlay.",
+            "result": "High-resolution gallery images open in an overlay on the page."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w23-5",
+    "domain": "a museum's collection database",
+    "want": "Add CSV import and export for loan requests in the collection database.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Loan CSV exports use semicolons between fields.",
+            "fact": "Your loan office exports spreadsheets with semicolon-separated values.",
+            "result": "Loan CSV files separate fields with semicolons."
+          },
+          {
+            "text": "Loan CSV exports use commas between fields.",
+            "fact": "Your loan office exports spreadsheets with comma-separated values.",
+            "result": "Loan CSV files separate fields with commas."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Loan CSV dates use YYYY-MM-DD.",
+            "fact": "Your loan office records dates as YYYY-MM-DD.",
+            "result": "Loan CSV date fields appear as 2024-03-14."
+          },
+          {
+            "text": "Loan CSV dates use DD/MM/YYYY.",
+            "fact": "Your loan office records dates as DD/MM/YYYY.",
+            "result": "Loan CSV date fields appear as 14/03/2024."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Loan CSV has a column headed 'Borrower'.",
+            "fact": "Your loan office calls requesting organizations 'Borrower' in its forms.",
+            "result": "The loan CSV includes a column titled 'Borrower'."
+          },
+          {
+            "text": "Loan CSV has a column headed 'Institution'.",
+            "fact": "Your loan office calls requesting organizations 'Institution' in its forms.",
+            "result": "The loan CSV includes a column titled 'Institution'."
+          }
+        ]
+      }
+    ]
+  }
+]

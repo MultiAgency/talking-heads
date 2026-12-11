@@ -13,10 +13,14 @@ import {
   fingerprint,
   parseBoard,
   parseWants,
+  bears,
   misread,
+  readBackground,
   readFacts,
   READS,
+  BACKGROUND,
   type Board,
+  type Aside,
   type Reading,
   type Want,
 } from "./wants.ts";
@@ -75,20 +79,66 @@ async function author(model: Model, set: "main" | "dev"): Promise<void> {
     }
     say(`${domain}: no ${PER_DOMAIN} well-formed wants in 5 attempts; run author again to retry it`);
   });
-  const all: Want[] = [];
-  for (const domain of domains) {
-    const path = join(drafts, `w${domains.indexOf(domain) + 1}.json`);
-    const got = await readJson(path).catch(() => undefined);
-    if (got === undefined) throw new Error(`no wants yet for ${domain}: run author again`);
-    all.push(...parseWants(got));
-  }
-  await writeJson(paths(set).wants, all);
+  const all = await assemble(set);
   if (!(await readFile(paths(set).board).then(() => true, () => false))) {
     const board = await authorBoard(model, set === "dev" ? "a team's wiki" : "an invoicing app");
     if (!board) throw new Error("the board was not well-formed: run author again");
     await writeJson(paths(set).board, board);
   }
   say(`wrote ${all.length} wants to wants/, with a board of 6 issues`);
+}
+
+const draftsOf = (set: "main" | "dev") => join(dirname(paths(set).wants), `${set}-drafts`);
+const domainsOf = (set: "main" | "dev"): readonly string[] => (set === "dev" ? DEV_DOMAINS : DOMAINS);
+
+async function assemble(set: "main" | "dev"): Promise<Want[]> {
+  const domains = domainsOf(set);
+  const all: Want[] = [];
+  for (const domain of domains) {
+    const got = await readJson(join(draftsOf(set), `w${domains.indexOf(domain) + 1}.json`)).catch(() => undefined);
+    if (got === undefined) throw new Error(`no wants yet for ${domain}: run author again`);
+    all.push(...parseWants(got));
+  }
+  await writeJson(paths(set).wants, all);
+  return all;
+}
+
+async function rewrite(model: Model, set: "main" | "dev", player: Player, named: readonly string[]): Promise<void> {
+  for (let round = 1; round <= 5; round++) {
+    const checked = misreadIds(await lines<Reading>(runPath(set, "facts", player)), await lines<Aside>(runPath(set, "background", player)));
+    const failing = [...new Set([...(round === 1 ? named : []), ...checked])];
+    if (failing.length === 0) return say("every want passes the fact and background checks");
+    say(`round ${round}: writing again ${failing.join(", ")}`);
+    const domains = domainsOf(set);
+    for (const id of failing) {
+      const prefix = id.split("-")[0] ?? "";
+      const path = join(draftsOf(set), `${prefix}.json`);
+      const drafts = parseWants(await readJson(path));
+      const domain = domains[Number(prefix.slice(1)) - 1] ?? "";
+      const others = drafts.filter((w) => w.id !== id).map((w) => w.want);
+      const old = drafts.find((w) => w.id === id);
+      if (!old) throw new Error(`${id}: no such want in ${prefix}.json`);
+      let fresh: Want | undefined;
+      for (let attempt = 0; attempt < 5 && !fresh; attempt++) {
+        fresh = (await authorWants(model, domain, 1, prefix, others).catch(() => []))[0];
+      }
+      if (!fresh) throw new Error(`${id}: no well-formed want in 5 attempts; run rewrite again`);
+      await appendFile(join(ROOT, "runs", "dev", "rewritten", `${set}.jsonl`), `${JSON.stringify(old)}\n`);
+      await writeJson(path, drafts.map((w) => (w.id === id ? { ...fresh, id } : w)));
+    }
+    await assemble(set);
+    await checkFacts(model, set, player, new Set(failing));
+    await playBlind(model, set, player, new Set(failing));
+  }
+  throw new Error("wants still fail after 5 rounds of writing again");
+}
+
+async function merge<T extends { readonly id: string }>(path: string, only: ReadonlySet<string> | undefined, fresh: readonly T[]): Promise<T[]> {
+  const kept = only ? (await lines<T>(path)).filter((r) => !only.has(r.id)) : [];
+  const all = [...kept, ...fresh];
+  await mkdir(dirname(path), { recursive: true });
+  await writeFile(path, all.map((r) => JSON.stringify(r)).join("\n") + "\n");
+  return all;
 }
 
 async function load(set: "main" | "dev"): Promise<{ wants: Want[]; board: Board }> {
@@ -111,9 +161,10 @@ async function freeze(): Promise<void> {
     throw new Error("freeze needs a blind pick of every want first: pnpm game blind");
   }
   const readings = await lines<Reading>(runPath("main", "facts", "deepseek"));
+  const asides = await lines<Aside>(runPath("main", "background", "deepseek"));
   const facts = wants.reduce((sum, w) => sum + 2 * w.conditions.filter((c) => c.granted).length, 0);
-  const wrong = misreadIds(readings);
-  if (readings.length !== facts || wrong.length > 0) {
+  const wrong = misreadIds(readings, asides);
+  if (readings.length !== facts || asides.length !== wants.length * BACKGROUND || wrong.length > 0) {
     throw new Error(`freeze needs every fact read as its own option: pnpm game facts${wrong.length > 0 ? `; misread in ${wrong.join(", ")}` : ""}`);
   }
   const blindHits = picks.filter((p) => p.pick === p.target).length;
@@ -124,26 +175,23 @@ async function freeze(): Promise<void> {
   say(`froze ${wants.length} wants and the board; blind picks hit ${blindHits}, chance ${chance.toFixed(1)}, p = ${p.toFixed(3)}`);
 }
 
-function misreadIds(readings: readonly Reading[]): string[] {
-  return [...new Set(readings.filter(misread).map((r) => r.id))];
+function misreadIds(readings: readonly Reading[], asides: readonly Aside[]): string[] {
+  return [...new Set([...readings.filter(misread), ...asides.filter(bears)].map((r) => r.id))];
 }
 
-async function checkFacts(model: Model, set: "main" | "dev", player: Player): Promise<void> {
-  const wants = parseWants(await readJson(paths(set).wants));
-  const path = runPath(set, "facts", player);
-  await mkdir(dirname(path), { recursive: true });
-  const readings = (await pool(wants, (want) => readFacts(model, want))).flat();
-  await writeFile(path, readings.map((r) => JSON.stringify(r)).join("\n") + "\n");
-  const wrong = misreadIds(readings);
-  say(`facts read as their own option by most of ${READS} reads: ${readings.length - readings.filter(misread).length} of ${readings.length}; misread in ${wrong.length > 0 ? wrong.join(", ") : "none"}`);
+async function checkFacts(model: Model, set: "main" | "dev", player: Player, only?: ReadonlySet<string>): Promise<void> {
+  const wants = parseWants(await readJson(paths(set).wants)).filter((w) => !only || only.has(w.id));
+  const readings = await merge(runPath(set, "facts", player), only, (await pool(wants, (want) => readFacts(model, want))).flat());
+  const asides = await merge(runPath(set, "background", player), only, (await pool(wants, (want) => readBackground(model, want))).flat());
+  const wrong = misreadIds(readings, asides);
+  say(
+    `facts read as their own option by most of ${READS} reads: ${readings.length - readings.filter(misread).length} of ${readings.length}; background facts read as deciding none: ${asides.length - asides.filter(bears).length} of ${asides.length}; to write again: ${wrong.length > 0 ? wrong.join(", ") : "none"}`,
+  );
 }
 
-async function playBlind(model: Model, set: "main" | "dev", player: Player): Promise<void> {
-  const wants = parseWants(await readJson(paths(set).wants));
-  const path = runPath(set, "blind", player);
-  await mkdir(dirname(path), { recursive: true });
-  const picks = await pool(wants, (want) => blind(model, doneSetup(want)));
-  await writeFile(path, picks.map((p) => JSON.stringify(p)).join("\n") + "\n");
+async function playBlind(model: Model, set: "main" | "dev", player: Player, only?: ReadonlySet<string>): Promise<void> {
+  const wants = parseWants(await readJson(paths(set).wants)).filter((w) => !only || only.has(w.id));
+  const picks = await merge(runPath(set, "blind", player), only, await pool(wants, (want) => blind(model, doneSetup(want))));
   const hits = picks.filter((p) => p.pick === p.target).length;
   const chance = picks.reduce((sum, p) => sum + 1 / p.shown.length, 0);
   say(`blind picks with no card: ${hits} of ${picks.length} hit the target; chance ${chance.toFixed(1)}`);
@@ -163,7 +211,7 @@ function doneSetup(want: Want): Setup {
   return { id: want.id, kind: "Done", customer: customerView(want), candidates: candidates(want), target: 1 };
 }
 
-const runPath = (set: "main" | "dev", game: "done" | "reference" | "blind" | "facts", player: Player) =>
+const runPath = (set: "main" | "dev", game: "done" | "reference" | "blind" | "facts" | "background", player: Player) =>
   join(paths(set).runs, player, `${game}.jsonl`);
 
 async function playDone(model: Model, set: "main" | "dev", player: Player): Promise<void> {
@@ -235,7 +283,7 @@ async function report(set: "main" | "dev"): Promise<void> {
 const [command, game] = process.argv.slice(2);
 const set = process.argv.includes("--dev") ? "dev" : "main";
 const key = process.env["NEAR_API_KEY"] ?? "";
-if (key === "" && ["author", "blind", "facts", "play"].includes(command ?? "")) throw new Error("set NEAR_API_KEY, in the environment or in .env (see .env.example)");
+if (key === "" && ["author", "blind", "facts", "rewrite", "play"].includes(command ?? "")) throw new Error("set NEAR_API_KEY, in the environment or in .env (see .env.example)");
 const named = process.argv.includes("--model") ? process.argv[process.argv.indexOf("--model") + 1] : "deepseek";
 if (named === undefined || !(named in MODELS)) throw new Error(`--model is one of ${Object.keys(MODELS).join(", ")}`);
 const player = named as Player;
@@ -244,7 +292,8 @@ if (command === "author") await author(model, set);
 else if (command === "freeze") await freeze();
 else if (command === "blind") await playBlind(model, set, player);
 else if (command === "facts") await checkFacts(model, set, player);
+else if (command === "rewrite") await rewrite(model, set, player, process.argv.slice(3).filter((a) => /^w\d+-\d+$/.test(a)));
 else if (command === "play" && game === "done") await playDone(model, set, player);
 else if (command === "play" && game === "reference") await playReference(model, set, player);
 else if (command === "report") await report(set);
-else say("usage: pnpm run game author|blind|facts|freeze|play done|play reference|report [--model deepseek|glm|qwen|gpt|claude] [--dev]");
+else say("usage: pnpm run game author|facts|rewrite [ids]|blind|freeze|play done|play reference|report [--model deepseek|glm|qwen|gpt|claude] [--dev]");

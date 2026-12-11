@@ -1,0 +1,252 @@
+{
+  "deepseek": {
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+    "done": {
+      "trials": 120,
+      "written": 89,
+      "interview": 96,
+      "interviewOnly": 10,
+      "writtenOnly": 3,
+      "difference": 0.058333333333333334,
+      "interval": [
+        -0.0024923270324449173,
+        0.12069713430349319
+      ],
+      "p": 0.09228515625000003,
+      "claim": false,
+      "brokenWritten": {
+        "stated": 0,
+        "granted": 32
+      },
+      "brokenInterview": {
+        "stated": 0,
+        "granted": 27
+      },
+      "cardWords": 30.283333333333335,
+      "questions": 4,
+      "tokens": 761938
+    },
+    "reference": {
+      "trials": 36,
+      "written": 36,
+      "interview": 36,
+      "interviewOnly": 0,
+      "writtenOnly": 0,
+      "difference": 0,
+      "interval": [
+        -0.0964186299688794,
+        0.0964186299688794
+      ],
+      "p": 1,
+      "claim": false,
+      "cardWordsByRound": [
+        24.833333333333332,
+        34.166666666666664,
+        34,
+        32.166666666666664,
+        31.5,
+        31.166666666666668
+      ]
+    }
+  },
+  "glm": {
+    "model": "z-ai/glm-5.3-flash",
+    "done": {
+      "trials": 120,
+      "written": 92,
+      "interview": 99,
+      "interviewOnly": 13,
+      "writtenOnly": 6,
+      "difference": 0.058333333333333334,
+      "interval": [
+        -0.014675257512425086,
+        0.13229904807990678
+      ],
+      "p": 0.16706848144531256,
+      "claim": false,
+      "brokenWritten": {
+        "stated": 0,
+        "granted": 29
+      },
+      "brokenInterview": {
+        "stated": 0,
+        "granted": 23
+      },
+      "cardWords": 34.7,
+      "questions": 3.9916666666666667,
+      "tokens": 582165
+    },
+    "reference": {
+      "trials": 36,
+      "written": 36,
+      "interview": 36,
+      "interviewOnly": 0,
+      "writtenOnly": 0,
+      "difference": 0,
+      "interval": [
+        -0.0964186299688794,
+        0.0964186299688794
+      ],
+      "p": 1,
+      "claim": false,
+      "cardWordsByRound": [
+        33.666666666666664,
+        35.666666666666664,
+        35.166666666666664,
+        36,
+        35.833333333333336,
+        37.5
+      ]
+    }
+  },
+  "qwen": {
+    "model": "Qwen/Qwen3.8-27B",
+    "done": {
+      "trials": 120,
+      "written": 84,
+      "interview": 93,
+      "interviewOnly": 17,
+      "writtenOnly": 8,
+      "difference": 0.075,
+      "interval": [
+        -0.007547767026324731,
+        0.156947540238241
+      ],
+      "p": 0.10775214433670033,
+      "claim": false,
+      "brokenWritten": {
+        "stated": 0,
+        "granted": 43
+      },
+      "brokenInterview": {
+        "stated": 0,
+        "granted": 32
+      },
+      "cardWords": 31.05,
+      "questions": 3.9583333333333335,
+      "tokens": 978174
+    },
+    "reference": {
+      "trials": 36,
+      "written": 36,
+      "interview": 36,
+      "interviewOnly": 0,
+      "writtenOnly": 0,
+      "difference": 0,
+      "interval": [
+        -0.0964186299688794,
+        0.0964186299688794
+      ],
+      "p": 1,
+      "claim": false,
+      "cardWordsByRound": [
+        30.666666666666668,
+        35,
+        35.166666666666664,
+        36.166666666666664,
+        36.5,
+        36.5
+      ]
+    }
+  },
+  "gpt": {
+    "model": "openai/gpt-5.5",
+    "done": {
+      "trials": 120,
+      "written": 100,
+      "interview": 104,
+      "interviewOnly": 4,
+      "writtenOnly": 0,
+      "difference": 0.03333333333333333,
+      "interval": [
+        -0.005746324553914682,
+        0.077231892831499
+      ],
+      "p": 0.125,
+      "claim": false,
+      "brokenWritten": {
+        "stated": 0,
+        "granted": 20
+      },
+      "brokenInterview": {
+        "stated": 1,
+        "granted": 16
+      },
+      "cardWords": 36.81666666666667,
+      "questions": 3.7583333333333333,
+      "tokens": 546316
+    },
+    "reference": {
+      "trials": 36,
+      "written": 36,
+      "interview": 36,
+      "interviewOnly": 0,
+      "writtenOnly": 0,
+      "difference": 0,
+      "interval": [
+        -0.0964186299688794,
+        0.0964186299688794
+      ],
+      "p": 1,
+      "claim": false,
+      "cardWordsByRound": [
+        38.166666666666664,
+        38,
+        36.166666666666664,
+        36.166666666666664,
+        36.666666666666664,
+        36.666666666666664
+      ]
+    }
+  },
+  "claude": {
+    "model": "anthropic/claude-sonnet-5-5",
+    "done": {
+      "trials": 120,
+      "written": 101,
+      "interview": 108,
+      "interviewOnly": 8,
+      "writtenOnly": 1,
+      "difference": 0.058333333333333334,
+      "interval": [
+        0.006741211923159081,
+        0.11613607060902541
+      ],
+      "p": 0.03906249999999999,
+      "claim": true,
+      "brokenWritten": {
+        "stated": 0,
+        "granted": 19
+      },
+      "brokenInterview": {
+        "stated": 0,
+        "granted": 13
+      },
+      "cardWords": 37.891666666666666,
+      "questions": 3.908333333333333,
+      "tokens": 1512924
+    },
+    "reference": {
+      "trials": 36,
+      "written": 36,
+      "interview": 36,
+      "interviewOnly": 0,
+      "writtenOnly": 0,
+      "difference": 0,
+      "interval": [
+        -0.0964186299688794,
+        0.0964186299688794
+      ],
+      "p": 1,
+      "claim": false,
+      "cardWordsByRound": [
+        38.333333333333336,
+        39.333333333333336,
+        39,
+        39.5,
+        39.333333333333336,
+        38.666666666666664
+      ]
+    }
+  }
+}

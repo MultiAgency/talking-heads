@@ -1,0 +1,252 @@
+[
+  {
+    "id": "w19-1",
+    "domain": "a city's bike-share app",
+    "want": "Add a station availability map layer to the app.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Last-updated times on the map are shown in Pacific Time.",
+            "fact": "Your operations team works in Pacific Time.",
+            "result": "The map's last-updated timestamp is shown in Pacific Time."
+          },
+          {
+            "text": "Last-updated times on the map are shown in Eastern Time.",
+            "fact": "Your operations team works in Eastern Time.",
+            "result": "The map's last-updated timestamp is shown in Eastern Time."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Distances from the user to stations are shown in miles.",
+            "fact": "The city's published cycling maps use miles.",
+            "result": "Distances from the user to stations are shown in miles."
+          },
+          {
+            "text": "Distances from the user to stations are shown in kilometers.",
+            "fact": "The city's published cycling maps use kilometers.",
+            "result": "Distances from the user to stations are shown in kilometers."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "Station labels show the station's cross streets.",
+            "result": "Station labels show the station's cross streets."
+          },
+          {
+            "text": "Station labels show the station's neighborhood.",
+            "result": "Station labels show the station's neighborhood."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w19-2",
+    "domain": "a city's bike-share app",
+    "want": "Add an emailed receipt after each ride.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Receipt totals are shown in US dollars.",
+            "fact": "Your fare schedule is denominated in US dollars.",
+            "result": "Receipt totals appear in US dollars."
+          },
+          {
+            "text": "Receipt totals are shown in Canadian dollars.",
+            "fact": "Your fare schedule is denominated in Canadian dollars.",
+            "result": "Receipt totals appear in Canadian dollars."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Receipts show fare before tax and tax separately.",
+            "fact": "Your city taxes bike-share fares as a separate line.",
+            "result": "Receipts list fare and tax as separate lines."
+          },
+          {
+            "text": "Receipts show fare with tax included.",
+            "fact": "Your city includes tax in the published fare.",
+            "result": "Receipts show a single fare amount with tax included."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "Receipt footer lists the customer service phone number.",
+            "result": "The receipt footer lists the customer service phone number."
+          },
+          {
+            "text": "Receipt footer lists the customer service email address.",
+            "result": "The receipt footer lists the customer service email address."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w19-3",
+    "domain": "a city's bike-share app",
+    "want": "Add a reminder before a reserved bike hold expires.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Reservations are held for 5 minutes.",
+            "fact": "Your reservation policy holds bikes for 5 minutes.",
+            "result": "The reminder is timed to a 5-minute reservation hold."
+          },
+          {
+            "text": "Reservations are held for 10 minutes.",
+            "fact": "Your reservation policy holds bikes for 10 minutes.",
+            "result": "The reminder is timed to a 10-minute reservation hold."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Reminders are sent as push notifications.",
+            "fact": "Your app's account alerts go out as push notifications.",
+            "result": "The reminder is delivered as a push notification."
+          },
+          {
+            "text": "Reminders are sent as SMS messages.",
+            "fact": "Your app's account alerts go out as SMS messages.",
+            "result": "The reminder is delivered as an SMS message."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "Reminder text uses the phrase 'hold expires'.",
+            "result": "The reminder message says the hold expires."
+          },
+          {
+            "text": "Reminder text uses the phrase 'reservation ends'.",
+            "result": "The reminder message says the reservation ends."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w19-4",
+    "domain": "a city's bike-share app",
+    "want": "Add a CSV export of a user's trip history.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Trip dates in the export are formatted as MM/DD/YYYY.",
+            "fact": "Your support team writes dates as MM/DD/YYYY.",
+            "result": "Trip dates in the CSV use MM/DD/YYYY."
+          },
+          {
+            "text": "Trip dates in the export are formatted as DD/MM/YYYY.",
+            "fact": "Your support team writes dates as DD/MM/YYYY.",
+            "result": "Trip dates in the CSV use DD/MM/YYYY."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Trip times in the export are shown in local city time.",
+            "fact": "Your operations reports use local city time.",
+            "result": "Trip start and end times in the CSV are shown in local city time."
+          },
+          {
+            "text": "Trip times in the export are shown in UTC.",
+            "fact": "Your operations reports use UTC.",
+            "result": "Trip start and end times in the CSV are shown in UTC."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "The CSV starts with trip ID, then start station.",
+            "result": "The first two CSV columns are trip ID and start station."
+          },
+          {
+            "text": "The CSV starts with start station, then trip ID.",
+            "result": "The first two CSV columns are start station and trip ID."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w19-5",
+    "domain": "a city's bike-share app",
+    "want": "Add an accessibility filter to the station list.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "The filter is labeled 'Accessible stations'.",
+            "fact": "Your city's accessibility guidance uses the term 'accessible stations'.",
+            "result": "The station list filter is labeled 'Accessible stations'."
+          },
+          {
+            "text": "The filter is labeled 'Step-free stations'.",
+            "fact": "Your city's accessibility guidance uses the term 'step-free stations'.",
+            "result": "The station list filter is labeled 'Step-free stations'."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Stations count as accessible when they have a ramp.",
+            "fact": "Your station audit records ramps as the accessibility criterion.",
+            "result": "Stations with a ramp are marked accessible in the filter."
+          },
+          {
+            "text": "Stations count as accessible when they have a level boarding area.",
+            "fact": "Your station audit records level boarding areas as the accessibility criterion.",
+            "result": "Stations with a level boarding area are marked accessible in the filter."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "The filter appears above the station search field.",
+            "result": "The accessibility filter is placed above the station search field."
+          },
+          {
+            "text": "The filter appears below the station search field.",
+            "result": "The accessibility filter is placed below the station search field."
+          }
+        ]
+      }
+    ]
+  }
+]

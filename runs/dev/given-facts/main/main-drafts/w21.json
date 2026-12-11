@@ -1,0 +1,252 @@
+[
+  {
+    "id": "w21-1",
+    "domain": "a recruiting pipeline",
+    "want": "Add an audit log for candidate stage changes in our recruiting pipeline.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Stage-change timestamps are recorded in Eastern Time.",
+            "fact": "Your recruiting team works in Eastern Time.",
+            "result": "Each stage-change entry shows its timestamp in Eastern Time."
+          },
+          {
+            "text": "Stage-change timestamps are recorded in Central Time.",
+            "fact": "Your recruiting team works in Central Time.",
+            "result": "Each stage-change entry shows its timestamp in Central Time."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Audit entries identify staff by work email address.",
+            "fact": "Your recruiting staff are identified by work email address.",
+            "result": "Each audit entry lists the acting staff member by work email address."
+          },
+          {
+            "text": "Audit entries identify staff by employee ID.",
+            "fact": "Your recruiting staff are identified by employee ID.",
+            "result": "Each audit entry lists the acting staff member by employee ID."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "The audit log can be exported as a CSV file.",
+            "result": "The audit log exports to a CSV file."
+          },
+          {
+            "text": "The audit log can be exported as a JSON file.",
+            "result": "The audit log exports to a JSON file."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w21-2",
+    "domain": "a recruiting pipeline",
+    "want": "Build a tool to merge duplicate candidate records in our recruiting pipeline.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Duplicate candidates are matched on email address and phone number.",
+            "fact": "Your candidate records are keyed by email address and phone number.",
+            "result": "The merge check flags candidates that match on email address and phone number."
+          },
+          {
+            "text": "Duplicate candidates are matched on email address and last name.",
+            "fact": "Your candidate records are keyed by email address and last name.",
+            "result": "The merge check flags candidates that match on email address and last name."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "The earliest-created candidate record is kept as the primary record.",
+            "fact": "Your team treats the earliest-created candidate record as primary.",
+            "result": "The merged record keeps the earliest-created candidate as primary."
+          },
+          {
+            "text": "The most-recently updated candidate record is kept as the primary record.",
+            "fact": "Your team treats the most-recently updated candidate record as primary.",
+            "result": "The merged record keeps the most-recently updated candidate as primary."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "Merged duplicate records are moved to an archive after the merge.",
+            "result": "Merged duplicate records are moved to an archive after the merge."
+          },
+          {
+            "text": "Merged duplicate records are moved to a trash folder after the merge.",
+            "result": "Merged duplicate records are moved to a trash folder after the merge."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w21-3",
+    "domain": "a recruiting pipeline",
+    "want": "Add a self-service interview availability page for candidates in our recruiting pipeline.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Time-zone labels on interview slots use city names.",
+            "fact": "Your recruiting team labels time zones by city name.",
+            "result": "Interview slots show time-zone labels using city names."
+          },
+          {
+            "text": "Time-zone labels on interview slots use UTC offsets.",
+            "fact": "Your recruiting team labels time zones by UTC offset.",
+            "result": "Interview slots show time-zone labels using UTC offsets."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Interview slots are offered in 30-minute increments.",
+            "fact": "Your interview panels are scheduled in 30-minute slots.",
+            "result": "The availability page offers interview slots in 30-minute increments."
+          },
+          {
+            "text": "Interview slots are offered in 45-minute increments.",
+            "fact": "Your interview panels are scheduled in 45-minute slots.",
+            "result": "The availability page offers interview slots in 45-minute increments."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "A calendar invitation is attached to the confirmation email.",
+            "result": "The confirmation email includes an attached calendar invitation."
+          },
+          {
+            "text": "A calendar link is included in the confirmation email.",
+            "result": "The confirmation email includes a calendar link."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w21-4",
+    "domain": "a recruiting pipeline",
+    "want": "Add an approval workflow for offer letters in our recruiting pipeline.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Offer letters go to the hiring manager before the department head.",
+            "fact": "Your offers are approved by the hiring manager before the department head.",
+            "result": "Offer letters move to the hiring manager for approval before the department head."
+          },
+          {
+            "text": "Offer letters go to the department head before the hiring manager.",
+            "fact": "Your offers are approved by the department head before the hiring manager.",
+            "result": "Offer letters move to the department head for approval before the hiring manager."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Offers above $100,000 require VP approval.",
+            "fact": "Your VP approval threshold for offers is $100,000.",
+            "result": "Offers above $100,000 require VP approval."
+          },
+          {
+            "text": "Offers above $120,000 require VP approval.",
+            "fact": "Your VP approval threshold for offers is $120,000.",
+            "result": "Offers above $120,000 require VP approval."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "Approvers select a rejection reason from a fixed list.",
+            "result": "Rejecting an offer requires selecting a reason from a fixed list."
+          },
+          {
+            "text": "Approvers enter a rejection reason as free text.",
+            "result": "Rejecting an offer requires entering a reason as free text."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w21-5",
+    "domain": "a recruiting pipeline",
+    "want": "Build a report of candidate sources for our recruiting pipeline.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Referred candidates are grouped under the source label 'Referral'.",
+            "fact": "Your team labels referral sources as 'Referral'.",
+            "result": "The report groups referred candidates under the source label 'Referral'."
+          },
+          {
+            "text": "Referred candidates are grouped under the source label 'Employee Referral'.",
+            "fact": "Your team labels referral sources as 'Employee Referral'.",
+            "result": "The report groups referred candidates under the source label 'Employee Referral'."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Source totals are summarized by fiscal quarter.",
+            "fact": "Your recruiting reports use fiscal quarters starting in February.",
+            "result": "The report summarizes source totals by fiscal quarter."
+          },
+          {
+            "text": "Source totals are summarized by calendar quarter.",
+            "fact": "Your recruiting reports use calendar quarters starting in January.",
+            "result": "The report summarizes source totals by calendar quarter."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "The report shows cost-per-hire for each source.",
+            "result": "The report shows cost-per-hire for each source."
+          },
+          {
+            "text": "The report shows time-to-hire for each source.",
+            "result": "The report shows time-to-hire for each source."
+          }
+        ]
+      }
+    ]
+  }
+]

@@ -2,20 +2,20 @@
   {
     "id": "w22-1",
     "domain": "a home-automation hub",
-    "want": "Build an automation that turns the porch lights on at sunset or on motion and turns them off afterward.",
+    "want": "Add a schedule for the front porch lights that turns them on and off.",
     "conditions": [
       {
         "granted": true,
         "options": [
           {
-            "text": "Porch light sunset and sunrise triggers use astronomical twilight times.",
-            "fact": "Your outdoor lighting group uses astronomical twilight as its sunset and sunrise reference.",
-            "result": "The porch light sunset and sunrise triggers fire at astronomical twilight."
+            "text": "Schedule times are entered in Pacific Time.",
+            "fact": "Your household's main residence is in the Pacific Time zone.",
+            "result": "Schedule times are entered and displayed in Pacific Time."
           },
           {
-            "text": "Porch light sunset and sunrise triggers use civil twilight times.",
-            "fact": "Your outdoor lighting group uses civil twilight as its sunset and sunrise reference.",
-            "result": "The porch light sunset and sunrise triggers fire at civil twilight."
+            "text": "Schedule times are entered in Eastern Time.",
+            "fact": "Your household's main residence is in the Eastern Time zone.",
+            "result": "Schedule times are entered and displayed in Eastern Time."
           }
         ]
       },
@@ -23,14 +23,14 @@
         "granted": true,
         "options": [
           {
-            "text": "Porch motion is read from the front-door camera's person zone.",
-            "fact": "Your front-door camera exposes a person zone used for porch activity.",
-            "result": "The automation reads porch motion from the front-door camera's person zone."
+            "text": "Dusk is taken from sunset.",
+            "fact": "Your hub's existing light automations are keyed to sunset.",
+            "result": "The schedule triggers on the sunset event."
           },
           {
-            "text": "Porch motion is read from the driveway beam sensor's vehicle zone.",
-            "fact": "Your driveway beam sensor exposes a vehicle zone used for porch activity.",
-            "result": "The automation reads porch motion from the driveway beam sensor's vehicle zone."
+            "text": "Dusk is taken from civil twilight.",
+            "fact": "Your hub's existing light automations are keyed to civil twilight.",
+            "result": "The schedule triggers on the civil twilight event."
           }
         ]
       },
@@ -38,34 +38,44 @@
         "granted": false,
         "options": [
           {
-            "text": "Porch lights turn off 2 minutes after motion stops.",
-            "result": "The porch lights turn off 2 minutes after motion stops."
+            "text": "The schedule runs on public holidays exactly as on other days.",
+            "result": "The schedule runs on public holidays exactly as on other days."
           },
           {
-            "text": "Porch lights turn off 10 minutes after motion stops.",
-            "result": "The porch lights turn off 10 minutes after motion stops."
+            "text": "The schedule pauses on public holidays.",
+            "result": "The schedule pauses on public holidays."
           }
         ]
       }
+    ],
+    "background": [
+      "Your hub is a Home Assistant instance running on a Raspberry Pi in the hallway closet.",
+      "The front porch has two light fixtures controlled by separate Zigbee dimmers.",
+      "The porch dimmers are named Porch Left and Porch Right in the hub.",
+      "Your household has four adult residents and one child.",
+      "The hub connects to the porch dimmers through a Zigbee coordinator on the second floor.",
+      "The porch lights are also controlled by a physical switch inside the front door.",
+      "Your dashboard has a Porch room with the two dimmer entities.",
+      "The hub's automations are written in YAML and stored in the config repository."
     ]
   },
   {
     "id": "w22-2",
     "domain": "a home-automation hub",
-    "want": "Add a dashboard tile that shows live energy use for selected home circuits.",
+    "want": "Add a dashboard card showing current energy use for each circuit.",
     "conditions": [
       {
         "granted": true,
         "options": [
           {
-            "text": "Circuit labels on the energy tile use breaker numbers.",
-            "fact": "Your electrical panel labels circuits by breaker number.",
-            "result": "The energy tile labels circuits by breaker number."
+            "text": "Circuit energy use is shown in watts.",
+            "fact": "Your hub's circuit energy sensors report in watts.",
+            "result": "The card displays circuit energy use in watts."
           },
           {
-            "text": "Circuit labels on the energy tile use room names.",
-            "fact": "Your electrical panel labels circuits by room name.",
-            "result": "The energy tile labels circuits by room name."
+            "text": "Circuit energy use is shown in kilowatts.",
+            "fact": "Your hub's circuit energy sensors report in kilowatts.",
+            "result": "The card displays circuit energy use in kilowatts."
           }
         ]
       },
@@ -73,14 +83,14 @@
         "granted": true,
         "options": [
           {
-            "text": "The energy tile refreshes circuit readings every 5 seconds.",
-            "fact": "Your energy monitor publishes circuit readings every 5 seconds.",
-            "result": "The energy tile refreshes circuit readings every 5 seconds."
+            "text": "Circuits are listed alphabetically by circuit name.",
+            "fact": "Your household refers to circuits by their names.",
+            "result": "Circuit rows are ordered alphabetically by circuit name."
           },
           {
-            "text": "The energy tile refreshes circuit readings every 60 seconds.",
-            "fact": "Your energy monitor publishes circuit readings every 60 seconds.",
-            "result": "The energy tile refreshes circuit readings every 60 seconds."
+            "text": "Circuits are listed by breaker panel position.",
+            "fact": "Your household refers to circuits by their breaker panel positions.",
+            "result": "Circuit rows are ordered by breaker panel position."
           }
         ]
       },
@@ -88,34 +98,44 @@
         "granted": false,
         "options": [
           {
-            "text": "The energy tile shows power in watts.",
-            "result": "The energy tile shows power in watts."
+            "text": "The card refreshes every 5 seconds.",
+            "result": "The card refreshes every 5 seconds."
           },
           {
-            "text": "The energy tile shows power in kilowatts.",
-            "result": "The energy tile shows power in kilowatts."
+            "text": "The card refreshes every 30 seconds.",
+            "result": "The card refreshes every 30 seconds."
           }
         ]
       }
+    ],
+    "background": [
+      "Your hub is a Home Assistant instance with the Energy dashboard enabled.",
+      "The circuit sensors are CT clamp meters on the main breaker panel.",
+      "The hub stores energy data in a local InfluxDB database.",
+      "The dashboard uses Lovelace UI in storage mode.",
+      "Your household has a 200-amp electrical service.",
+      "The breaker panel is in the garage.",
+      "The hub's dashboard has a room named Utility with the energy entities.",
+      "The circuit sensors are exposed through a Modbus integration."
     ]
   },
   {
     "id": "w22-3",
     "domain": "a home-automation hub",
-    "want": "Create a guest mode that adjusts lighting and door locks while visitors are staying.",
+    "want": "Add an alert when the garage door is left open.",
     "conditions": [
       {
         "granted": true,
         "options": [
           {
-            "text": "Guest mode unlocks the front door and garage entry door.",
-            "fact": "Your home has a front door lock and a garage entry lock on the same hub.",
-            "result": "Guest mode unlocks the front door and garage entry door."
+            "text": "Alerts are sent through the mobile app.",
+            "fact": "Your household uses the hub's mobile app for alerts.",
+            "result": "Alerts are delivered through the mobile app."
           },
           {
-            "text": "Guest mode unlocks the front door and side garden gate.",
-            "fact": "Your home has a front door lock and a side garden gate lock on the same hub.",
-            "result": "Guest mode unlocks the front door and side garden gate."
+            "text": "Alerts are sent through SMS.",
+            "fact": "Your household uses SMS for hub alerts.",
+            "result": "Alerts are delivered by SMS."
           }
         ]
       },
@@ -123,14 +143,14 @@
         "granted": true,
         "options": [
           {
-            "text": "Guest mode sets hallway lights to 40 percent brightness.",
-            "fact": "Your evening hallway scene uses 40 percent brightness.",
-            "result": "Guest mode sets hallway lights to 40 percent brightness."
+            "text": "An open garage door is reported by the tilt sensor.",
+            "fact": "Your garage door has a tilt sensor mounted on the door panel.",
+            "result": "The alert uses the tilt sensor's open state."
           },
           {
-            "text": "Guest mode sets hallway lights to 70 percent brightness.",
-            "fact": "Your evening hallway scene uses 70 percent brightness.",
-            "result": "Guest mode sets hallway lights to 70 percent brightness."
+            "text": "An open garage door is reported by the contact sensor.",
+            "fact": "Your garage door has a contact sensor mounted on the door frame.",
+            "result": "The alert uses the contact sensor's open state."
           }
         ]
       },
@@ -138,34 +158,44 @@
         "granted": false,
         "options": [
           {
-            "text": "Guest mode ends when manually turned off.",
-            "result": "Guest mode ends when manually turned off."
+            "text": "The alert triggers after 10 minutes.",
+            "result": "The alert triggers after 10 minutes."
           },
           {
-            "text": "Guest mode ends after seven days.",
-            "result": "Guest mode ends after seven days."
+            "text": "The alert triggers after 30 minutes.",
+            "result": "The alert triggers after 30 minutes."
           }
         ]
       }
+    ],
+    "background": [
+      "Your hub is a Home Assistant instance in the utility room.",
+      "The garage door opener is a Chamberlain MyQ unit.",
+      "The garage is detached from the house.",
+      "The hub reaches the garage through a Wi-Fi access point in the kitchen.",
+      "Your household has two cars and one bicycle in the garage.",
+      "The garage door has a manual lock bar that is sometimes engaged.",
+      "The hub's garage area has an entity for the door and one for the opener light.",
+      "The garage door automation is grouped with the driveway camera in the dashboard."
     ]
   },
   {
     "id": "w22-4",
     "domain": "a home-automation hub",
-    "want": "Build a daily notification digest for sensor battery levels and offline devices.",
+    "want": "Add a page that lists recent automation runs and their outcomes.",
     "conditions": [
       {
         "granted": true,
         "options": [
           {
-            "text": "The digest is sent through the family Signal group.",
-            "fact": "Your household uses a Signal group for home alerts.",
-            "result": "The digest is delivered to the family Signal group."
+            "text": "Run times are shown in Pacific Time.",
+            "fact": "Your team works in Pacific Time.",
+            "result": "Each run entry shows its start time in Pacific Time."
           },
           {
-            "text": "The digest is sent through the home-ops email list.",
-            "fact": "Your household uses an email list for home alerts.",
-            "result": "The digest is delivered to the home-ops email list."
+            "text": "Run times are shown in Eastern Time.",
+            "fact": "Your team works in Eastern Time.",
+            "result": "Each run entry shows its start time in Eastern Time."
           }
         ]
       },
@@ -173,49 +203,61 @@
         "granted": true,
         "options": [
           {
-            "text": "Sensors at or below 20 percent battery are included in the digest.",
-            "fact": "Your sensor maintenance policy flags batteries at or below 20 percent.",
-            "result": "The digest includes sensors at or below 20 percent battery."
+            "text": "Times are shown in 24-hour format.",
+            "fact": "Your team writes automation logs in 24-hour time.",
+            "result": "Each run entry shows its start time in 24-hour format."
           },
           {
-            "text": "Sensors at or below 35 percent battery are included in the digest.",
-            "fact": "Your sensor maintenance policy flags batteries at or below 35 percent.",
-            "result": "The digest includes sensors at or below 35 percent battery."
+            "text": "Times are shown in 12-hour format.",
+            "fact": "Your team writes automation logs in 12-hour time.",
+            "result": "Each run entry shows its start time in 12-hour format."
           }
         ]
       },
       {
-        "granted": false,
+        "granted": true,
         "options": [
           {
-            "text": "The digest is sent at 8:00 a.m. local time.",
-            "result": "The digest is sent at 8:00 a.m. local time."
+            "text": "Durations are shown in seconds with one decimal place.",
+            "fact": "Your team records automation durations to one decimal place.",
+            "result": "Each run entry shows its duration in seconds with one decimal place."
           },
           {
-            "text": "The digest is sent at 6:00 p.m. local time.",
-            "result": "The digest is sent at 6:00 p.m. local time."
+            "text": "Durations are shown in whole seconds.",
+            "fact": "Your team records automation durations in whole seconds.",
+            "result": "Each run entry shows its duration in whole seconds."
           }
         ]
       }
+    ],
+    "background": [
+      "Your hub has 42 automations configured.",
+      "Your team reviews automation failures each morning.",
+      "The hub keeps run history for 30 days.",
+      "Most automations are triggered by motion sensors.",
+      "Your team uses the mobile app more than the web dashboard.",
+      "The hub logs run outcomes as success, skipped, or failed.",
+      "Your team has a staging hub with the same automations.",
+      "The hub runs on a local server in the basement."
     ]
   },
   {
     "id": "w22-5",
     "domain": "a home-automation hub",
-    "want": "Create a weekly thermostat schedule editor that writes setpoints to the Zigbee thermostat.",
+    "want": "Add a voice command to activate the living room scene.",
     "conditions": [
       {
         "granted": true,
         "options": [
           {
-            "text": "The thermostat schedule week starts on Monday.",
-            "fact": "Your household calendar week starts on Monday.",
-            "result": "The thermostat schedule editor displays weeks starting on Monday."
+            "text": "Voice commands are handled by Alexa.",
+            "fact": "Your household uses Alexa devices for voice control.",
+            "result": "The scene can be activated by an Alexa voice command."
           },
           {
-            "text": "The thermostat schedule week starts on Sunday.",
-            "fact": "Your household calendar week starts on Sunday.",
-            "result": "The thermostat schedule editor displays weeks starting on Sunday."
+            "text": "Voice commands are handled by Google Assistant.",
+            "fact": "Your household uses Google Assistant devices for voice control.",
+            "result": "The scene can be activated by a Google Assistant voice command."
           }
         ]
       },
@@ -223,14 +265,14 @@
         "granted": true,
         "options": [
           {
-            "text": "Thermostat setpoints are stored in 0.5°C increments.",
-            "fact": "Your thermostat accepts setpoints in 0.5°C increments.",
-            "result": "The schedule editor stores setpoints in 0.5°C increments."
+            "text": "The scene is invoked with the phrase 'movie night'.",
+            "fact": "Your hub's existing scene is named Movie Night.",
+            "result": "The voice command uses the phrase 'movie night'."
           },
           {
-            "text": "Thermostat setpoints are stored in 1°C increments.",
-            "fact": "Your thermostat accepts setpoints in 1°C increments.",
-            "result": "The schedule editor stores setpoints in 1°C increments."
+            "text": "The scene is invoked with the phrase 'cinema time'.",
+            "fact": "Your hub's existing scene is named Cinema Time.",
+            "result": "The voice command uses the phrase 'cinema time'."
           }
         ]
       },
@@ -238,15 +280,25 @@
         "granted": false,
         "options": [
           {
-            "text": "After an away override, the schedule resumes at the next scheduled period.",
-            "result": "After an away override, the schedule resumes at the next scheduled period."
+            "text": "The assistant says a confirmation after activating the scene.",
+            "result": "The assistant says a confirmation after activating the scene."
           },
           {
-            "text": "After an away override, the schedule resumes at the override end time.",
-            "result": "After an away override, the schedule resumes at the override end time."
+            "text": "The assistant activates the scene silently.",
+            "result": "The assistant activates the scene silently."
           }
         ]
       }
+    ],
+    "background": [
+      "Your hub is a Home Assistant instance with the Cloud integration enabled.",
+      "The living room scene dims the living room lights and closes the blinds.",
+      "The living room has two floor lamps on smart plugs.",
+      "The blinds are Somfy roller shades controlled through a Bond bridge.",
+      "The media room and living room share an open-plan space.",
+      "The hub's dashboard has a Scenes area with several scene buttons.",
+      "Your household has three voice-enabled speakers in the living room.",
+      "The scene also turns on the AV receiver through a Harmony hub."
     ]
   }
 ]

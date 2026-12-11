@@ -2,20 +2,20 @@
   {
     "id": "w1-1",
     "domain": "an invoicing app",
-    "want": "Add automatic recurring invoices to the app.",
+    "want": "Add a payment reminders panel to the invoice detail screen.",
     "conditions": [
       {
         "granted": true,
         "options": [
           {
-            "text": "Recurring invoices are dated on the 15th of each month.",
-            "fact": "Your retainers start on the 15th of each month.",
-            "result": "Each recurring invoice is dated on the 15th of the month."
+            "text": "Reminder offsets are counted from the invoice due date.",
+            "fact": "Your collections team schedules reminders from the invoice due date.",
+            "result": "Reminder offsets are displayed and stored relative to the invoice due date."
           },
           {
-            "text": "Recurring invoices are dated on the last day of each month.",
-            "fact": "Your retainers are billed at month end.",
-            "result": "Each recurring invoice is dated on the last day of the month."
+            "text": "Reminder offsets are counted from the invoice issue date.",
+            "fact": "Your collections team schedules reminders from the invoice issue date.",
+            "result": "Reminder offsets are displayed and stored relative to the invoice issue date."
           }
         ]
       },
@@ -23,14 +23,14 @@
         "granted": true,
         "options": [
           {
-            "text": "Recurring invoices use the same invoice-number sequence as one-off invoices.",
-            "fact": "Your invoice numbers run in a single sequence across all billing.",
-            "result": "Recurring invoices draw from the main invoice-number sequence."
+            "text": "Reminders are addressed to the accounts payable contact.",
+            "fact": "Your invoices list the accounts payable contact as the reminder recipient.",
+            "result": "Each reminder is addressed to the accounts payable contact."
           },
           {
-            "text": "Recurring invoices use a separate invoice-number sequence from one-off invoices.",
-            "fact": "Your invoice numbers run in a separate sequence for recurring billing.",
-            "result": "Recurring invoices draw from a dedicated recurring invoice-number sequence."
+            "text": "Reminders are addressed to the billing contact.",
+            "fact": "Your invoices list the billing contact as the reminder recipient.",
+            "result": "Each reminder is addressed to the billing contact."
           }
         ]
       },
@@ -38,34 +38,44 @@
         "granted": false,
         "options": [
           {
-            "text": "Recurring invoices use Net 15 payment terms.",
-            "result": "Recurring invoices show a due date 15 days after issue."
+            "text": "The reminders panel sits in the invoice detail sidebar.",
+            "result": "The reminders panel is placed in the invoice detail sidebar."
           },
           {
-            "text": "Recurring invoices use Net 30 payment terms.",
-            "result": "Recurring invoices show a due date 30 days after issue."
+            "text": "The reminders panel sits below the invoice line items.",
+            "result": "The reminders panel is placed below the invoice line items."
           }
         ]
       }
+    ],
+    "background": [
+      "Your team supports monthly and annual billing cycles.",
+      "Your invoices are generated in USD for all customers.",
+      "Your collections queue is reviewed every Monday.",
+      "Your finance team uses NetSuite for the general ledger.",
+      "Your invoice detail screen is used by both collectors and account managers.",
+      "Your account managers filter invoices by client portfolio.",
+      "Your team stores invoice PDFs in an S3 bucket.",
+      "Your support team links to invoice detail pages from Zendesk tickets."
     ]
   },
   {
     "id": "w1-2",
     "domain": "an invoicing app",
-    "want": "Add partial payment tracking to invoices.",
+    "want": "Add a batch CSV export action to the invoices list.",
     "conditions": [
       {
         "granted": true,
         "options": [
           {
-            "text": "Incoming partial payments are applied to the oldest open invoice.",
-            "fact": "Your bookkeeper applies payments to the oldest open invoice.",
-            "result": "Partial payments reduce the oldest open invoice balance."
+            "text": "The exported CSV labels its customer column 'Client'.",
+            "fact": "Your team calls billing accounts clients in its reports.",
+            "result": "The CSV customer column is labeled 'Client'."
           },
           {
-            "text": "Incoming partial payments are applied to the selected open invoice.",
-            "fact": "Your bookkeeper applies payments to the invoice selected at entry.",
-            "result": "Partial payments reduce the selected invoice balance."
+            "text": "The exported CSV labels its customer column 'Customer'.",
+            "fact": "Your team calls billing accounts customers in its reports.",
+            "result": "The CSV customer column is labeled 'Customer'."
           }
         ]
       },
@@ -73,14 +83,14 @@
         "granted": true,
         "options": [
           {
-            "text": "Invoice PDFs show the remaining balance after partial payments.",
-            "fact": "Your invoice copies are filed with the remaining balance visible.",
-            "result": "Invoice PDFs display the remaining balance after partial payments."
+            "text": "Dates in the exported CSV use DD/MM/YYYY.",
+            "fact": "Your finance team uses DD/MM/YYYY dates in its spreadsheets.",
+            "result": "Dates in the CSV appear as DD/MM/YYYY."
           },
           {
-            "text": "Invoice PDFs show the paid-to-date amount after partial payments.",
-            "fact": "Your invoice copies are filed with the paid-to-date amount visible.",
-            "result": "Invoice PDFs display the paid-to-date amount after partial payments."
+            "text": "Dates in the exported CSV use MM/DD/YYYY.",
+            "fact": "Your finance team uses MM/DD/YYYY dates in its spreadsheets.",
+            "result": "Dates in the CSV appear as MM/DD/YYYY."
           }
         ]
       },
@@ -88,34 +98,44 @@
         "granted": false,
         "options": [
           {
-            "text": "Overpayments are held as a credit balance on the account.",
-            "result": "Overpayments are held as a credit balance on the account."
+            "text": "The exported CSV labels its invoice status column 'Status'.",
+            "result": "The CSV invoice status column is labeled 'Status'."
           },
           {
-            "text": "Overpayments are recorded as a refundable amount on the account.",
-            "result": "Overpayments are recorded as a refundable amount on the account."
+            "text": "The exported CSV labels its invoice status column 'Invoice status'.",
+            "result": "The CSV invoice status column is labeled 'Invoice status'."
           }
         ]
       }
+    ],
+    "background": [
+      "Your team starts the export from the invoices list after applying its saved filters.",
+      "Your accounting team saves each export to a shared monthly folder.",
+      "Your finance team opens exports in Excel before forwarding them to the controller.",
+      "Your team runs exports on the first business day after month close.",
+      "Your invoices list currently filters by billing period and account owner.",
+      "Your team usually exports between 100 and 400 invoices at a time.",
+      "Your controller reviews exports before they are archived.",
+      "Your team keeps a written checklist for month-end export steps."
     ]
   },
   {
     "id": "w1-3",
     "domain": "an invoicing app",
-    "want": "Add a customer portal where clients can view and pay invoices.",
+    "want": "Add partial payment support to the invoice detail page.",
     "conditions": [
       {
         "granted": true,
         "options": [
           {
-            "text": "Portal access uses an emailed one-time link.",
-            "fact": "Your clients expect passwordless links for portal access.",
-            "result": "Portal sign-in uses an emailed one-time link."
+            "text": "Partial payments are allocated to the oldest open invoice first.",
+            "fact": "Your collections team applies unapplied cash to the oldest open invoice first.",
+            "result": "Partial payments are allocated to the oldest open invoice first."
           },
           {
-            "text": "Portal access uses a username and password.",
-            "fact": "Your clients expect username-and-password accounts for portal access.",
-            "result": "Portal sign-in uses a username and password."
+            "text": "Partial payments are allocated to the newest open invoice first.",
+            "fact": "Your collections team applies unapplied cash to the newest open invoice first.",
+            "result": "Partial payments are allocated to the newest open invoice first."
           }
         ]
       },
@@ -123,14 +143,14 @@
         "granted": true,
         "options": [
           {
-            "text": "The portal lists invoices by due date, oldest first.",
-            "fact": "Your clients review open invoices in due-date order.",
-            "result": "The portal lists invoices by due date, oldest first."
+            "text": "The remaining balance subtracts approved credit memos.",
+            "fact": "Your finance team treats approved credit memos as reducing the invoice balance immediately.",
+            "result": "The remaining balance subtracts approved credit memos."
           },
           {
-            "text": "The portal lists invoices by issue date, newest first.",
-            "fact": "Your clients review invoices in newest-first order.",
-            "result": "The portal lists invoices by issue date, newest first."
+            "text": "The remaining balance ignores credit memos until they are applied.",
+            "fact": "Your finance team treats approved credit memos as reducing the invoice balance only when applied.",
+            "result": "The remaining balance ignores credit memos until they are applied."
           }
         ]
       },
@@ -138,34 +158,44 @@
         "granted": false,
         "options": [
           {
-            "text": "The portal accepts card payments.",
-            "result": "The portal accepts card payments."
+            "text": "The payment memo field is shown directly on the partial payment form.",
+            "result": "The payment memo field is shown directly on the partial payment form."
           },
           {
-            "text": "The portal accepts bank-transfer payments.",
-            "result": "The portal accepts bank-transfer payments."
+            "text": "The payment memo field is shown under an expandable details section.",
+            "result": "The payment memo field is shown under an expandable details section."
           }
         ]
       }
+    ],
+    "background": [
+      "Your invoices can have multiple line items with different tax rates.",
+      "Your team accepts ACH and wire transfers.",
+      "Your finance team reconciles payments in a separate ledger.",
+      "Your invoice detail page is used by collectors in three time zones.",
+      "Your team has a policy for write-offs under five dollars.",
+      "Your customers sometimes pay in multiple installments.",
+      "Your team attaches remittance advice PDFs to payments.",
+      "Your account managers can view invoice detail but cannot edit payments."
     ]
   },
   {
     "id": "w1-4",
     "domain": "an invoicing app",
-    "want": "Add multi-currency support to invoices.",
+    "want": "Add tax calculation for invoices by customer location.",
     "conditions": [
       {
         "granted": true,
         "options": [
           {
-            "text": "Invoices record the exchange rate from the invoice issue date.",
-            "fact": "Your finance team books foreign-currency revenue at the invoice issue-date rate.",
-            "result": "Each foreign-currency invoice stores the exchange rate from its issue date."
+            "text": "Tax is rounded to two decimals per invoice line.",
+            "fact": "Your finance team calculates sales tax to two decimals on each invoice line.",
+            "result": "Tax is rounded to two decimals per invoice line."
           },
           {
-            "text": "Invoices record the exchange rate from the invoice payment date.",
-            "fact": "Your finance team books foreign-currency revenue at the invoice payment-date rate.",
-            "result": "Each foreign-currency invoice stores the exchange rate from its payment date."
+            "text": "Tax is rounded to two decimals per invoice total.",
+            "fact": "Your finance team calculates sales tax to two decimals on each invoice total.",
+            "result": "Tax is rounded to two decimals per invoice total."
           }
         ]
       },
@@ -173,14 +203,14 @@
         "granted": true,
         "options": [
           {
-            "text": "Invoice amounts place the currency symbol before the number.",
-            "fact": "Your invoices format all currencies with the symbol before the number.",
-            "result": "Invoice amounts show the currency symbol before the number."
+            "text": "A customer tax exemption applies to the whole invoice.",
+            "fact": "Your customers' tax exemptions apply to every line on their invoices.",
+            "result": "A customer tax exemption applies to the whole invoice."
           },
           {
-            "text": "Invoice amounts place the currency symbol after the number.",
-            "fact": "Your invoices format all currencies with the symbol after the number.",
-            "result": "Invoice amounts show the currency symbol after the number."
+            "text": "A customer tax exemption applies only to selected line items.",
+            "fact": "Your customers' tax exemptions apply only to selected line items on their invoices.",
+            "result": "A customer tax exemption applies only to selected line items."
           }
         ]
       },
@@ -188,34 +218,44 @@
         "granted": false,
         "options": [
           {
-            "text": "Currency amounts are rounded at the line-item level.",
-            "result": "Currency amounts are rounded at the line-item level."
+            "text": "The tax summary appears above the invoice line items.",
+            "result": "The tax summary appears above the invoice line items."
           },
           {
-            "text": "Currency amounts are rounded at the invoice-total level.",
-            "result": "Currency amounts are rounded at the invoice-total level."
+            "text": "The tax summary appears below the invoice line items.",
+            "result": "The tax summary appears below the invoice line items."
           }
         ]
       }
+    ],
+    "background": [
+      "Your team supports customers in the US and Canada.",
+      "Your invoices use a single currency per customer.",
+      "Your finance team reviews tax changes every quarter.",
+      "Your app stores customer addresses with province and state codes.",
+      "Your team has a saved report for tax collected by jurisdiction.",
+      "Your account managers can override invoice line descriptions.",
+      "Your billing team uses Avalara for tax filing.",
+      "Your invoices include a footer with payment terms."
     ]
   },
   {
     "id": "w1-5",
     "domain": "an invoicing app",
-    "want": "Add export of invoices to an accounting ledger file.",
+    "want": "Add a customer portal page listing invoices.",
     "conditions": [
       {
         "granted": true,
         "options": [
           {
-            "text": "The ledger export uses semicolon-delimited CSV.",
-            "fact": "Your accounting import expects semicolon-delimited CSV.",
-            "result": "The ledger export is a semicolon-delimited CSV file."
+            "text": "Customers sign in to the invoice portal with an email magic link.",
+            "fact": "Your customers sign in to the portal with email magic links.",
+            "result": "Customers sign in to the invoice portal with an email magic link."
           },
           {
-            "text": "The ledger export uses tab-delimited CSV.",
-            "fact": "Your accounting import expects tab-delimited CSV.",
-            "result": "The ledger export is a tab-delimited CSV file."
+            "text": "Customers sign in to the invoice portal with a password.",
+            "fact": "Your customers sign in to the portal with passwords.",
+            "result": "Customers sign in to the invoice portal with a password."
           }
         ]
       },
@@ -223,14 +263,14 @@
         "granted": true,
         "options": [
           {
-            "text": "Ledger export dates use DD/MM/YYYY.",
-            "fact": "Your accounting team enters dates as DD/MM/YYYY.",
-            "result": "Ledger export dates appear as DD/MM/YYYY."
+            "text": "The portal lists invoices for all accounts in the customer's billing group.",
+            "fact": "Your customers with multiple accounts view invoices under one billing group.",
+            "result": "The portal lists invoices for all accounts in the customer's billing group."
           },
           {
-            "text": "Ledger export dates use MM/DD/YYYY.",
-            "fact": "Your accounting team enters dates as MM/DD/YYYY.",
-            "result": "Ledger export dates appear as MM/DD/YYYY."
+            "text": "The portal lists invoices only for the customer's current account.",
+            "fact": "Your customers with multiple accounts view invoices one account at a time.",
+            "result": "The portal lists invoices only for the customer's current account."
           }
         ]
       },
@@ -238,15 +278,25 @@
         "granted": false,
         "options": [
           {
-            "text": "The ledger export includes draft invoices.",
-            "result": "Draft invoices are included in the ledger export."
+            "text": "The portal invoice list is sorted by due date by default.",
+            "result": "The portal invoice list is sorted by due date by default."
           },
           {
-            "text": "The ledger export excludes draft invoices.",
-            "result": "Draft invoices are omitted from the ledger export."
+            "text": "The portal invoice list is sorted by issue date by default.",
+            "result": "The portal invoice list is sorted by issue date by default."
           }
         ]
       }
+    ],
+    "background": [
+      "Your customers access the portal from mobile browsers.",
+      "Your invoices are available as PDF downloads.",
+      "Your team hosts the portal at billing.example.com.",
+      "Your team displays the portal in English and French.",
+      "Your customers include small businesses and enterprise accounts.",
+      "Your team tracks portal page views in analytics.",
+      "Your invoices include a logo uploaded by the customer.",
+      "Your billing team posts maintenance notices in the portal."
     ]
   }
 ]

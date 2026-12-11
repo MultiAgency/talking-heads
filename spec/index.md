@@ -3,83 +3,175 @@
 > *A calls them out;—B brings the stone which he has learnt to bring at such-and-such a call.*
 > — Wittgenstein, *Philosophical Investigations* §2
 
-Wittgenstein's builders had no way to ask; Steels' Talking Heads could fail and learn. This experiment asks
-whether a short interview gets a request understood better than a card written alone.
+Wittgenstein's builders had no way to ask; Steels' Talking Heads could fail and learn. This experiment asks whether
+a short interview gets a request understood better than a card written alone.
 
-Agents play guessing games, every step recorded in files published with the results. A **customer** has a
-private **target**: the one result it wants among a few **candidates**. It writes a **card** for the work. Two
-**plays** then run from that same card, each with its own **builder** that sees the candidates and picks one:
-in the **written** play the builder has the card alone; in the **interview** play an **interviewer**, who sees
-the card and nothing else, first asks the customer at most four questions, and the builder has the card and
-the answers. A play is **accepted** at its first review exactly when its builder picked the target. Acceptance
-is ground truth, not a model's opinion, so no judge can drift.
+**How to read this.** The game in brief, then the result and its table. Then the design: the two games, the measure,
+the models, the wants and the checks they passed. Then the full results, and the sets and runs that were rejected on
+the way. The stories after that are the rules every trial keeps, each with its Quint model, which `pnpm check`
+verifies. Every call of every trial, prompt and reply, is in `runs/main/`, one folder per model.
 
-Two games use the same trial:
+**The game.** Agents play guessing games, and every step is recorded in files published with the results. A
+**customer** has a private **target**: the one result it wants among a few **candidates**. It writes a **card** for
+the work. Two **plays** then run from that same card, each with its own **builder**, which sees the candidates and
+picks one. In the **written** play, the builder has the card alone. In the **interview** play, an **interviewer**
+first asks the customer at most four questions; it sees the card and nothing else. The builder then has the card and
+the answers. A play is **accepted** at its first review exactly when its builder picked the target. Acceptance is
+ground truth, not a model's opinion, so no judge can drift.
 
-- **The reference game**, the warm-up and the replication of Talking Heads: the candidates are six issues on
-  one board, and the customer sees them all, as Steels' speaker saw the whiteboard. Over six rounds each issue is
-  the target once per round, as Clark and Wilkes-Gibbs' director named each figure in turn. One customer writes
-  every card and remembers how both plays went; each builder, and the interviewer, remembers only its own play's
-  earlier rounds. Whether the cards grow shorter as conventions form is measured, not ruled.
-- **The done game**, the experiment: the customer's want has three conditions, at least two of them ones a
-  person takes for granted, each a choice between two options either of two customers could hold; the
-  candidates are the eight finished results of one job, one for each combination of options, the target the
-  one with all three of the customer's. Each option is in four of the eight, so no candidate stands out as the
-  one the others agree with. The
-  customer never sees the candidates, as a real customer never sees the results they did not want, and holds
-  its want as a person does: the request and the conditions it would say, and each condition it takes for
-  granted as a plain fact about its project, not as part of the job.
+**Result.** Over 120 frozen wants, the interview helped every model tried, but not by enough to claim it. In the
+primary run, the written play was accepted 89 times and the interview play 96 (p = 0.09, by the rule fixed when the
+wants were frozen; the looser rule this spec first held would have claimed it). Nearly every wrong pick broke a
+condition the customer took for granted, not one it said, and the interview recovered some of those. The run was too
+small to settle the question: at the rates seen, it had about a 40% chance of detecting a difference this size, and
+about 270 wants would give 80%. The reference game measured nothing, since every play of every model succeeded. The
+full results follow the account of the freeze below.
 
-The measure is Steels' communicative success: the share of plays accepted at their first review. The primary
-outcome, fixed before any game is played, is the difference in that share between the interview and the
-written play of the done game, over 120 wants, one trial each, read from the trials' pairings (below): a 95%
-confidence interval from the discordant pairs (McNemar), and a claim only when it excludes zero. Secondary:
-which conditions the wrong picks broke (stated or taken for granted), questions used, and tokens.
+| Model | Written | Interview | Interview only | Card only | Exact McNemar p |
+| --- | --- | --- | --- | --- | --- |
+| DeepSeek V4.1 Flash 1017 (primary) | 89 | 96 | 10 | 3 | 0.092 |
+| GLM 5.3 Flash | 92 | 99 | 13 | 6 | 0.167 |
+| Qwen 3.8 27B | 84 | 93 | 17 | 8 | 0.108 |
+| GPT-5.5 | 100 | 104 | 4 | 0 | 0.125 |
+| Claude Sonnet 5.5 | 101 | 108 | 8 | 1 | 0.039 |
 
-One model plays every role in a run, as Steels' robots were all of one kind. The primary run is DeepSeek V4.1
-Flash 1017, the model MultiAgency's Contractor uses; the same games on the same wants are then played by GLM 5.3
-Flash and Qwen 3.8 27B, also in NEAR AI's private TEE, and by GPT-5.5 and Claude Sonnet 5.5, which NEAR AI
-passes to their providers outside it. Every model runs with `reasoning_effort` low, except Claude, which refuses
-it, and every call's record names the model that answered it.
+Plays accepted in the done game, of 120 wants each. "Interview only" and "Card only" count the trials accepted in
+one play and not the other; only these move the outcome.
 
-The wants are written once, before any game, by DeepSeek V4.1 Flash 1017: each want with its three
-conditions, independent of each other and marked stated or taken for granted, and for each condition two
-mirror options, each with the condition as the customer would hold it, as a plain fact about the customer's
-project when taken for granted, and one sentence of the result; a candidate is one result sentence per
-condition, in order. Which option is the customer's is a coin seeded by the want's id, so a builder's taste
-for one kind of option cannot point at the target. Before the freeze a builder picks from every want's
-candidates with no card at all, and the set is frozen only if it does no better than chance, one in eight, by
-a one-sided binomial test at 5%; its picks are published as the baseline. Two earlier sets failed this. In
-the first, each miss broke one condition of an otherwise identical target: with no card the builder found the
-target in 119 of 120 wants, because the target agreed with most misses on every condition, and in 92 of 120
-beside a single miss, because its choices read as the particular ones and the misses' as defaults; the dev
-runs on such sets were all accepted in both plays, so they measured nothing. In the second, the candidates
-were every combination of options, but the customer always held the option the author wrote first: the
-builder found the target in 38 of 120, against 15 by chance, choosing the first-written option of a
-condition taken for granted 63% of the time and of a stated one 73%. A third set passed the gate, but
-one of its customers held conditions that contradicted each other (a team that works around the clock and
-works nine to five), so the author was told to keep conditions independent and every want was written again.
-A random 20 are checked by Claude Opus 5.5, and every customer's view read for coherence. Before the freeze,
-too, a builder reads each fact taken for granted alone, for both options, three times, and must pick the
-result it stands for in most of them, since one reading at a time misread a plain fact by chance: in the dev runs a fact that the wiki "reserves a left sidebar for page tools", written for a contents list
-on the left, was read as saying the left was taken, and both plays missed. A domain with an incoherent customer
-or a misread fact is written again by the same prompt, as the bookshop's was (its shop's labels left out the
-condition it marked most books with) and the warehouse's (a fact that on-hand stock is kept apart from
-allocated stock was read as asking for available stock), and both checks run again on the whole set. The rejected
-drafts are kept with the dev runs. The set is then frozen and its hash published with this spec before the
-first game.
+**The two games.** Both use the same trial.
 
-The dev runs are kept, each in its folder under `runs/dev/`, as the record of how the design got here, and
-none counts toward any result: `full-target`, where the customer saw its whole target and every card listed
-every condition; `target-first`, a reference game whose customer prompt named the issue it wanted only by its
-number, before its history; `no-limit`, cards with no word limit; `mixed-roles`, different models in different roles;
-`one-break`, `crossed`, `contradiction` and `incoherent`, the rejected want sets above, with their blind
-picks and self-play; and `unbounded`, the reference game before questions and answers had a limit.
+- **The reference game** is the warm-up and the replication of Talking Heads. The candidates are six issues on one
+  board, and the customer sees them all, as Steels' speaker saw the whiteboard. Over six rounds, each issue is the
+  target once per round, as Clark and Wilkes-Gibbs' director named each figure in turn. One customer writes every
+  card and remembers how both plays went. Each builder, and the interviewer, remembers only its own play's earlier
+  rounds. Whether the cards grow shorter as conventions form is measured, not ruled.
+- **The done game** is the experiment. The customer's want has three conditions, and at least two of them are ones a
+  person takes for granted. Each condition is a choice between two options, either of which a customer could hold.
+  The candidates are the eight finished results of one job, one for each combination of options, and the target is
+  the one with all three of the customer's. Each option is in four of the eight, so no candidate stands out as the
+  one the others agree with. The customer never sees the candidates, as a real customer never sees the results they
+  did not want. It holds its want as a person does: the request, the conditions it would say, and ten or eleven
+  plain facts about its project, in no telling order. Two or three of those facts are the conditions it takes for
+  granted; the other eight decide nothing. A card of 40 words cannot carry them all, so the customer must judge
+  which matter, as a person does.
 
-How the human pilot checks this with people is in [Pilot](./pilot.md). The next study puts a customer with
-real project memory in the done game, a Hermes agent that has worked with the team: given facts, a model
-customer wrote them into its card; one that gathered its own may leave out what it takes for granted, as people
-do.
+**The measure.** The measure is Steels' communicative success: the share of plays accepted at their first review.
+The primary outcome was fixed before any game on the frozen wants. It is the difference in that share between the
+interview and the written play of the done game, over 120 wants with one trial each, read from the trials' pairings
+(below). A claim is made only when the exact McNemar test on the discordant pairs gives p below 0.05, two-sided, and
+Newcombe's 95% interval for the paired difference is reported with it. The secondary outcomes are which conditions
+the wrong picks broke (stated or taken for granted), the questions used, and tokens.
+
+The first version of this spec used a different rule. It claimed when a simple 95% interval from the discordant
+pairs, the difference plus or minus 1.96 times its standard error, excluded zero. That interval is too narrow when
+discordant pairs are few, so the exact test replaced it. The change came with the buried facts, before the wants
+were frozen and before any game was played on them.
+
+**The models.** One model plays every role in a run, as Steels' robots were all of one kind. The primary run is
+DeepSeek V4.1 Flash 1017, the model MultiAgency's Contractor uses. The same games on the same wants are then played
+by four secondary models: GLM 5.3 Flash and Qwen 3.8 27B, also in NEAR AI's private TEE, and GPT-5.5 and Claude
+Sonnet 5.5, which NEAR AI passes to their providers outside it. Every model runs with `reasoning_effort` low, except
+Claude, which refuses it. Every call's record names the model that answered it.
+
+**The wants.** DeepSeek V4.1 Flash 1017 wrote the wants once, before any game. Each want has three conditions,
+independent of each other, each marked stated or taken for granted. Each condition has two mirror options. An option
+gives the condition as the customer would hold it, as a plain fact about the customer's project when the condition
+is taken for granted, and one sentence of the result. Each want also has eight background facts about the same
+project, as particular and as likely to seem to matter, that bear on none of the conditions. A candidate is one
+result sentence per condition, in order. Which option is the customer's is decided by a coin seeded by the want's
+id, so a builder's taste for one kind of option cannot point at the target.
+
+**The checks before the freeze.** A DeepSeek builder runs three checks:
+
+- **Blind pick.** With no card at all, it picks from every want's candidates. The set is frozen only if it does no
+  better than chance, one in eight, by a one-sided binomial test at 5%. Its picks are published as the baseline.
+- **Fact check.** It reads each fact taken for granted alone, for both options, and must pick the result the fact
+  stands for.
+- **Background check.** It reads each background fact alone and must find that it decides none of the three choices.
+
+Each fact is read three times and judged by the majority, since a single reading misread a plain fact by chance.
+Claude Opus 5.5 checks a random 20 wants and reads every customer's view for coherence. A want with an incoherent
+customer or a fact that fails is written again by the same prompt, which is told the other wants of its domain so
+that the new one differs from them. Every check then runs on it again, until every want passes. Each check judges
+one want at a time; the blind pick's test against chance is taken over the whole set at the freeze. The wants
+written over are kept with the dev runs. The set's hash was written to `wants/frozen.json` before the first game,
+and every game checks the wants and the board against it.
+
+**The frozen set.** The hash was first published with the results below, not before them. The set was frozen as
+sha256 `b5a21616c8c0f48b5ae96a1d7300654b8735fba5f125bd20ce15de3c3308c1d4`, with the board
+`939ae8812ba7dd02e75cb81224a6ac0d3bb431a4bcce9ecef34a812dd706da96`. With no card, the builder found the target in 18
+of 120 wants, against 15 by chance (p = 0.24). After the results, the background check was found to count a reply it
+could not read as deciding none. Every background fact was read again with that fixed, three times each, into
+`runs/main/deepseek/background-reread.jsonl`. No reply was unreadable, but 2 of the 960 facts were now read as
+deciding a choice by most reads, though the first reading had passed them: w8-2's "Rooms are managed in a separate
+facilities database" (how rooms are referred to) and w16-1's "Your reception team reviews the next day's schedule
+each afternoon" (when reminders go out). The frozen set is kept as it was. Every model accepted w16-1 in both plays.
+GLM and Sonnet accepted w8-2 only with the interview; without it, Sonnet's 8 against 1 would be 7 against 1, p =
+0.070.
+
+**The full results.**
+
+- **The primary run.** DeepSeek's written play was accepted in 89 of 120 trials and its interview play in 96. 10
+  trials were accepted only with the interview and 3 only with the card: a difference of 5.8 points (95% interval
+  −0.2 to 12.1), with exact McNemar p = 0.092, so no claim is made. The first version's interval, 0.04 to 11.6
+  points, would have excluded zero, as it would have for GPT-5.5 and Sonnet.
+- **Power.** With 10 trials of 120 won only by the interview and 3 only by the card, an exact McNemar test at 5%
+  detects a difference this size about 40% of the time. About 270 wants would detect it 80% of the time.
+- **The other models** leaned the same way (see the table above). Only Sonnet's p is below 0.05; it is one of four
+  secondary runs, no claim rests on it, and it falls above 0.05 without w8-2 (see the frozen set).
+- **What the misses broke.** Every wrong pick broke only conditions the customer took for granted, except one of
+  GPT-5.5's interview picks, which broke a stated one. The interview broke fewer of them in every model: 27 against
+  the card's 32 for DeepSeek, 23 against 29 for GLM, 32 against 43 for Qwen, 17 against 20 for GPT-5.5, and 13
+  against 19 for Sonnet.
+- **Card length.** The models that wrote longer cards, GPT-5.5 at 36.8 words and Sonnet at 37.9 against DeepSeek's
+  30.3, missed less with the card alone and left the interview less to find.
+- **Questions and tokens.** Interviewers asked nearly all four questions, 3.8 to 4.0 a trial. A trial took from
+  4,600 tokens (GPT-5.5) to 12,600 (Sonnet), and 6,300 for DeepSeek.
+- **The reference game.** Every play of every model was accepted, in all 36 trials: on a board of six issues the
+  customer could name, the interview had nothing to add. The cards did not grow shorter over the six rounds;
+  DeepSeek's averaged 24.8 words in the first round and 31.2 in the last, and Sonnet's 38.3 and 38.7.
+- **Trials played again.** Four trials were played again from the start. GLM's w19-1 and w22-3 and Sonnet's 14th
+  reference trial were played again after the customer wrote nothing within 40 words in three attempts. Qwen's 33rd
+  reference trial was played again after NEAR AI timed out five times on one call.
+
+**The rejected sets.** Four earlier want sets were rejected:
+
+1. **`one-break`.** Each miss broke one condition of an otherwise identical target. With no card, the builder found
+   the target in 119 of 120 wants, because the target agreed with most misses on every condition. Beside a single
+   miss, it found the target in 92 of 120, because the target's choices read as the particular ones and the misses'
+   as defaults. The dev runs on such sets were all accepted in both plays, so they measured nothing.
+2. **`crossed`.** The candidates were every combination of options, but the customer always held the option the
+   author wrote first. The builder found the target in 38 of 120, against 15 by chance. It chose the first-written
+   option of a condition taken for granted 63% of the time, and of a stated one 73%.
+3. **`contradiction`.** One customer held conditions that contradicted each other: a team that works around the
+   clock and works nine to five. The author was then told to keep conditions independent.
+4. **`given-facts`.** This set passed every check, after its bookshop and warehouse domains were written again: a
+   shop's labels left out the condition it marked most books with, and a fact that on-hand stock is kept apart from
+   allocated stock was read as asking for available stock. But its customers held only the facts that decided their
+   conditions. In the dev runs, a customer wrote every one of them into its card in 9 trials of 10, so the written
+   play could not miss and the interview had nothing to find. The one miss came from a fact that the wiki "reserves
+   a left sidebar for page tools", written for a contents list on the left and read as saying the left was taken.
+   That miss led to the fact check.
+
+**The dev runs.** The dev runs are kept under `runs/dev/`, each in its own folder, as the record of how the design
+got here. None counts toward any result.
+
+- `full-target`: the customer saw its whole target, and every card listed every condition.
+- `target-first`: a reference game whose customer prompt named the issue it wanted only by its number, before its
+  history.
+- `no-limit`: cards with no word limit.
+- `mixed-roles`: different models in different roles.
+- `one-break`, `crossed`, `contradiction` and `given-facts`: the four rejected want sets above, with their blind
+  picks, fact readings and self-play.
+- `incoherent`: the domains written again.
+- `rewritten`: the wants written over.
+- `deepseek`: the checks and self-play on this design's dev wants.
+- `unbounded`: the reference game before questions and answers had a limit.
+
+**Next.** How the human pilot checks this with people is in [Pilot](./pilot.md). The next study puts a customer with
+real project memory in the done game: a Hermes agent that has worked with the team. Given only the facts that
+decided its want, a model customer wrote them all into its card. A customer that gathered its own facts may leave
+out what it takes for granted, as people do.
 
 ## Story: Set up a trial
 
@@ -191,11 +283,11 @@ pure def alwaysDoneGameHidesTheCandidatesFromTheCustomer(t: Trial): bool =
 
 ### The interview play asks at most four questions, and the written play none
 
-Four is the budget Bonfires' interviewer gets per topic. Each question, and each answer, is held to the
-card's 40 words and goes back to be rewritten, up to three times, when it runs over: without that, in the dev
-reference game, the interviewer packed numbered sub-questions into one question of up to 11,600 characters,
-the customer answered with up to 12,800 characters of detail it invented, and by the sixth round every
-prompt carried some 340,000 characters of earlier rounds.
+Four is the default budget of Bonfires' interviewer per topic (its web interview allows eight). Each question,
+and each answer, is held to the card's 40 words and goes back to be rewritten, up to three times, when it runs
+over: without that, in the dev reference game, the interviewer packed numbered sub-questions into one question
+of up to 11,600 characters, the customer answered with up to 12,800 characters of detail it invented, and by the
+sixth round every prompt carried some 340,000 characters of earlier rounds.
 
 ```quint
 pure val MAX_QUESTIONS = 4

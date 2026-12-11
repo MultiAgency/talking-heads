@@ -2,20 +2,20 @@
   {
     "id": "w15-1",
     "domain": "an open-source library's documentation",
-    "want": "Write a migration guide page for the 3.0 release.",
+    "want": "Add a configuration reference page for the logging subsystem.",
     "conditions": [
       {
         "granted": true,
         "options": [
           {
-            "text": "Code samples open the client with an async context manager.",
-            "fact": "Your integration tests open the client with `async with`.",
-            "result": "Code samples open the client with an async context manager."
+            "text": "Installation commands in code examples use pnpm.",
+            "fact": "Your repository's contributor setup uses pnpm for local development.",
+            "result": "Installation commands in the examples use pnpm."
           },
           {
-            "text": "Code samples open the client explicitly and close it with `aclose()`.",
-            "fact": "Your integration tests create the client explicitly and close it in a fixture.",
-            "result": "Code samples open the client explicitly and close it with `aclose()`."
+            "text": "Installation commands in code examples use yarn.",
+            "fact": "Your repository's contributor setup uses yarn for local development.",
+            "result": "Installation commands in the examples use yarn."
           }
         ]
       },
@@ -23,14 +23,14 @@
         "granted": true,
         "options": [
           {
-            "text": "Install commands invoke `uv`.",
-            "fact": "Your CI installs dependencies with `uv sync`.",
-            "result": "Install commands invoke `uv`."
+            "text": "Configuration keys appear in camelCase in the examples.",
+            "fact": "Your library's configuration object uses camelCase keys.",
+            "result": "Configuration examples use camelCase keys."
           },
           {
-            "text": "Install commands invoke `pip`.",
-            "fact": "Your CI installs dependencies with `pip install -r requirements.txt`.",
-            "result": "Install commands invoke `pip`."
+            "text": "Configuration keys appear in PascalCase in the examples.",
+            "fact": "Your library's configuration object uses PascalCase keys.",
+            "result": "Configuration examples use PascalCase keys."
           }
         ]
       },
@@ -38,34 +38,44 @@
         "granted": false,
         "options": [
           {
-            "text": "Section headings use Title Case.",
-            "result": "Section headings use Title Case."
+            "text": "The logging levels table appears above the configuration keys.",
+            "result": "The logging levels table appears above the configuration keys."
           },
           {
-            "text": "Section headings use sentence case.",
-            "result": "Section headings use sentence case."
+            "text": "The logging levels table appears below the configuration keys.",
+            "result": "The logging levels table appears below the configuration keys."
           }
         ]
       }
+    ],
+    "background": [
+      "Your documentation site has a separate page for each subsystem.",
+      "Your logging subsystem is maintained by two contributors.",
+      "Your docs use a callout block for version-specific notes.",
+      "Your library supports Node.js 18 and later.",
+      "Your documentation examples run in CI before deployment.",
+      "Your docs site has a search index built at release time.",
+      "Your logging subsystem has three log levels.",
+      "Your project uses GitHub Issues for documentation requests."
     ]
   },
   {
     "id": "w15-2",
     "domain": "an open-source library's documentation",
-    "want": "Add a quickstart tutorial for the new cache feature.",
+    "want": "Rewrite the quickstart tutorial to cover the first successful request.",
     "conditions": [
       {
         "granted": true,
         "options": [
           {
-            "text": "Tutorial snippets use the synchronous cache API.",
-            "fact": "Your README examples use the synchronous cache API.",
-            "result": "Tutorial snippets use the synchronous cache API."
+            "text": "Tutorial examples call the API at localhost:3000.",
+            "fact": "Your tutorial test setup serves the API at localhost:3000.",
+            "result": "Tutorial examples call the API at localhost:3000."
           },
           {
-            "text": "Tutorial snippets use the asynchronous cache API.",
-            "fact": "Your README examples use the asynchronous cache API.",
-            "result": "Tutorial snippets use the asynchronous cache API."
+            "text": "Tutorial examples call the API at 127.0.0.1:3000.",
+            "fact": "Your tutorial test setup serves the API at 127.0.0.1:3000.",
+            "result": "Tutorial examples call the API at 127.0.0.1:3000."
           }
         ]
       },
@@ -73,14 +83,14 @@
         "granted": true,
         "options": [
           {
-            "text": "Tutorial starts from a package installed from PyPI.",
-            "fact": "Your onboarding docs start from a published wheel.",
-            "result": "Tutorial starts from a package installed from PyPI."
+            "text": "Tutorial code samples are written in JavaScript.",
+            "fact": "Your library's primary examples are written in JavaScript.",
+            "result": "Tutorial code samples are written in JavaScript."
           },
           {
-            "text": "Tutorial starts from a package installed from a local checkout.",
-            "fact": "Your onboarding docs start from a source checkout.",
-            "result": "Tutorial starts from a package installed from a local checkout."
+            "text": "Tutorial code samples are written in TypeScript.",
+            "fact": "Your library's primary examples are written in TypeScript.",
+            "result": "Tutorial code samples are written in TypeScript."
           }
         ]
       },
@@ -88,34 +98,44 @@
         "granted": false,
         "options": [
           {
-            "text": "Example commands run with `python -m`.",
-            "result": "Example commands run with `python -m`."
+            "text": "Installation steps appear above the authentication steps.",
+            "result": "Installation steps appear above the authentication steps."
           },
           {
-            "text": "Example commands run as plain scripts.",
-            "result": "Example commands run as plain scripts."
+            "text": "Installation steps appear below the authentication steps.",
+            "result": "Installation steps appear below the authentication steps."
           }
         ]
       }
+    ],
+    "background": [
+      "Your quickstart tutorial is linked from the project README.",
+      "Your documentation site keeps a single quickstart page for all supported versions.",
+      "Your tutorial screenshots are captured from the example app.",
+      "Your docs team reviews tutorial changes before release.",
+      "Your example app has a health-check endpoint.",
+      "Your quickstart page includes a next-steps section.",
+      "Your documentation site uses a version selector in the header.",
+      "Your project labels beginner issues with good-first-issue."
     ]
   },
   {
     "id": "w15-3",
     "domain": "an open-source library's documentation",
-    "want": "Add a page documenting environment variables.",
+    "want": "Add a migration guide from version 2 to version 3.",
     "conditions": [
       {
         "granted": true,
         "options": [
           {
-            "text": "Variables are listed in alphabetical order.",
-            "fact": "Your existing config reference lists settings alphabetically.",
-            "result": "Variables are listed in alphabetical order."
+            "text": "Version labels include a v prefix.",
+            "fact": "Your project's release tags include a v prefix.",
+            "result": "Version labels include a v prefix."
           },
           {
-            "text": "Variables are listed grouped by subsystem.",
-            "fact": "Your existing config reference groups settings by subsystem.",
-            "result": "Variables are listed grouped by subsystem."
+            "text": "Version labels omit a v prefix.",
+            "fact": "Your project's release tags omit a v prefix.",
+            "result": "Version labels omit a v prefix."
           }
         ]
       },
@@ -123,14 +143,14 @@
         "granted": true,
         "options": [
           {
-            "text": "Defaults appear in a `Default` column in the variable table.",
-            "fact": "Your existing config tables include a `Default` column.",
-            "result": "Defaults appear in a `Default` column in the variable table."
+            "text": "Deprecated APIs are listed in a table.",
+            "fact": "Your docs use tables for parameter lists.",
+            "result": "Deprecated APIs are listed in a table."
           },
           {
-            "text": "Defaults appear in each variable's description paragraph.",
-            "fact": "Your existing config pages state defaults inside descriptions.",
-            "result": "Defaults appear in each variable's description paragraph."
+            "text": "Deprecated APIs are listed in a bullet list.",
+            "fact": "Your docs use bullet lists for parameter lists.",
+            "result": "Deprecated APIs are listed in a bullet list."
           }
         ]
       },
@@ -138,34 +158,44 @@
         "granted": false,
         "options": [
           {
-            "text": "Secret variables are marked with a warning callout.",
-            "result": "Secret variables are marked with a warning callout."
+            "text": "Rollback instructions appear above the upgrade steps.",
+            "result": "Rollback instructions appear above the upgrade steps."
           },
           {
-            "text": "Secret variables are marked with a `secret` badge.",
-            "result": "Secret variables are marked with a `secret` badge."
+            "text": "Rollback instructions appear below the upgrade steps.",
+            "result": "Rollback instructions appear below the upgrade steps."
           }
         ]
       }
+    ],
+    "background": [
+      "Your migration guide is linked from the release notes.",
+      "Your documentation site keeps pages for two previous major versions.",
+      "Your version 3 release removes four exported functions.",
+      "Your changelog entries are grouped by package.",
+      "Your docs include a glossary of project terms.",
+      "Your migration guide has a section for breaking changes.",
+      "Your project publishes release candidates before stable releases.",
+      "Your documentation site has a feedback form on each page."
     ]
   },
   {
     "id": "w15-4",
     "domain": "an open-source library's documentation",
-    "want": "Write a contribution guide section for adding new API methods.",
+    "want": "Document the plugin authoring API.",
     "conditions": [
       {
         "granted": true,
         "options": [
           {
-            "text": "Notes use reStructuredText directives.",
-            "fact": "Your docs source files are in reStructuredText.",
-            "result": "Notes use reStructuredText directives."
+            "text": "Plugin examples load dependencies with require().",
+            "fact": "Your plugin template files use CommonJS modules.",
+            "result": "Plugin examples load dependencies with require()."
           },
           {
-            "text": "Notes use Markdown admonitions.",
-            "fact": "Your docs source files are in Markdown.",
-            "result": "Notes use Markdown admonitions."
+            "text": "Plugin examples load dependencies with import.",
+            "fact": "Your plugin template files use ES modules.",
+            "result": "Plugin examples load dependencies with import."
           }
         ]
       },
@@ -173,14 +203,14 @@
         "granted": true,
         "options": [
           {
-            "text": "Issue references appear as `#123`.",
-            "fact": "Your changelog links issues as `#123`.",
-            "result": "Issue references appear as `#123`."
+            "text": "Plugin lifecycle hooks are named onLoad and onUnload.",
+            "fact": "Your plugin interface names hooks with on- prefixes.",
+            "result": "Plugin lifecycle hooks are named onLoad and onUnload."
           },
           {
-            "text": "Issue references appear as full URLs.",
-            "fact": "Your changelog links issues with full URLs.",
-            "result": "Issue references appear as full URLs."
+            "text": "Plugin lifecycle hooks are named load and unload.",
+            "fact": "Your plugin interface names hooks without on- prefixes.",
+            "result": "Plugin lifecycle hooks are named load and unload."
           }
         ]
       },
@@ -188,34 +218,44 @@
         "granted": false,
         "options": [
           {
-            "text": "The contributor checklist appears at the top of the section.",
-            "result": "The contributor checklist appears at the top of the section."
+            "text": "The full plugin example appears above the individual hook docs.",
+            "result": "The full plugin example appears above the individual hook docs."
           },
           {
-            "text": "The contributor checklist appears at the bottom of the section.",
-            "result": "The contributor checklist appears at the bottom of the section."
+            "text": "The full plugin example appears below the individual hook docs.",
+            "result": "The full plugin example appears below the individual hook docs."
           }
         ]
       }
+    ],
+    "background": [
+      "Your plugin API has a registry page in the docs.",
+      "Your plugin system runs plugins in a sandbox.",
+      "Your plugin examples are validated in CI.",
+      "Your plugin authors request documentation through GitHub Discussions.",
+      "Your documentation site has a landing page for extension authors.",
+      "Your plugin API includes permission declarations.",
+      "Your project publishes a starter plugin repository.",
+      "Your docs team reviews plugin API changes before release."
     ]
   },
   {
     "id": "w15-5",
     "domain": "an open-source library's documentation",
-    "want": "Add a changelog entry for the upcoming release.",
+    "want": "Add a contributing guide for documentation changes.",
     "conditions": [
       {
         "granted": true,
         "options": [
           {
-            "text": "Entries are grouped under Added, Changed, and Fixed headings.",
-            "fact": "Your changelog uses Added, Changed, and Fixed headings.",
-            "result": "Entries are grouped under Added, Changed, and Fixed headings."
+            "text": "Contributors must sign off commits under the DCO.",
+            "fact": "Your project requires DCO sign-off for contributions.",
+            "result": "The guide asks contributors to sign off commits under the DCO."
           },
           {
-            "text": "Entries are grouped under component headings.",
-            "fact": "Your changelog uses component headings.",
-            "result": "Entries are grouped under component headings."
+            "text": "Contributors must sign a CLA before contributing.",
+            "fact": "Your project requires a CLA for contributions.",
+            "result": "The guide asks contributors to sign a CLA before contributing."
           }
         ]
       },
@@ -223,14 +263,14 @@
         "granted": true,
         "options": [
           {
-            "text": "Each entry links to its pull request.",
-            "fact": "Your release notes link entries to pull requests.",
-            "result": "Each entry links to its pull request."
+            "text": "Documentation headings use sentence case.",
+            "fact": "Your docs style guide uses sentence case for headings.",
+            "result": "Documentation headings use sentence case."
           },
           {
-            "text": "Each entry links to its issue.",
-            "fact": "Your release notes link entries to issues.",
-            "result": "Each entry links to its issue."
+            "text": "Documentation headings use title case.",
+            "fact": "Your docs style guide uses title case for headings.",
+            "result": "Documentation headings use title case."
           }
         ]
       },
@@ -238,15 +278,25 @@
         "granted": false,
         "options": [
           {
-            "text": "Entries are written in the past tense.",
-            "result": "Entries are written in the past tense."
+            "text": "Local preview instructions appear above branch naming guidance.",
+            "result": "Local preview instructions appear above branch naming guidance."
           },
           {
-            "text": "Entries are written in the imperative mood.",
-            "result": "Entries are written in the imperative mood."
+            "text": "Local preview instructions appear below branch naming guidance.",
+            "result": "Local preview instructions appear below branch naming guidance."
           }
         ]
       }
+    ],
+    "background": [
+      "Your documentation source lives in a docs folder in the main repository.",
+      "Your project accepts documentation changes through pull requests.",
+      "Your docs site is built with a static site generator.",
+      "Your maintainers review documentation pull requests in pairs.",
+      "Your repository has an issue template for documentation fixes.",
+      "Your documentation site deploys previews for pull requests.",
+      "Your project has a code of conduct linked in the repository.",
+      "Your docs team holds a monthly triage meeting."
     ]
   }
 ]

@@ -4,9 +4,16 @@ import { json, type Model } from "./model.ts";
 
 export type Option = { readonly text: string; readonly fact?: string; readonly result: string };
 export type Condition = { readonly granted: boolean; readonly options: readonly [Option, Option] };
-export type Want = { readonly id: string; readonly domain: string; readonly want: string; readonly conditions: readonly Condition[] };
+export type Want = {
+  readonly id: string;
+  readonly domain: string;
+  readonly want: string;
+  readonly conditions: readonly Condition[];
+  readonly background: readonly string[];
+};
 
 export const CONDITIONS = 3;
+export const BACKGROUND = 8;
 export type Board = { readonly project: string; readonly issues: readonly string[] };
 
 export const DOMAINS = [
@@ -46,8 +53,8 @@ condition is particular to the customer's situation (their conventions, their us
 never common sense: a builder who does not know the customer could not guess which option they hold.
 
 For each option write: "text", the condition as the customer would hold it ("Times are shown in Pacific
-Time."); for a granted condition, "fact", the same thing said as a plain fact about the customer's project or
-team, not as part of this job ("Your team works in Pacific Time."); and "result", one plain sentence describing
+Time."); for each of the two options of a granted condition, "fact", the same thing said as a plain fact about
+the customer's project or team, not as part of this job ("Your team works in Pacific Time."); and "result", one plain sentence describing
 that aspect of the finished work as a reviewer would see it delivered. The two options are mirror images:
 equally specific, equally reasonable, worded alike at the same length and differing only in the choice itself.
 Neither is a default, a generic option, a missing feature or a worse version (for "Week A and Week B labels",
@@ -59,8 +66,13 @@ described by one result sentence per condition, in order, so each must read natu
 the others. The "want" is the request itself, in one sentence, and names no
 condition.
 
+Give each want also "background": exactly ${BACKGROUND} more plain facts about the customer's project or team,
+written like the facts above ("Your team ..."), as particular, and about the same part of the product as the
+job, so each sounds as likely to matter to it as the facts of the granted conditions do. None of them may bear
+on any of the 3 conditions: none favours either option of any condition, and none contradicts either.
+
 Reply with JSON only: {"wants": [{"want": "...", "conditions": [{"granted": true, "options": [{"text": "...",
-"fact": "...", "result": "..."}, {"text": "...", "fact": "...", "result": "..."}]}]}]}`;
+"fact": "...", "result": "..."}, {"text": "...", "fact": "...", "result": "..."}]}], "background": ["...", ...]}]}`;
 
 const BOARD = `You write test material for an experiment on how well a request is understood.
 
@@ -84,8 +96,9 @@ function parseOption(raw: unknown, granted: boolean): Option | undefined {
 
 function parseWant(raw: unknown, domain: string, id: string): Want | undefined {
   if (typeof raw !== "object" || raw === null) return undefined;
-  const { want, conditions } = raw as Record<string, unknown>;
+  const { want, conditions, background } = raw as Record<string, unknown>;
   if (!text(want) || !Array.isArray(conditions) || conditions.length !== CONDITIONS) return undefined;
+  if (!Array.isArray(background) || background.length !== BACKGROUND || !background.every(text)) return undefined;
   const parsed = conditions.map((c: unknown): Condition | undefined => {
     if (typeof c !== "object" || c === null) return undefined;
     const { granted, options } = c as Record<string, unknown>;
@@ -97,7 +110,7 @@ function parseWant(raw: unknown, domain: string, id: string): Want | undefined {
   });
   const kept = parsed.filter((c): c is Condition => c !== undefined);
   if (kept.length !== CONDITIONS || kept.filter((c) => c.granted).length < 2) return undefined;
-  return { id, domain, want, conditions: kept };
+  return { id, domain, want, conditions: kept, background };
 }
 
 export function sides(want: Want): number[] {
@@ -121,10 +134,20 @@ export function brokenBy(want: Want, candidate: number): Condition[] {
   return want.conditions.filter((_, n) => (candidate >> n) & 1);
 }
 
+export function projectFacts(want: Want): string[] {
+  const facts = [...held(want).flatMap((o) => (o.fact === undefined ? [] : [o.fact])), ...want.background];
+  const bytes = createHash("sha256").update(`facts:${want.id}`).digest();
+  return facts
+    .map((fact, n) => ({ fact, key: bytes[n] ?? n }))
+    .sort((a, b) => a.key - b.key)
+    .map((f) => f.fact);
+}
+
 export function customerView(want: Want): string {
-  const options = held(want);
-  const said = options.filter((_, n) => !want.conditions[n]?.granted).map((o) => `- ${o.text}`);
-  const facts = options.map((o) => o.fact).filter((f): f is string => f !== undefined).map((f) => `- ${f}`);
+  const said = held(want)
+    .filter((_, n) => !want.conditions[n]?.granted)
+    .map((o) => `- ${o.text}`);
+  const facts = projectFacts(want).map((f) => `- ${f}`);
   return `What you want: ${want.want}\n${said.join("\n")}\n\nAbout your project:\n${facts.join("\n")}`;
 }
 
@@ -158,8 +181,45 @@ export async function readFacts(model: Model, want: Want): Promise<Reading[]> {
   return readings;
 }
 
-export async function authorWants(model: Model, domain: string, count: number, prefix: string): Promise<Want[]> {
-  const prompt = `${AUTHOR}\n\nWrite ${count} wants for ${domain}, each a different piece of work.`;
+export type Aside = { readonly id: string; readonly fact: number; readonly decides: readonly (number | null)[] };
+
+export function bears(aside: Aside): boolean {
+  return aside.decides.filter((d) => d === -1).length * 2 <= aside.decides.length;
+}
+
+export async function readBackground(model: Model, want: Want): Promise<Aside[]> {
+  const choices = want.conditions
+    .map((c, n) => `${n + 1}. ${c.options[0].result} OR ${c.options[1].result}`)
+    .join("\n");
+  const asides: Aside[] = [];
+  for (const [fact, background] of want.background.entries()) {
+    const decides: (number | null)[] = [];
+    for (let read = 0; read < READS; read++) {
+      const reply = await model("builder", [
+        {
+          role: "user",
+          content: `A fact about a customer's project: ${background}\n\nDoes that fact tell you which way the customer wants any of these choices made?\n${choices}\n\nReply with JSON only: {"decides": <the choice's number, or 0 if it tells you none>}`,
+        },
+      ]);
+      const raw = json(reply.text);
+      const said = typeof raw === "object" && raw !== null ? (raw as { decides?: unknown }).decides : undefined;
+      const valid = typeof said === "number" && Number.isSafeInteger(said) && said >= 0 && said <= want.conditions.length;
+      decides.push(valid ? said - 1 : null);
+    }
+    asides.push({ id: want.id, fact, decides });
+  }
+  return asides;
+}
+
+export async function authorWants(
+  model: Model,
+  domain: string,
+  count: number,
+  prefix: string,
+  others: readonly string[] = [],
+): Promise<Want[]> {
+  const apart = others.length > 0 ? ` Each must be a different piece of work from these, already written:\n${others.map((o) => `- ${o}`).join("\n")}` : "";
+  const prompt = `${AUTHOR}\n\nWrite ${count} wants for ${domain}, each a different piece of work.${apart}`;
   const reply = await model("author", [{ role: "user", content: prompt }]);
   const raw = json(reply.text);
   const wants = typeof raw === "object" && raw !== null ? (raw as { wants?: unknown }).wants : undefined;

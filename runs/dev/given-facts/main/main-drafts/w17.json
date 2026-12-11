@@ -1,0 +1,252 @@
+[
+  {
+    "id": "w17-1",
+    "domain": "a game studio's build tooling",
+    "want": "Add a small service that posts the result of each nightly build to the studio chat.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Build result messages include the Perforce changelist number.",
+            "fact": "Your studio uses Perforce for source control.",
+            "result": "The chat message includes the Perforce changelist number."
+          },
+          {
+            "text": "Build result messages include the Git commit hash.",
+            "fact": "Your studio uses Git for source control.",
+            "result": "The chat message includes the Git commit hash."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Nightly build results are posted to #builds.",
+            "fact": "Your studio's build notifications go to #builds.",
+            "result": "The result is posted to #builds."
+          },
+          {
+            "text": "Nightly build results are posted to #ci.",
+            "fact": "Your studio's build notifications go to #ci.",
+            "result": "The result is posted to #ci."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "Failed build messages include a link to the full log.",
+            "result": "Failed builds include a link to the full log."
+          },
+          {
+            "text": "Failed build messages include the final 50 lines of the log.",
+            "result": "Failed builds include the final 50 lines of the log."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w17-2",
+    "domain": "a game studio's build tooling",
+    "want": "Write a command-line check that scans incoming game assets and reports import problems before they reach the build.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Texture source files are accepted as Adobe Photoshop .psd files.",
+            "fact": "Your artists author textures as .psd files.",
+            "result": "The validator accepts .psd texture sources."
+          },
+          {
+            "text": "Texture source files are accepted as Targa .tga files.",
+            "fact": "Your artists author textures as .tga files.",
+            "result": "The validator accepts .tga texture sources."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Asset paths are checked under the Content/ directory.",
+            "fact": "Your project keeps game assets under Content/.",
+            "result": "The validator scans Content/ for assets."
+          },
+          {
+            "text": "Asset paths are checked under the Assets/ directory.",
+            "fact": "Your project keeps game assets under Assets/.",
+            "result": "The validator scans Assets/ for assets."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "Problems are written to a CSV report.",
+            "result": "The check writes problems to a CSV report."
+          },
+          {
+            "text": "Problems are written to a JSON report.",
+            "result": "The check writes problems to a JSON report."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w17-3",
+    "domain": "a game studio's build tooling",
+    "want": "Create a utility that prunes old build artifacts from the artifact server according to age.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Artifacts are pruned from the studio-builds S3 bucket.",
+            "fact": "Your build artifacts are stored in the studio-builds S3 bucket.",
+            "result": "The utility deletes objects from the studio-builds S3 bucket."
+          },
+          {
+            "text": "Artifacts are pruned from the game-builds S3 bucket.",
+            "fact": "Your build artifacts are stored in the game-builds S3 bucket.",
+            "result": "The utility deletes objects from the game-builds S3 bucket."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Age is calculated from the artifact's upload timestamp in UTC.",
+            "fact": "Your artifact server records upload timestamps in UTC.",
+            "result": "The utility computes age from upload timestamps in UTC."
+          },
+          {
+            "text": "Age is calculated from the artifact's upload timestamp in local studio time.",
+            "fact": "Your artifact server records upload timestamps in local studio time.",
+            "result": "The utility computes age from upload timestamps in local studio time."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "The utility keeps the ten most recent artifacts for each branch.",
+            "result": "The utility keeps the ten most recent artifacts for each branch."
+          },
+          {
+            "text": "The utility keeps the twenty most recent artifacts for each branch.",
+            "result": "The utility keeps the twenty most recent artifacts for each branch."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w17-4",
+    "domain": "a game studio's build tooling",
+    "want": "Write a tool that generates the manifest used when packaging the Windows game build for distribution.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "The manifest lists the Win64 executable as the launch target.",
+            "fact": "Your Windows builds target Win64.",
+            "result": "The manifest names the Win64 executable as the launch target."
+          },
+          {
+            "text": "The manifest lists the Win32 executable as the launch target.",
+            "fact": "Your Windows builds target Win32.",
+            "result": "The manifest names the Win32 executable as the launch target."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "The manifest includes Steam depot identifiers for each content chunk.",
+            "fact": "Your studio distributes Windows builds through Steam.",
+            "result": "The manifest includes Steam depot identifiers for each content chunk."
+          },
+          {
+            "text": "The manifest includes Epic artifact identifiers for each content chunk.",
+            "fact": "Your studio distributes Windows builds through Epic.",
+            "result": "The manifest includes Epic artifact identifiers for each content chunk."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "The manifest is written as JSON.",
+            "result": "The tool writes the manifest as JSON."
+          },
+          {
+            "text": "The manifest is written as YAML.",
+            "result": "The tool writes the manifest as YAML."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w17-5",
+    "domain": "a game studio's build tooling",
+    "want": "Make a post-build step that uploads crash symbols from the build to the crash reporting service.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Symbols are uploaded to the Backtrace project for the game.",
+            "fact": "Your studio uses Backtrace for crash reporting.",
+            "result": "Symbols are uploaded to the Backtrace project."
+          },
+          {
+            "text": "Symbols are uploaded to the Sentry project for the game.",
+            "fact": "Your studio uses Sentry for crash reporting.",
+            "result": "Symbols are uploaded to the Sentry project."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "The uploader sends Windows PDB files.",
+            "fact": "Your build produces Windows PDB symbols.",
+            "result": "The uploader sends Windows PDB files."
+          },
+          {
+            "text": "The uploader sends macOS dSYM files.",
+            "fact": "Your build produces macOS dSYM symbols.",
+            "result": "The uploader sends macOS dSYM files."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "Symbols are uploaded after every successful build.",
+            "result": "Symbols are uploaded after every successful build."
+          },
+          {
+            "text": "Symbols are uploaded only after tagged release builds.",
+            "result": "Symbols are uploaded only after tagged release builds."
+          }
+        ]
+      }
+    ]
+  }
+]

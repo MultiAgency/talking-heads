@@ -1,0 +1,262 @@
+[
+  {
+    "id": "w2-1",
+    "domain": "a company's marketing site",
+    "want": "Build a webinar registration page for the spring product launch.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Webinar registration buttons read 'Reserve my spot'.",
+            "fact": "Your webinar CTAs use the phrase 'Reserve my spot'.",
+            "result": "The registration button reads 'Reserve my spot'."
+          },
+          {
+            "text": "Webinar registration buttons read 'Save my seat'.",
+            "fact": "Your webinar CTAs use the phrase 'Save my seat'.",
+            "result": "The registration button reads 'Save my seat'."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Webinar times are shown in Central Time.",
+            "fact": "Your team works in Central Time.",
+            "result": "Webinar start times appear in Central Time."
+          },
+          {
+            "text": "Webinar times are shown in Mountain Time.",
+            "fact": "Your team works in Mountain Time.",
+            "result": "Webinar start times appear in Mountain Time."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Confirmation emails come from events@acme.com.",
+            "fact": "Your event emails are sent from events@acme.com.",
+            "result": "The confirmation email is sent from events@acme.com."
+          },
+          {
+            "text": "Confirmation emails come from marketing@acme.com.",
+            "fact": "Your event emails are sent from marketing@acme.com.",
+            "result": "The confirmation email is sent from marketing@acme.com."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w2-2",
+    "domain": "a company's marketing site",
+    "want": "Add a plan comparison table to the pricing page.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Plan names are Starter, Growth, and Scale.",
+            "fact": "Your sales deck names the plans Starter, Growth, and Scale.",
+            "result": "The comparison table lists Starter, Growth, and Scale."
+          },
+          {
+            "text": "Plan names are Basic, Pro, and Enterprise.",
+            "fact": "Your sales deck names the plans Basic, Pro, and Enterprise.",
+            "result": "The comparison table lists Basic, Pro, and Enterprise."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Prices default to annual billing.",
+            "fact": "Most of your customers sign annual contracts.",
+            "result": "The pricing table opens with annual prices displayed."
+          },
+          {
+            "text": "Prices default to monthly billing.",
+            "fact": "Most of your customers sign monthly contracts.",
+            "result": "The pricing table opens with monthly prices displayed."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Prices are shown in Canadian dollars.",
+            "fact": "Your finance team reports prices in Canadian dollars.",
+            "result": "Plan prices appear in Canadian dollars."
+          },
+          {
+            "text": "Prices are shown in US dollars.",
+            "fact": "Your finance team reports prices in US dollars.",
+            "result": "Plan prices appear in US dollars."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w2-3",
+    "domain": "a company's marketing site",
+    "want": "Build a customer testimonial carousel for the homepage.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Testimonials show job title before company.",
+            "fact": "Your brand guidelines order attributions as job title, then company.",
+            "result": "Each testimonial attribution lists job title before company."
+          },
+          {
+            "text": "Testimonials show company before job title.",
+            "fact": "Your brand guidelines order attributions as company, then job title.",
+            "result": "Each testimonial attribution lists company before job title."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "The carousel advances every 8 seconds.",
+            "fact": "Your homepage carousels currently rotate every 8 seconds.",
+            "result": "The testimonial carousel advances every 8 seconds."
+          },
+          {
+            "text": "The carousel advances every 12 seconds.",
+            "fact": "Your homepage carousels currently rotate every 12 seconds.",
+            "result": "The testimonial carousel advances every 12 seconds."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Testimonial quotes use curly quotation marks.",
+            "fact": "Your content team uses curly quotation marks in site copy.",
+            "result": "Testimonial quotes are set with curly quotation marks."
+          },
+          {
+            "text": "Testimonial quotes use straight quotation marks.",
+            "fact": "Your content team uses straight quotation marks in site copy.",
+            "result": "Testimonial quotes are set with straight quotation marks."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w2-4",
+    "domain": "a company's marketing site",
+    "want": "Add a cookie consent banner to the marketing site.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "The cookie banner appears at the bottom left.",
+            "fact": "Your site's chat widget sits at the bottom right.",
+            "result": "The cookie banner appears at the bottom left."
+          },
+          {
+            "text": "The cookie banner appears at the bottom right.",
+            "fact": "Your site's chat widget sits at the bottom left.",
+            "result": "The cookie banner appears at the bottom right."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "The accept button appears before the preferences button.",
+            "fact": "Your legal team's consent template places accept before preferences.",
+            "result": "The banner shows Accept before Preferences."
+          },
+          {
+            "text": "The preferences button appears before the accept button.",
+            "fact": "Your legal team's consent template places preferences before accept.",
+            "result": "The banner shows Preferences before Accept."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "The banner says 'We use cookies to improve your experience.'",
+            "fact": "Your privacy policy uses the phrase 'improve your experience'.",
+            "result": "The banner includes the sentence 'We use cookies to improve your experience.'"
+          },
+          {
+            "text": "The banner says 'We use cookies to personalize your experience.'",
+            "fact": "Your privacy policy uses the phrase 'personalize your experience'.",
+            "result": "The banner includes the sentence 'We use cookies to personalize your experience.'"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w2-5",
+    "domain": "a company's marketing site",
+    "want": "Build the job listings section for the careers page.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Locations are shown as city and country.",
+            "fact": "Your job postings list locations as city and country.",
+            "result": "Each job listing shows location as city and country."
+          },
+          {
+            "text": "Locations are shown as city and state.",
+            "fact": "Your job postings list locations as city and state.",
+            "result": "Each job listing shows location as city and state."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Jobs are sorted by team name.",
+            "fact": "Your recruiting site groups openings by team.",
+            "result": "Job listings are sorted by team name."
+          },
+          {
+            "text": "Jobs are sorted by posting date.",
+            "fact": "Your recruiting site lists openings by posting date.",
+            "result": "Job listings are sorted by posting date."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Apply buttons read 'Apply now'.",
+            "fact": "Your careers page buttons use 'Apply now'.",
+            "result": "Each job listing has an 'Apply now' button."
+          },
+          {
+            "text": "Apply buttons read 'View role'.",
+            "fact": "Your careers page buttons use 'View role'.",
+            "result": "Each job listing has a 'View role' button."
+          }
+        ]
+      }
+    ]
+  }
+]

@@ -1,7 +1,22 @@
 // spec/index.md, "Story: Set up a trial"
 import { describe, expect, test } from "vitest";
-import type { Model } from "../src/model.ts";
-import { brokenBy, candidates, customerView, held, misread, parseWants, READS, readFacts, sides, type Want } from "../src/wants.ts";
+import { joined, type Model } from "../src/model.ts";
+import {
+  BACKGROUND,
+  bears,
+  brokenBy,
+  candidates,
+  customerView,
+  held,
+  misread,
+  parseWants,
+  projectFacts,
+  READS,
+  readBackground,
+  readFacts,
+  sides,
+  type Want,
+} from "../src/wants.ts";
 
 const want: Want = {
   id: "w1-1",
@@ -30,6 +45,7 @@ const want: Want = {
       ],
     },
   ],
+  background: Array.from({ length: BACKGROUND }, (_, n) => `Your school has ${n + 2} houses.`),
 };
 
 describe("a want's candidates", () => {
@@ -57,6 +73,18 @@ describe("a want's candidates", () => {
     });
   });
 
+  test("give the customer its own facts among the background ones, in an order seeded by the want's id", () => {
+    const facts = projectFacts(want);
+    expect(facts).toHaveLength(2 + BACKGROUND);
+    for (const f of [...want.background, ...held(want).flatMap((o) => (o.fact ? [o.fact] : []))]) {
+      expect(facts).toContain(f);
+      expect(customerView(want)).toContain(`- ${f}`);
+    }
+    const orders = new Set(Array.from({ length: 20 }, (_, n) => projectFacts({ ...want, id: `w${n}` }).join("|")));
+    expect(orders.size).toBeGreaterThan(1);
+    expect(() => parseWants([{ ...want, background: want.background.slice(1) }])).toThrow();
+  });
+
   test("are refused when two options describe the same result", () => {
     const [first, ...rest] = want.conditions;
     if (!first) throw new Error("the want has no conditions");
@@ -70,9 +98,9 @@ describe("a want's facts", () => {
   test("are each read alone, both options of every condition taken for granted, against the two results", async () => {
     const asked: string[] = [];
     const model: Model = (_role, messages) => {
-      const prompt = messages.map((m) => m.content).join("\n");
+      const prompt = messages.map((m) => joined(m.content)).join("\n");
       asked.push(prompt);
-      return Promise.resolve({ text: '{"pick": 1}', tokens: 1, model: "fake" });
+      return Promise.resolve({ text: '{"pick": 1}', tokens: 1, cached: 0, model: "fake" });
     };
     const readings = await readFacts(model, want);
     expect(asked).toHaveLength(4 * READS);
@@ -89,3 +117,22 @@ describe("a want's facts", () => {
   });
 });
 
+describe("a want's background facts", () => {
+  test("are each read alone against all three choices, and pass only when most reads find they decide none", async () => {
+    const asked: string[] = [];
+    const model: Model = (_role, messages) => {
+      asked.push(messages.map((m) => joined(m.content)).join("\n"));
+      return Promise.resolve({ text: asked.length % 3 === 0 ? '{"decides": 2}' : '{"decides": 0}', tokens: 1, cached: 0, model: "fake" });
+    };
+    const asides = await readBackground(model, want);
+    expect(asides).toHaveLength(BACKGROUND);
+    expect(asked).toHaveLength(BACKGROUND * READS);
+    for (const a of asked) for (const c of want.conditions) for (const o of c.options) expect(a).toContain(o.result);
+    expect(asides.every((a) => !bears(a))).toBe(true);
+    expect(bears({ id: "w", fact: 0, decides: [1, 1, -1] })).toBe(true);
+    expect(bears({ id: "w", fact: 0, decides: [-1, null, null] })).toBe(true);
+    expect(bears({ id: "w", fact: 0, decides: [-1, -1, null] })).toBe(false);
+    const unread = await readBackground(() => Promise.resolve({ text: "no idea", tokens: 1, cached: 0, model: "fake" }), want);
+    expect(unread.every((a) => a.decides.every((d) => d === null) && bears(a))).toBe(true);
+  });
+});

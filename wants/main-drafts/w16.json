@@ -2,20 +2,20 @@
   {
     "id": "w16-1",
     "domain": "a booking system for a clinic",
-    "want": "Add automated text reminders for upcoming appointments.",
+    "want": "Add automated appointment reminders to the clinic's booking system.",
     "conditions": [
       {
         "granted": true,
         "options": [
           {
             "text": "Reminders are sent 48 hours before the appointment.",
-            "fact": "Your clinic sends reminder calls two days before each visit.",
-            "result": "Reminder texts are queued 48 hours before each appointment."
+            "fact": "Your clinic's reminder policy uses a 48-hour lead time.",
+            "result": "The reminder queue releases messages two days before each appointment."
           },
           {
             "text": "Reminders are sent 24 hours before the appointment.",
-            "fact": "Your clinic sends reminder calls one day before each visit.",
-            "result": "Reminder texts are queued 24 hours before each appointment."
+            "fact": "Your clinic's reminder policy uses a 24-hour lead time.",
+            "result": "The reminder queue releases messages one day before each appointment."
           }
         ]
       },
@@ -23,14 +23,14 @@
         "granted": true,
         "options": [
           {
-            "text": "Reminder texts list the clinic phone number.",
-            "fact": "Your clinic publishes the clinic phone number for patient contact.",
-            "result": "Each reminder text includes the clinic phone number."
+            "text": "Reminders are sent by SMS.",
+            "fact": "Your clinic sends appointment notices by SMS.",
+            "result": "Each reminder is delivered by SMS to the patient's mobile number."
           },
           {
-            "text": "Reminder texts list the booking phone number.",
-            "fact": "Your clinic publishes the booking phone number for appointment contact.",
-            "result": "Each reminder text includes the booking phone number."
+            "text": "Reminders are sent by email.",
+            "fact": "Your clinic sends appointment notices by email.",
+            "result": "Each reminder is delivered by email to the patient's email address."
           }
         ]
       },
@@ -38,34 +38,44 @@
         "granted": false,
         "options": [
           {
-            "text": "Reminder texts cover all visit types.",
-            "result": "Reminder texts are generated for all visit types."
+            "text": "The reminder text names the appointment type.",
+            "result": "The reminder text names the appointment type."
           },
           {
-            "text": "Reminder texts cover office visit types.",
-            "result": "Reminder texts are generated for office visit types."
+            "text": "The reminder text names the appointment room.",
+            "result": "The reminder text names the appointment room."
           }
         ]
       }
+    ],
+    "background": [
+      "Your clinic's booking system has a table of appointment records.",
+      "Your reception team reviews the next day's schedule each afternoon.",
+      "The booking system sends messages through an existing integration layer.",
+      "Your clinic keeps patient contact records in the booking system.",
+      "The booking system logs outbound messages with a timestamp.",
+      "Your practice manager maintains the clinic's appointment rules.",
+      "Your clinic uses a staging environment for release checks.",
+      "The booking system has a status field on each appointment."
     ]
   },
   {
     "id": "w16-2",
     "domain": "a booking system for a clinic",
-    "want": "Let patients book available appointments online themselves.",
+    "want": "Add online rescheduling for existing appointments in the clinic's booking system.",
     "conditions": [
       {
         "granted": true,
         "options": [
           {
-            "text": "Online booking offers 15-minute appointment slots.",
-            "fact": "Your clinic schedules appointments in 15-minute slots.",
-            "result": "The booking page lists available appointments in 15-minute slots."
+            "text": "Patients can reschedule until 12 hours before the appointment.",
+            "fact": "Your clinic's rescheduling policy uses a 12-hour cutoff.",
+            "result": "The reschedule action is blocked inside twelve hours of the appointment."
           },
           {
-            "text": "Online booking offers 20-minute appointment slots.",
-            "fact": "Your clinic schedules appointments in 20-minute slots.",
-            "result": "The booking page lists available appointments in 20-minute slots."
+            "text": "Patients can reschedule until 24 hours before the appointment.",
+            "fact": "Your clinic's rescheduling policy uses a 24-hour cutoff.",
+            "result": "The reschedule action is blocked inside twenty-four hours of the appointment."
           }
         ]
       },
@@ -73,14 +83,14 @@
         "granted": true,
         "options": [
           {
-            "text": "Patients choose a provider when booking online.",
-            "fact": "Your clinic assigns patients to named providers.",
-            "result": "The booking page requires a provider selection before showing times."
+            "text": "Patients may reschedule an appointment up to two times.",
+            "fact": "Your clinic's rescheduling policy allows two changes per appointment.",
+            "result": "The reschedule flow permits up to two changes per appointment."
           },
           {
-            "text": "Patients choose a service when booking online.",
-            "fact": "Your clinic assigns patients by service type.",
-            "result": "The booking page requires a service selection before showing times."
+            "text": "Patients may reschedule an appointment up to three times.",
+            "fact": "Your clinic's rescheduling policy allows three changes per appointment.",
+            "result": "The reschedule flow permits up to three changes per appointment."
           }
         ]
       },
@@ -88,99 +98,59 @@
         "granted": false,
         "options": [
           {
-            "text": "Online booking accepts first-time patients.",
-            "result": "The booking page accepts first-time patient bookings."
+            "text": "A rescheduled appointment keeps its original provider.",
+            "result": "The reschedule flow retains the original provider on the appointment."
           },
           {
-            "text": "Online booking accepts returning patients.",
-            "result": "The booking page accepts returning patient bookings."
+            "text": "A rescheduled appointment gets a different provider.",
+            "result": "The reschedule flow assigns a different provider to the appointment."
           }
         ]
       }
+    ],
+    "background": [
+      "Your clinic's booking system stores appointments in a searchable list.",
+      "Your front desk staff handle patient calls during clinic hours.",
+      "The booking system has a status field for each appointment.",
+      "Your practice manager updates scheduling rules each quarter.",
+      "Your clinic uses a staging environment for release checks.",
+      "The booking system logs every appointment change with a timestamp.",
+      "Your staff have individual accounts in the booking system.",
+      "Your clinic has several appointment types with different durations."
     ]
   },
   {
     "id": "w16-3",
     "domain": "a booking system for a clinic",
-    "want": "Build a daily schedule view for clinicians to see their appointments.",
+    "want": "Add waitlist management for cancelled appointment slots.",
     "conditions": [
-      {
-        "granted": true,
-        "options": [
-          {
-            "text": "The schedule shows appointment times in 12-hour format.",
-            "fact": "Your clinic's printed schedules use 12-hour times.",
-            "result": "Appointment times appear in 12-hour format."
-          },
-          {
-            "text": "The schedule shows appointment times in 24-hour format.",
-            "fact": "Your clinic's printed schedules use 24-hour times.",
-            "result": "Appointment times appear in 24-hour format."
-          }
-        ]
-      },
-      {
-        "granted": true,
-        "options": [
-          {
-            "text": "The schedule shows patients as first name and last initial.",
-            "fact": "Your clinic labels paper schedules with first name and last initial.",
-            "result": "Patient entries show first name and last initial."
-          },
-          {
-            "text": "The schedule shows patients as first name and last name.",
-            "fact": "Your clinic labels paper schedules with first name and last name.",
-            "result": "Patient entries show first name and last name."
-          }
-        ]
-      },
-      {
-        "granted": false,
-        "options": [
-          {
-            "text": "The schedule shows the appointment reason in each row.",
-            "result": "Each row displays the appointment reason."
-          },
-          {
-            "text": "The schedule shows the appointment type in each row.",
-            "result": "Each row displays the appointment type."
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "id": "w16-4",
-    "domain": "a booking system for a clinic",
-    "want": "Fill cancelled appointment slots automatically from a waitlist.",
-    "conditions": [
-      {
-        "granted": true,
-        "options": [
-          {
-            "text": "Waitlist offers go out in queue order.",
-            "fact": "Your clinic manages its waitlist in queue order.",
-            "result": "Waitlist offers are sent in queue order."
-          },
-          {
-            "text": "Waitlist offers go out in triage order.",
-            "fact": "Your clinic manages its waitlist in triage order.",
-            "result": "Waitlist offers are sent in triage order."
-          }
-        ]
-      },
       {
         "granted": true,
         "options": [
           {
             "text": "Waitlist offers expire after 30 minutes.",
-            "fact": "Your clinic expects waitlist replies within 30 minutes.",
-            "result": "Waitlist offers expire after 30 minutes."
+            "fact": "Your clinic's waitlist policy uses a 30-minute offer window.",
+            "result": "A waitlist offer remains open for thirty minutes."
           },
           {
             "text": "Waitlist offers expire after 60 minutes.",
-            "fact": "Your clinic expects waitlist replies within 60 minutes.",
-            "result": "Waitlist offers expire after 60 minutes."
+            "fact": "Your clinic's waitlist policy uses a 60-minute offer window.",
+            "result": "A waitlist offer remains open for sixty minutes."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Waitlist offers go first to patients of the same provider.",
+            "fact": "Your clinic's waitlist rules prioritize patients of the same provider.",
+            "result": "Waitlist offers are released first to patients of the same provider."
+          },
+          {
+            "text": "Waitlist offers go first to patients of the same location.",
+            "fact": "Your clinic's waitlist rules prioritize patients of the same location.",
+            "result": "Waitlist offers are released first to patients of the same location."
           }
         ]
       },
@@ -188,34 +158,44 @@
         "granted": false,
         "options": [
           {
-            "text": "Waitlist offers are sent by text message.",
-            "result": "Waitlist offers are delivered by text message."
+            "text": "Waitlist offers are sent by SMS.",
+            "result": "Each waitlist offer is delivered by SMS to the patient's mobile number."
           },
           {
-            "text": "Waitlist offers are sent by automated phone call.",
-            "result": "Waitlist offers are delivered by automated phone call."
+            "text": "Waitlist offers are sent by email.",
+            "result": "Each waitlist offer is delivered by email to the patient's email address."
           }
         ]
       }
+    ],
+    "background": [
+      "Your clinic's booking system tracks cancelled appointment slots.",
+      "Your front desk reviews the next day's schedule each afternoon.",
+      "The booking system logs status changes with a timestamp.",
+      "Your practice manager updates booking policies each quarter.",
+      "Your clinic uses a staging environment for release checks.",
+      "The booking system stores patient requests in a searchable list.",
+      "Your clinic has several appointment types with different durations.",
+      "Your staff have individual accounts in the booking system."
     ]
   },
   {
-    "id": "w16-5",
+    "id": "w16-4",
     "domain": "a booking system for a clinic",
-    "want": "Collect patient intake forms before their appointment.",
+    "want": "Add insurance eligibility checks during appointment booking.",
     "conditions": [
       {
         "granted": true,
         "options": [
           {
-            "text": "Intake forms are due 24 hours before the appointment.",
-            "fact": "Your clinic asks patients to complete intake one day ahead.",
-            "result": "Intake forms are marked due 24 hours before each appointment."
+            "text": "Eligibility checks use the patient's primary insurance plan.",
+            "fact": "Your clinic's eligibility workflow is keyed to primary insurance.",
+            "result": "The eligibility request submits the patient's primary plan details."
           },
           {
-            "text": "Intake forms are due 48 hours before the appointment.",
-            "fact": "Your clinic asks patients to complete intake two days ahead.",
-            "result": "Intake forms are marked due 48 hours before each appointment."
+            "text": "Eligibility checks use the patient's secondary insurance plan.",
+            "fact": "Your clinic's eligibility workflow is keyed to secondary insurance.",
+            "result": "The eligibility request submits the patient's secondary plan details."
           }
         ]
       },
@@ -223,14 +203,14 @@
         "granted": true,
         "options": [
           {
-            "text": "Intake forms are provided in English.",
-            "fact": "Your clinic provides intake paperwork in English.",
-            "result": "The intake form is displayed in English."
+            "text": "A failed eligibility check opens a front-desk task.",
+            "fact": "Your clinic routes failed eligibility checks to the front desk.",
+            "result": "A failed eligibility response opens a front-desk follow-up task."
           },
           {
-            "text": "Intake forms are provided in Spanish.",
-            "fact": "Your clinic provides intake paperwork in Spanish.",
-            "result": "The intake form is displayed in Spanish."
+            "text": "A failed eligibility check blocks the booking.",
+            "fact": "Your clinic blocks bookings with failed eligibility checks.",
+            "result": "A failed eligibility response stops the booking from being completed."
           }
         ]
       },
@@ -238,15 +218,85 @@
         "granted": false,
         "options": [
           {
-            "text": "Patients can save a partially completed intake form.",
-            "result": "The intake form saves partial entries for later completion."
+            "text": "Eligibility results are visible to patients during booking.",
+            "result": "The booking screen displays eligibility outcomes to patients."
           },
           {
-            "text": "Patients must complete the intake form in one session.",
-            "result": "The intake form requires completion in a single session."
+            "text": "Eligibility results are visible to staff during booking.",
+            "result": "The booking screen displays eligibility outcomes to staff."
           }
         ]
       }
+    ],
+    "background": [
+      "Your clinic's booking system stores insurance plans on patient records.",
+      "Your clinic works with a clearinghouse for insurance responses.",
+      "The booking system has a patient search screen.",
+      "Your clinic has multiple appointment types with different durations.",
+      "The booking system keeps a log of eligibility requests.",
+      "Your practice manager updates insurance rules each quarter.",
+      "Your clinic uses a staging environment for integration testing.",
+      "Patient records include a date of birth field."
+    ]
+  },
+  {
+    "id": "w16-5",
+    "domain": "a booking system for a clinic",
+    "want": "Add a provider schedule template editor to the clinic's booking system.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Schedule templates are set in 15-minute blocks.",
+            "fact": "Your clinic builds schedule templates in 15-minute blocks.",
+            "result": "The template editor uses fifteen-minute blocks for schedule entries."
+          },
+          {
+            "text": "Schedule templates are set in 30-minute blocks.",
+            "fact": "Your clinic builds schedule templates in 30-minute blocks.",
+            "result": "The template editor uses thirty-minute blocks for schedule entries."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Schedule templates repeat weekly.",
+            "fact": "Your clinic's schedule templates repeat weekly.",
+            "result": "A schedule template repeats on a weekly cycle."
+          },
+          {
+            "text": "Schedule templates repeat monthly.",
+            "fact": "Your clinic's schedule templates repeat monthly.",
+            "result": "A schedule template repeats on a monthly cycle."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "Templates can be copied between providers.",
+            "result": "The template editor supports copying a template between providers."
+          },
+          {
+            "text": "Templates can be copied between locations.",
+            "result": "The template editor supports copying a template between locations."
+          }
+        ]
+      }
+    ],
+    "background": [
+      "Your booking system stores schedule templates as named records.",
+      "Your clinic manager reviews schedule changes each quarter.",
+      "The booking system has a preview screen for schedule changes.",
+      "Your clinic uses a staging environment for release checks.",
+      "The booking system logs edits with a timestamp.",
+      "Your scheduling staff have individual user accounts.",
+      "Your clinic has multiple appointment types with different durations.",
+      "The booking system has a status field on each template."
     ]
   }
 ]

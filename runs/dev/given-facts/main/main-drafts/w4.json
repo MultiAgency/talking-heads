@@ -1,0 +1,252 @@
+[
+  {
+    "id": "w4-1",
+    "domain": "a data pipeline for sales reports",
+    "want": "Create a weekly sales summary that shows booked revenue by sales region.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Fiscal weeks start on Sunday.",
+            "fact": "Your sales team's fiscal weeks start on Sunday.",
+            "result": "Fiscal weeks in the summary begin on Sunday."
+          },
+          {
+            "text": "Fiscal weeks start on Monday.",
+            "fact": "Your sales team's fiscal weeks start on Monday.",
+            "result": "Fiscal weeks in the summary begin on Monday."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Regions are labeled AMER, EMEA, and APAC.",
+            "fact": "Your sales organization uses AMER, EMEA, and APAC as its region labels.",
+            "result": "Regions appear as AMER, EMEA, and APAC."
+          },
+          {
+            "text": "Regions are labeled Americas, Europe, and Asia.",
+            "fact": "Your sales organization uses Americas, Europe, and Asia as its region labels.",
+            "result": "Regions appear as Americas, Europe, and Asia."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "The summary is delivered in CSV format.",
+            "result": "The summary is delivered in CSV format."
+          },
+          {
+            "text": "The summary is delivered in XLSX format.",
+            "result": "The summary is delivered in XLSX format."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w4-2",
+    "domain": "a data pipeline for sales reports",
+    "want": "Build a pipeline that joins sales orders to product catalog records for the monthly sales report.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Product catalog records are keyed by SKU.",
+            "fact": "Your product catalog is keyed by SKU.",
+            "result": "Product joins use SKU as the catalog key."
+          },
+          {
+            "text": "Product catalog records are keyed by manufacturer part number.",
+            "fact": "Your product catalog is keyed by manufacturer part number.",
+            "result": "Product joins use manufacturer part number as the catalog key."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Sales counts include orders with Booked or Shipped status.",
+            "fact": "Your sales team treats Booked and Shipped as the active sales statuses.",
+            "result": "Sales counts include orders with Booked or Shipped status."
+          },
+          {
+            "text": "Sales counts include orders with Closed Won or Invoiced status.",
+            "fact": "Your sales team treats Closed Won and Invoiced as the active sales statuses.",
+            "result": "Sales counts include orders with Closed Won or Invoiced status."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "Currency conversion uses the monthly average rate.",
+            "result": "Currency conversion uses the monthly average rate."
+          },
+          {
+            "text": "Currency conversion uses the daily exchange rate.",
+            "result": "Currency conversion uses the daily exchange rate."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w4-3",
+    "domain": "a data pipeline for sales reports",
+    "want": "Add data quality checks to the sales reporting pipeline before publication.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Quality alerts are posted to the #sales-ops Slack channel.",
+            "fact": "Your sales operations team uses #sales-ops for pipeline alerts.",
+            "result": "Quality alerts are posted to #sales-ops."
+          },
+          {
+            "text": "Quality alerts are sent to the sales-ops email list.",
+            "fact": "Your sales operations team uses a sales-ops email list for pipeline alerts.",
+            "result": "Quality alerts are sent to the sales-ops email list."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Revenue checks compare values at the order-line level.",
+            "fact": "Your sales data is stored at the order-line level.",
+            "result": "Revenue checks compare values at the order-line level."
+          },
+          {
+            "text": "Revenue checks compare values at the order level.",
+            "fact": "Your sales data is stored at the order level.",
+            "result": "Revenue checks compare values at the order level."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "Quality failures block report publication.",
+            "result": "Quality failures block report publication."
+          },
+          {
+            "text": "Quality failures warn but allow publication.",
+            "result": "Quality failures warn but allow publication."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w4-4",
+    "domain": "a data pipeline for sales reports",
+    "want": "Create a historical sales report covering three years of transaction data.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Fiscal years begin in February.",
+            "fact": "Your company's fiscal years begin in February.",
+            "result": "Fiscal years in the report begin in February."
+          },
+          {
+            "text": "Fiscal years begin in July.",
+            "fact": "Your company's fiscal years begin in July.",
+            "result": "Fiscal years in the report begin in July."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Historical transactions come from the SALES_HIST table in Snowflake.",
+            "fact": "Your historical transactions are stored in the SALES_HIST table in Snowflake.",
+            "result": "Historical transactions come from the SALES_HIST table in Snowflake."
+          },
+          {
+            "text": "Historical transactions come from the sales_history table in BigQuery.",
+            "fact": "Your historical transactions are stored in the sales_history table in BigQuery.",
+            "result": "Historical transactions come from the sales_history table in BigQuery."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "The report includes returns and cancellations.",
+            "result": "The report includes returns and cancellations."
+          },
+          {
+            "text": "The report excludes returns and cancellations.",
+            "result": "The report excludes returns and cancellations."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w4-5",
+    "domain": "a data pipeline for sales reports",
+    "want": "Build an export of sales report data for the finance team's month-end close.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Month-end close completes on the fifth business day.",
+            "fact": "Your finance team completes month-end close on the fifth business day.",
+            "result": "Month-end close data is finalized on the fifth business day."
+          },
+          {
+            "text": "Month-end close completes on the third business day.",
+            "fact": "Your finance team completes month-end close on the third business day.",
+            "result": "Month-end close data is finalized on the third business day."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Cost center codes use a four-digit prefix.",
+            "fact": "Your finance team's cost center codes use a four-digit prefix.",
+            "result": "Cost center codes appear with a four-digit prefix."
+          },
+          {
+            "text": "Cost center codes use a six-digit prefix.",
+            "fact": "Your finance team's cost center codes use a six-digit prefix.",
+            "result": "Cost center codes appear with a six-digit prefix."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "The export includes rep commission columns.",
+            "result": "The export includes rep commission columns."
+          },
+          {
+            "text": "The export excludes rep commission columns.",
+            "result": "The export excludes rep commission columns."
+          }
+        ]
+      }
+    ]
+  }
+]

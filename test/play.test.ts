@@ -3,14 +3,20 @@
 // spec/index.md, "Story: Build"
 // spec/index.md, "Story: Review"
 import { describe, expect, test } from "vitest";
-import { MODELS, near, type Message } from "../src/model.ts";
+import { MODELS, near } from "../src/model.ts";
 import { play, type Played, type Setup } from "../src/play.ts";
-import { aboveChance, outcome } from "../src/report.ts";
+import { aboveChance, mcnemar, newcombe, outcome } from "../src/report.ts";
 
-type Seen = { readonly model: string; readonly messages: readonly Message[]; readonly reasoning_effort?: string };
+type Seen = {
+  readonly model: string;
+  readonly messages: readonly { readonly role: string; readonly content: string | readonly Block[] }[];
+  readonly reasoning_effort?: string;
+};
+type Block = { readonly text: string; readonly cache_control?: unknown };
 type Seat = "customer" | "interviewer" | "builder";
 
-const text = (s: Seen) => s.messages.map((m) => m.content).join("\n");
+const flat = (content: string | readonly Block[]) => (typeof content === "string" ? content : content.map((b) => b.text).join(""));
+const text = (s: Seen) => s.messages.map((m) => flat(m.content)).join("\n");
 
 function seat(s: Seen): Seat {
   const all = text(s);
@@ -24,7 +30,7 @@ function fakeNear(seen: Seen[]): typeof fetch {
   return (_url, init) => {
     const body = JSON.parse(typeof init?.body === "string" ? init.body : "{}") as Seen;
     seen.push(body);
-    const last = body.messages.at(-1)?.content ?? "";
+    const last = flat(body.messages.at(-1)?.content ?? "");
     const reply = (): string => {
       if (seat(body) === "builder") {
         const lines = (last.split("The candidates:\n")[1] ?? "").split("\n").filter((l) => /^\d+\. /.test(l));
@@ -38,7 +44,7 @@ function fakeNear(seen: Seen[]): typeof fetch {
     };
     const content = reply();
     return Promise.resolve(
-      new Response(JSON.stringify({ choices: [{ message: { content } }], usage: { total_tokens: 10 } })),
+      new Response(JSON.stringify({ choices: [{ message: { content } }], usage: { total_tokens: 10, prompt_tokens_details: { cached_tokens: 4 } } })),
     );
   };
 }
@@ -71,7 +77,18 @@ describe("a done-game trial", () => {
     for (const all of at(seen, "customer")) expect(all).not.toMatch(/MISS/);
   });
 
-  test("reads a difference only when its interval excludes zero", () => {
+  test("claims a difference only by the exact McNemar test, with Newcombe's interval", () => {
+    expect(mcnemar(9, 1)).toBeCloseTo(0.0215, 3);
+    expect(mcnemar(7, 2)).toBeCloseTo(0.1797, 3);
+    expect(mcnemar(0, 0)).toBe(1);
+    const [lower, upper] = newcombe(3, 4, 1, 2);
+    expect(lower).toBeCloseTo(-0.117732, 5);
+    expect(upper).toBeCloseTo(0.601139, 5);
+    const agreeing = newcombe(20, 5, 1, 14);
+    const independent = newcombe(13, 12, 8, 7);
+    expect(agreeing[0]).toBeLessThan(0.1);
+    expect(agreeing[1]).toBeGreaterThan(0.1);
+    expect(agreeing[1] - agreeing[0]).toBeLessThan(independent[1] - independent[0]);
     const of = (pairing: Played["pairing"]) =>
       ({ pairing, written: { accepted: false }, interview: { accepted: true } }) as Played;
     expect(outcome(Array.from({ length: 30 }, () => of("InterviewOnly"))).claim).toBe(true);
@@ -108,6 +125,36 @@ describe("a reference-game round", () => {
     const interviewer = at(seen, "interviewer");
     expect(interviewer.length).toBeGreaterThan(0);
     for (const all of interviewer) expect(all).not.toMatch(/picked|Accepted|Sent back|issue b/);
+  });
+
+  test("sends Claude the same prompts, with its last three system parts marked for caching", async () => {
+    const board = ["issue TARGET a", "issue b", "issue c"];
+    const setup = (id: string): Setup => ({
+      id,
+      kind: "Reference",
+      customer: board.map((t, n) => `${n + 1}. ${t}`).join("\n"),
+      candidates: board,
+      target: 1,
+    });
+    const rounds: Played[] = [];
+    for (const id of ["r1-i1", "r2-i1"]) rounds.push(await play(near("test", fakeNear([])), setup(id), rounds));
+    const sent = async (player: "deepseek" | "claude") => {
+      const seen: Seen[] = [];
+      const played = await play(near("test", fakeNear(seen), player), setup("r3-i1"), rounds);
+      return { seen, played };
+    };
+    const deepseek = await sent("deepseek");
+    const claude = await sent("claude");
+    expect(claude.seen.map(text)).toEqual(deepseek.seen.map(text));
+    for (const s of deepseek.seen) for (const m of s.messages) expect(typeof m.content).toBe("string");
+    for (const s of claude.seen) {
+      const system = s.messages[0]?.content;
+      expect(Array.isArray(system)).toBe(true);
+      const marks = (system as readonly Block[]).map((b) => b.cache_control !== undefined);
+      expect(marks.slice(-3)).toEqual([true, true, true]);
+      expect(marks.slice(0, -3).every((m) => !m)).toBe(true);
+    }
+    expect(claude.played.cached).toBe(4 * claude.played.calls.length);
   });
 });
 

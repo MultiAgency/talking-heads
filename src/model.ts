@@ -11,10 +11,27 @@ export const MODELS = {
 export type Player = keyof typeof MODELS;
 export const AUTHOR = MODELS.deepseek;
 const NO_REASONING_EFFORT: ReadonlySet<string> = new Set([MODELS.claude]);
+const MARKED_CACHE: ReadonlySet<string> = new Set([MODELS.claude]);
+const CACHE_MARKS = 3;
 
 export type Role = "author" | "customer" | "interviewer" | "builder";
-export type Message = { readonly role: "system" | "user" | "assistant"; readonly content: string };
-export type Reply = { readonly text: string; readonly tokens: number; readonly model: string };
+export type Message = { readonly role: "system" | "user" | "assistant"; readonly content: string | readonly string[] };
+export type Reply = { readonly text: string; readonly tokens: number; readonly cached: number; readonly model: string };
+
+export const joined = (content: Message["content"]): string => (typeof content === "string" ? content : content.join(""));
+
+function wire(name: string, messages: readonly Message[]): unknown[] {
+  return messages.map(({ role, content }) => {
+    if (typeof content === "string" || !MARKED_CACHE.has(name)) return { role, content: joined(content) };
+    const parts = content.filter((text) => text !== "");
+    return {
+      role,
+      content: parts.map((text, n) =>
+        n >= parts.length - CACHE_MARKS ? { type: "text", text, cache_control: { type: "ephemeral" } } : { type: "text", text },
+      ),
+    };
+  });
+}
 export type Call = { readonly role: Role; readonly messages: readonly Message[]; readonly reply: Reply };
 export type Model = (role: Role, messages: readonly Message[]) => Promise<Reply>;
 
@@ -32,8 +49,13 @@ function parseReply(body: unknown, model: string): Reply | undefined {
   if (typeof message !== "object" || message === null) return undefined;
   const content = (message as { content?: unknown }).content;
   if (typeof content !== "string" || content.trim() === "") return undefined;
-  const total = typeof usage === "object" && usage !== null ? (usage as { total_tokens?: unknown }).total_tokens : 0;
-  return { text: content.trim(), tokens: typeof total === "number" ? total : 0, model };
+  const counts = (typeof usage === "object" && usage !== null ? usage : {}) as {
+    total_tokens?: unknown;
+    prompt_tokens_details?: { cached_tokens?: unknown } | null;
+  };
+  const total = counts.total_tokens;
+  const cached = counts.prompt_tokens_details?.cached_tokens;
+  return { text: content.trim(), tokens: typeof total === "number" ? total : 0, cached: typeof cached === "number" ? cached : 0, model };
 }
 
 export function near(key: string, send: typeof fetch = fetch, player: Player = "deepseek"): Model {
@@ -46,7 +68,7 @@ export function near(key: string, send: typeof fetch = fetch, player: Player = "
       const response = await send(ENDPOINT, {
         method: "POST",
         headers: { "content-type": "application/json", authorization: `Bearer ${key}` },
-        body: JSON.stringify({ model: name, messages, ...effort, max_tokens: 8888 }),
+        body: JSON.stringify({ model: name, messages: wire(name, messages), ...effort, max_tokens: role === "author" ? 32_768 : 8888 }),
         signal: AbortSignal.timeout(role === "author" ? 600_000 : 180_000),
       }).catch((error: unknown) => error);
       if (!(response instanceof Response)) {

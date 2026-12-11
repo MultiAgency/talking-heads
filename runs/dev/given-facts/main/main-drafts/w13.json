@@ -1,0 +1,262 @@
+[
+  {
+    "id": "w13-1",
+    "domain": "a warehouse inventory system",
+    "want": "Add barcode scanning to the receiving screen.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Barcode scans arrive from a keyboard-wedge scanner.",
+            "fact": "Your receiving station uses a keyboard-wedge scanner.",
+            "result": "Scan events are read as keyboard input."
+          },
+          {
+            "text": "Barcode scans arrive from a Bluetooth scanner.",
+            "fact": "Your receiving station uses a Bluetooth scanner.",
+            "result": "Scan events are read through a Bluetooth connection."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Inbound labels use Code 128 barcodes.",
+            "fact": "Your supplier labels carry Code 128 barcodes.",
+            "result": "Code 128 barcodes are decoded on scan."
+          },
+          {
+            "text": "Inbound labels use GS1-128 barcodes.",
+            "fact": "Your supplier labels carry GS1-128 barcodes.",
+            "result": "GS1-128 barcodes are decoded on scan."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Received quantities are entered in cases.",
+            "fact": "Your receiving team counts inbound stock in cases.",
+            "result": "Received quantity fields accept case counts."
+          },
+          {
+            "text": "Received quantities are entered in eaches.",
+            "fact": "Your receiving team counts inbound stock in eaches.",
+            "result": "Received quantity fields accept each counts."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w13-2",
+    "domain": "a warehouse inventory system",
+    "want": "Build a low-stock reorder alert dashboard.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Reorder alerts trigger when stock falls below a fixed minimum.",
+            "fact": "Your reorder points are maintained as fixed minimums.",
+            "result": "Alerts appear when on-hand quantity drops below the stored minimum."
+          },
+          {
+            "text": "Reorder alerts trigger when stock falls below seven-day forecast demand.",
+            "fact": "Your reorder points are maintained as seven-day forecast demand.",
+            "result": "Alerts appear when on-hand quantity drops below seven-day forecast demand."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Reorder alerts are delivered by email to buyers.",
+            "fact": "Your purchasing team monitors a shared email inbox.",
+            "result": "Reorder alerts are sent by email to buyers."
+          },
+          {
+            "text": "Reorder alerts are delivered on the dashboard screen.",
+            "fact": "Your purchasing team monitors the dashboard screen.",
+            "result": "Reorder alerts are shown on the dashboard screen."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Available stock counts open purchase orders.",
+            "fact": "Your purchasing team treats open purchase orders as available stock.",
+            "result": "Available stock includes quantities on open purchase orders."
+          },
+          {
+            "text": "Available stock ignores open purchase orders.",
+            "fact": "Your purchasing team treats open purchase orders as separate from available stock.",
+            "result": "Available stock excludes quantities on open purchase orders."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w13-3",
+    "domain": "a warehouse inventory system",
+    "want": "Add scheduling for cycle counts by aisle zone.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Cycle counts are scheduled weekly for each aisle zone.",
+            "fact": "Your warehouse counts each aisle zone weekly.",
+            "result": "Aisle zones receive weekly cycle-count tasks."
+          },
+          {
+            "text": "Cycle counts are scheduled monthly for each aisle zone.",
+            "fact": "Your warehouse counts each aisle zone monthly.",
+            "result": "Aisle zones receive monthly cycle-count tasks."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Cycle-count tasks are assigned to the aisle zone owner.",
+            "fact": "Your warehouse assigns aisle zones to named zone owners.",
+            "result": "Cycle-count tasks list the assigned zone owner."
+          },
+          {
+            "text": "Cycle-count tasks are assigned to the next available counter.",
+            "fact": "Your warehouse assigns cycle counts to the next available counter.",
+            "result": "Cycle-count tasks list the next available counter."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Cycle counts flag variances above two units.",
+            "fact": "Your warehouse uses a two-unit variance threshold for cycle counts.",
+            "result": "Cycle counts mark variances above two units for review."
+          },
+          {
+            "text": "Cycle counts flag variances above five units.",
+            "fact": "Your warehouse uses a five-unit variance threshold for cycle counts.",
+            "result": "Cycle counts mark variances above five units for review."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w13-4",
+    "domain": "a warehouse inventory system",
+    "want": "Add batch and lot tracking to stock adjustments.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Adjusted stock records use supplier lot codes.",
+            "fact": "Your warehouse records supplier lot codes on inbound stock.",
+            "result": "Stock adjustment records store supplier lot codes."
+          },
+          {
+            "text": "Adjusted stock records use internal lot codes.",
+            "fact": "Your warehouse records internal lot codes on inbound stock.",
+            "result": "Stock adjustment records store internal lot codes."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Adjusted stock records capture expiry dates.",
+            "fact": "Your warehouse tracks expiry dates for lot-controlled stock.",
+            "result": "Stock adjustment forms include an expiry date field."
+          },
+          {
+            "text": "Adjusted stock records capture manufacture dates.",
+            "fact": "Your warehouse tracks manufacture dates for lot-controlled stock.",
+            "result": "Stock adjustment forms include a manufacture date field."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Stock adjustments use reason codes from the cycle-count list.",
+            "fact": "Your warehouse uses the cycle-count reason-code list for stock adjustments.",
+            "result": "Reason-code dropdown lists cycle-count reasons."
+          },
+          {
+            "text": "Stock adjustments use reason codes from the damage list.",
+            "fact": "Your warehouse uses the damage reason-code list for stock adjustments.",
+            "result": "Reason-code dropdown lists damage reasons."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w13-5",
+    "domain": "a warehouse inventory system",
+    "want": "Create pick-list generation for outbound orders.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Pick lists are sorted by aisle and bin.",
+            "fact": "Your warehouse picks stock in aisle-and-bin order.",
+            "result": "Pick lists are ordered by aisle and bin."
+          },
+          {
+            "text": "Pick lists are sorted by order line sequence.",
+            "fact": "Your warehouse picks stock in order-line sequence.",
+            "result": "Pick lists are ordered by order-line sequence."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Pickers confirm each pick by scanning the item barcode.",
+            "fact": "Your pickers confirm picks by scanning item barcodes.",
+            "result": "Pick confirmation requires an item barcode scan."
+          },
+          {
+            "text": "Pickers confirm each pick by marking the line complete.",
+            "fact": "Your pickers confirm picks by marking lines complete.",
+            "result": "Pick confirmation requires a line-complete mark."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Short picks are recorded with the picked quantity.",
+            "fact": "Your warehouse records short picks with the quantity actually picked.",
+            "result": "Short-pick entries store the picked quantity."
+          },
+          {
+            "text": "Short picks require a full-quantity override.",
+            "fact": "Your warehouse records short picks with a full-quantity override.",
+            "result": "Short-pick entries require a full-quantity override."
+          }
+        ]
+      }
+    ]
+  }
+]

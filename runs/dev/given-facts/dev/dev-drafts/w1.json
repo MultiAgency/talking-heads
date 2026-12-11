@@ -1,0 +1,252 @@
+[
+  {
+    "id": "w1-1",
+    "domain": "a team's wiki",
+    "want": "Build a filter panel on the team wiki's search results page.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Owner filter values are the team wiki's group names.",
+            "fact": "The team wiki assigns page ownership to wiki groups.",
+            "result": "The owner filter lists wiki groups as selectable values."
+          },
+          {
+            "text": "Owner filter values are individual usernames.",
+            "fact": "The team wiki assigns page ownership to individual usernames.",
+            "result": "The owner filter lists individual usernames as selectable values."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Search covers archived pages as well as active pages.",
+            "fact": "The team wiki keeps archived pages in the same search index as active pages.",
+            "result": "Search returns archived pages alongside active pages."
+          },
+          {
+            "text": "Search covers active pages only, with archived pages separate.",
+            "fact": "The team wiki moves archived pages to a separate archive index.",
+            "result": "Search returns active pages and leaves archived pages out."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "Filter controls are placed above the result list.",
+            "result": "The filter panel sits above the result list."
+          },
+          {
+            "text": "Filter controls are placed in a left sidebar beside the result list.",
+            "result": "The filter panel sits in a left sidebar beside the result list."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w1-2",
+    "domain": "a team's wiki",
+    "want": "Add a table of contents to long wiki pages.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "The table of contents appears in the right sidebar.",
+            "fact": "The team wiki's page layout reserves a right sidebar for page tools.",
+            "result": "The table of contents is placed in the right sidebar."
+          },
+          {
+            "text": "The table of contents appears in the left sidebar.",
+            "fact": "The team wiki's page layout reserves a left sidebar for page tools.",
+            "result": "The table of contents is placed in the left sidebar."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "The table of contents includes headings from H2 through H4.",
+            "fact": "The team's wiki pages use H2 and H3 for sections and H4 for callout titles.",
+            "result": "The table of contents lists H2, H3, and H4 headings."
+          },
+          {
+            "text": "The table of contents includes headings from H2 through H3.",
+            "fact": "The team's wiki pages use H2 and H3 for sections and reserve H4 for embedded note titles.",
+            "result": "The table of contents lists H2 and H3 headings."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "The table of contents stays fixed in place as the page scrolls.",
+            "result": "The table of contents stays fixed in place as the page scrolls."
+          },
+          {
+            "text": "The table of contents scrolls with the page content.",
+            "result": "The table of contents scrolls with the page content."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w1-3",
+    "domain": "a team's wiki",
+    "want": "Add an ownership column to the team wiki's page index.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Ownership is shown as team names.",
+            "fact": "The team wiki stores page ownership as team names.",
+            "result": "The ownership column displays team names."
+          },
+          {
+            "text": "Ownership is shown as individual usernames.",
+            "fact": "The team wiki stores page ownership as individual usernames.",
+            "result": "The ownership column displays individual usernames."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "The ownership column appears after the page title column.",
+            "result": "The ownership column appears immediately after the page title column."
+          },
+          {
+            "text": "The ownership column appears after the last updated column.",
+            "result": "The ownership column appears immediately after the last updated column."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "The page index shows 25 rows per page.",
+            "fact": "The team wiki's page index currently paginates at 25 rows.",
+            "result": "The page index displays 25 rows per page."
+          },
+          {
+            "text": "The page index shows 50 rows per page.",
+            "fact": "The team wiki's page index currently paginates at 50 rows.",
+            "result": "The page index displays 50 rows per page."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w1-4",
+    "domain": "a team's wiki",
+    "want": "Add a copy-link action to team wiki pages.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "The copy button copies the page's stable short URL.",
+            "fact": "The team wiki has stable short URLs for pages.",
+            "result": "The copy button copies the page's stable short URL."
+          },
+          {
+            "text": "The copy button copies the address including the current section anchor.",
+            "fact": "The team wiki uses section-anchored URLs when sharing sections.",
+            "result": "The copy button copies the address including the current section anchor."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "The copy button is placed in the page header.",
+            "result": "The copy button is placed in the page header."
+          },
+          {
+            "text": "The copy button is placed in the page footer.",
+            "result": "The copy button is placed in the page footer."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "The copy confirmation reads 'Link copied'.",
+            "fact": "The team wiki's interface uses the label 'Link copied' for copy confirmations.",
+            "result": "A confirmation reading 'Link copied' appears after copying."
+          },
+          {
+            "text": "The copy confirmation reads 'Copied to clipboard'.",
+            "fact": "The team wiki's interface uses the label 'Copied to clipboard' for copy confirmations.",
+            "result": "A confirmation reading 'Copied to clipboard' appears after copying."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w1-5",
+    "domain": "a team's wiki",
+    "want": "Add a PDF export action to team wiki pages.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "PDF export includes the current page and its child pages.",
+            "fact": "The team wiki nests runbook steps as child pages.",
+            "result": "The PDF export includes the current page and its child pages."
+          },
+          {
+            "text": "PDF export includes only the current page.",
+            "fact": "The team wiki keeps runbook steps on the current page.",
+            "result": "The PDF export includes only the current page."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "PDF pages use Letter size.",
+            "fact": "The team prints documents on Letter paper.",
+            "result": "PDF pages are rendered at Letter size."
+          },
+          {
+            "text": "PDF pages use A4 size.",
+            "fact": "The team prints documents on A4 paper.",
+            "result": "PDF pages are rendered at A4 size."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "PDF export is available from the page actions menu.",
+            "result": "PDF export is available from the page actions menu."
+          },
+          {
+            "text": "PDF export is available from a toolbar button above the page.",
+            "result": "PDF export is available from a toolbar button above the page."
+          }
+        ]
+      }
+    ]
+  }
+]

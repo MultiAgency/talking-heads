@@ -2,20 +2,20 @@
   {
     "id": "w5-1",
     "domain": "an internal HR tool",
-    "want": "Build a dashboard for HR staff to review pending leave requests.",
+    "want": "Build an employee profile page that shows contact details, job history, and current reporting line.",
     "conditions": [
       {
         "granted": true,
         "options": [
           {
-            "text": "Request timestamps are shown in Pacific Time.",
-            "fact": "Your HR team works in Pacific Time.",
-            "result": "Request timestamps are displayed in Pacific Time."
+            "text": "Job-history dates appear as MM/DD/YYYY.",
+            "fact": "Your HR records store employment dates in MM/DD/YYYY.",
+            "result": "Job-history dates appear as MM/DD/YYYY."
           },
           {
-            "text": "Request timestamps are shown in Eastern Time.",
-            "fact": "Your HR team works in Eastern Time.",
-            "result": "Request timestamps are displayed in Eastern Time."
+            "text": "Job-history dates appear as DD/MM/YYYY.",
+            "fact": "Your HR records store employment dates in DD/MM/YYYY.",
+            "result": "Job-history dates appear as DD/MM/YYYY."
           }
         ]
       },
@@ -23,14 +23,14 @@
         "granted": true,
         "options": [
           {
-            "text": "Pending requests are listed oldest submission first.",
-            "fact": "Your HR queue is worked oldest submission first.",
-            "result": "Pending requests are ordered by oldest submission date."
+            "text": "Profile shows pronouns above the job title.",
+            "fact": "Your employee profiles place pronouns above the job title.",
+            "result": "Pronouns appear above the job title on the profile."
           },
           {
-            "text": "Pending requests are listed soonest requested start date first.",
-            "fact": "Your HR queue is worked soonest requested start date first.",
-            "result": "Pending requests are ordered by soonest requested start date."
+            "text": "Profile shows pronouns below the job title.",
+            "fact": "Your employee profiles place pronouns below the job title.",
+            "result": "Pronouns appear below the job title on the profile."
           }
         ]
       },
@@ -38,34 +38,44 @@
         "granted": false,
         "options": [
           {
-            "text": "The request list shows employee work email addresses.",
-            "result": "Each request row shows the employee's work email address."
+            "text": "Contact details are visible to everyone.",
+            "result": "Contact details are visible to everyone."
           },
           {
-            "text": "The request list shows employee ID numbers.",
-            "result": "Each request row shows the employee's ID number."
+            "text": "Contact details are visible to HR staff.",
+            "result": "Contact details are visible to HR staff."
           }
         ]
       }
+    ],
+    "background": [
+      "Your HR tool has separate tabs for contact details, job history, and reporting line.",
+      "Your employee records include a preferred name field distinct from legal name.",
+      "Your team maintains a list of department codes used across HR reports.",
+      "Your HR tool already stores each employee’s current manager.",
+      "Your employee records include a work location field with building and floor.",
+      "Your team uses a standard set of employment status labels.",
+      "Your HR tool imports employee records nightly from payroll.",
+      "Your team has a catalog of job titles grouped by job family."
     ]
   },
   {
     "id": "w5-2",
     "domain": "an internal HR tool",
-    "want": "Build a form for employees to update emergency contact details.",
+    "want": "Build a leave request form that captures dates, leave type, and employee comments.",
     "conditions": [
       {
         "granted": true,
         "options": [
           {
-            "text": "Emergency contact slots are labeled Primary and Secondary.",
-            "fact": "Your HR team labels emergency contact slots Primary and Secondary.",
-            "result": "Emergency contact slots are labeled Primary and Secondary."
+            "text": "Leave balances reset on Jan 1.",
+            "fact": "Your leave balances reset on Jan 1.",
+            "result": "Leave balances reset on Jan 1."
           },
           {
-            "text": "Emergency contact slots are labeled First and Second.",
-            "fact": "Your HR team labels emergency contact slots First and Second.",
-            "result": "Emergency contact slots are labeled First and Second."
+            "text": "Leave balances reset on Apr 1.",
+            "fact": "Your leave balances reset on Apr 1.",
+            "result": "Leave balances reset on Apr 1."
           }
         ]
       },
@@ -73,14 +83,14 @@
         "granted": true,
         "options": [
           {
-            "text": "A relationship is required for the first emergency contact only.",
-            "fact": "Your HR policy requires a relationship for the first emergency contact only.",
-            "result": "The form requires a relationship for the first emergency contact only."
+            "text": "Leave requests use half-day increments.",
+            "fact": "Your team records leave in half-day increments.",
+            "result": "Leave requests are entered in half-day increments."
           },
           {
-            "text": "A relationship is required for every emergency contact.",
-            "fact": "Your HR policy requires a relationship for every emergency contact.",
-            "result": "The form requires a relationship for every emergency contact."
+            "text": "Leave requests use full-day increments.",
+            "fact": "Your team records leave in full-day increments.",
+            "result": "Leave requests are entered in full-day increments."
           }
         ]
       },
@@ -88,34 +98,44 @@
         "granted": false,
         "options": [
           {
-            "text": "The form saves a draft automatically every five minutes.",
-            "result": "Drafts are saved automatically every five minutes."
+            "text": "Requests go to the manager before HR.",
+            "result": "Requests go to the manager before HR."
           },
           {
-            "text": "The form saves a draft when the employee clicks Save Draft.",
-            "result": "Drafts are saved when the employee clicks Save Draft."
+            "text": "Requests go to HR before the manager.",
+            "result": "Requests go to HR before the manager."
           }
         ]
       }
+    ],
+    "background": [
+      "Your HR tool has a leave request form with start date, end date, and leave type fields.",
+      "Your team maintains a list of leave types including vacation, sick, and personal.",
+      "Your employees can see their own leave balances from the HR home page.",
+      "Your team has a policy that leave types are selected from a fixed dropdown.",
+      "Your HR tool sends email notifications when a request changes status.",
+      "Your team tracks leave requests by employee ID and department code.",
+      "Your HR tool has separate views for employees and HR administrators.",
+      "Your team keeps a comment field for each leave request."
     ]
   },
   {
     "id": "w5-3",
     "domain": "an internal HR tool",
-    "want": "Build an approval workflow for employee expense claims.",
+    "want": "Build an onboarding checklist that lists tasks for each new hire with completion status.",
     "conditions": [
       {
         "granted": true,
         "options": [
           {
-            "text": "Claims route to the department head before the direct manager.",
-            "fact": "Your expense policy routes claims to the department head before the direct manager.",
-            "result": "Expense claims route to the department head first, then the direct manager."
+            "text": "Onboarding task due dates are counted from the start date.",
+            "fact": "Your onboarding due dates are counted from the start date.",
+            "result": "Onboarding task due dates are counted from the start date."
           },
           {
-            "text": "Claims route to the direct manager before the department head.",
-            "fact": "Your expense policy routes claims to the direct manager before the department head.",
-            "result": "Expense claims route to the direct manager first, then the department head."
+            "text": "Onboarding task due dates are counted from the offer date.",
+            "fact": "Your onboarding due dates are counted from the offer date.",
+            "result": "Onboarding task due dates are counted from the offer date."
           }
         ]
       },
@@ -123,14 +143,14 @@
         "granted": true,
         "options": [
           {
-            "text": "Claim amounts are displayed in Canadian dollars.",
-            "fact": "Your finance team records expense claims in Canadian dollars.",
-            "result": "Claim amounts are displayed in Canadian dollars."
+            "text": "Onboarding tasks are grouped by department.",
+            "fact": "Your onboarding checklist is organized by department.",
+            "result": "Onboarding tasks are grouped by department."
           },
           {
-            "text": "Claim amounts are displayed in US dollars.",
-            "fact": "Your finance team records expense claims in US dollars.",
-            "result": "Claim amounts are displayed in US dollars."
+            "text": "Onboarding tasks are grouped by job family.",
+            "fact": "Your onboarding checklist is organized by job family.",
+            "result": "Onboarding tasks are grouped by job family."
           }
         ]
       },
@@ -138,34 +158,44 @@
         "granted": false,
         "options": [
           {
-            "text": "Approvers are notified by email when a claim is awaiting them.",
-            "result": "Approvers receive email notifications when a claim is awaiting them."
+            "text": "Checklist completion notifies managers.",
+            "result": "Checklist completion notifies managers."
           },
           {
-            "text": "Approvers are notified in Slack when a claim is awaiting them.",
-            "result": "Approvers receive Slack notifications when a claim is awaiting them."
+            "text": "Checklist completion notifies HR staff.",
+            "result": "Checklist completion notifies HR staff."
           }
         ]
       }
+    ],
+    "background": [
+      "Your HR tool creates an onboarding checklist record for each new hire.",
+      "Your onboarding checklist items have a title and completion status.",
+      "Your team maintains a library of standard onboarding task titles.",
+      "Your HR tool assigns each new hire an employee ID during onboarding setup.",
+      "Your team has a separate list of equipment requests tied to new hires.",
+      "Your HR tool has an onboarding dashboard for HR administrators.",
+      "Your team tracks onboarding progress in weekly HR meetings.",
+      "Your HR tool stores a preferred name and work email for each new hire."
     ]
   },
   {
     "id": "w5-4",
     "domain": "an internal HR tool",
-    "want": "Build a report of upcoming performance review deadlines.",
+    "want": "Build a performance review summary page that shows ratings and comments for each employee.",
     "conditions": [
       {
         "granted": true,
         "options": [
           {
-            "text": "Review cycles are labeled H1 and H2.",
-            "fact": "Your HR team labels performance review cycles H1 and H2.",
-            "result": "Review cycles appear as H1 and H2."
+            "text": "Performance ratings use a 1-5 scale.",
+            "fact": "Your performance reviews use a 1-5 rating scale.",
+            "result": "Performance ratings are shown on a 1-5 scale."
           },
           {
-            "text": "Review cycles are labeled Spring and Fall.",
-            "fact": "Your HR team labels performance review cycles Spring and Fall.",
-            "result": "Review cycles appear as Spring and Fall."
+            "text": "Performance ratings use a 1-4 scale.",
+            "fact": "Your performance reviews use a 1-4 rating scale.",
+            "result": "Performance ratings are shown on a 1-4 scale."
           }
         ]
       },
@@ -173,14 +203,14 @@
         "granted": true,
         "options": [
           {
-            "text": "Weeks in the deadline report start on Monday.",
-            "fact": "Your HR team's calendars start weeks on Monday.",
-            "result": "Deadline weeks are displayed starting on Monday."
+            "text": "Review periods are labeled as FY periods.",
+            "fact": "Your review periods are labeled as FY periods.",
+            "result": "Review periods appear with FY labels."
           },
           {
-            "text": "Weeks in the deadline report start on Sunday.",
-            "fact": "Your HR team's calendars start weeks on Sunday.",
-            "result": "Deadline weeks are displayed starting on Sunday."
+            "text": "Review periods are labeled as CY periods.",
+            "fact": "Your review periods are labeled as CY periods.",
+            "result": "Review periods appear with CY labels."
           }
         ]
       },
@@ -188,34 +218,44 @@
         "granted": false,
         "options": [
           {
-            "text": "The report includes contractors.",
-            "result": "The report includes contractor review deadlines."
+            "text": "Employee comments are visible to the employee.",
+            "result": "Employee comments are visible to the employee."
           },
           {
-            "text": "The report excludes contractors.",
-            "result": "The report excludes contractor review deadlines."
+            "text": "Employee comments are visible to the manager.",
+            "result": "Employee comments are visible to the manager."
           }
         ]
       }
+    ],
+    "background": [
+      "Your HR tool stores performance reviews by employee ID and review period.",
+      "Your team has a set of standard performance review sections.",
+      "Your HR tool lets managers enter overall comments in a free-text field.",
+      "Your team tracks review completion status for each employee.",
+      "Your HR tool has a summary page with rating and comments.",
+      "Your team maintains a list of review templates for different job families.",
+      "Your HR tool exports review data to a reporting spreadsheet.",
+      "Your team holds calibration meetings before reviews are finalized."
     ]
   },
   {
     "id": "w5-5",
     "domain": "an internal HR tool",
-    "want": "Build a search page for HR policy documents.",
+    "want": "Build a training completion dashboard that shows assigned courses and completion status by employee.",
     "conditions": [
       {
         "granted": true,
         "options": [
           {
-            "text": "Search covers archived and current HR policy documents.",
-            "fact": "Your HR team keeps archived policy documents in the searchable policy library.",
-            "result": "Search results include archived and current policy documents."
+            "text": "Training is marked complete at 95% progress.",
+            "fact": "Your training records mark completion at 95% progress.",
+            "result": "Training is marked complete at 95% progress."
           },
           {
-            "text": "Search covers current HR policy documents only.",
-            "fact": "Your HR team keeps archived policy documents out of the searchable policy library.",
-            "result": "Search results include current policy documents only."
+            "text": "Training is marked complete at 90% progress.",
+            "fact": "Your training records mark completion at 90% progress.",
+            "result": "Training is marked complete at 90% progress."
           }
         ]
       },
@@ -223,14 +263,14 @@
         "granted": true,
         "options": [
           {
-            "text": "Search results are sorted by last updated date.",
-            "fact": "Your HR team files policy documents by last updated date.",
-            "result": "Search results are ordered by last updated date."
+            "text": "Training completion is grouped by department.",
+            "fact": "Your training completion reports are grouped by department.",
+            "result": "Training completion is grouped by department."
           },
           {
-            "text": "Search results are sorted by document title.",
-            "fact": "Your HR team files policy documents by document title.",
-            "result": "Search results are ordered by document title."
+            "text": "Training completion is grouped by job family.",
+            "fact": "Your training completion reports are grouped by job family.",
+            "result": "Training completion is grouped by job family."
           }
         ]
       },
@@ -238,15 +278,25 @@
         "granted": false,
         "options": [
           {
-            "text": "Each search result shows the document owner.",
-            "result": "Each search result shows the document owner."
+            "text": "Overdue training is highlighted in red.",
+            "result": "Overdue training is highlighted in red."
           },
           {
-            "text": "Each search result shows the document category.",
-            "result": "Each search result shows the document category."
+            "text": "Overdue training is highlighted in tan.",
+            "result": "Overdue training is highlighted in tan."
           }
         ]
       }
+    ],
+    "background": [
+      "Your HR tool stores training assignments for each employee.",
+      "Your team maintains a catalog of required training courses.",
+      "Your HR tool records a completion date for each training assignment.",
+      "Your team reviews training completion during monthly HR meetings.",
+      "Your HR tool has a dashboard view for HR administrators.",
+      "Your team tracks training assignments by employee ID.",
+      "Your HR tool imports course names from a learning management system.",
+      "Your team keeps a list of training courses required for new hires."
     ]
   }
 ]

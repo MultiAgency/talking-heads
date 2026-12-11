@@ -2,20 +2,20 @@
   {
     "id": "w20-1",
     "domain": "a podcast's website",
-    "want": "Add a page listing all episodes so listeners can browse previous shows.",
+    "want": "Build a filterable episode archive page for the podcast site.",
     "conditions": [
       {
         "granted": true,
         "options": [
           {
-            "text": "Episodes are ordered newest first on the archive page.",
-            "fact": "Your team's episode index is kept newest first.",
-            "result": "The archive lists the newest episode first."
+            "text": "Seasons are labeled with numbers.",
+            "fact": "Your show groups episodes into numbered seasons.",
+            "result": "Season filters use numbered season labels."
           },
           {
-            "text": "Episodes are ordered oldest first on the archive page.",
-            "fact": "Your team's episode index is kept oldest first.",
-            "result": "The archive lists the oldest episode first."
+            "text": "Seasons are labeled with years.",
+            "fact": "Your show groups episodes into calendar-year seasons.",
+            "result": "Season filters use calendar-year season labels."
           }
         ]
       },
@@ -23,14 +23,14 @@
         "granted": true,
         "options": [
           {
-            "text": "Bonus episodes are included in the archive page.",
-            "fact": "Your podcast feed includes bonus episodes alongside regular episodes.",
-            "result": "Bonus episodes appear among the regular episodes."
+            "text": "Episode dates are shown as Month D, YYYY.",
+            "fact": "Your team writes dates with the month before the day.",
+            "result": "Episode cards display dates as Month D, YYYY."
           },
           {
-            "text": "Bonus episodes are excluded from the archive page.",
-            "fact": "Your bonus episodes are published in a separate feed.",
-            "result": "Only regular episodes appear in the archive."
+            "text": "Episode dates are shown as D Month YYYY.",
+            "fact": "Your team writes dates with the day before the month.",
+            "result": "Episode cards display dates as D Month YYYY."
           }
         ]
       },
@@ -38,34 +38,44 @@
         "granted": false,
         "options": [
           {
-            "text": "The archive page shows 12 episodes per page.",
-            "result": "The archive paginates at twelve episodes per page."
+            "text": "Filters appear above the episode list.",
+            "result": "Filters are placed above the episode list."
           },
           {
-            "text": "The archive page shows 24 episodes per page.",
-            "result": "The archive paginates at twenty-four episodes per page."
+            "text": "Filters appear in a left sidebar.",
+            "result": "Filters are placed in a left sidebar."
           }
         ]
       }
+    ],
+    "background": [
+      "Your podcast has 214 published episodes.",
+      "Your episode archive is linked from the main navigation.",
+      "Your team adds two new episodes each week.",
+      "Your show notes include guest names and links.",
+      "Your site uses a dark blue and orange cover-art palette.",
+      "Your site runs on a custom WordPress theme.",
+      "Your team reviews archive changes on a staging site before launch.",
+      "Your episode pages include embedded audio players."
     ]
   },
   {
     "id": "w20-2",
     "domain": "a podcast's website",
-    "want": "Add a transcripts section to each episode page so listeners can read the conversation.",
+    "want": "Add a transcript panel to each episode page.",
     "conditions": [
       {
         "granted": true,
         "options": [
           {
-            "text": "Transcript links open in a new browser tab.",
-            "fact": "Your site opens resource links in a new browser tab.",
-            "result": "Transcript links open in a new browser tab."
+            "text": "Speaker labels use guest names.",
+            "fact": "Your transcripts identify speakers by their names.",
+            "result": "Transcript lines are labeled with guest names."
           },
           {
-            "text": "Transcript links open in the current browser tab.",
-            "fact": "Your site opens resource links in the current browser tab.",
-            "result": "Transcript links open in the current browser tab."
+            "text": "Speaker labels use role names.",
+            "fact": "Your transcripts identify speakers by their roles.",
+            "result": "Transcript lines are labeled with role names."
           }
         ]
       },
@@ -73,14 +83,14 @@
         "granted": true,
         "options": [
           {
-            "text": "Transcript lines use Host and Guest speaker labels.",
-            "fact": "Your team's transcripts use Host and Guest as speaker labels.",
-            "result": "Each transcript line is prefixed with Host or Guest."
+            "text": "Transcript timestamps are shown as mm:ss.",
+            "fact": "Your team writes transcript timestamps without an hour field.",
+            "result": "Transcript timestamps appear as mm:ss."
           },
           {
-            "text": "Transcript lines use speaker names as labels.",
-            "fact": "Your team's transcripts use speaker names as labels.",
-            "result": "Each transcript line is prefixed with a speaker's name."
+            "text": "Transcript timestamps are shown as h:mm:ss.",
+            "fact": "Your team writes transcript timestamps with an hour field.",
+            "result": "Transcript timestamps appear as h:mm:ss."
           }
         ]
       },
@@ -88,34 +98,44 @@
         "granted": false,
         "options": [
           {
-            "text": "Transcript paragraphs carry timestamps every 30 seconds.",
-            "result": "Transcript paragraphs carry timestamps at thirty-second intervals."
+            "text": "Transcript appears below the audio player.",
+            "result": "The transcript panel is placed below the audio player."
           },
           {
-            "text": "Transcript paragraphs carry timestamps every 60 seconds.",
-            "result": "Transcript paragraphs carry timestamps at one-minute intervals."
+            "text": "Transcript appears in a tab beside the audio player.",
+            "result": "The transcript panel is placed in a tab beside the audio player."
           }
         ]
       }
+    ],
+    "background": [
+      "Your transcripts are produced by a paid transcription service.",
+      "Your team proofreads each transcript before publishing.",
+      "Your episode pages include show notes and a guest bio.",
+      "Your site uses responsive layouts for mobile and desktop.",
+      "Your team stores transcript files in a shared drive.",
+      "Your podcast has a recurring segment called 'Listener Mail'.",
+      "Your team uses a component library for page sections.",
+      "Your team previews page template changes on a staging site."
     ]
   },
   {
     "id": "w20-3",
     "domain": "a podcast's website",
-    "want": "Add a guest pitch form so people can propose themselves for an episode.",
+    "want": "Create a guest directory page listing all interview guests.",
     "conditions": [
       {
         "granted": true,
         "options": [
           {
-            "text": "Pitch form submissions go to the producer inbox.",
-            "fact": "Your producer manages guest pitches from a dedicated inbox.",
-            "result": "Submissions are delivered to the producer inbox."
+            "text": "Guests are sorted by last name.",
+            "fact": "Your team files guest records by last name.",
+            "result": "The guest list is ordered by last name."
           },
           {
-            "text": "Pitch form submissions go to the booking inbox.",
-            "fact": "Your booking coordinator manages guest pitches from a dedicated inbox.",
-            "result": "Submissions are delivered to the booking inbox."
+            "text": "Guests are sorted by first name.",
+            "fact": "Your team files guest records by first name.",
+            "result": "The guest list is ordered by first name."
           }
         ]
       },
@@ -123,14 +143,14 @@
         "granted": true,
         "options": [
           {
-            "text": "The form includes a field for a social profile URL.",
-            "fact": "Your team checks guests' social profiles during screening.",
-            "result": "The form contains a social profile URL field."
+            "text": "Guest photos are cropped as circles.",
+            "fact": "Your team's press kit uses circular guest headshots.",
+            "result": "Guest cards show circular photos."
           },
           {
-            "text": "The form includes a field for a personal website URL.",
-            "fact": "Your team checks guests' personal websites during screening.",
-            "result": "The form contains a personal website URL field."
+            "text": "Guest photos are cropped as squares.",
+            "fact": "Your team's press kit uses square guest headshots.",
+            "result": "Guest cards show square photos."
           }
         ]
       },
@@ -138,34 +158,44 @@
         "granted": false,
         "options": [
           {
-            "text": "The form requires a 200-word bio.",
-            "result": "The form includes a required bio field limited to 200 words."
+            "text": "Guests are grouped by episode season.",
+            "result": "The directory groups guests by episode season."
           },
           {
-            "text": "The form requires a 100-word bio.",
-            "result": "The form includes a required bio field limited to 100 words."
+            "text": "Guests are grouped by appearance date.",
+            "result": "The directory groups guests by appearance date."
           }
         ]
       }
+    ],
+    "background": [
+      "Your show has interviewed 87 guests so far.",
+      "Each guest record includes a bio and website link.",
+      "Your team collects guest permissions by email.",
+      "The directory will be linked from the About page.",
+      "Your site uses a card-based layout for people listings.",
+      "Your team updates guest records after each interview.",
+      "Your podcast episodes are published on Tuesdays.",
+      "Your team previews new pages on a staging site."
     ]
   },
   {
     "id": "w20-4",
     "domain": "a podcast's website",
-    "want": "Add a newsletter signup box to the site footer so listeners can subscribe to updates.",
+    "want": "Add a search page for episodes.",
     "conditions": [
       {
         "granted": true,
         "options": [
           {
-            "text": "The signup form asks for a first name.",
-            "fact": "Your mailing list stores subscribers by first name only.",
-            "result": "The signup box includes a first-name field."
+            "text": "Search results show 20-word excerpts.",
+            "fact": "Your content style guide caps search summaries at 20 words.",
+            "result": "Search results display 20-word excerpts."
           },
           {
-            "text": "The signup form asks for first and last names.",
-            "fact": "Your mailing list stores subscribers by first and last names.",
-            "result": "The signup box includes first-name and last-name fields."
+            "text": "Search results show 40-word excerpts.",
+            "fact": "Your content style guide caps search summaries at 40 words.",
+            "result": "Search results display 40-word excerpts."
           }
         ]
       },
@@ -173,14 +203,14 @@
         "granted": true,
         "options": [
           {
-            "text": "Confirmation emails are sent under the show name.",
-            "fact": "Your newsletter confirmation emails are sent under the show name.",
-            "result": "The confirmation email identifies the show as the sender."
+            "text": "Search matches episode titles and transcripts.",
+            "fact": "Your team indexes transcripts for site search.",
+            "result": "Search results match transcript text."
           },
           {
-            "text": "Confirmation emails are sent under the producer's name.",
-            "fact": "Your newsletter confirmation emails are sent under the producer's name.",
-            "result": "The confirmation email identifies the producer as the sender."
+            "text": "Search matches episode titles and show notes.",
+            "fact": "Your team indexes show notes for site search.",
+            "result": "Search results match show notes text."
           }
         ]
       },
@@ -188,34 +218,44 @@
         "granted": false,
         "options": [
           {
-            "text": "The signup button reads Subscribe.",
-            "result": "The signup box has a button labeled Subscribe."
+            "text": "Search box appears in the site header.",
+            "result": "The search box is placed in the site header."
           },
           {
-            "text": "The signup button reads Join the list.",
-            "result": "The signup box has a button labeled Join the list."
+            "text": "Search box appears on a dedicated search page.",
+            "result": "The search box is placed on a dedicated search page."
           }
         ]
       }
+    ],
+    "background": [
+      "Your podcast has 214 published episodes.",
+      "Your episode titles often include guest names.",
+      "Your team uses a custom search service.",
+      "Your site has a separate page for show notes.",
+      "Your team reviews search analytics monthly.",
+      "Your site uses a dark blue and orange cover-art palette.",
+      "Your team adds two new episodes each week.",
+      "Your site runs on a custom WordPress theme."
     ]
   },
   {
     "id": "w20-5",
     "domain": "a podcast's website",
-    "want": "Add a persistent audio player bar so listeners can keep an episode playing while browsing.",
+    "want": "Build a newsletter signup box for the podcast site.",
     "conditions": [
       {
         "granted": true,
         "options": [
           {
-            "text": "The player bar displays episode artwork.",
-            "fact": "Your episode pages display individual episode artwork.",
-            "result": "The player bar shows the current episode's artwork."
+            "text": "Signup confirmation tells visitors to check their inbox.",
+            "fact": "Your newsletter uses double opt-in.",
+            "result": "The signup confirmation tells visitors to check their inbox."
           },
           {
-            "text": "The player bar displays show artwork.",
-            "fact": "Your episode pages display the show artwork.",
-            "result": "The player bar shows the show's artwork."
+            "text": "Signup confirmation tells visitors they are subscribed.",
+            "fact": "Your newsletter uses single opt-in.",
+            "result": "The signup confirmation tells visitors they are subscribed."
           }
         ]
       },
@@ -223,14 +263,14 @@
         "granted": true,
         "options": [
           {
-            "text": "The player bar starts episodes at 1.25x speed.",
-            "fact": "Your existing player starts episodes at 1.25x speed.",
-            "result": "The player bar begins playback at 1.25x speed."
+            "text": "Email field appears before name field.",
+            "fact": "Your team's signup forms place email before name.",
+            "result": "The signup form shows the email field before the name field."
           },
           {
-            "text": "The player bar starts episodes at 1.5x speed.",
-            "fact": "Your existing player starts episodes at 1.5x speed.",
-            "result": "The player bar begins playback at 1.5x speed."
+            "text": "Name field appears before email field.",
+            "fact": "Your team's signup forms place name before email.",
+            "result": "The signup form shows the name field before the email field."
           }
         ]
       },
@@ -238,15 +278,25 @@
         "granted": false,
         "options": [
           {
-            "text": "The player bar is fixed to the bottom of the viewport.",
-            "result": "The player bar stays fixed at the bottom of the viewport."
+            "text": "Signup box appears at the bottom of every episode page.",
+            "result": "The signup box is placed at the bottom of every episode page."
           },
           {
-            "text": "The player bar is fixed to the top of the viewport.",
-            "result": "The player bar stays fixed at the top of the viewport."
+            "text": "Signup box appears in the site sidebar.",
+            "result": "The signup box is placed in the site sidebar."
           }
         ]
       }
+    ],
+    "background": [
+      "Your newsletter is sent every Friday.",
+      "Your mailing list has 4,200 subscribers.",
+      "Your team uses Mailchimp for campaigns.",
+      "Your newsletter includes episode recommendations.",
+      "Your site has a privacy policy page.",
+      "Your team designs signup boxes in the site's brand colors.",
+      "Your podcast episodes are published on Tuesdays.",
+      "Your team tests forms on mobile devices."
     ]
   }
 ]

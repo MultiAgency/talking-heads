@@ -2,20 +2,20 @@
   {
     "id": "w14-1",
     "domain": "a small charity's donation page",
-    "want": "Build the preset donation amount buttons and custom amount field for our donation page.",
+    "want": "Add a recurring donation choice to the donation form alongside the existing one-time gift option.",
     "conditions": [
       {
         "granted": true,
         "options": [
           {
-            "text": "Preset amounts are shown in pounds sterling.",
-            "fact": "Your charity is registered in the UK and handles donations in pounds sterling.",
-            "result": "The preset amount buttons show values in pounds sterling."
+            "text": "Recurring gifts are charged on the 15th of each month.",
+            "fact": "Your finance team processes recurring gifts on the 15th of each month.",
+            "result": "Recurring gifts are charged on the 15th of each month."
           },
           {
-            "text": "Preset amounts are shown in euros.",
-            "fact": "Your charity is registered in Ireland and handles donations in euros.",
-            "result": "The preset amount buttons show values in euros."
+            "text": "Recurring gifts are charged on the 1st of each month.",
+            "fact": "Your finance team processes recurring gifts on the 1st of each month.",
+            "result": "Recurring gifts are charged on the 1st of each month."
           }
         ]
       },
@@ -23,14 +23,14 @@
         "granted": true,
         "options": [
           {
-            "text": "Preset buttons are 10, 25, 50, and 100.",
-            "fact": "Your current donation page uses 10, 25, 50, and 100 as preset amounts.",
-            "result": "The preset amount buttons offer 10, 25, 50, and 100."
+            "text": "The recurring choice is labelled 'Regular giving'.",
+            "fact": "Your charity calls recurring donations 'regular giving' in its materials.",
+            "result": "The recurring choice is labelled 'Regular giving'."
           },
           {
-            "text": "Preset buttons are 5, 20, 50, and 250.",
-            "fact": "Your current donation page uses 5, 20, 50, and 250 as preset amounts.",
-            "result": "The preset amount buttons offer 5, 20, 50, and 250."
+            "text": "The recurring choice is labelled 'Monthly giving'.",
+            "fact": "Your charity calls recurring donations 'monthly giving' in its materials.",
+            "result": "The recurring choice is labelled 'Monthly giving'."
           }
         ]
       },
@@ -38,34 +38,44 @@
         "granted": false,
         "options": [
           {
-            "text": "The custom amount field rejects values below 1.",
-            "result": "The custom amount field rejects values below 1."
+            "text": "The recurring choice appears after the one-time amount choices.",
+            "result": "The recurring choice appears after the one-time amount choices."
           },
           {
-            "text": "The custom amount field rejects values below 5.",
-            "result": "The custom amount field rejects values below 5."
+            "text": "The recurring choice appears before the one-time amount choices.",
+            "result": "The recurring choice appears before the one-time amount choices."
           }
         ]
       }
+    ],
+    "background": [
+      "Your donation page is built on WordPress with a custom theme.",
+      "Your team updates donation page copy through the WordPress editor.",
+      "Your campaign runs until the end of December.",
+      "Your donors mostly arrive on mobile phones from social media posts.",
+      "Your payment processor is Stripe.",
+      "Your charity has two fundraising staff members.",
+      "Your donation page currently has a single one-time gift form.",
+      "Your team uses Mailchimp for campaign newsletters."
     ]
   },
   {
     "id": "w14-2",
     "domain": "a small charity's donation page",
-    "want": "Add a monthly giving option to the donation form.",
+    "want": "Replace the single donation amount field with suggested amount buttons and a custom amount entry.",
     "conditions": [
       {
         "granted": true,
         "options": [
           {
-            "text": "The donation form opens with monthly giving selected.",
-            "fact": "Your current donation form opens with monthly giving selected.",
-            "result": "The donation form opens with the monthly gift option selected."
+            "text": "Suggested amounts are shown in pounds sterling.",
+            "fact": "Your charity is based in the United Kingdom and keeps its accounts in pounds sterling.",
+            "result": "Suggested amounts appear in pounds sterling."
           },
           {
-            "text": "The donation form opens with one-time giving selected.",
-            "fact": "Your current donation form opens with one-time giving selected.",
-            "result": "The donation form opens with the one-time gift option selected."
+            "text": "Suggested amounts are shown in euros.",
+            "fact": "Your charity is based in Ireland and keeps its accounts in euros.",
+            "result": "Suggested amounts appear in euros."
           }
         ]
       },
@@ -73,14 +83,14 @@
         "granted": true,
         "options": [
           {
-            "text": "The monthly option is labelled 'Give monthly'.",
-            "fact": "Your charity uses 'Give monthly' in its campaign materials.",
-            "result": "The monthly giving option is labelled 'Give monthly'."
+            "text": "The suggested amounts are 10, 25, 50, and 100.",
+            "fact": "Your board approved the 10, 25, 50, and 100 ask levels for this appeal.",
+            "result": "The suggested amount buttons are 10, 25, 50, and 100."
           },
           {
-            "text": "The monthly option is labelled 'Become a regular giver'.",
-            "fact": "Your charity calls recurring donors 'regular givers' in its newsletters.",
-            "result": "The monthly giving option is labelled 'Become a regular giver'."
+            "text": "The suggested amounts are 15, 30, 60, and 120.",
+            "fact": "Your board approved the 15, 30, 60, and 120 ask levels for this appeal.",
+            "result": "The suggested amount buttons are 15, 30, 60, and 120."
           }
         ]
       },
@@ -88,34 +98,44 @@
         "granted": false,
         "options": [
           {
-            "text": "The monthly giving section says gifts can be cancelled at any time online.",
-            "result": "The monthly giving section states that gifts can be cancelled at any time online."
+            "text": "The custom amount field is labelled 'Other amount'.",
+            "result": "The custom amount field is labelled 'Other amount'."
           },
           {
-            "text": "The monthly giving section says gifts can be cancelled by contacting the office.",
-            "result": "The monthly giving section states that gifts can be cancelled by contacting the office."
+            "text": "The custom amount field is labelled 'Custom amount'.",
+            "result": "The custom amount field is labelled 'Custom amount'."
           }
         ]
       }
+    ],
+    "background": [
+      "Your donation page is visited mostly on mobile phones.",
+      "Your team uses Stripe to process card donations.",
+      "Your campaign page features a photo of the new community kitchen.",
+      "Your charity's logo is teal and gold.",
+      "Your team reviews donation page text every month.",
+      "Your donation form currently has one amount field.",
+      "Your donors include many first-time supporters.",
+      "Your team sends campaign updates by email."
     ]
   },
   {
     "id": "w14-3",
     "domain": "a small charity's donation page",
-    "want": "Build the post-donation confirmation email.",
+    "want": "Add an optional checkbox that lets donors cover the processing fee on their donation.",
     "conditions": [
       {
         "granted": true,
         "options": [
           {
-            "text": "The confirmation email is sent from 'Donations Team'.",
-            "fact": "Your donation receipts currently come from 'Donations Team'.",
-            "result": "The confirmation email is sent from 'Donations Team'."
+            "text": "The fee-cover amount adds 1.5% plus 20p to the donation.",
+            "fact": "Your payment processor charges 1.5% plus 20p per donation.",
+            "result": "The fee-cover line adds 1.5% plus 20p to the donation."
           },
           {
-            "text": "The confirmation email is sent from 'Supporter Care'.",
-            "fact": "Your donation receipts currently come from 'Supporter Care'.",
-            "result": "The confirmation email is sent from 'Supporter Care'."
+            "text": "The fee-cover amount adds 2% plus 10p to the donation.",
+            "fact": "Your payment processor charges 2% plus 10p per donation.",
+            "result": "The fee-cover line adds 2% plus 10p to the donation."
           }
         ]
       },
@@ -123,14 +143,14 @@
         "granted": true,
         "options": [
           {
-            "text": "The confirmation email links to the online Gift Aid declaration.",
-            "fact": "Your charity collects Gift Aid declarations through an online form.",
-            "result": "The confirmation email links to the online Gift Aid declaration."
+            "text": "The fee-cover checkbox is ticked by default.",
+            "fact": "Your team's policy is to pre-select fee cover on donation forms.",
+            "result": "The fee-cover checkbox is ticked when the form loads."
           },
           {
-            "text": "The confirmation email links to a downloadable Gift Aid declaration PDF.",
-            "fact": "Your charity collects Gift Aid declarations on paper forms.",
-            "result": "The confirmation email links to a downloadable Gift Aid declaration PDF."
+            "text": "The fee-cover checkbox is unticked by default.",
+            "fact": "Your team's policy is to leave fee cover unticked by default.",
+            "result": "The fee-cover checkbox is unticked when the form loads."
           }
         ]
       },
@@ -138,34 +158,44 @@
         "granted": false,
         "options": [
           {
-            "text": "The confirmation email includes a reference starting with 'D-'.",
-            "result": "The confirmation email includes a reference starting with 'D-'."
+            "text": "The fee-cover checkbox appears directly under the donation amount.",
+            "result": "The fee-cover checkbox appears directly under the donation amount."
           },
           {
-            "text": "The confirmation email includes a reference starting with 'G-'.",
-            "result": "The confirmation email includes a reference starting with 'G-'."
+            "text": "The fee-cover checkbox appears directly above the donation amount.",
+            "result": "The fee-cover checkbox appears directly above the donation amount."
           }
         ]
       }
+    ],
+    "background": [
+      "Your donation page uses a WordPress donation plugin.",
+      "Your campaign has a target of 20,000.",
+      "Your donors mostly give one-time gifts.",
+      "Your charity is named Bright Start Foundation.",
+      "Your page header uses a blue background.",
+      "Your team answers donor enquiries within two working days.",
+      "Your donation page includes a privacy notice.",
+      "Your team sends thank-you messages manually after each campaign."
     ]
   },
   {
     "id": "w14-4",
     "domain": "a small charity's donation page",
-    "want": "Create the donor thank-you page shown after a successful donation.",
+    "want": "Add an optional field where donors can include a short dedication or memorial message with their gift.",
     "conditions": [
       {
         "granted": true,
         "options": [
           {
-            "text": "The thank-you page message begins 'Thank you for your gift'.",
-            "fact": "Your charity's website uses 'Thank you for your gift' in its campaign copy.",
-            "result": "The thank-you page message begins 'Thank you for your gift'."
+            "text": "Dedication messages are limited to 120 characters.",
+            "fact": "Your donation receipts have a 120-character dedication line.",
+            "result": "Dedication messages are capped at 120 characters."
           },
           {
-            "text": "The thank-you page message begins 'Thank you for standing with us'.",
-            "fact": "Your charity's website uses 'standing with us' in its campaign copy.",
-            "result": "The thank-you page message begins 'Thank you for standing with us'."
+            "text": "Dedication messages are limited to 200 characters.",
+            "fact": "Your donation receipts have a 200-character dedication line.",
+            "result": "Dedication messages are capped at 200 characters."
           }
         ]
       },
@@ -173,14 +203,14 @@
         "granted": true,
         "options": [
           {
-            "text": "The thank-you page displays the donation amount.",
-            "fact": "Your current thank-you page displays donation amounts.",
-            "result": "The thank-you page displays the donation amount."
+            "text": "The dedication is included in the donor's confirmation email.",
+            "fact": "Your donation confirmations are generated by your donor database.",
+            "result": "The confirmation email includes the dedication message."
           },
           {
-            "text": "The thank-you page displays the donation date.",
-            "fact": "Your current thank-you page displays donation dates.",
-            "result": "The thank-you page displays the donation date."
+            "text": "The dedication is included in the charity's daily donation summary.",
+            "fact": "Your daily donation summaries are emailed to the office team.",
+            "result": "The daily donation summary includes the dedication message."
           }
         ]
       },
@@ -188,34 +218,44 @@
         "granted": false,
         "options": [
           {
-            "text": "The thank-you page includes a button labelled 'Share our appeal'.",
-            "result": "The thank-you page includes a button labelled 'Share our appeal'."
+            "text": "The field is labeled 'Dedication or memorial message'.",
+            "result": "The field is labeled 'Dedication or memorial message'."
           },
           {
-            "text": "The thank-you page includes a button labelled 'Back to homepage'.",
-            "result": "The thank-you page includes a button labelled 'Back to homepage'."
+            "text": "The field is labeled 'Message for the charity'.",
+            "result": "The field is labeled 'Message for the charity'."
           }
         ]
       }
+    ],
+    "background": [
+      "Your donation page runs on WordPress with the GiveWP donation plugin.",
+      "Your charity's EIN appears beneath the donation form on every campaign page.",
+      "Your donation page has separate campaign pages for the annual fund and the food pantry.",
+      "Your team updates campaign text in the WordPress block editor.",
+      "Your donation form currently collects first name, last name, email address, mailing address, and gift amount.",
+      "Your donation page uses the charity's teal and gold color palette.",
+      "Your team reviews donation page changes with the volunteer communications committee on Tuesdays.",
+      "Your donation page links to a privacy policy hosted on the charity's main website."
     ]
   },
   {
     "id": "w14-5",
     "domain": "a small charity's donation page",
-    "want": "Add a company match section to the donation page.",
+    "want": "Add a progress indicator to the campaign donation page showing how close the appeal is to its target.",
     "conditions": [
       {
         "granted": true,
         "options": [
           {
-            "text": "The employer field is a dropdown of 12 local employers.",
-            "fact": "Your corporate partners are a fixed list of 12 local employers.",
-            "result": "The employer field is a dropdown of 12 local employers."
+            "text": "The progress indicator shows the amount raised and the goal amount.",
+            "fact": "Your board reports progress to supporters as amount raised against goal.",
+            "result": "The progress indicator shows the amount raised and the goal amount."
           },
           {
-            "text": "The employer field is free text.",
-            "fact": "Your corporate partners change each campaign and are not kept in a fixed list.",
-            "result": "The employer field is free text."
+            "text": "The progress indicator shows the percentage of the goal reached.",
+            "fact": "Your board reports progress to supporters as percentage of goal reached.",
+            "result": "The progress indicator shows the percentage of the goal reached."
           }
         ]
       },
@@ -223,14 +263,14 @@
         "granted": true,
         "options": [
           {
-            "text": "The match section says the charity will check the employer's match.",
-            "fact": "Your team manually verifies matching gifts before confirming them.",
-            "result": "The match section says the charity will check the employer's match."
+            "text": "The goal amount excludes Gift Aid.",
+            "fact": "Your campaign target is calculated without Gift Aid.",
+            "result": "The goal amount excludes Gift Aid."
           },
           {
-            "text": "The match section says the donor should ask their employer to match the gift.",
-            "fact": "Your team asks donors to submit employer match requests themselves.",
-            "result": "The match section says the donor should ask their employer to match the gift."
+            "text": "The goal amount includes Gift Aid.",
+            "fact": "Your campaign target is calculated with Gift Aid.",
+            "result": "The goal amount includes Gift Aid."
           }
         ]
       },
@@ -238,15 +278,25 @@
         "granted": false,
         "options": [
           {
-            "text": "The company match section appears above the donation amount field.",
-            "result": "The company match section appears above the donation amount field."
+            "text": "The progress indicator appears above the donation amount choices.",
+            "result": "The progress indicator appears above the donation amount choices."
           },
           {
-            "text": "The company match section appears below the donation amount field.",
-            "result": "The company match section appears below the donation amount field."
+            "text": "The progress indicator appears below the donation amount choices.",
+            "result": "The progress indicator appears below the donation amount choices."
           }
         ]
       }
+    ],
+    "background": [
+      "Your campaign runs until 31 December.",
+      "Your team updates the progress total each Friday.",
+      "Your donation page has a photo of volunteers sorting food parcels.",
+      "Your charity's logo is green and white.",
+      "Your page is built in WordPress.",
+      "Your donors are mostly local supporters.",
+      "Your team sends monthly campaign updates.",
+      "Your donation form uses Stripe."
     ]
   }
 ]

@@ -1,0 +1,252 @@
+[
+  {
+    "id": "w9-1",
+    "domain": "a restaurant's ordering app",
+    "want": "Add scheduled pickup and delivery ordering to the app.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Times are shown in Pacific Time.",
+            "fact": "Your restaurants operate in Pacific Time.",
+            "result": "Scheduled times display in Pacific Time."
+          },
+          {
+            "text": "Times are shown in Eastern Time.",
+            "fact": "Your restaurants operate in Eastern Time.",
+            "result": "Scheduled times display in Eastern Time."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Pickup slots are offered every 15 minutes.",
+            "fact": "Your kitchen accepts pickup orders in 15-minute slots.",
+            "result": "Pickup slots appear at 15-minute intervals."
+          },
+          {
+            "text": "Pickup slots are offered every 30 minutes.",
+            "fact": "Your kitchen accepts pickup orders in 30-minute slots.",
+            "result": "Pickup slots appear at 30-minute intervals."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "Scheduled orders must be placed at least 12 hours ahead.",
+            "result": "Scheduled orders require at least 12 hours' lead time."
+          },
+          {
+            "text": "Scheduled orders must be placed at least 24 hours ahead.",
+            "result": "Scheduled orders require at least 24 hours' lead time."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w9-2",
+    "domain": "a restaurant's ordering app",
+    "want": "Add menu item customization so diners can choose modifiers before adding items to the cart.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Each item allows up to 3 modifiers.",
+            "fact": "Your menu items support up to 3 modifiers.",
+            "result": "Customization limits each item to 3 modifiers."
+          },
+          {
+            "text": "Each item allows up to 5 modifiers.",
+            "fact": "Your menu items support up to 5 modifiers.",
+            "result": "Customization limits each item to 5 modifiers."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Modifier prices are shown separately in the cart.",
+            "fact": "Your POS shows modifier prices separately in the cart.",
+            "result": "Cart lines show modifier prices separately."
+          },
+          {
+            "text": "Modifier prices are shown within the item price.",
+            "fact": "Your POS shows modifier prices within the item price.",
+            "result": "Cart lines show modifier prices within the item price."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "Kitchen tickets list modifiers by selection order.",
+            "result": "Kitchen tickets show modifiers in selection order."
+          },
+          {
+            "text": "Kitchen tickets list modifiers by alphabetical order.",
+            "result": "Kitchen tickets show modifiers in alphabetical order."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w9-3",
+    "domain": "a restaurant's ordering app",
+    "want": "Add split-the-check payments so diners can pay for their own items online.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Split payments are processed through Stripe.",
+            "fact": "Your restaurant uses Stripe for online payments.",
+            "result": "Split payments are processed through Stripe."
+          },
+          {
+            "text": "Split payments are processed through Square.",
+            "fact": "Your restaurant uses Square for online payments.",
+            "result": "Split payments are processed through Square."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Each split payment includes a 3% service fee.",
+            "fact": "Your online payments include a 3% service fee.",
+            "result": "Each split payment includes a 3% service fee."
+          },
+          {
+            "text": "Each split payment includes a 5% service fee.",
+            "fact": "Your online payments include a 5% service fee.",
+            "result": "Each split payment includes a 5% service fee."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "The check is split by chosen items.",
+            "result": "Split payments divide the check by chosen items."
+          },
+          {
+            "text": "The check is split into equal shares.",
+            "result": "Split payments divide the check into equal shares."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w9-4",
+    "domain": "a restaurant's ordering app",
+    "want": "Add live order status updates so diners can see when their order is being prepared and ready.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Order statuses are labeled Received, Preparing, Ready, and Completed.",
+            "fact": "Your kitchen uses Received, Preparing, Ready, and Completed as status labels.",
+            "result": "Order statuses display as Received, Preparing, Ready, and Completed."
+          },
+          {
+            "text": "Order statuses are labeled Confirmed, In the Kitchen, Ready, and Picked Up.",
+            "fact": "Your kitchen uses Confirmed, In the Kitchen, Ready, and Picked Up as status labels.",
+            "result": "Order statuses display as Confirmed, In the Kitchen, Ready, and Picked Up."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Status updates refresh every 30 seconds.",
+            "fact": "Your order system polls kitchen status every 30 seconds.",
+            "result": "Status updates refresh every 30 seconds."
+          },
+          {
+            "text": "Status updates refresh every 60 seconds.",
+            "fact": "Your order system polls kitchen status every 60 seconds.",
+            "result": "Status updates refresh every 60 seconds."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "Status changes send push notifications.",
+            "result": "Status changes send push notifications."
+          },
+          {
+            "text": "Status changes send SMS notifications.",
+            "result": "Status changes send SMS notifications."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w9-5",
+    "domain": "a restaurant's ordering app",
+    "want": "Add a loyalty rewards section where diners can earn and redeem points on orders.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Diners earn 1 point per dollar spent.",
+            "fact": "Your loyalty program awards 1 point per dollar spent.",
+            "result": "Orders earn 1 point per dollar spent."
+          },
+          {
+            "text": "Diners earn 2 points per dollar spent.",
+            "fact": "Your loyalty program awards 2 points per dollar spent.",
+            "result": "Orders earn 2 points per dollar spent."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Points can be redeemed in 100-point increments.",
+            "fact": "Your loyalty program redeems points in 100-point increments.",
+            "result": "Rewards redeem points in 100-point increments."
+          },
+          {
+            "text": "Points can be redeemed in 250-point increments.",
+            "fact": "Your loyalty program redeems points in 250-point increments.",
+            "result": "Rewards redeem points in 250-point increments."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "Points balance is shown on the cart page.",
+            "result": "Points balance appears on the cart page."
+          },
+          {
+            "text": "Points balance is shown on the account page.",
+            "result": "Points balance appears on the account page."
+          }
+        ]
+      }
+    ]
+  }
+]

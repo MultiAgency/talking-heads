@@ -2,20 +2,20 @@
   {
     "id": "w2-1",
     "domain": "a company's marketing site",
-    "want": "Build a webinar registration page for the spring product launch.",
+    "want": "Add a pricing comparison table that lets visitors compare the three plans.",
     "conditions": [
       {
         "granted": true,
         "options": [
           {
-            "text": "Webinar registration buttons read 'Reserve my spot'.",
-            "fact": "Your webinar CTAs use the phrase 'Reserve my spot'.",
-            "result": "The registration button reads 'Reserve my spot'."
+            "text": "Prices are shown in USD.",
+            "fact": "Your sales contracts are billed in USD.",
+            "result": "Prices appear with USD amounts."
           },
           {
-            "text": "Webinar registration buttons read 'Save my seat'.",
-            "fact": "Your webinar CTAs use the phrase 'Save my seat'.",
-            "result": "The registration button reads 'Save my seat'."
+            "text": "Prices are shown in CAD.",
+            "fact": "Your sales contracts are billed in CAD.",
+            "result": "Prices appear with CAD amounts."
           }
         ]
       },
@@ -23,51 +23,59 @@
         "granted": true,
         "options": [
           {
-            "text": "Webinar times are shown in Central Time.",
-            "fact": "Your team works in Central Time.",
-            "result": "Webinar start times appear in Central Time."
+            "text": "Prices are shown including UK VAT.",
+            "fact": "Your listed prices include UK VAT.",
+            "result": "Prices appear with UK VAT included."
           },
           {
-            "text": "Webinar times are shown in Mountain Time.",
-            "fact": "Your team works in Mountain Time.",
-            "result": "Webinar start times appear in Mountain Time."
+            "text": "Prices are shown excluding UK VAT.",
+            "fact": "Your listed prices exclude UK VAT.",
+            "result": "Prices appear with UK VAT excluded."
           }
         ]
       },
       {
-        "granted": true,
+        "granted": false,
         "options": [
           {
-            "text": "Confirmation emails come from events@acme.com.",
-            "fact": "Your event emails are sent from events@acme.com.",
-            "result": "The confirmation email is sent from events@acme.com."
+            "text": "Prices are shown as monthly equivalents.",
+            "result": "Prices appear as monthly equivalents."
           },
           {
-            "text": "Confirmation emails come from marketing@acme.com.",
-            "fact": "Your event emails are sent from marketing@acme.com.",
-            "result": "The confirmation email is sent from marketing@acme.com."
+            "text": "Prices are shown as total billed amounts.",
+            "result": "Prices appear as total billed amounts."
           }
         ]
       }
+    ],
+    "background": [
+      "Your marketing site runs on a static site generator.",
+      "Your pricing page has three plan cards.",
+      "Your plan names are Starter, Growth, and Scale.",
+      "Your sales team handles enterprise quotes separately.",
+      "Your site navigation includes Product, Pricing, Customers, and Resources.",
+      "Your brand uses a dark green primary color.",
+      "Your pricing page currently links to a help center article about plan limits.",
+      "Your analytics uses a data-layer event for CTA clicks."
     ]
   },
   {
     "id": "w2-2",
     "domain": "a company's marketing site",
-    "want": "Add a plan comparison table to the pricing page.",
+    "want": "Build a webinar registration landing page with a signup form and speaker details.",
     "conditions": [
       {
         "granted": true,
         "options": [
           {
-            "text": "Plan names are Starter, Growth, and Scale.",
-            "fact": "Your sales deck names the plans Starter, Growth, and Scale.",
-            "result": "The comparison table lists Starter, Growth, and Scale."
+            "text": "Times are shown in Pacific Time.",
+            "fact": "Your marketing team works in Pacific Time.",
+            "result": "Times appear in Pacific Time."
           },
           {
-            "text": "Plan names are Basic, Pro, and Enterprise.",
-            "fact": "Your sales deck names the plans Basic, Pro, and Enterprise.",
-            "result": "The comparison table lists Basic, Pro, and Enterprise."
+            "text": "Times are shown in Eastern Time.",
+            "fact": "Your marketing team works in Eastern Time.",
+            "result": "Times appear in Eastern Time."
           }
         ]
       },
@@ -75,51 +83,59 @@
         "granted": true,
         "options": [
           {
-            "text": "Prices default to annual billing.",
-            "fact": "Most of your customers sign annual contracts.",
-            "result": "The pricing table opens with annual prices displayed."
+            "text": "Confirmation emails are sent from events@example.com.",
+            "fact": "Your event confirmations are sent from events@example.com.",
+            "result": "Confirmation emails are sent from events@example.com."
           },
           {
-            "text": "Prices default to monthly billing.",
-            "fact": "Most of your customers sign monthly contracts.",
-            "result": "The pricing table opens with monthly prices displayed."
+            "text": "Confirmation emails are sent from webinars@example.com.",
+            "fact": "Your event confirmations are sent from webinars@example.com.",
+            "result": "Confirmation emails are sent from webinars@example.com."
           }
         ]
       },
       {
-        "granted": true,
+        "granted": false,
         "options": [
           {
-            "text": "Prices are shown in Canadian dollars.",
-            "fact": "Your finance team reports prices in Canadian dollars.",
-            "result": "Plan prices appear in Canadian dollars."
+            "text": "The page offers an Add to Google Calendar button.",
+            "result": "An Add to Google Calendar button appears."
           },
           {
-            "text": "Prices are shown in US dollars.",
-            "fact": "Your finance team reports prices in US dollars.",
-            "result": "Plan prices appear in US dollars."
+            "text": "The page offers an Add to Outlook Calendar button.",
+            "result": "An Add to Outlook Calendar button appears."
           }
         ]
       }
+    ],
+    "background": [
+      "The webinar runs for 45 minutes.",
+      "The speaker is the VP of Product.",
+      "The page is linked from the Resources menu.",
+      "The page uses the same hero component as campaign pages.",
+      "The registration form asks for first name, last name, work email, and company.",
+      "The page has a section for speaker bio.",
+      "The form posts to a marketing automation endpoint.",
+      "The thank-you state is a separate route."
     ]
   },
   {
     "id": "w2-3",
     "domain": "a company's marketing site",
-    "want": "Build a customer testimonial carousel for the homepage.",
+    "want": "Add a customer testimonials carousel to the home page.",
     "conditions": [
       {
         "granted": true,
         "options": [
           {
-            "text": "Testimonials show job title before company.",
-            "fact": "Your brand guidelines order attributions as job title, then company.",
-            "result": "Each testimonial attribution lists job title before company."
+            "text": "Testimonials show first name and last initial.",
+            "fact": "Your customer testimonials use first name and last initial.",
+            "result": "Testimonials display first name and last initial."
           },
           {
-            "text": "Testimonials show company before job title.",
-            "fact": "Your brand guidelines order attributions as company, then job title.",
-            "result": "Each testimonial attribution lists company before job title."
+            "text": "Testimonials show full names.",
+            "fact": "Your customer testimonials use full names.",
+            "result": "Testimonials display full names."
           }
         ]
       },
@@ -127,51 +143,59 @@
         "granted": true,
         "options": [
           {
-            "text": "The carousel advances every 8 seconds.",
-            "fact": "Your homepage carousels currently rotate every 8 seconds.",
-            "result": "The testimonial carousel advances every 8 seconds."
+            "text": "Customer logos are shown in monochrome.",
+            "fact": "Your brand guidelines require customer logos in monochrome.",
+            "result": "Customer logos appear in monochrome."
           },
           {
-            "text": "The carousel advances every 12 seconds.",
-            "fact": "Your homepage carousels currently rotate every 12 seconds.",
-            "result": "The testimonial carousel advances every 12 seconds."
+            "text": "Customer logos are shown in color.",
+            "fact": "Your brand guidelines require customer logos in color.",
+            "result": "Customer logos appear in color."
           }
         ]
       },
       {
-        "granted": true,
+        "granted": false,
         "options": [
           {
-            "text": "Testimonial quotes use curly quotation marks.",
-            "fact": "Your content team uses curly quotation marks in site copy.",
-            "result": "Testimonial quotes are set with curly quotation marks."
+            "text": "The carousel advances automatically every six seconds.",
+            "result": "The carousel advances automatically every six seconds."
           },
           {
-            "text": "Testimonial quotes use straight quotation marks.",
-            "fact": "Your content team uses straight quotation marks in site copy.",
-            "result": "Testimonial quotes are set with straight quotation marks."
+            "text": "The carousel advances manually with the controls.",
+            "result": "The carousel advances manually with the controls."
           }
         ]
       }
+    ],
+    "background": [
+      "The testimonials section sits between Features and Pricing.",
+      "The section heading is What our customers say.",
+      "Each testimonial card includes a quote and a photo.",
+      "The site uses a shared card component for testimonials.",
+      "Customer stories are maintained in a CMS collection.",
+      "The section links to the Customer Stories page.",
+      "Images below the fold are lazy loaded.",
+      "The section has a maximum width of 1200 pixels."
     ]
   },
   {
     "id": "w2-4",
     "domain": "a company's marketing site",
-    "want": "Add a cookie consent banner to the marketing site.",
+    "want": "Implement a cookie consent banner that records visitor choices.",
     "conditions": [
       {
         "granted": true,
         "options": [
           {
-            "text": "The cookie banner appears at the bottom left.",
-            "fact": "Your site's chat widget sits at the bottom right.",
-            "result": "The cookie banner appears at the bottom left."
+            "text": "The banner groups cookies into Analytics and Advertising categories.",
+            "fact": "Your site uses Analytics and Advertising cookies.",
+            "result": "The banner shows Analytics and Advertising consent categories."
           },
           {
-            "text": "The cookie banner appears at the bottom right.",
-            "fact": "Your site's chat widget sits at the bottom left.",
-            "result": "The cookie banner appears at the bottom right."
+            "text": "The banner groups cookies into Analytics and Personalization categories.",
+            "fact": "Your site uses Analytics and Personalization cookies.",
+            "result": "The banner shows Analytics and Personalization consent categories."
           }
         ]
       },
@@ -179,51 +203,59 @@
         "granted": true,
         "options": [
           {
-            "text": "The accept button appears before the preferences button.",
-            "fact": "Your legal team's consent template places accept before preferences.",
-            "result": "The banner shows Accept before Preferences."
+            "text": "Consent choices are stored for six months.",
+            "fact": "Your consent records are kept for six months.",
+            "result": "Consent choices are stored for six months."
           },
           {
-            "text": "The preferences button appears before the accept button.",
-            "fact": "Your legal team's consent template places preferences before accept.",
-            "result": "The banner shows Preferences before Accept."
+            "text": "Consent choices are stored for twelve months.",
+            "fact": "Your consent records are kept for twelve months.",
+            "result": "Consent choices are stored for twelve months."
           }
         ]
       },
       {
-        "granted": true,
+        "granted": false,
         "options": [
           {
-            "text": "The banner says 'We use cookies to improve your experience.'",
-            "fact": "Your privacy policy uses the phrase 'improve your experience'.",
-            "result": "The banner includes the sentence 'We use cookies to improve your experience.'"
+            "text": "The banner appears in the bottom-left corner.",
+            "result": "The banner appears in the bottom-left corner."
           },
           {
-            "text": "The banner says 'We use cookies to personalize your experience.'",
-            "fact": "Your privacy policy uses the phrase 'personalize your experience'.",
-            "result": "The banner includes the sentence 'We use cookies to personalize your experience.'"
+            "text": "The banner appears in the bottom-right corner.",
+            "result": "The banner appears in the bottom-right corner."
           }
         ]
       }
+    ],
+    "background": [
+      "The site uses a tag manager container.",
+      "The footer has a Cookie settings link.",
+      "The site serves visitors in the EU and UK.",
+      "The banner uses the site's primary button style.",
+      "The site has a privacy policy page.",
+      "The site's pages are rendered with server-side templates.",
+      "The site has a global notification component.",
+      "The banner copy is managed in a translation file."
     ]
   },
   {
     "id": "w2-5",
     "domain": "a company's marketing site",
-    "want": "Build the job listings section for the careers page.",
+    "want": "Create a careers page job listing filter for open roles.",
     "conditions": [
       {
         "granted": true,
         "options": [
           {
-            "text": "Locations are shown as city and country.",
-            "fact": "Your job postings list locations as city and country.",
-            "result": "Each job listing shows location as city and country."
+            "text": "Remote roles are labeled Remote (US).",
+            "fact": "Your remote roles are open only to US-based candidates.",
+            "result": "Remote roles appear labeled Remote (US)."
           },
           {
-            "text": "Locations are shown as city and state.",
-            "fact": "Your job postings list locations as city and state.",
-            "result": "Each job listing shows location as city and state."
+            "text": "Remote roles are labeled Remote (EU).",
+            "fact": "Your remote roles are open only to EU-based candidates.",
+            "result": "Remote roles appear labeled Remote (EU)."
           }
         ]
       },
@@ -231,32 +263,40 @@
         "granted": true,
         "options": [
           {
-            "text": "Jobs are sorted by team name.",
-            "fact": "Your recruiting site groups openings by team.",
-            "result": "Job listings are sorted by team name."
+            "text": "Job listings use the department name Engineering.",
+            "fact": "Your job listings use the department name Engineering.",
+            "result": "Job listings show the department name Engineering."
           },
           {
-            "text": "Jobs are sorted by posting date.",
-            "fact": "Your recruiting site lists openings by posting date.",
-            "result": "Job listings are sorted by posting date."
+            "text": "Job listings use the department name Product & Engineering.",
+            "fact": "Your job listings use the department name Product & Engineering.",
+            "result": "Job listings show the department name Product & Engineering."
           }
         ]
       },
       {
-        "granted": true,
+        "granted": false,
         "options": [
           {
-            "text": "Apply buttons read 'Apply now'.",
-            "fact": "Your careers page buttons use 'Apply now'.",
-            "result": "Each job listing has an 'Apply now' button."
+            "text": "Job listings are sorted by posting date, newest first.",
+            "result": "Job listings are sorted by posting date, newest first."
           },
           {
-            "text": "Apply buttons read 'View role'.",
-            "fact": "Your careers page buttons use 'View role'.",
-            "result": "Each job listing has a 'View role' button."
+            "text": "Job listings are sorted by department name, alphabetically.",
+            "result": "Job listings are sorted by department name, alphabetically."
           }
         ]
       }
+    ],
+    "background": [
+      "The careers page lists open roles from an ATS feed.",
+      "Each listing shows title, department, and location.",
+      "The page has a hero image of the office.",
+      "The page includes a section about benefits.",
+      "The site's job listings update hourly.",
+      "The careers page uses the same card component as customer stories.",
+      "The page has a link to the hiring process.",
+      "The site navigation includes Careers under Company."
     ]
   }
 ]

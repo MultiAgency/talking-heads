@@ -1,8 +1,8 @@
 {
-  "wants": "b321bb023548375f12909fda015a6506df4b99cfa2028c8b0f363992fe0bb4e1",
+  "wants": "b5a21616c8c0f48b5ae96a1d7300654b8735fba5f125bd20ce15de3c3308c1d4",
   "board": "939ae8812ba7dd02e75cb81224a6ac0d3bb431a4bcce9ecef34a812dd706da96",
   "count": 120,
-  "blindHits": 13,
+  "blindHits": 18,
   "chance": 15,
-  "p": 0.7490620208045711
+  "p": 0.23938959099084986
 }

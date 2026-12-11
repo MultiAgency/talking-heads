@@ -2,20 +2,20 @@
   {
     "id": "w12-1",
     "domain": "a newsletter platform",
-    "want": "Add a subscriber preference center where readers can choose which newsletter lists they receive.",
+    "want": "Build a CSV subscriber import tool for staff to upload subscriber lists and map columns.",
     "conditions": [
       {
         "granted": true,
         "options": [
           {
-            "text": "Preference changes show dates as Month D, YYYY.",
-            "fact": "Your support team writes dates as Month D, YYYY.",
-            "result": "The preference center shows last-updated dates as Month D, YYYY."
+            "text": "When an imported email already exists, the import skips it and leaves the existing subscriber record unchanged.",
+            "fact": "Your team treats existing subscriber records as authoritative and does not overwrite them during list imports.",
+            "result": "Existing subscriber records remain unchanged when an imported email matches one already in the publication."
           },
           {
-            "text": "Preference changes show dates as D Mon YYYY.",
-            "fact": "Your support team writes dates as D Mon YYYY.",
-            "result": "The preference center shows last-updated dates as D Mon YYYY."
+            "text": "When an imported email already exists, the import updates the existing subscriber record with the imported values.",
+            "fact": "Your team treats imported lists as authoritative and overwrites existing subscriber fields during list imports.",
+            "result": "Existing subscriber records receive the imported values when an imported email matches one already in the publication."
           }
         ]
       },
@@ -23,49 +23,61 @@
         "granted": true,
         "options": [
           {
-            "text": "Lists appear in the order defined in the list settings.",
-            "fact": "Your team maintains an ordered list of newsletter names.",
-            "result": "The preference center lists newsletter choices in the order defined in the list settings."
+            "text": "Imported signup dates are interpreted as MM/DD/YYYY.",
+            "fact": "Your team writes dates in month/day/year order in its spreadsheets.",
+            "result": "Imported signup dates are read in month/day/year order."
           },
           {
-            "text": "Lists appear in alphabetical order by display name.",
-            "fact": "Your team keeps newsletter names alphabetized.",
-            "result": "The preference center lists newsletter choices alphabetically by display name."
+            "text": "Imported signup dates are interpreted as DD/MM/YYYY.",
+            "fact": "Your team writes dates in day/month/year order in its spreadsheets.",
+            "result": "Imported signup dates are read in day/month/year order."
           }
         ]
       },
       {
-        "granted": false,
+        "granted": true,
         "options": [
           {
-            "text": "Saving preferences shows a confirmation message.",
-            "result": "Saving preferences displays a confirmation message."
+            "text": "After an import finishes, a summary is posted to the #newsletter-ops Slack channel.",
+            "fact": "Your operations team posts automated job summaries to the #newsletter-ops Slack channel.",
+            "result": "An import summary is posted to the #newsletter-ops Slack channel after the import finishes."
           },
           {
-            "text": "Saving preferences sends a confirmation email.",
-            "result": "Saving preferences sends a confirmation email."
+            "text": "After an import finishes, a summary is emailed to the operations inbox.",
+            "fact": "Your operations team sends automated job summaries to the operations inbox.",
+            "result": "An import summary is emailed to the operations inbox after the import finishes."
           }
         ]
       }
+    ],
+    "background": [
+      "Your publication has about 12,000 active subscribers.",
+      "Your operations team runs subscriber imports from the web admin once or twice a month.",
+      "Your partner organizations send subscriber lists as CSV files with a header row.",
+      "Your subscriber records include a custom text field named Source.",
+      "Your team keeps a staging publication for testing subscriber-management changes.",
+      "Your operations staff review imported rows in a spreadsheet before uploading them.",
+      "Your publication's subscriber lists come from partner newsletters and event registrations.",
+      "Your team uses the web admin to correct subscriber records after imports."
     ]
   },
   {
     "id": "w12-2",
     "domain": "a newsletter platform",
-    "want": "Build a CSV import screen for subscriber lists with a validation summary before import.",
+    "want": "Build an embeddable signup form that adds subscribers to the newsletter.",
     "conditions": [
       {
         "granted": true,
         "options": [
           {
-            "text": "Duplicate addresses are matched case-insensitively.",
-            "fact": "Your subscriber database treats email addresses case-insensitively.",
-            "result": "The import validation treats duplicate addresses as case-insensitive matches."
+            "text": "The embedded signup form submits by POST.",
+            "fact": "Your team's form handler accepts POST requests.",
+            "result": "The form sends subscriber data in a POST request."
           },
           {
-            "text": "Duplicate addresses are matched case-sensitively.",
-            "fact": "Your subscriber database treats email addresses case-sensitively.",
-            "result": "The import validation treats duplicate addresses as case-sensitive matches."
+            "text": "The embedded signup form submits by GET.",
+            "fact": "Your team's form handler accepts GET requests.",
+            "result": "The form sends subscriber data in a GET request."
           }
         ]
       },
@@ -73,49 +85,61 @@
         "granted": true,
         "options": [
           {
-            "text": "Import report dates use MM/DD/YYYY.",
-            "fact": "Your team writes report dates as MM/DD/YYYY.",
-            "result": "The import report shows dates as MM/DD/YYYY."
+            "text": "New signups are tagged with source 'website'.",
+            "fact": "Your team labels embedded-form signups as 'website'.",
+            "result": "New signups receive the source tag 'website'."
           },
           {
-            "text": "Import report dates use DD/MM/YYYY.",
-            "fact": "Your team writes report dates as DD/MM/YYYY.",
-            "result": "The import report shows dates as DD/MM/YYYY."
+            "text": "New signups are tagged with source 'newsletter'.",
+            "fact": "Your team labels embedded-form signups as 'newsletter'.",
+            "result": "New signups receive the source tag 'newsletter'."
           }
         ]
       },
       {
-        "granted": false,
+        "granted": true,
         "options": [
           {
-            "text": "The validation summary lists rejected rows before accepted rows.",
-            "result": "The validation summary places rejected rows ahead of accepted rows."
+            "text": "A successful signup shows an inline confirmation.",
+            "fact": "Your site keeps visitors on the same page after form submissions.",
+            "result": "A success message appears in place after submission."
           },
           {
-            "text": "The validation summary lists accepted rows before rejected rows.",
-            "result": "The validation summary places accepted rows ahead of rejected rows."
+            "text": "A successful signup redirects to a thank-you page.",
+            "fact": "Your site sends visitors to a thank-you page after form submissions.",
+            "result": "The browser navigates to a thank-you page after submission."
           }
         ]
       }
+    ],
+    "background": [
+      "Your signup form appears in the footer of every article page.",
+      "Your team uses double opt-in for new subscribers.",
+      "Your newsletter covers local restaurant openings.",
+      "Your site is built on WordPress.",
+      "Your team has a logo file sized for a 320-pixel-wide form.",
+      "Your audience includes about 4,200 subscribers.",
+      "Your team answers signup questions at hello@example.com.",
+      "Your privacy policy link is /privacy."
     ]
   },
   {
     "id": "w12-3",
     "domain": "a newsletter platform",
-    "want": "Add an archive page listing past newsletter issues.",
+    "want": "Build a subscriber activity timeline for support staff to review recent newsletter opens, clicks, and preference changes for an individual subscriber.",
     "conditions": [
       {
         "granted": true,
         "options": [
           {
-            "text": "Issue links use /issues/ in the path.",
-            "fact": "Your site already uses /issues/ for past editions.",
-            "result": "Archive issue links contain /issues/ in the URL path."
+            "text": "Activity is grouped into Monday-start calendar weeks.",
+            "fact": "Your support team's reporting weeks start on Monday.",
+            "result": "The timeline groups activity under Monday-start week headings."
           },
           {
-            "text": "Issue links use /newsletters/ in the path.",
-            "fact": "Your site already uses /newsletters/ for past editions.",
-            "result": "Archive issue links contain /newsletters/ in the URL path."
+            "text": "Activity is grouped into Sunday-start calendar weeks.",
+            "fact": "Your support team's reporting weeks start on Sunday.",
+            "result": "The timeline groups activity under Sunday-start week headings."
           }
         ]
       },
@@ -123,49 +147,61 @@
         "granted": true,
         "options": [
           {
-            "text": "Issue dates include the weekday.",
-            "fact": "Your editorial archive includes weekday names in issue dates.",
-            "result": "Archive issue dates show the weekday name."
+            "text": "Event times are shown in Eastern Time.",
+            "fact": "Your support team works in Eastern Time.",
+            "result": "Event timestamps appear in Eastern Time."
           },
           {
-            "text": "Issue dates exclude the weekday.",
-            "fact": "Your editorial archive omits weekday names in issue dates.",
-            "result": "Archive issue dates hide the weekday name."
+            "text": "Event times are shown in Central Time.",
+            "fact": "Your support team works in Central Time.",
+            "result": "Event timestamps appear in Central Time."
           }
         ]
       },
       {
-        "granted": false,
+        "granted": true,
         "options": [
           {
-            "text": "Issues are sorted newest first.",
-            "result": "The archive lists issues newest first."
+            "text": "Activity entries are ordered oldest first.",
+            "fact": "Your support team reads subscriber histories from oldest to newest.",
+            "result": "Timeline entries run from oldest to newest."
           },
           {
-            "text": "Issues are sorted oldest first.",
-            "result": "The archive lists issues oldest first."
+            "text": "Activity entries are ordered newest first.",
+            "fact": "Your support team reads subscriber histories from newest to oldest.",
+            "result": "Timeline entries run from newest to oldest."
           }
         ]
       }
+    ],
+    "background": [
+      "Your support team handles subscriber requests through a shared help desk queue.",
+      "Your platform stores newsletter opens and clicks for 180 days.",
+      "Your support staff open the subscriber profile during live chat sessions.",
+      "Your platform records preference changes in the subscriber_events table.",
+      "Your support team has five agents.",
+      "Your newsletters are sent from the news@example.com address.",
+      "Your support team uses canned replies for common subscriber questions.",
+      "Your platform labels paid subscribers with the premium tag."
     ]
   },
   {
     "id": "w12-4",
     "domain": "a newsletter platform",
-    "want": "Create a dashboard showing open and click rates by campaign.",
+    "want": "Add a scheduler for setting when newsletter issues send.",
     "conditions": [
       {
         "granted": true,
         "options": [
           {
-            "text": "Weekly charts start on Monday.",
-            "fact": "Your reporting calendar starts weeks on Monday.",
-            "result": "Weekly dashboard charts begin on Monday."
+            "text": "Scheduled send times are entered in Eastern Time.",
+            "fact": "Your editorial team works in Eastern Time.",
+            "result": "Send times are entered in Eastern Time."
           },
           {
-            "text": "Weekly charts start on Sunday.",
-            "fact": "Your reporting calendar starts weeks on Sunday.",
-            "result": "Weekly dashboard charts begin on Sunday."
+            "text": "Scheduled send times are entered in Central Time.",
+            "fact": "Your editorial team works in Central Time.",
+            "result": "Send times are entered in Central Time."
           }
         ]
       },
@@ -173,49 +209,61 @@
         "granted": true,
         "options": [
           {
-            "text": "Rates are shown to one decimal place.",
-            "fact": "Your team reports rates to one decimal place.",
-            "result": "The dashboard displays open and click rates with one decimal place."
+            "text": "The send calendar week starts on Monday.",
+            "fact": "Your team plans campaigns on a Monday-to-Sunday weekly cycle.",
+            "result": "The send calendar displays weeks starting on Monday."
           },
           {
-            "text": "Rates are shown as whole percentages.",
-            "fact": "Your team reports rates as whole percentages.",
-            "result": "The dashboard displays open and click rates as whole percentages."
+            "text": "The send calendar week starts on Sunday.",
+            "fact": "Your team plans campaigns on a Sunday-to-Saturday weekly cycle.",
+            "result": "The send calendar displays weeks starting on Sunday."
           }
         ]
       },
       {
-        "granted": false,
+        "granted": true,
         "options": [
           {
-            "text": "The dashboard exports CSV.",
-            "result": "The dashboard provides a CSV export."
+            "text": "Scheduled sends are skipped on federal holidays.",
+            "fact": "Your team pauses all sends on federal holidays.",
+            "result": "Scheduled sends are held on federal holidays."
           },
           {
-            "text": "The dashboard exports XLSX.",
-            "result": "The dashboard provides an XLSX export."
+            "text": "Scheduled sends are not skipped on federal holidays.",
+            "fact": "Your team sends on federal holidays.",
+            "result": "Scheduled sends go out on federal holidays."
           }
         ]
       }
+    ],
+    "background": [
+      "Your newsletter has four recurring issue types.",
+      "Your team uses a shared editorial calendar in Airtable.",
+      "Your issue drafts are approved by two editors.",
+      "Your audience is segmented by subscriber plan.",
+      "Your team uses SendGrid for delivery.",
+      "Your newsletter includes sponsored slots on Fridays.",
+      "Your team tracks opens and clicks in a separate dashboard.",
+      "Your send schedule is reviewed every quarter."
     ]
   },
   {
     "id": "w12-5",
     "domain": "a newsletter platform",
-    "want": "Add a test-send feature for a newsletter issue.",
+    "want": "Build a bounce review page where support staff can see recent delivery failures and manage suppression-list entries.",
     "conditions": [
       {
         "granted": true,
         "options": [
           {
-            "text": "Test sends use [TEST] at the start of the subject.",
-            "fact": "Your team marks test emails with [TEST] at the start of the subject.",
-            "result": "Test emails show [TEST] at the start of the subject line."
+            "text": "Soft bounces are suppressed after 3 consecutive failures.",
+            "fact": "Your team suppresses soft-bounce addresses after 3 consecutive failures.",
+            "result": "Addresses with 3 consecutive soft bounces are placed on the suppression list."
           },
           {
-            "text": "Test sends use [PREVIEW] at the start of the subject.",
-            "fact": "Your team marks test emails with [PREVIEW] at the start of the subject.",
-            "result": "Test emails show [PREVIEW] at the start of the subject line."
+            "text": "Soft bounces are suppressed after 5 consecutive failures.",
+            "fact": "Your team suppresses soft-bounce addresses after 5 consecutive failures.",
+            "result": "Addresses with 5 consecutive soft bounces are placed on the suppression list."
           }
         ]
       },
@@ -223,14 +271,14 @@
         "granted": true,
         "options": [
           {
-            "text": "Test sends show the sender's personal name in the From field.",
-            "fact": "Your test emails show the sender's personal name in the From field.",
-            "result": "Test emails display the sender's personal name in the From field."
+            "text": "Bounce types are shown as HB and SB.",
+            "fact": "Your support team refers to bounce types as HB and SB.",
+            "result": "Bounce type cells show HB and SB."
           },
           {
-            "text": "Test sends show the newsletter name in the From field.",
-            "fact": "Your test emails show the newsletter name in the From field.",
-            "result": "Test emails display the newsletter name in the From field."
+            "text": "Bounce types are shown as Hard and Soft.",
+            "fact": "Your support team refers to bounce types as Hard and Soft.",
+            "result": "Bounce type cells show Hard and Soft."
           }
         ]
       },
@@ -238,15 +286,25 @@
         "granted": false,
         "options": [
           {
-            "text": "The test-send button asks for one recipient address.",
-            "result": "The test-send control accepts one recipient address."
+            "text": "Selected suppression entries can be removed in bulk.",
+            "result": "A bulk action removes selected suppression entries."
           },
           {
-            "text": "The test-send button asks for multiple recipient addresses.",
-            "result": "The test-send control accepts multiple recipient addresses."
+            "text": "Selected suppression entries can be exported in bulk.",
+            "result": "A bulk action exports selected suppression entries."
           }
         ]
       }
+    ],
+    "background": [
+      "Your support team reviews bounce reports for 14 newsletters.",
+      "Bounce reports are currently reviewed in a spreadsheet updated nightly.",
+      "Support staff handle bounce follow-ups on weekday shifts.",
+      "The platform records a bounce event for each failed delivery attempt.",
+      "The support queue is shared by four agents.",
+      "Each newsletter has a designated content editor.",
+      "The platform stores subscriber records for all newsletters in one database.",
+      "Support staff access internal tools through a single sign-on portal."
     ]
   }
 ]

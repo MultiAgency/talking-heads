@@ -1,0 +1,252 @@
+[
+  {
+    "id": "w5-1",
+    "domain": "an internal HR tool",
+    "want": "Build a dashboard for HR staff to review pending leave requests.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Request timestamps are shown in Pacific Time.",
+            "fact": "Your HR team works in Pacific Time.",
+            "result": "Request timestamps are displayed in Pacific Time."
+          },
+          {
+            "text": "Request timestamps are shown in Eastern Time.",
+            "fact": "Your HR team works in Eastern Time.",
+            "result": "Request timestamps are displayed in Eastern Time."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Pending requests are listed oldest submission first.",
+            "fact": "Your HR queue is worked oldest submission first.",
+            "result": "Pending requests are ordered by oldest submission date."
+          },
+          {
+            "text": "Pending requests are listed soonest requested start date first.",
+            "fact": "Your HR queue is worked soonest requested start date first.",
+            "result": "Pending requests are ordered by soonest requested start date."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "The request list shows employee work email addresses.",
+            "result": "Each request row shows the employee's work email address."
+          },
+          {
+            "text": "The request list shows employee ID numbers.",
+            "result": "Each request row shows the employee's ID number."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w5-2",
+    "domain": "an internal HR tool",
+    "want": "Build a form for employees to update emergency contact details.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Emergency contact slots are labeled Primary and Secondary.",
+            "fact": "Your HR team labels emergency contact slots Primary and Secondary.",
+            "result": "Emergency contact slots are labeled Primary and Secondary."
+          },
+          {
+            "text": "Emergency contact slots are labeled First and Second.",
+            "fact": "Your HR team labels emergency contact slots First and Second.",
+            "result": "Emergency contact slots are labeled First and Second."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "A relationship is required for the first emergency contact only.",
+            "fact": "Your HR policy requires a relationship for the first emergency contact only.",
+            "result": "The form requires a relationship for the first emergency contact only."
+          },
+          {
+            "text": "A relationship is required for every emergency contact.",
+            "fact": "Your HR policy requires a relationship for every emergency contact.",
+            "result": "The form requires a relationship for every emergency contact."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "The form saves a draft automatically every five minutes.",
+            "result": "Drafts are saved automatically every five minutes."
+          },
+          {
+            "text": "The form saves a draft when the employee clicks Save Draft.",
+            "result": "Drafts are saved when the employee clicks Save Draft."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w5-3",
+    "domain": "an internal HR tool",
+    "want": "Build an approval workflow for employee expense claims.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Claims route to the department head before the direct manager.",
+            "fact": "Your expense policy routes claims to the department head before the direct manager.",
+            "result": "Expense claims route to the department head first, then the direct manager."
+          },
+          {
+            "text": "Claims route to the direct manager before the department head.",
+            "fact": "Your expense policy routes claims to the direct manager before the department head.",
+            "result": "Expense claims route to the direct manager first, then the department head."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Claim amounts are displayed in Canadian dollars.",
+            "fact": "Your finance team records expense claims in Canadian dollars.",
+            "result": "Claim amounts are displayed in Canadian dollars."
+          },
+          {
+            "text": "Claim amounts are displayed in US dollars.",
+            "fact": "Your finance team records expense claims in US dollars.",
+            "result": "Claim amounts are displayed in US dollars."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "Approvers are notified by email when a claim is awaiting them.",
+            "result": "Approvers receive email notifications when a claim is awaiting them."
+          },
+          {
+            "text": "Approvers are notified in Slack when a claim is awaiting them.",
+            "result": "Approvers receive Slack notifications when a claim is awaiting them."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w5-4",
+    "domain": "an internal HR tool",
+    "want": "Build a report of upcoming performance review deadlines.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Review cycles are labeled H1 and H2.",
+            "fact": "Your HR team labels performance review cycles H1 and H2.",
+            "result": "Review cycles appear as H1 and H2."
+          },
+          {
+            "text": "Review cycles are labeled Spring and Fall.",
+            "fact": "Your HR team labels performance review cycles Spring and Fall.",
+            "result": "Review cycles appear as Spring and Fall."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Weeks in the deadline report start on Monday.",
+            "fact": "Your HR team's calendars start weeks on Monday.",
+            "result": "Deadline weeks are displayed starting on Monday."
+          },
+          {
+            "text": "Weeks in the deadline report start on Sunday.",
+            "fact": "Your HR team's calendars start weeks on Sunday.",
+            "result": "Deadline weeks are displayed starting on Sunday."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "The report includes contractors.",
+            "result": "The report includes contractor review deadlines."
+          },
+          {
+            "text": "The report excludes contractors.",
+            "result": "The report excludes contractor review deadlines."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w5-5",
+    "domain": "an internal HR tool",
+    "want": "Build a search page for HR policy documents.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Search covers archived and current HR policy documents.",
+            "fact": "Your HR team keeps archived policy documents in the searchable policy library.",
+            "result": "Search results include archived and current policy documents."
+          },
+          {
+            "text": "Search covers current HR policy documents only.",
+            "fact": "Your HR team keeps archived policy documents out of the searchable policy library.",
+            "result": "Search results include current policy documents only."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Search results are sorted by last updated date.",
+            "fact": "Your HR team files policy documents by last updated date.",
+            "result": "Search results are ordered by last updated date."
+          },
+          {
+            "text": "Search results are sorted by document title.",
+            "fact": "Your HR team files policy documents by document title.",
+            "result": "Search results are ordered by document title."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "Each search result shows the document owner.",
+            "result": "Each search result shows the document owner."
+          },
+          {
+            "text": "Each search result shows the document category.",
+            "result": "Each search result shows the document category."
+          }
+        ]
+      }
+    ]
+  }
+]

@@ -2,20 +2,20 @@
   {
     "id": "w21-1",
     "domain": "a recruiting pipeline",
-    "want": "Add an audit log for candidate stage changes in our recruiting pipeline.",
+    "want": "Send candidates an email when their application moves to a new stage.",
     "conditions": [
       {
         "granted": true,
         "options": [
           {
-            "text": "Stage-change timestamps are recorded in Eastern Time.",
-            "fact": "Your recruiting team works in Eastern Time.",
-            "result": "Each stage-change entry shows its timestamp in Eastern Time."
+            "text": "Notification emails come from the recruiting team mailbox.",
+            "fact": "Your recruiting team uses a shared recruiting mailbox for candidate correspondence.",
+            "result": "Stage-change emails are sent from the recruiting team mailbox."
           },
           {
-            "text": "Stage-change timestamps are recorded in Central Time.",
-            "fact": "Your recruiting team works in Central Time.",
-            "result": "Each stage-change entry shows its timestamp in Central Time."
+            "text": "Notification emails come from the company careers mailbox.",
+            "fact": "Your company uses a shared careers mailbox for candidate correspondence.",
+            "result": "Stage-change emails are sent from the company careers mailbox."
           }
         ]
       },
@@ -23,14 +23,14 @@
         "granted": true,
         "options": [
           {
-            "text": "Audit entries identify staff by work email address.",
-            "fact": "Your recruiting staff are identified by work email address.",
-            "result": "Each audit entry lists the acting staff member by work email address."
+            "text": "Notification subject lines include the pipeline stage name.",
+            "fact": "Your team refers to pipeline stages by their stage names in candidate communications.",
+            "result": "Stage-change email subjects include the pipeline stage name."
           },
           {
-            "text": "Audit entries identify staff by employee ID.",
-            "fact": "Your recruiting staff are identified by employee ID.",
-            "result": "Each audit entry lists the acting staff member by employee ID."
+            "text": "Notification subject lines include the requisition title.",
+            "fact": "Your team refers to open roles by requisition titles in candidate communications.",
+            "result": "Stage-change email subjects include the requisition title."
           }
         ]
       },
@@ -38,34 +38,44 @@
         "granted": false,
         "options": [
           {
-            "text": "The audit log can be exported as a CSV file.",
-            "result": "The audit log exports to a CSV file."
+            "text": "Notifications are sent immediately after a stage change.",
+            "result": "Stage-change notifications are sent immediately."
           },
           {
-            "text": "The audit log can be exported as a JSON file.",
-            "result": "The audit log exports to a JSON file."
+            "text": "Notifications are sent in a daily digest after stage changes.",
+            "result": "Stage-change notifications are sent in a daily digest."
           }
         ]
       }
+    ],
+    "background": [
+      "Your candidates apply through a company-hosted application portal.",
+      "Your recruiting coordinators update application stages from a shared dashboard.",
+      "Your team keeps an audit log of outbound candidate emails.",
+      "Your candidates include both internal employees and external applicants.",
+      "Your recruiting team has five coordinators across two offices.",
+      "Your application records store a preferred name separately from a legal name.",
+      "Your offer approvals require recruiter and hiring-manager sign-off before the offer stage.",
+      "Your recruiting team uses email templates approved by legal."
     ]
   },
   {
     "id": "w21-2",
     "domain": "a recruiting pipeline",
-    "want": "Build a tool to merge duplicate candidate records in our recruiting pipeline.",
+    "want": "Let candidates choose an interview slot from recruiter-provided availability.",
     "conditions": [
       {
         "granted": true,
         "options": [
           {
-            "text": "Duplicate candidates are matched on email address and phone number.",
-            "fact": "Your candidate records are keyed by email address and phone number.",
-            "result": "The merge check flags candidates that match on email address and phone number."
+            "text": "Interview slots are displayed in Eastern Time.",
+            "fact": "Your recruiting team works from an Eastern Time office.",
+            "result": "Interview slots are displayed in Eastern Time."
           },
           {
-            "text": "Duplicate candidates are matched on email address and last name.",
-            "fact": "Your candidate records are keyed by email address and last name.",
-            "result": "The merge check flags candidates that match on email address and last name."
+            "text": "Interview slots are displayed in Central Time.",
+            "fact": "Your recruiting team works from a Central Time office.",
+            "result": "Interview slots are displayed in Central Time."
           }
         ]
       },
@@ -73,14 +83,14 @@
         "granted": true,
         "options": [
           {
-            "text": "The earliest-created candidate record is kept as the primary record.",
-            "fact": "Your team treats the earliest-created candidate record as primary.",
-            "result": "The merged record keeps the earliest-created candidate as primary."
+            "text": "Interview slots are 30 minutes long.",
+            "fact": "Your standard first-round interviews are 30 minutes long.",
+            "result": "Interview slots are 30 minutes long."
           },
           {
-            "text": "The most-recently updated candidate record is kept as the primary record.",
-            "fact": "Your team treats the most-recently updated candidate record as primary.",
-            "result": "The merged record keeps the most-recently updated candidate as primary."
+            "text": "Interview slots are 45 minutes long.",
+            "fact": "Your standard first-round interviews are 45 minutes long.",
+            "result": "Interview slots are 45 minutes long."
           }
         ]
       },
@@ -88,34 +98,44 @@
         "granted": false,
         "options": [
           {
-            "text": "Merged duplicate records are moved to an archive after the merge.",
-            "result": "Merged duplicate records are moved to an archive after the merge."
+            "text": "Candidates can reschedule an interview slot once without recruiter approval.",
+            "result": "Candidates can reschedule an interview slot once without recruiter approval."
           },
           {
-            "text": "Merged duplicate records are moved to a trash folder after the merge.",
-            "result": "Merged duplicate records are moved to a trash folder after the merge."
+            "text": "Candidates must request a reschedule through a recruiter.",
+            "result": "Candidates request interview reschedules through a recruiter."
           }
         ]
       }
+    ],
+    "background": [
+      "Your interviewers include engineers and product managers.",
+      "Your scheduling calendars are connected to Google Calendar.",
+      "Your recruiters create interview plans from templates for each requisition.",
+      "Your candidates receive a preparation guide before interviews.",
+      "Your interview panel assignments are managed in the applicant tracking system.",
+      "Your coordinators send calendar invites from a shared scheduling account.",
+      "Your offices have video-conference rooms for remote panelists.",
+      "Your candidate profiles include pronouns and pronunciation notes."
     ]
   },
   {
     "id": "w21-3",
     "domain": "a recruiting pipeline",
-    "want": "Add a self-service interview availability page for candidates in our recruiting pipeline.",
+    "want": "Build a page for recruiters to submit offers for approval.",
     "conditions": [
       {
         "granted": true,
         "options": [
           {
-            "text": "Time-zone labels on interview slots use city names.",
-            "fact": "Your recruiting team labels time zones by city name.",
-            "result": "Interview slots show time-zone labels using city names."
+            "text": "Offer approval requests go to the hiring manager before the recruiter.",
+            "fact": "Your hiring managers review compensation before recruiters finalize offers.",
+            "result": "Offer approval requests go to the hiring manager first."
           },
           {
-            "text": "Time-zone labels on interview slots use UTC offsets.",
-            "fact": "Your recruiting team labels time zones by UTC offset.",
-            "result": "Interview slots show time-zone labels using UTC offsets."
+            "text": "Offer approval requests go to the recruiter before the hiring manager.",
+            "fact": "Your recruiters review compensation before hiring managers finalize offers.",
+            "result": "Offer approval requests go to the recruiter first."
           }
         ]
       },
@@ -123,14 +143,14 @@
         "granted": true,
         "options": [
           {
-            "text": "Interview slots are offered in 30-minute increments.",
-            "fact": "Your interview panels are scheduled in 30-minute slots.",
-            "result": "The availability page offers interview slots in 30-minute increments."
+            "text": "Approvers see the candidate's current compensation.",
+            "fact": "Your offer approvals require current compensation to be visible to approvers.",
+            "result": "Approvers see the candidate's current compensation."
           },
           {
-            "text": "Interview slots are offered in 45-minute increments.",
-            "fact": "Your interview panels are scheduled in 45-minute slots.",
-            "result": "The availability page offers interview slots in 45-minute increments."
+            "text": "Approvers see the candidate's expected compensation.",
+            "fact": "Your offer approvals require expected compensation to be visible to approvers.",
+            "result": "Approvers see the candidate's expected compensation."
           }
         ]
       },
@@ -138,34 +158,44 @@
         "granted": false,
         "options": [
           {
-            "text": "A calendar invitation is attached to the confirmation email.",
-            "result": "The confirmation email includes an attached calendar invitation."
+            "text": "Approval requests are sent by email.",
+            "result": "Offer approval requests are sent by email."
           },
           {
-            "text": "A calendar link is included in the confirmation email.",
-            "result": "The confirmation email includes a calendar link."
+            "text": "Approval requests appear in an in-app inbox.",
+            "result": "Offer approval requests appear in an in-app inbox."
           }
         ]
       }
+    ],
+    "background": [
+      "Your offers include base salary, equity, and sign-on bonus fields.",
+      "Your compensation bands are stored in a separate planning tool.",
+      "Your recruiters attach offer letters as PDFs after approvals.",
+      "Your approval requests must retain a history of every decision.",
+      "Your hiring managers have different approval limits by department.",
+      "Your legal team reviews offers for senior roles.",
+      "Your recruiters use a shared offer template for all business units.",
+      "Your applicant tracking system exposes offer records through an API."
     ]
   },
   {
     "id": "w21-4",
     "domain": "a recruiting pipeline",
-    "want": "Add an approval workflow for offer letters in our recruiting pipeline.",
+    "want": "Create a report showing which sourcing channels produce candidates who reach interviews.",
     "conditions": [
       {
         "granted": true,
         "options": [
           {
-            "text": "Offer letters go to the hiring manager before the department head.",
-            "fact": "Your offers are approved by the hiring manager before the department head.",
-            "result": "Offer letters move to the hiring manager for approval before the department head."
+            "text": "The report attributes candidates to the source recorded at first contact.",
+            "fact": "Your team records sourcing channel when a candidate first contacts recruiting.",
+            "result": "Candidates are attributed to the source recorded at first contact."
           },
           {
-            "text": "Offer letters go to the department head before the hiring manager.",
-            "fact": "Your offers are approved by the department head before the hiring manager.",
-            "result": "Offer letters move to the department head for approval before the hiring manager."
+            "text": "The report attributes candidates to the source recorded at application.",
+            "fact": "Your team records sourcing channel when a candidate submits an application.",
+            "result": "Candidates are attributed to the source recorded at application."
           }
         ]
       },
@@ -173,14 +203,14 @@
         "granted": true,
         "options": [
           {
-            "text": "Offers above $100,000 require VP approval.",
-            "fact": "Your VP approval threshold for offers is $100,000.",
-            "result": "Offers above $100,000 require VP approval."
+            "text": "The report counts candidates who reach any interview stage.",
+            "fact": "Your interview process treats reaching any interview stage as a sourcing milestone.",
+            "result": "The report counts candidates who reach any interview stage."
           },
           {
-            "text": "Offers above $120,000 require VP approval.",
-            "fact": "Your VP approval threshold for offers is $120,000.",
-            "result": "Offers above $120,000 require VP approval."
+            "text": "The report counts candidates who complete all interview stages.",
+            "fact": "Your interview process treats completing all interview stages as a sourcing milestone.",
+            "result": "The report counts candidates who complete all interview stages."
           }
         ]
       },
@@ -188,34 +218,44 @@
         "granted": false,
         "options": [
           {
-            "text": "Approvers select a rejection reason from a fixed list.",
-            "result": "Rejecting an offer requires selecting a reason from a fixed list."
+            "text": "The report groups sourcing channels by broad category.",
+            "result": "Sourcing channels are grouped by broad category."
           },
           {
-            "text": "Approvers enter a rejection reason as free text.",
-            "result": "Rejecting an offer requires entering a reason as free text."
+            "text": "The report lists each sourcing channel individually.",
+            "result": "Sourcing channels are listed individually."
           }
         ]
       }
+    ],
+    "background": [
+      "Your recruiting pipeline includes roles in engineering, sales, and operations.",
+      "Your team exports recruiting reports to a weekly leadership meeting.",
+      "Your applicant tracking system stores interview records for every requisition.",
+      "Your recruiting team uses a shared dashboard for pipeline metrics.",
+      "Your candidates can apply to multiple requisitions.",
+      "Your report viewers have access to de-identified candidate data.",
+      "Your team tracks requisition age and time-to-fill separately.",
+      "Your sourcing data is refreshed nightly from the applicant tracking system."
     ]
   },
   {
     "id": "w21-5",
     "domain": "a recruiting pipeline",
-    "want": "Build a report of candidate sources for our recruiting pipeline.",
+    "want": "Create a structured interview feedback form for interviewers.",
     "conditions": [
       {
         "granted": true,
         "options": [
           {
-            "text": "Referred candidates are grouped under the source label 'Referral'.",
-            "fact": "Your team labels referral sources as 'Referral'.",
-            "result": "The report groups referred candidates under the source label 'Referral'."
+            "text": "Feedback uses a 1–4 rating scale.",
+            "fact": "Your interview scorecards use a four-point rating scale.",
+            "result": "Interview feedback uses a 1–4 rating scale."
           },
           {
-            "text": "Referred candidates are grouped under the source label 'Employee Referral'.",
-            "fact": "Your team labels referral sources as 'Employee Referral'.",
-            "result": "The report groups referred candidates under the source label 'Employee Referral'."
+            "text": "Feedback uses a 1–5 rating scale.",
+            "fact": "Your interview scorecards use a five-point rating scale.",
+            "result": "Interview feedback uses a 1–5 rating scale."
           }
         ]
       },
@@ -223,14 +263,14 @@
         "granted": true,
         "options": [
           {
-            "text": "Source totals are summarized by fiscal quarter.",
-            "fact": "Your recruiting reports use fiscal quarters starting in February.",
-            "result": "The report summarizes source totals by fiscal quarter."
+            "text": "Feedback shows competency names to interviewers.",
+            "fact": "Your competency framework is communicated by short names.",
+            "result": "Interview feedback shows competency names."
           },
           {
-            "text": "Source totals are summarized by calendar quarter.",
-            "fact": "Your recruiting reports use calendar quarters starting in January.",
-            "result": "The report summarizes source totals by calendar quarter."
+            "text": "Feedback shows competency descriptions to interviewers.",
+            "fact": "Your competency framework is communicated by full descriptions.",
+            "result": "Interview feedback shows competency descriptions."
           }
         ]
       },
@@ -238,15 +278,25 @@
         "granted": false,
         "options": [
           {
-            "text": "The report shows cost-per-hire for each source.",
-            "result": "The report shows cost-per-hire for each source."
+            "text": "Feedback is visible to the full interview panel.",
+            "result": "Interview feedback is visible to the full interview panel."
           },
           {
-            "text": "The report shows time-to-hire for each source.",
-            "result": "The report shows time-to-hire for each source."
+            "text": "Feedback is visible only to the recruiter and hiring manager.",
+            "result": "Interview feedback is visible only to the recruiter and hiring manager."
           }
         ]
       }
+    ],
+    "background": [
+      "Your interviewers submit feedback through the applicant tracking system.",
+      "Your interview panels usually include three to five interviewers.",
+      "Your interviews are conducted remotely over video.",
+      "Your recruiters send feedback reminders after each interview.",
+      "Your hiring decisions are recorded in the applicant tracking system.",
+      "Your interviewers receive calibration training twice a year.",
+      "Your requisitions have role-specific interview plans.",
+      "Your feedback form must support keyboard-only navigation."
     ]
   }
 ]

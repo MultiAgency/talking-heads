@@ -2,20 +2,20 @@
   {
     "id": "w23-1",
     "domain": "a museum's collection database",
-    "want": "Build a provenance timeline for each object record in the collection database.",
+    "want": "Add a loan-history panel to each object record in the collection database.",
     "conditions": [
       {
         "granted": true,
         "options": [
           {
-            "text": "Provenance event dates are displayed as DD/MM/YYYY.",
-            "fact": "Your registrar's paper accession files record dates as day-month-year.",
-            "result": "Provenance event dates appear as 14/03/2024."
+            "text": "Loan dates are shown in Pacific Time.",
+            "fact": "Your registrar's loan records are kept in Pacific Time.",
+            "result": "Loan dates are displayed in Pacific Time."
           },
           {
-            "text": "Provenance event dates are displayed as MM/DD/YYYY.",
-            "fact": "Your registrar's paper accession files record dates as month-day-year.",
-            "result": "Provenance event dates appear as 03/14/2024."
+            "text": "Loan dates are shown in Eastern Time.",
+            "fact": "Your registrar's loan records are kept in Eastern Time.",
+            "result": "Loan dates are displayed in Eastern Time."
           }
         ]
       },
@@ -23,51 +23,59 @@
         "granted": true,
         "options": [
           {
-            "text": "Provenance events are listed oldest first.",
-            "fact": "Your registrar's provenance binders are ordered from oldest event to newest.",
-            "result": "The provenance timeline starts with the oldest event and ends with the most recent."
+            "text": "Loan direction is labeled “Outgoing” and “Incoming”.",
+            "fact": "Your loan paperwork uses “Outgoing” and “Incoming” for loan directions.",
+            "result": "Loan direction appears as “Outgoing” and “Incoming”."
           },
           {
-            "text": "Provenance events are listed newest first.",
-            "fact": "Your registrar's provenance binders are ordered from newest event to oldest.",
-            "result": "The provenance timeline starts with the most recent event and ends with the oldest."
+            "text": "Loan direction is labeled “Loan out” and “Loan in”.",
+            "fact": "Your loan paperwork uses “Loan out” and “Loan in” for loan directions.",
+            "result": "Loan direction appears as “Loan out” and “Loan in”."
           }
         ]
       },
       {
-        "granted": true,
+        "granted": false,
         "options": [
           {
-            "text": "Provenance entries call sellers 'vendors'.",
-            "fact": "Your department's intake forms label sellers as vendors.",
-            "result": "Seller names are labeled 'Vendor' in provenance entries."
+            "text": "Loan history entries are sorted newest first.",
+            "result": "Loan history entries appear newest first."
           },
           {
-            "text": "Provenance entries call sellers 'dealers'.",
-            "fact": "Your department's intake forms label sellers as dealers.",
-            "result": "Seller names are labeled 'Dealer' in provenance entries."
+            "text": "Loan history entries are sorted oldest first.",
+            "result": "Loan history entries appear oldest first."
           }
         ]
       }
+    ],
+    "background": [
+      "Your collection database is a web application used by the registration and curatorial teams.",
+      "Each object record already has fields for title, maker, accession number, and location.",
+      "The database currently stores about 28,000 object records.",
+      "Registrars attach PDF loan agreements to object records.",
+      "Curators view object records from desktop browsers in the office.",
+      "The application has separate read-only and edit roles.",
+      "Object records are linked to exhibition records.",
+      "The database runs on PostgreSQL."
     ]
   },
   {
     "id": "w23-2",
     "domain": "a museum's collection database",
-    "want": "Add advanced search filters to the collection database.",
+    "want": "Build a search page for provenance notes in the collection database.",
     "conditions": [
       {
         "granted": true,
         "options": [
           {
-            "text": "The search filter is labeled 'Object Name'.",
-            "fact": "Your collections staff use 'Object Name' as the standard field label.",
-            "result": "The search filter displays the label 'Object Name'."
+            "text": "Uncertain provenance dates are prefixed “c.”.",
+            "fact": "Your provenance notes use “c.” before uncertain dates.",
+            "result": "Uncertain provenance dates appear with “c.” before them."
           },
           {
-            "text": "The search filter is labeled 'Object Type'.",
-            "fact": "Your collections staff use 'Object Type' as the standard field label.",
-            "result": "The search filter displays the label 'Object Type'."
+            "text": "Uncertain provenance dates are prefixed “ca.”.",
+            "fact": "Your provenance notes use “ca.” before uncertain dates.",
+            "result": "Uncertain provenance dates appear with “ca.” before them."
           }
         ]
       },
@@ -75,51 +83,59 @@
         "granted": true,
         "options": [
           {
-            "text": "Search results place object thumbnails on the left.",
-            "fact": "Your public catalog pages place object thumbnails on the left of each record.",
-            "result": "Search result rows show object thumbnails on the left."
+            "text": "Search results list object numbers before titles.",
+            "fact": "Your catalog cards list object numbers before titles.",
+            "result": "Search results show object numbers before titles."
           },
           {
-            "text": "Search results place object thumbnails on the right.",
-            "fact": "Your public catalog pages place object thumbnails on the right of each record.",
-            "result": "Search result rows show object thumbnails on the right."
+            "text": "Search results list titles before object numbers.",
+            "fact": "Your catalog cards list titles before object numbers.",
+            "result": "Search results show titles before object numbers."
           }
         ]
       },
       {
-        "granted": true,
+        "granted": false,
         "options": [
           {
-            "text": "Multi-term searches require 'AND' between terms.",
-            "fact": "Your collections staff write search strings with 'AND' between terms.",
-            "result": "The search parser joins multiple terms with 'AND'."
+            "text": "Search matches are highlighted in yellow.",
+            "result": "Search matches appear highlighted in yellow."
           },
           {
-            "text": "Multi-term searches require '&' between terms.",
-            "fact": "Your collections staff write search strings with '&' between terms.",
-            "result": "The search parser joins multiple terms with '&'."
+            "text": "Search matches are highlighted in blue.",
+            "result": "Search matches appear highlighted in blue."
           }
         ]
       }
+    ],
+    "background": [
+      "Provenance records are stored as free-text notes linked to object records.",
+      "The curatorial team searches provenance records by donor name and place.",
+      "The database contains about 28,000 object records and 41,000 provenance notes.",
+      "Search is available in the same web application as object records.",
+      "Staff use the search from desktop browsers.",
+      "Each provenance note has a date entered by a curator.",
+      "Object records include a title and an accession number.",
+      "The search page currently loads all matching object records in a table."
     ]
   },
   {
     "id": "w23-3",
     "domain": "a museum's collection database",
-    "want": "Create a condition report tracking module for the collection database.",
+    "want": "Create a condition-report module for object records in the collection database.",
     "conditions": [
       {
         "granted": true,
         "options": [
           {
-            "text": "Condition reports use a 1-5 grade scale.",
-            "fact": "Your conservation team grades condition on a 1-5 scale.",
-            "result": "Condition report grades are shown as 1-5."
+            "text": "Condition grades use the labels “A” through “D”.",
+            "fact": "Your conservation team grades condition as A, B, C, or D.",
+            "result": "Condition grades appear as letters A through D."
           },
           {
-            "text": "Condition reports use an A-E grade scale.",
-            "fact": "Your conservation team grades condition on an A-E scale.",
-            "result": "Condition report grades are shown as A-E."
+            "text": "Condition grades use the labels “1” through “4”.",
+            "fact": "Your conservation team grades condition as 1, 2, 3, or 4.",
+            "result": "Condition grades appear as numbers 1 through 4."
           }
         ]
       },
@@ -127,51 +143,59 @@
         "granted": true,
         "options": [
           {
-            "text": "Condition report photos are stored as TIFF files.",
-            "fact": "Your conservation team captures condition photos as TIFF files.",
-            "result": "Condition report photos are saved as TIFF files."
+            "text": "Condition photos are captioned “Before treatment” and “After treatment”.",
+            "fact": "Your conservation reports use “Before treatment” and “After treatment” for photo captions.",
+            "result": "Condition photos appear captioned “Before treatment” and “After treatment”."
           },
           {
-            "text": "Condition report photos are stored as JPEG files.",
-            "fact": "Your conservation team captures condition photos as JPEG files.",
-            "result": "Condition report photos are saved as JPEG files."
+            "text": "Condition photos are captioned “Pre-treatment” and “Post-treatment”.",
+            "fact": "Your conservation reports use “Pre-treatment” and “Post-treatment” for photo captions.",
+            "result": "Condition photos appear captioned “Pre-treatment” and “Post-treatment”."
           }
         ]
       },
       {
-        "granted": true,
+        "granted": false,
         "options": [
           {
-            "text": "Condition report due dates show days remaining before loan.",
-            "fact": "Your conservation lab schedules condition checks by counting days remaining before a loan.",
-            "result": "The condition report shows the number of days remaining before the loan."
+            "text": "Report dates are shown as DD/MM/YYYY.",
+            "result": "Report dates appear in DD/MM/YYYY format."
           },
           {
-            "text": "Condition report due dates show the calendar date of loan.",
-            "fact": "Your conservation lab schedules condition checks by recording the calendar date of a loan.",
-            "result": "The condition report shows the calendar date of the loan."
+            "text": "Report dates are shown as MM/DD/YYYY.",
+            "result": "Report dates appear in MM/DD/YYYY format."
           }
         ]
       }
+    ],
+    "background": [
+      "Condition reports are created by conservators after object examinations.",
+      "Each report is linked to one object record.",
+      "Conservators add up to six photographs to a report.",
+      "Reports are reviewed by the head of conservation.",
+      "The collection database is a web application.",
+      "Object records include location and exhibition history.",
+      "Conservators use desktop browsers in the conservation lab.",
+      "Report records are stored in PostgreSQL."
     ]
   },
   {
     "id": "w23-4",
     "domain": "a museum's collection database",
-    "want": "Build a public online gallery page for selected collection objects.",
+    "want": "Add a CSV export for selected object records in the collection database.",
     "conditions": [
       {
         "granted": true,
         "options": [
           {
-            "text": "Object captions place credit lines before dimensions.",
-            "fact": "Your public gallery labels place credit lines before dimensions.",
-            "result": "Object captions list the credit line before the dimensions."
+            "text": "The CSV header uses “Accession Number”.",
+            "fact": "Your public catalog calls the field “Accession Number”.",
+            "result": "The CSV header reads “Accession Number”."
           },
           {
-            "text": "Object captions place credit lines after dimensions.",
-            "fact": "Your public gallery labels place credit lines after dimensions.",
-            "result": "Object captions list the credit line after the dimensions."
+            "text": "The CSV header uses “Object Number”.",
+            "fact": "Your public catalog calls the field “Object Number”.",
+            "result": "The CSV header reads “Object Number”."
           }
         ]
       },
@@ -179,51 +203,59 @@
         "granted": true,
         "options": [
           {
-            "text": "Rights statements use the label 'Public Domain'.",
-            "fact": "Your rights team marks unrestricted images as 'Public Domain'.",
-            "result": "Unrestricted images show the rights label 'Public Domain'."
+            "text": "Empty fields are exported as blank cells.",
+            "fact": "Your current exports leave empty cells blank.",
+            "result": "Empty fields appear as blank cells."
           },
           {
-            "text": "Rights statements use the label 'CC0'.",
-            "fact": "Your rights team marks unrestricted images as 'CC0'.",
-            "result": "Unrestricted images show the rights label 'CC0'."
+            "text": "Empty fields are exported as “N/A”.",
+            "fact": "Your current exports write “N/A” in empty cells.",
+            "result": "Empty fields appear as “N/A”."
           }
         ]
       },
       {
-        "granted": true,
+        "granted": false,
         "options": [
           {
-            "text": "Gallery images open high-resolution views in a new tab.",
-            "fact": "Your public site opens high-resolution images in a new tab.",
-            "result": "High-resolution gallery images open in a new browser tab."
+            "text": "The CSV file uses Windows line endings.",
+            "result": "CSV rows end with Windows line breaks."
           },
           {
-            "text": "Gallery images open high-resolution views in an in-page overlay.",
-            "fact": "Your public site opens high-resolution images in an in-page overlay.",
-            "result": "High-resolution gallery images open in an overlay on the page."
+            "text": "The CSV file uses Unix line endings.",
+            "result": "CSV rows end with Unix line breaks."
           }
         ]
       }
+    ],
+    "background": [
+      "The export is for the publications team's annual catalog.",
+      "Collection records are stored in a web application backed by PostgreSQL.",
+      "The publications team reviews exports before sending them to a printer.",
+      "Staff select records for export using a saved search.",
+      "The database contains about 28,000 object records.",
+      "Exported files are uploaded to a content management system.",
+      "The export includes records with title, maker, date, and credit line.",
+      "The publications team works from the museum's main office."
     ]
   },
   {
     "id": "w23-5",
     "domain": "a museum's collection database",
-    "want": "Add CSV import and export for loan requests in the collection database.",
+    "want": "Build a gallery-label generator for objects in temporary exhibitions.",
     "conditions": [
       {
         "granted": true,
         "options": [
           {
-            "text": "Loan CSV exports use semicolons between fields.",
-            "fact": "Your loan office exports spreadsheets with semicolon-separated values.",
-            "result": "Loan CSV files separate fields with semicolons."
+            "text": "Dimensions are shown in centimeters.",
+            "fact": "Your registration records store object dimensions in centimeters.",
+            "result": "Dimensions appear in centimeters."
           },
           {
-            "text": "Loan CSV exports use commas between fields.",
-            "fact": "Your loan office exports spreadsheets with comma-separated values.",
-            "result": "Loan CSV files separate fields with commas."
+            "text": "Dimensions are shown in inches.",
+            "fact": "Your registration records store object dimensions in inches.",
+            "result": "Dimensions appear in inches."
           }
         ]
       },
@@ -231,32 +263,40 @@
         "granted": true,
         "options": [
           {
-            "text": "Loan CSV dates use YYYY-MM-DD.",
-            "fact": "Your loan office records dates as YYYY-MM-DD.",
-            "result": "Loan CSV date fields appear as 2024-03-14."
+            "text": "Artist names are shown as Last, First.",
+            "fact": "Your artist authority file lists names as Last, First.",
+            "result": "Artist names appear as Last, First."
           },
           {
-            "text": "Loan CSV dates use DD/MM/YYYY.",
-            "fact": "Your loan office records dates as DD/MM/YYYY.",
-            "result": "Loan CSV date fields appear as 14/03/2024."
+            "text": "Artist names are shown as First Last.",
+            "fact": "Your artist authority file lists names as First Last.",
+            "result": "Artist names appear as First Last."
           }
         ]
       },
       {
-        "granted": true,
+        "granted": false,
         "options": [
           {
-            "text": "Loan CSV has a column headed 'Borrower'.",
-            "fact": "Your loan office calls requesting organizations 'Borrower' in its forms.",
-            "result": "The loan CSV includes a column titled 'Borrower'."
+            "text": "Label footers use the heading “Collection”.",
+            "result": "Label footers carry the heading “Collection”."
           },
           {
-            "text": "Loan CSV has a column headed 'Institution'.",
-            "fact": "Your loan office calls requesting organizations 'Institution' in its forms.",
-            "result": "The loan CSV includes a column titled 'Institution'."
+            "text": "Label footers use the heading “Credit line”.",
+            "result": "Label footers carry the heading “Credit line”."
           }
         ]
       }
+    ],
+    "background": [
+      "Gallery labels are produced for each temporary exhibition.",
+      "Labels are printed on card stock in the museum's design studio.",
+      "Object records include title, maker, date, medium, and dimensions.",
+      "The design team uses a label template with fixed margins.",
+      "Exhibitions rotate three times a year.",
+      "Labels are reviewed by curators and the registrar.",
+      "The collection database is a web application.",
+      "Label text is exported to a shared design folder."
     ]
   }
 ]

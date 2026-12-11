@@ -2,20 +2,20 @@
   {
     "id": "w17-1",
     "domain": "a game studio's build tooling",
-    "want": "Add a small service that posts the result of each nightly build to the studio chat.",
+    "want": "Add a nightly build summary to the internal build dashboard.",
     "conditions": [
       {
         "granted": true,
         "options": [
           {
-            "text": "Build result messages include the Perforce changelist number.",
-            "fact": "Your studio uses Perforce for source control.",
-            "result": "The chat message includes the Perforce changelist number."
+            "text": "Build timestamps are shown in Pacific Time.",
+            "fact": "Your build team works in Pacific Time.",
+            "result": "Build timestamps are displayed in Pacific Time."
           },
           {
-            "text": "Build result messages include the Git commit hash.",
-            "fact": "Your studio uses Git for source control.",
-            "result": "The chat message includes the Git commit hash."
+            "text": "Build timestamps are shown in Central European Time.",
+            "fact": "Your build team works in Central European Time.",
+            "result": "Build timestamps are displayed in Central European Time."
           }
         ]
       },
@@ -23,49 +23,61 @@
         "granted": true,
         "options": [
           {
-            "text": "Nightly build results are posted to #builds.",
-            "fact": "Your studio's build notifications go to #builds.",
-            "result": "The result is posted to #builds."
+            "text": "Nightly build IDs start with the branch name.",
+            "fact": "Your build IDs start with the branch name.",
+            "result": "Nightly build IDs start with the branch name."
           },
           {
-            "text": "Nightly build results are posted to #ci.",
-            "fact": "Your studio's build notifications go to #ci.",
-            "result": "The result is posted to #ci."
+            "text": "Nightly build IDs start with the milestone name.",
+            "fact": "Your build IDs start with the milestone name.",
+            "result": "Nightly build IDs start with the milestone name."
           }
         ]
       },
       {
-        "granted": false,
+        "granted": true,
         "options": [
           {
-            "text": "Failed build messages include a link to the full log.",
-            "result": "Failed builds include a link to the full log."
+            "text": "The summary table groups builds by platform.",
+            "fact": "Your build farm organizes nightly jobs by platform.",
+            "result": "The summary table groups builds by platform."
           },
           {
-            "text": "Failed build messages include the final 50 lines of the log.",
-            "result": "Failed builds include the final 50 lines of the log."
+            "text": "The summary table groups builds by branch.",
+            "fact": "Your build farm organizes nightly jobs by branch.",
+            "result": "The summary table groups builds by branch."
           }
         ]
       }
+    ],
+    "background": [
+      "Your build dashboard is used by about forty engineers across three disciplines.",
+      "Your nightly builds run on a Jenkins controller named atlas-ci.",
+      "Your build artifacts are stored in an S3 bucket named studio-build-cache.",
+      "Your nightly builds are triggered after the daily art sync.",
+      "Your build dashboard is embedded in the studio intranet.",
+      "Your build engineers rotate on-call weekly.",
+      "Your nightly build scripts are written in Python.",
+      "Your build dashboard is accessed through single sign-on."
     ]
   },
   {
     "id": "w17-2",
     "domain": "a game studio's build tooling",
-    "want": "Write a command-line check that scans incoming game assets and reports import problems before they reach the build.",
+    "want": "Add a build-complete notification to the studio chat system.",
     "conditions": [
       {
         "granted": true,
         "options": [
           {
-            "text": "Texture source files are accepted as Adobe Photoshop .psd files.",
-            "fact": "Your artists author textures as .psd files.",
-            "result": "The validator accepts .psd texture sources."
+            "text": "Build-complete notifications are posted to #build-alerts.",
+            "fact": "Your build alerts are watched in #build-alerts.",
+            "result": "Build-complete notifications are posted to #build-alerts."
           },
           {
-            "text": "Texture source files are accepted as Targa .tga files.",
-            "fact": "Your artists author textures as .tga files.",
-            "result": "The validator accepts .tga texture sources."
+            "text": "Build-complete notifications are posted to #qa-builds.",
+            "fact": "Your build alerts are watched in #qa-builds.",
+            "result": "Build-complete notifications are posted to #qa-builds."
           }
         ]
       },
@@ -73,49 +85,61 @@
         "granted": true,
         "options": [
           {
-            "text": "Asset paths are checked under the Content/ directory.",
-            "fact": "Your project keeps game assets under Content/.",
-            "result": "The validator scans Content/ for assets."
+            "text": "The notification lists the changelist owner.",
+            "fact": "Your build notifications credit the changelist owner.",
+            "result": "The notification lists the changelist owner."
           },
           {
-            "text": "Asset paths are checked under the Assets/ directory.",
-            "fact": "Your project keeps game assets under Assets/.",
-            "result": "The validator scans Assets/ for assets."
+            "text": "The notification lists the build engineer on duty.",
+            "fact": "Your build notifications credit the build engineer on duty.",
+            "result": "The notification lists the build engineer on duty."
           }
         ]
       },
       {
-        "granted": false,
+        "granted": true,
         "options": [
           {
-            "text": "Problems are written to a CSV report.",
-            "result": "The check writes problems to a CSV report."
+            "text": "The artifact link downloads the build package directly.",
+            "fact": "Your QA team downloads build packages directly from notifications.",
+            "result": "The artifact link downloads the build package directly."
           },
           {
-            "text": "Problems are written to a JSON report.",
-            "result": "The check writes problems to a JSON report."
+            "text": "The artifact link opens the build detail page.",
+            "fact": "Your QA team opens build detail pages from notifications.",
+            "result": "The artifact link opens the build detail page."
           }
         ]
       }
+    ],
+    "background": [
+      "Your studio chat system is Mattermost.",
+      "Your build-complete notifications are sent by the atlas-ci Jenkins controller.",
+      "Your build packages are archived in the studio-build-cache S3 bucket.",
+      "Your build notifications are currently plain text messages.",
+      "Your build team has a bot account named atlas-bot.",
+      "Your build notifications are muted by most artists.",
+      "Your build-complete jobs finish throughout the night.",
+      "Your build notification templates are stored in a Git repository."
     ]
   },
   {
     "id": "w17-3",
     "domain": "a game studio's build tooling",
-    "want": "Create a utility that prunes old build artifacts from the artifact server according to age.",
+    "want": "Add a cache hit and miss report to the asset cooking build.",
     "conditions": [
       {
         "granted": true,
         "options": [
           {
-            "text": "Artifacts are pruned from the studio-builds S3 bucket.",
-            "fact": "Your build artifacts are stored in the studio-builds S3 bucket.",
-            "result": "The utility deletes objects from the studio-builds S3 bucket."
+            "text": "The cache report covers the last seven days.",
+            "fact": "Your build cache is pruned weekly.",
+            "result": "The cache report covers the last seven days."
           },
           {
-            "text": "Artifacts are pruned from the game-builds S3 bucket.",
-            "fact": "Your build artifacts are stored in the game-builds S3 bucket.",
-            "result": "The utility deletes objects from the game-builds S3 bucket."
+            "text": "The cache report covers the last thirty days.",
+            "fact": "Your build cache is pruned monthly.",
+            "result": "The cache report covers the last thirty days."
           }
         ]
       },
@@ -123,49 +147,61 @@
         "granted": true,
         "options": [
           {
-            "text": "Age is calculated from the artifact's upload timestamp in UTC.",
-            "fact": "Your artifact server records upload timestamps in UTC.",
-            "result": "The utility computes age from upload timestamps in UTC."
+            "text": "The cache report groups entries by asset type.",
+            "fact": "Your asset cooks are tracked by asset type.",
+            "result": "The cache report groups entries by asset type."
           },
           {
-            "text": "Age is calculated from the artifact's upload timestamp in local studio time.",
-            "fact": "Your artifact server records upload timestamps in local studio time.",
-            "result": "The utility computes age from upload timestamps in local studio time."
+            "text": "The cache report groups entries by map name.",
+            "fact": "Your asset cooks are tracked by map name.",
+            "result": "The cache report groups entries by map name."
           }
         ]
       },
       {
-        "granted": false,
+        "granted": true,
         "options": [
           {
-            "text": "The utility keeps the ten most recent artifacts for each branch.",
-            "result": "The utility keeps the ten most recent artifacts for each branch."
+            "text": "The cache report is exported as CSV.",
+            "fact": "Your build reports are consumed as CSV files.",
+            "result": "The cache report is exported as CSV."
           },
           {
-            "text": "The utility keeps the twenty most recent artifacts for each branch.",
-            "result": "The utility keeps the twenty most recent artifacts for each branch."
+            "text": "The cache report is exported as JSON.",
+            "fact": "Your build reports are consumed as JSON files.",
+            "result": "The cache report is exported as JSON."
           }
         ]
       }
+    ],
+    "background": [
+      "Your asset cooking runs on a fleet of Linux workers.",
+      "Your asset cook cache is stored on a network share named cookcache.",
+      "Your studio uses Unreal Engine 5.3 for the current project.",
+      "Your asset cooks are launched from the atlas-ci Jenkins controller.",
+      "Your build engineers monitor cache size daily.",
+      "Your asset cook logs are indexed in Splunk.",
+      "Your project has about 120,000 cooked assets.",
+      "Your asset cooking jobs are split by content pack."
     ]
   },
   {
     "id": "w17-4",
     "domain": "a game studio's build tooling",
-    "want": "Write a tool that generates the manifest used when packaging the Windows game build for distribution.",
+    "want": "Add a pre-submit validation check to the changelist workflow.",
     "conditions": [
       {
         "granted": true,
         "options": [
           {
-            "text": "The manifest lists the Win64 executable as the launch target.",
-            "fact": "Your Windows builds target Win64.",
-            "result": "The manifest names the Win64 executable as the launch target."
+            "text": "The check runs on every changelist.",
+            "fact": "Your pre-submit checks run on every changelist.",
+            "result": "The check runs on every changelist."
           },
           {
-            "text": "The manifest lists the Win32 executable as the launch target.",
-            "fact": "Your Windows builds target Win32.",
-            "result": "The manifest names the Win32 executable as the launch target."
+            "text": "The check runs only on changelists that touch localization files.",
+            "fact": "Your pre-submit checks run only on changelists that touch localization files.",
+            "result": "The check runs only on changelists that touch localization files."
           }
         ]
       },
@@ -173,49 +209,61 @@
         "granted": true,
         "options": [
           {
-            "text": "The manifest includes Steam depot identifiers for each content chunk.",
-            "fact": "Your studio distributes Windows builds through Steam.",
-            "result": "The manifest includes Steam depot identifiers for each content chunk."
+            "text": "The failure message names the offending file.",
+            "fact": "Your localization validation failures are reported by file.",
+            "result": "The failure message names the offending file."
           },
           {
-            "text": "The manifest includes Epic artifact identifiers for each content chunk.",
-            "fact": "Your studio distributes Windows builds through Epic.",
-            "result": "The manifest includes Epic artifact identifiers for each content chunk."
+            "text": "The failure message names the offending localization key.",
+            "fact": "Your localization validation failures are reported by key.",
+            "result": "The failure message names the offending localization key."
           }
         ]
       },
       {
-        "granted": false,
+        "granted": true,
         "options": [
           {
-            "text": "The manifest is written as JSON.",
-            "result": "The tool writes the manifest as JSON."
+            "text": "The check blocks submission until the issue is fixed.",
+            "fact": "Your pre-submit checks block submission on validation errors.",
+            "result": "The check blocks submission until the issue is fixed."
           },
           {
-            "text": "The manifest is written as YAML.",
-            "result": "The tool writes the manifest as YAML."
+            "text": "The check warns but allows submission.",
+            "fact": "Your pre-submit checks warn but allow submission on validation errors.",
+            "result": "The check warns but allows submission."
           }
         ]
       }
+    ],
+    "background": [
+      "Your changelist workflow uses Perforce Helix Core.",
+      "Your pre-submit checks are implemented as P4 triggers.",
+      "Your studio has six localization target languages.",
+      "Your build engineers maintain the pre-submit check scripts.",
+      "Your pre-submit checks run on a dedicated trigger server.",
+      "Your changelist descriptions follow a template with a ticket number.",
+      "Your pre-submit check logs are kept in a shared network folder.",
+      "Your narrative team owns the localization validation rules."
     ]
   },
   {
     "id": "w17-5",
     "domain": "a game studio's build tooling",
-    "want": "Make a post-build step that uploads crash symbols from the build to the crash reporting service.",
+    "want": "Add a dev kit allocation board to the internal build dashboard.",
     "conditions": [
       {
         "granted": true,
         "options": [
           {
-            "text": "Symbols are uploaded to the Backtrace project for the game.",
-            "fact": "Your studio uses Backtrace for crash reporting.",
-            "result": "Symbols are uploaded to the Backtrace project."
+            "text": "Dev kits are listed by serial number.",
+            "fact": "Your dev kit inventory identifies kits by serial number.",
+            "result": "Dev kits are listed by serial number."
           },
           {
-            "text": "Symbols are uploaded to the Sentry project for the game.",
-            "fact": "Your studio uses Sentry for crash reporting.",
-            "result": "Symbols are uploaded to the Sentry project."
+            "text": "Dev kits are listed by asset tag.",
+            "fact": "Your dev kit inventory identifies kits by asset tag.",
+            "result": "Dev kits are listed by asset tag."
           }
         ]
       },
@@ -223,30 +271,42 @@
         "granted": true,
         "options": [
           {
-            "text": "The uploader sends Windows PDB files.",
-            "fact": "Your build produces Windows PDB symbols.",
-            "result": "The uploader sends Windows PDB files."
+            "text": "The board shows the kit's current checkout holder.",
+            "fact": "Your dev kit bookings record current checkout holders.",
+            "result": "The board shows the kit's current checkout holder."
           },
           {
-            "text": "The uploader sends macOS dSYM files.",
-            "fact": "Your build produces macOS dSYM symbols.",
-            "result": "The uploader sends macOS dSYM files."
+            "text": "The board shows the kit's planned milestone owner.",
+            "fact": "Your dev kit bookings record planned milestone owners.",
+            "result": "The board shows the kit's planned milestone owner."
           }
         ]
       },
       {
-        "granted": false,
+        "granted": true,
         "options": [
           {
-            "text": "Symbols are uploaded after every successful build.",
-            "result": "Symbols are uploaded after every successful build."
+            "text": "The board refreshes every five minutes.",
+            "fact": "Your dev kit inventory syncs every five minutes.",
+            "result": "The board refreshes every five minutes."
           },
           {
-            "text": "Symbols are uploaded only after tagged release builds.",
-            "result": "Symbols are uploaded only after tagged release builds."
+            "text": "The board refreshes every hour.",
+            "fact": "Your dev kit inventory syncs every hour.",
+            "result": "The board refreshes every hour."
           }
         ]
       }
+    ],
+    "background": [
+      "Your studio has forty console dev kits across three hardware generations.",
+      "Your dev kit inventory is stored in a SharePoint list.",
+      "Your QA team books dev kits through a Mattermost bot.",
+      "Your build engineers manage the dev kit allocation spreadsheet.",
+      "Your dev kits are stored in a locked cabinet in the hardware lab.",
+      "Your hardware lab coordinator approves dev kit transfers.",
+      "Your dev kit allocation process is reviewed at milestone kickoff.",
+      "Your build dashboard is used by QA and engineering leads."
     ]
   }
 ]

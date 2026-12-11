@@ -1,0 +1,252 @@
+[
+  {
+    "id": "w14-1",
+    "domain": "a small charity's donation page",
+    "want": "Build the preset donation amount buttons and custom amount field for our donation page.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Preset amounts are shown in pounds sterling.",
+            "fact": "Your charity is registered in the UK and handles donations in pounds sterling.",
+            "result": "The preset amount buttons show values in pounds sterling."
+          },
+          {
+            "text": "Preset amounts are shown in euros.",
+            "fact": "Your charity is registered in Ireland and handles donations in euros.",
+            "result": "The preset amount buttons show values in euros."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "Preset buttons are 10, 25, 50, and 100.",
+            "fact": "Your current donation page uses 10, 25, 50, and 100 as preset amounts.",
+            "result": "The preset amount buttons offer 10, 25, 50, and 100."
+          },
+          {
+            "text": "Preset buttons are 5, 20, 50, and 250.",
+            "fact": "Your current donation page uses 5, 20, 50, and 250 as preset amounts.",
+            "result": "The preset amount buttons offer 5, 20, 50, and 250."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "The custom amount field rejects values below 1.",
+            "result": "The custom amount field rejects values below 1."
+          },
+          {
+            "text": "The custom amount field rejects values below 5.",
+            "result": "The custom amount field rejects values below 5."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w14-2",
+    "domain": "a small charity's donation page",
+    "want": "Add a monthly giving option to the donation form.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "The donation form opens with monthly giving selected.",
+            "fact": "Your current donation form opens with monthly giving selected.",
+            "result": "The donation form opens with the monthly gift option selected."
+          },
+          {
+            "text": "The donation form opens with one-time giving selected.",
+            "fact": "Your current donation form opens with one-time giving selected.",
+            "result": "The donation form opens with the one-time gift option selected."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "The monthly option is labelled 'Give monthly'.",
+            "fact": "Your charity uses 'Give monthly' in its campaign materials.",
+            "result": "The monthly giving option is labelled 'Give monthly'."
+          },
+          {
+            "text": "The monthly option is labelled 'Become a regular giver'.",
+            "fact": "Your charity calls recurring donors 'regular givers' in its newsletters.",
+            "result": "The monthly giving option is labelled 'Become a regular giver'."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "The monthly giving section says gifts can be cancelled at any time online.",
+            "result": "The monthly giving section states that gifts can be cancelled at any time online."
+          },
+          {
+            "text": "The monthly giving section says gifts can be cancelled by contacting the office.",
+            "result": "The monthly giving section states that gifts can be cancelled by contacting the office."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w14-3",
+    "domain": "a small charity's donation page",
+    "want": "Build the post-donation confirmation email.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "The confirmation email is sent from 'Donations Team'.",
+            "fact": "Your donation receipts currently come from 'Donations Team'.",
+            "result": "The confirmation email is sent from 'Donations Team'."
+          },
+          {
+            "text": "The confirmation email is sent from 'Supporter Care'.",
+            "fact": "Your donation receipts currently come from 'Supporter Care'.",
+            "result": "The confirmation email is sent from 'Supporter Care'."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "The confirmation email links to the online Gift Aid declaration.",
+            "fact": "Your charity collects Gift Aid declarations through an online form.",
+            "result": "The confirmation email links to the online Gift Aid declaration."
+          },
+          {
+            "text": "The confirmation email links to a downloadable Gift Aid declaration PDF.",
+            "fact": "Your charity collects Gift Aid declarations on paper forms.",
+            "result": "The confirmation email links to a downloadable Gift Aid declaration PDF."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "The confirmation email includes a reference starting with 'D-'.",
+            "result": "The confirmation email includes a reference starting with 'D-'."
+          },
+          {
+            "text": "The confirmation email includes a reference starting with 'G-'.",
+            "result": "The confirmation email includes a reference starting with 'G-'."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w14-4",
+    "domain": "a small charity's donation page",
+    "want": "Create the donor thank-you page shown after a successful donation.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "The thank-you page message begins 'Thank you for your gift'.",
+            "fact": "Your charity's website uses 'Thank you for your gift' in its campaign copy.",
+            "result": "The thank-you page message begins 'Thank you for your gift'."
+          },
+          {
+            "text": "The thank-you page message begins 'Thank you for standing with us'.",
+            "fact": "Your charity's website uses 'standing with us' in its campaign copy.",
+            "result": "The thank-you page message begins 'Thank you for standing with us'."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "The thank-you page displays the donation amount.",
+            "fact": "Your current thank-you page displays donation amounts.",
+            "result": "The thank-you page displays the donation amount."
+          },
+          {
+            "text": "The thank-you page displays the donation date.",
+            "fact": "Your current thank-you page displays donation dates.",
+            "result": "The thank-you page displays the donation date."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "The thank-you page includes a button labelled 'Share our appeal'.",
+            "result": "The thank-you page includes a button labelled 'Share our appeal'."
+          },
+          {
+            "text": "The thank-you page includes a button labelled 'Back to homepage'.",
+            "result": "The thank-you page includes a button labelled 'Back to homepage'."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w14-5",
+    "domain": "a small charity's donation page",
+    "want": "Add a company match section to the donation page.",
+    "conditions": [
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "The employer field is a dropdown of 12 local employers.",
+            "fact": "Your corporate partners are a fixed list of 12 local employers.",
+            "result": "The employer field is a dropdown of 12 local employers."
+          },
+          {
+            "text": "The employer field is free text.",
+            "fact": "Your corporate partners change each campaign and are not kept in a fixed list.",
+            "result": "The employer field is free text."
+          }
+        ]
+      },
+      {
+        "granted": true,
+        "options": [
+          {
+            "text": "The match section says the charity will check the employer's match.",
+            "fact": "Your team manually verifies matching gifts before confirming them.",
+            "result": "The match section says the charity will check the employer's match."
+          },
+          {
+            "text": "The match section says the donor should ask their employer to match the gift.",
+            "fact": "Your team asks donors to submit employer match requests themselves.",
+            "result": "The match section says the donor should ask their employer to match the gift."
+          }
+        ]
+      },
+      {
+        "granted": false,
+        "options": [
+          {
+            "text": "The company match section appears above the donation amount field.",
+            "result": "The company match section appears above the donation amount field."
+          },
+          {
+            "text": "The company match section appears below the donation amount field.",
+            "result": "The company match section appears below the donation amount field."
+          }
+        ]
+      }
+    ]
+  }
+]

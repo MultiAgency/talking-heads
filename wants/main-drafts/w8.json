@@ -2,20 +2,20 @@
   {
     "id": "w8-1",
     "domain": "a school's timetable system",
-    "want": "Create a printable weekly timetable PDF for each teacher.",
+    "want": "Build a daily cover-sheet view listing each absent teacher's classes and rooms for a selected date.",
     "conditions": [
       {
         "granted": true,
         "options": [
           {
-            "text": "Period labels are P1 through P6.",
-            "fact": "Your school labels periods P1 through P6.",
-            "result": "Period headers read P1 through P6."
+            "text": "The timetable week runs Monday through Friday.",
+            "fact": "Your school's timetable week runs Monday through Friday.",
+            "result": "Each timetable week displays five teaching days from Monday through Friday."
           },
           {
-            "text": "Period labels are 1 through 6.",
-            "fact": "Your school labels periods 1 through 6.",
-            "result": "Period headers read 1 through 6."
+            "text": "The timetable week runs Sunday through Thursday.",
+            "fact": "Your school's timetable week runs Sunday through Thursday.",
+            "result": "Each timetable week displays five teaching days from Sunday through Thursday."
           }
         ]
       },
@@ -23,51 +23,59 @@
         "granted": true,
         "options": [
           {
-            "text": "Days run across the top of the page.",
-            "fact": "Your printed planners place days across the top.",
-            "result": "The timetable places Monday to Friday across the top."
+            "text": "Daily periods are labeled Period 1 through Period 8.",
+            "fact": "Your school labels its daily periods Period 1 through Period 8.",
+            "result": "Period columns are labeled Period 1 through Period 8."
           },
           {
-            "text": "Days run down the left side of the page.",
-            "fact": "Your printed planners place days down the left side.",
-            "result": "The timetable places Monday to Friday down the left side."
+            "text": "Daily periods are labeled Block A through Block H.",
+            "fact": "Your school labels its daily periods Block A through Block H.",
+            "result": "Period columns are labeled Block A through Block H."
           }
         ]
       },
       {
-        "granted": true,
+        "granted": false,
         "options": [
           {
-            "text": "Room labels use building letter before room number.",
-            "fact": "Your rooms are labeled with the building letter before the room number.",
-            "result": "Room entries show the building letter before the room number."
+            "text": "Times are shown in 12-hour format.",
+            "result": "Start and end times appear with a.m. and p.m."
           },
           {
-            "text": "Room labels use room number before building letter.",
-            "fact": "Your rooms are labeled with the room number before the building letter.",
-            "result": "Room entries show the room number before the building letter."
+            "text": "Times are shown in 24-hour format.",
+            "result": "Start and end times apare in 24-hour notation."
           }
         ]
       }
+    ],
+    "background": [
+      "Your school's timetable system serves 1,340 students across grades 6–12.",
+      "Office staff open the cover-sheet view from a dashboard tile.",
+      "Each class section already stores subject, grade, teacher, room, and term.",
+      "Your school has two campuses, North and South, with separate room inventories.",
+      "Absence records are entered in the staff leave system before the morning bell.",
+      "Substitute teachers are assigned by the daily operations coordinator.",
+      "Cover sheets are printed on black-and-white office printers.",
+      "The staff leave system exposes teacher IDs and absence dates through an API."
     ]
   },
   {
     "id": "w8-2",
     "domain": "a school's timetable system",
-    "want": "Add a room double-booking conflict check to the timetable editor.",
+    "want": "Build a conflict checker that flags overlapping teacher or room assignments when a class section is saved.",
     "conditions": [
       {
         "granted": true,
         "options": [
           {
-            "text": "Rooms are occupied until the period ends.",
-            "fact": "Your room bookings end at the period bell.",
-            "result": "The conflict check treats rooms as occupied until the period ends."
+            "text": "The timetable cycle is a 5-day cycle labeled Day 1 through Day 5.",
+            "fact": "Your school's timetable cycle is a 5-day cycle labeled Day 1 through Day 5.",
+            "result": "Cycle labels run Day 1 through Day 5."
           },
           {
-            "text": "Rooms are occupied until ten minutes after the period ends.",
-            "fact": "Your room bookings include a ten-minute cleanup buffer after the period bell.",
-            "result": "The conflict check treats rooms as occupied until ten minutes after the period ends."
+            "text": "The timetable cycle is a 6-day cycle labeled Day 1 through Day 6.",
+            "fact": "Your school's timetable cycle is a 6-day cycle labeled Day 1 through Day 6.",
+            "result": "Cycle labels run Day 1 through Day 6."
           }
         ]
       },
@@ -75,51 +83,59 @@
         "granted": true,
         "options": [
           {
-            "text": "Conflicts are listed by room first.",
-            "fact": "Your timetabling office reviews room utilization before teacher loads.",
-            "result": "The conflict list is grouped by room."
+            "text": "Rooms are displayed as building code plus room number.",
+            "fact": "Your school's room codes include a building prefix.",
+            "result": "Room references appear as building code plus room number."
           },
           {
-            "text": "Conflicts are listed by teacher first.",
-            "fact": "Your timetabling office reviews teacher loads before room utilization.",
-            "result": "The conflict list is grouped by teacher."
+            "text": "Rooms are displayed as room number only.",
+            "fact": "Your school's room codes use the room number alone.",
+            "result": "Room references appear as room number alone."
           }
         ]
       },
       {
-        "granted": true,
+        "granted": false,
         "options": [
           {
-            "text": "Conflict rows use the labels 'Double-booked' and 'Near conflict'.",
-            "fact": "Your team uses the terms 'double-booked' and 'near conflict' in room reports.",
-            "result": "Conflict rows use the labels 'Double-booked' and 'Near conflict'."
+            "text": "Conflict messages list the teacher's full name and class code.",
+            "result": "Each conflict message names the teacher by full name and includes the class code."
           },
           {
-            "text": "Conflict rows use the labels 'Hard clash' and 'Soft clash'.",
-            "fact": "Your team uses the terms 'hard clash' and 'soft clash' in room reports.",
-            "result": "Conflict rows use the labels 'Hard clash' and 'Soft clash'."
+            "text": "Conflict messages list the teacher's staff ID and class code.",
+            "result": "Each conflict message names the teacher by staff ID and includes the class code."
           }
         ]
       }
+    ],
+    "background": [
+      "Your school schedules 74 teachers and 210 class sections per term.",
+      "The scheduling team enters new sections in the admin console.",
+      "Each class section has a teacher, room, grade, subject, and term.",
+      "The conflict checker runs when a section is saved.",
+      "Your school has a separate bell schedule for assembly days.",
+      "The admin console is used by three scheduling coordinators.",
+      "Rooms are managed in a separate facilities database.",
+      "New sections are copied from prior-term templates."
     ]
   },
   {
     "id": "w8-3",
     "domain": "a school's timetable system",
-    "want": "Build a CSV import for staff-to-class assignments.",
+    "want": "Build a substitution assignment screen for daily absent-teacher cover.",
     "conditions": [
       {
         "granted": true,
         "options": [
           {
-            "text": "Teacher rows are keyed by staff code.",
-            "fact": "Your staff records use three-letter staff codes.",
-            "result": "The import maps teacher rows by staff code."
+            "text": "Teacher names are displayed as Last, First.",
+            "fact": "Your school displays teacher names as Last, First.",
+            "result": "Teacher names appear as Last, First."
           },
           {
-            "text": "Teacher rows are keyed by staff email.",
-            "fact": "Your staff records use staff email addresses.",
-            "result": "The import maps teacher rows by staff email."
+            "text": "Teacher names are displayed as First Last.",
+            "fact": "Your school displays teacher names as First Last.",
+            "result": "Teacher names appear as First Last."
           }
         ]
       },
@@ -127,51 +143,57 @@
         "granted": true,
         "options": [
           {
-            "text": "Blank room cells clear the existing room.",
-            "fact": "Your import sheets use blank room cells to clear room assignments.",
-            "result": "A blank room cell clears the room on the assignment."
+            "text": "Teacher availability is labeled Available or Unavailable.",
+            "fact": "Your school's leave system labels teacher availability as Available or Unavailable.",
+            "result": "Availability fields read Available or Unavailable."
           },
           {
-            "text": "Blank room cells keep the existing room.",
-            "fact": "Your import sheets use blank room cells to keep room assignments unchanged.",
-            "result": "A blank room cell leaves the existing room on the assignment."
+            "text": "Teacher availability is labeled Free or Busy.",
+            "fact": "Your school's leave system labels teacher availability as Free or Busy.",
+            "result": "Availability fields read Free or Busy."
           }
         ]
       },
       {
-        "granted": true,
+        "granted": false,
         "options": [
           {
-            "text": "Rejected rows are reported with row numbers.",
-            "fact": "Your data team checks imports by spreadsheet row number.",
-            "result": "Rejected rows are listed with their row numbers."
+            "text": "Substitute candidates are sorted by subject match.",
+            "result": "Substitute candidates appear in subject-match order."
           },
           {
-            "text": "Rejected rows are reported with staff codes.",
-            "fact": "Your data team checks imports by staff code.",
-            "result": "Rejected rows are listed with their staff codes."
+            "text": "Substitute candidates are sorted by grade-level match.",
+            "result": "Substitute candidates appear in grade-level-match order."
           }
         ]
       }
+    ],
+    "background": [
+      "The substitution screen is opened by the daily operations coordinator each morning.",
+      "Your school has 18 on-call substitute teachers in the pool.",
+      "Absence records include the absent teacher, date, and reason code.",
+      "Each class section has a subject, grade, and assigned room.",
+      "Substitute assignments are saved to the staff leave system.",
+      "The screen is used on office desktop computers.",
+      "Substitute teachers can cover more than one class section in a day.",
+      "Absence reasons are entered by department heads."
     ]
   },
   {
     "id": "w8-4",
     "domain": "a school's timetable system",
-    "want": "Create a student-facing daily schedule view for the school portal.",
+    "want": "Build a CSV export of the timetable for the student information system.",
     "conditions": [
       {
-        "granted": true,
+        "granted": false,
         "options": [
           {
-            "text": "Rotation labels are Day 1 and Day 2.",
-            "fact": "Your school calls its rotation days Day 1 and Day 2.",
-            "result": "Rotation labels read Day 1 and Day 2."
+            "text": "Dates are exported as DD/MM/YYYY.",
+            "result": "Date fields appear as DD/MM/YYYY."
           },
           {
-            "text": "Rotation labels are A Day and B Day.",
-            "fact": "Your school calls its rotation days A Day and B Day.",
-            "result": "Rotation labels read A Day and B Day."
+            "text": "Dates are exported as MM/DD/YYYY.",
+            "result": "Date fields appear as MM/DD/YYYY."
           }
         ]
       },
@@ -179,14 +201,14 @@
         "granted": true,
         "options": [
           {
-            "text": "Times are shown in 24-hour format.",
-            "fact": "Your school portal displays all times in 24-hour format.",
-            "result": "Times appear in 24-hour format."
+            "text": "Terms are labeled Term 1, Term 2, and so on.",
+            "fact": "Your school labels its academic periods Term 1, Term 2, and so on.",
+            "result": "Term fields use Term 1, Term 2, and so on."
           },
           {
-            "text": "Times are shown in 12-hour format with am/pm.",
-            "fact": "Your school portal displays all times in 12-hour format with am/pm.",
-            "result": "Times appear in 12-hour format with am/pm."
+            "text": "Terms are labeled Semester 1, Semester 2, and so on.",
+            "fact": "Your school labels its academic periods Semester 1, Semester 2, and so on.",
+            "result": "Term fields use Semester 1, Semester 2, and so on."
           }
         ]
       },
@@ -194,36 +216,46 @@
         "granted": true,
         "options": [
           {
-            "text": "Schedule rows show room before teacher.",
-            "fact": "Your student portal lists room before teacher in schedule rows.",
-            "result": "Schedule rows show the room before the teacher."
+            "text": "Class codes are formatted as Grade-Dept-Section.",
+            "fact": "Your school formats class codes as Grade-Dept-Section.",
+            "result": "Class code fields follow Grade-Dept-Section."
           },
           {
-            "text": "Schedule rows show teacher before room.",
-            "fact": "Your student portal lists teacher before room in schedule rows.",
-            "result": "Schedule rows show the teacher before the room."
+            "text": "Class codes are formatted as Dept-Grade-Section.",
+            "fact": "Your school formats class codes as Dept-Grade-Section.",
+            "result": "Class code fields follow Dept-Grade-Section."
           }
         ]
       }
+    ],
+    "background": [
+      "The export is run by the registrar at the end of each scheduling window.",
+      "Your student information system imports CSV files nightly.",
+      "The timetable export includes class sections, teachers, rooms, and meeting slots.",
+      "The registrar uses a Windows desktop to run exports.",
+      "The student information system requires UTF-8 encoded files.",
+      "Exports are saved to a shared network folder.",
+      "The registrar checks row counts against the admin console before import.",
+      "The CSV export is limited to one school per file."
     ]
   },
   {
     "id": "w8-5",
     "domain": "a school's timetable system",
-    "want": "Add drag-and-drop rescheduling to the admin timetable grid.",
+    "want": "Build a mobile view of a student's timetable.",
     "conditions": [
       {
         "granted": true,
         "options": [
           {
-            "text": "Dragging a block moves one lesson.",
-            "fact": "Your admin grid treats lessons as independently draggable blocks.",
-            "result": "Dragging a block moves one lesson."
+            "text": "The timetable week runs Monday through Friday.",
+            "fact": "Your school's timetable week runs Monday through Friday.",
+            "result": "Each timetable week displays five teaching days from Monday through Friday."
           },
           {
-            "text": "Dragging a block moves the whole class group.",
-            "fact": "Your admin grid treats class groups as single draggable blocks.",
-            "result": "Dragging a block moves the whole class group."
+            "text": "The timetable week runs Sunday through Thursday.",
+            "fact": "Your school's timetable week runs Sunday through Thursday.",
+            "result": "Each timetable week displays five teaching days from Sunday through Thursday."
           }
         ]
       },
@@ -231,32 +263,40 @@
         "granted": true,
         "options": [
           {
-            "text": "Valid drop cells are outlined in green.",
-            "fact": "Your admin screens use green outlines for valid drop targets.",
-            "result": "Valid drop cells are outlined in green."
+            "text": "Timetable days are labeled A Day and B Day.",
+            "fact": "Your school labels its timetable days as A Day and B Day.",
+            "result": "Day labels read A Day and B Day."
           },
           {
-            "text": "Valid drop cells are shaded in green.",
-            "fact": "Your admin screens use green shading for valid drop targets.",
-            "result": "Valid drop cells are shaded in green."
+            "text": "Timetable days are labeled Day 1 and Day 2.",
+            "fact": "Your school labels its timetable days as Day 1 and Day 2.",
+            "result": "Day labels read Day 1 and Day 2."
           }
         ]
       },
       {
-        "granted": true,
+        "granted": false,
         "options": [
           {
-            "text": "Changes save immediately on drop.",
-            "fact": "Your admin grid saves each edit immediately.",
-            "result": "A drop saves the schedule change immediately."
+            "text": "The view opens on today's timetable.",
+            "result": "The view opens on the current day's classes."
           },
           {
-            "text": "Changes are held until Save is clicked.",
-            "fact": "Your admin grid batches edits until Save is clicked.",
-            "result": "A drop is held until Save is clicked."
+            "text": "The view opens on the full timetable.",
+            "result": "The view opens on the full timetable list."
           }
         ]
       }
+    ],
+    "background": [
+      "The mobile view is used by 1,340 students on school-issued tablets.",
+      "Students log in with their student ID and password.",
+      "The mobile view is built as a responsive web page.",
+      "Each student's timetable includes class sections, teachers, and rooms.",
+      "The mobile view is linked from the student portal home page.",
+      "Your school issues tablets to grades 6–8 only.",
+      "The mobile view must work offline after the first load.",
+      "The student portal is maintained by the IT department."
     ]
   }
 ]

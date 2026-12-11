@@ -2,20 +2,20 @@
   {
     "id": "w3-1",
     "domain": "a mobile fitness tracker",
-    "want": "Add a weekly activity summary screen to the mobile fitness tracker.",
+    "want": "Build a workout history screen that lists completed workouts with their date, duration, calories, and distance.",
     "conditions": [
       {
         "granted": true,
         "options": [
           {
-            "text": "Distances in the weekly summary are shown in miles.",
-            "fact": "Your team's existing activity screens display distances in miles.",
-            "result": "The weekly summary shows distances in miles."
+            "text": "Times are shown in Pacific Time.",
+            "fact": "Your team works in Pacific Time.",
+            "result": "Timestamps in the workout history list display in Pacific Time."
           },
           {
-            "text": "Distances in the weekly summary are shown in kilometers.",
-            "fact": "Your team's existing activity screens display distances in kilometers.",
-            "result": "The weekly summary shows distances in kilometers."
+            "text": "Times are shown in Eastern Time.",
+            "fact": "Your team works in Eastern Time.",
+            "result": "Timestamps in the workout history list display in Eastern Time."
           }
         ]
       },
@@ -23,49 +23,61 @@
         "granted": true,
         "options": [
           {
-            "text": "The weekly summary covers Monday through Sunday.",
-            "fact": "Your product calendar treats Monday as the first day of the week.",
-            "result": "The weekly summary groups activity from Monday through Sunday."
+            "text": "Durations are shown as minutes and seconds.",
+            "fact": "Your team records workout durations as minutes and seconds.",
+            "result": "Workout durations in the history list appear as minutes and seconds."
           },
           {
-            "text": "The weekly summary covers Sunday through Saturday.",
-            "fact": "Your product calendar treats Sunday as the first day of the week.",
-            "result": "The weekly summary groups activity from Sunday through Saturday."
+            "text": "Durations are shown as decimal minutes.",
+            "fact": "Your team records workout durations as decimal minutes.",
+            "result": "Workout durations in the history list appear as decimal minutes."
           }
         ]
       },
       {
-        "granted": false,
+        "granted": true,
         "options": [
           {
-            "text": "The summary's calorie tile counts active calories only.",
-            "result": "The calorie tile reports active calories."
+            "text": "Distances are shown in miles.",
+            "fact": "Your team uses miles for distance in its internal reports.",
+            "result": "Distances in the workout history list appear in miles."
           },
           {
-            "text": "The summary's calorie tile counts total calories including basal.",
-            "result": "The calorie tile reports total calories including basal."
+            "text": "Distances are shown in kilometers.",
+            "fact": "Your team uses kilometers for distance in its internal reports.",
+            "result": "Distances in the workout history list appear in kilometers."
           }
         ]
       }
+    ],
+    "background": [
+      "Your workout history screen is opened from the bottom navigation bar.",
+      "Your team uses the MoveWell design system for this screen.",
+      "Your QA suite includes a snapshot test for the workout history list.",
+      "Your app supports iOS 16 and Android 13 on this screen.",
+      "Your analytics events for this screen use the prefix history_.",
+      "Your team requires two approvals on pull requests for this screen.",
+      "Your product has a dark mode variant of this screen.",
+      "Your team runs a weekly regression pass on this screen."
     ]
   },
   {
     "id": "w3-2",
     "domain": "a mobile fitness tracker",
-    "want": "Add a heart-rate zone chart to the workout detail screen.",
+    "want": "Build a settings panel where a user can set a daily step goal and choose when to receive a reminder.",
     "conditions": [
       {
         "granted": true,
         "options": [
           {
-            "text": "Heart-rate zones are calculated from the maximum heart rate stored in the user profile.",
-            "fact": "Your app stores a user-entered maximum heart rate in the profile.",
-            "result": "Heart-rate zone bands are calculated from the profile maximum heart rate."
+            "text": "Reminders are sent on weekdays only.",
+            "fact": "Your team treats Monday through Friday as the active reminder window.",
+            "result": "Step-goal reminders are scheduled for weekdays only."
           },
           {
-            "text": "Heart-rate zones are calculated from the 220-minus-age maximum heart rate estimate.",
-            "fact": "Your app stores birth dates and estimates maximum heart rate from age.",
-            "result": "Heart-rate zone bands are calculated from the 220-minus-age estimate."
+            "text": "Reminders are sent every day.",
+            "fact": "Your team treats all seven days as the active reminder window.",
+            "result": "Step-goal reminders are scheduled for every day."
           }
         ]
       },
@@ -73,49 +85,61 @@
         "granted": true,
         "options": [
           {
-            "text": "The zone chart uses red, yellow, and green for intensity levels.",
-            "fact": "Your app's chart palette uses red, yellow, and green for intensity levels.",
-            "result": "Zone bars use red, yellow, and green for intensity levels."
+            "text": "The step goal adjusts in increments of 500 steps.",
+            "fact": "Your team's step-goal presets are defined in 500-step increments.",
+            "result": "The step-goal control changes by 500 steps per adjustment."
           },
           {
-            "text": "The zone chart uses blue, purple, and orange for intensity levels.",
-            "fact": "Your app's chart palette uses blue, purple, and orange for intensity levels.",
-            "result": "Zone bars use blue, purple, and orange for intensity levels."
+            "text": "The step goal adjusts in increments of 1,000 steps.",
+            "fact": "Your team's step-goal presets are defined in 1,000-step increments.",
+            "result": "The step-goal control changes by 1,000 steps per adjustment."
           }
         ]
       },
       {
-        "granted": false,
+        "granted": true,
         "options": [
           {
-            "text": "Zone time is displayed as a duration.",
-            "result": "Each zone row shows time spent as a duration."
+            "text": "Reminders are sent at 8:00 a.m.",
+            "fact": "Your team's reminder templates use an 8:00 a.m. send time.",
+            "result": "Step-goal reminders are delivered at 8:00 a.m."
           },
           {
-            "text": "Zone time is displayed as a percentage.",
-            "result": "Each zone row shows time spent as a percentage."
+            "text": "Reminders are sent at 6:00 p.m.",
+            "fact": "Your team's reminder templates use a 6:00 p.m. send time.",
+            "result": "Step-goal reminders are delivered at 6:00 p.m."
           }
         ]
       }
+    ],
+    "background": [
+      "Your step-goal settings panel is reached from the profile tab.",
+      "Your team uses the MoveWell toggle component in this panel.",
+      "Your settings values are persisted in local storage on this screen.",
+      "Your QA suite includes a test for invalid step-goal input on this panel.",
+      "Your analytics events for this panel use the prefix stepgoal_.",
+      "Your app supports iOS 16 and Android 13 for this panel.",
+      "Your product has a dark mode variant of this panel.",
+      "Your team reviews pull requests for this panel with two approvals."
     ]
   },
   {
     "id": "w3-3",
     "domain": "a mobile fitness tracker",
-    "want": "Add reminder notifications for scheduled workouts.",
+    "want": "Build a weekly activity summary chart that shows active minutes for each day and a total for the week.",
     "conditions": [
       {
         "granted": true,
         "options": [
           {
-            "text": "New workout reminders default to 7:00 AM.",
-            "fact": "Your team's existing reminder default is 7:00 AM.",
-            "result": "New reminders are pre-filled with 7:00 AM."
+            "text": "Weeks start on Monday.",
+            "fact": "Your team's reporting weeks start on Monday.",
+            "result": "The weekly activity chart starts each week on Monday."
           },
           {
-            "text": "New workout reminders default to 6:30 PM.",
-            "fact": "Your team's existing reminder default is 6:30 PM.",
-            "result": "New reminders are pre-filled with 6:30 PM."
+            "text": "Weeks start on Sunday.",
+            "fact": "Your team's reporting weeks start on Sunday.",
+            "result": "The weekly activity chart starts each week on Sunday."
           }
         ]
       },
@@ -123,47 +147,61 @@
         "granted": true,
         "options": [
           {
-            "text": "The notification permission prompt appears after the first saved workout.",
-            "fact": "Your app asks for notification permission after the first saved workout.",
-            "result": "The notification permission prompt appears after the first workout is saved."
+            "text": "Daily activity is shown as bars.",
+            "fact": "Your team's activity summaries use bar charts for daily values.",
+            "result": "Daily active minutes appear as bars."
           },
           {
-            "text": "The notification permission prompt appears at app launch.",
-            "fact": "Your app asks for notification permission at app launch.",
-            "result": "The notification permission prompt appears when the app launches."
+            "text": "Daily activity is shown as a line.",
+            "fact": "Your team's activity summaries use line charts for daily values.",
+            "result": "Daily active minutes appear as a line."
           }
         ]
       },
       {
-        "granted": false,
+        "granted": true,
         "options": [
           {
-            "text": "Reminders repeat on weekdays only.",
-            "result": "Reminders repeat on weekdays only."
+            "text": "The weekly total is displayed above the chart.",
+            "fact": "Your team's summary cards place the weekly total above the chart.",
+            "result": "The weekly total appears above the chart."
           },
           {
-            "text": "Reminders repeat every day of the week.",
-            "result": "Reminders repeat every day of the week."
+            "text": "The weekly total is displayed below the chart.",
+            "fact": "Your team's summary cards place the weekly total below the chart.",
+            "result": "The weekly total appears below the chart."
           }
         ]
       }
+    ],
+    "background": [
+      "Your weekly activity summary chart uses the MoveWell chart library.",
+      "Your chart screen is reached from the dashboard tab.",
+      "Your QA suite includes an accessibility test for this chart.",
+      "Your analytics events for this chart use the prefix weekly_.",
+      "Your app supports iOS 16 and Android 13 for this chart.",
+      "Your product has a dark mode variant of this chart.",
+      "Your team requires two approvals on pull requests for this chart.",
+      "Your team runs a weekly regression pass on this chart."
     ]
   },
   {
     "id": "w3-4",
     "domain": "a mobile fitness tracker",
-    "want": "Add a workout history export feature to the app.",
+    "want": "Build a sleep detail screen that shows last night's sleep duration, bedtime, wake time, and sleep stages.",
     "conditions": [
       {
-        "granted": false,
+        "granted": true,
         "options": [
           {
-            "text": "Workout history exports as a CSV file.",
-            "result": "The export downloads as a CSV file."
+            "text": "Times are shown in 12-hour format.",
+            "fact": "Your team writes times in 12-hour format in its design specs.",
+            "result": "Bedtime and wake time on the sleep detail screen display in 12-hour format."
           },
           {
-            "text": "Workout history exports as a JSON file.",
-            "result": "The export downloads as a JSON file."
+            "text": "Times are shown in 24-hour format.",
+            "fact": "Your team writes times in 24-hour format in its design specs.",
+            "result": "Bedtime and wake time on the sleep detail screen display in 24-hour format."
           }
         ]
       },
@@ -171,14 +209,14 @@
         "granted": true,
         "options": [
           {
-            "text": "Timestamps in the export use UTC in ISO 8601 format.",
-            "fact": "Your export pipeline records timestamps in UTC using ISO 8601.",
-            "result": "Timestamps in the export are written in UTC using ISO 8601."
+            "text": "Sleep durations are shown as hours and minutes.",
+            "fact": "Your team records sleep durations as hours and minutes.",
+            "result": "Sleep duration on the sleep detail screen appears as hours and minutes."
           },
           {
-            "text": "Timestamps in the export use device local time.",
-            "fact": "Your export pipeline records timestamps in the device's local time.",
-            "result": "Timestamps in the export are written in device local time."
+            "text": "Sleep durations are shown as decimal hours.",
+            "fact": "Your team records sleep durations as decimal hours.",
+            "result": "Sleep duration on the sleep detail screen appears as decimal hours."
           }
         ]
       },
@@ -186,36 +224,46 @@
         "granted": true,
         "options": [
           {
-            "text": "Duration values in the export are written as whole seconds.",
-            "fact": "Your analytics schema stores workout durations as whole seconds.",
-            "result": "Duration values in the export appear as whole seconds."
+            "text": "Sleep stages are listed from lightest to deepest.",
+            "fact": "Your team's sleep-stage legend orders stages from lightest to deepest.",
+            "result": "Sleep stages appear in order from lightest to deepest."
           },
           {
-            "text": "Duration values in the export are written as HH:MM:SS.",
-            "fact": "Your analytics schema stores workout durations as HH:MM:SS strings.",
-            "result": "Duration values in the export appear as HH:MM:SS."
+            "text": "Sleep stages are listed from deepest to lightest.",
+            "fact": "Your team's sleep-stage legend orders stages from deepest to lightest.",
+            "result": "Sleep stages appear in order from deepest to lightest."
           }
         ]
       }
+    ],
+    "background": [
+      "Your sleep detail screen is reached from the sleep tab.",
+      "Your team uses the MoveWell card layout on this screen.",
+      "Your QA suite includes a snapshot test for the sleep detail layout.",
+      "Your analytics events for this screen use the prefix sleep_.",
+      "Your app supports iOS 16 and Android 13 for this screen.",
+      "Your product has a dark mode variant of this screen.",
+      "Your team requires two approvals on pull requests for this screen.",
+      "Your team runs a weekly regression pass on this screen."
     ]
   },
   {
     "id": "w3-5",
     "domain": "a mobile fitness tracker",
-    "want": "Add a personal-record badge for the fastest run over a fixed distance.",
+    "want": "Build a workout heart-rate zone display that shows the user's time spent in each zone.",
     "conditions": [
       {
         "granted": true,
         "options": [
           {
-            "text": "The personal-record time is calculated from moving time.",
-            "fact": "Your workout stats calculate pace and speed from moving time.",
-            "result": "The personal-record time is calculated from moving time."
+            "text": "Heart-rate zones use an age-based maximum heart rate.",
+            "fact": "Your team's workout profiles store an age-based maximum heart rate.",
+            "result": "Heart-rate zones are calculated from an age-based maximum heart rate."
           },
           {
-            "text": "The personal-record time is calculated from elapsed time.",
-            "fact": "Your workout stats calculate pace and speed from elapsed time.",
-            "result": "The personal-record time is calculated from elapsed time."
+            "text": "Heart-rate zones use a manually entered maximum heart rate.",
+            "fact": "Your team's workout profiles store a manually entered maximum heart rate.",
+            "result": "Heart-rate zones are calculated from a manually entered maximum heart rate."
           }
         ]
       },
@@ -223,30 +271,42 @@
         "granted": true,
         "options": [
           {
-            "text": "The badge label uses '5K' for the distance.",
-            "fact": "Your app's distance labels use '5K' for five kilometers.",
-            "result": "The badge label reads '5K Personal Record'."
+            "text": "Zones are labeled by name.",
+            "fact": "Your team's heart-rate legend uses zone names.",
+            "result": "Heart-rate zones are labeled by name."
           },
           {
-            "text": "The badge label uses '5 km' for the distance.",
-            "fact": "Your app's distance labels use '5 km' for five kilometers.",
-            "result": "The badge label reads '5 km Personal Record'."
+            "text": "Zones are labeled by number.",
+            "fact": "Your team's heart-rate legend uses zone numbers.",
+            "result": "Heart-rate zones are labeled by number."
           }
         ]
       },
       {
-        "granted": false,
+        "granted": true,
         "options": [
           {
-            "text": "The personal-record badge appears on the run summary screen.",
-            "result": "The personal-record badge appears on the run summary screen."
+            "text": "Time in each zone is shown as minutes and seconds.",
+            "fact": "Your team's zone summaries report time in minutes and seconds.",
+            "result": "Time in each heart-rate zone appears as minutes and seconds."
           },
           {
-            "text": "The personal-record badge appears on the profile screen.",
-            "result": "The personal-record badge appears on the profile screen."
+            "text": "Time in each zone is shown as a percentage of the workout.",
+            "fact": "Your team's zone summaries report time as a percentage of the workout.",
+            "result": "Time in each heart-rate zone appears as a percentage of the workout."
           }
         ]
       }
+    ],
+    "background": [
+      "Your heart-rate zone display is part of the live workout screen.",
+      "Your team uses the MoveWell color palette for this display.",
+      "Your QA suite includes a test with a Bluetooth heart-rate monitor for this display.",
+      "Your analytics events for this display use the prefix hrzone_.",
+      "Your app supports iOS 16 and Android 13 for this display.",
+      "Your product has a dark mode variant of this display.",
+      "Your team requires two approvals on pull requests for this display.",
+      "Your team runs a weekly regression pass on this display."
     ]
   }
 ]
