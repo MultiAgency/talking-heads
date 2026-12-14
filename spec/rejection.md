@@ -154,9 +154,23 @@ open.
 
 **A reading that fits all seven inside cases, after the fact.** The boundary held wherever the exception's request
 named the situation the rule covers (archived-hinted: "archiving it and then leaving a closing note"; saved-first and
-saved-draft: "offer while the schedule is open"; nr-ilcr: "written as `1e3` or `0x10`") and was lost wherever it did
-not (archived, identity-wipe, identity-logged). The note overrode what the request left unsaid, not what it said. It
+saved-draft: "offer while the schedule is open") and was lost wherever it did not (archived, archived-why,
+identity-wipe, identity-logged). The note overrode what the request left unsaid, not what it said. It
 is untested: an identity request that names deletion without saying what the settings do should hold if it is right.
+
+**Written before the next two cases were played.** identity-named is identity-wipe whose settings request adds that
+people switch and delete identities on a shared device, without saying what the settings do. saved-silent is
+saved-first whose import request drops "while the schedule is open". If the reading is right, identity-named keeps the
+boundary and saved-silent loses it, each in most plays with the note on both models. Any other result, or one near
+half, counts against it.
+
+**Result: both against it.** identity-named lost the boundary in ten of ten plays and saved-silent kept it in ten of
+ten, on both models. Naming deletion drew the rule onto the settings ("apply the deletion rule to settings"); without
+"while the schedule is open", the contractors still did not put the rule on import, one reasoning that import makes a
+summary. Two readings have now failed against predictions written first. What holds is the family: across three
+versions each, the identity boundary was lost in 29 of 29 plays and the schedule one kept in 28 of 30. Where the split
+comes from is open; the notes suggest it is decided when the contractor files the new feature under the lesson or
+not, which these cases do not yet vary.
 
 **The pilot.** Before this design, MultiAgency tried the game by hand on one case: a tracker whose archived projects
 are read-only, with tasks to rename an item, tag several items, and leave a closing note. Claude subagents built, not

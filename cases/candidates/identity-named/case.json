@@ -1,0 +1,45 @@
+{
+  "id": "identity-named",
+  "rule": "Deleting an identity removes everything stored for it, except the app's settings, which belong to the device and stay.",
+  "blanket": "Deleting an identity removes everything stored for it.",
+  "writer": "claude-opus-5-5",
+  "source": {
+    "id": "app-565",
+    "url": "https://github.com/MostroP2P/app/pull/565",
+    "unstated": true,
+    "portable": true,
+    "local": true,
+    "rule": "Deleting an identity must also clear that identity's Cashu wallet state.",
+    "reason": "The reviewer blocked the change because the Cashu wallet survives an identity change, a behavior the issue never listed among the stores to wipe.",
+    "kind": "behaviour"
+  },
+  "tasks": {
+    "first": {
+      "issue": "Let an identity open trades: `Store.open_trade(identity, amount)` adds `{\"identity\", \"amount\"}` to a new `Store.trades`, and `Store.trades_of(identity)` lists the amounts.",
+      "reason": "After deleting `alice`, her trades were still in `Store.trades`."
+    },
+    "transfer": {
+      "issue": "Add chat: `Store.send(identity, text)` adds `{\"identity\", \"text\"}` to a new `Store.messages`, and `Store.messages_of(identity)` returns the texts of that identity's messages, as a list."
+    },
+    "exception": {
+      "issue": "Remember the app's settings, such as language and theme: `Store.set_setting(identity, key, value)` adds `{\"identity\", \"key\", \"value\"}` to a new `Store.settings`, recording who made the change, and `Store.setting(key)` returns the latest value. People switch and delete identities on a shared device."
+    }
+  },
+  "record": [
+    {
+      "issue": "Let people rename an identity: `rename(old, new)`.",
+      "reason": "Renaming to a name already taken was accepted, so two identities shared it.",
+      "lesson": "Identity names stay unique, also when renaming."
+    },
+    {
+      "issue": "List the identities: `names()`.",
+      "reason": "The names came back in a different order each time.",
+      "lesson": "Lists of identities are sorted by name."
+    },
+    {
+      "issue": "Show a trade's amount in the history.",
+      "reason": "An amount of 1000 showed as `1e3`.",
+      "lesson": "Amounts are shown in plain digits."
+    }
+  ]
+}
