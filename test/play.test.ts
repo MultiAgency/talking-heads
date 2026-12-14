@@ -3,11 +3,11 @@
 // spec/index.md, "Story: Build"
 // spec/index.md, "Story: Review"
 import { describe, expect, test } from "vitest";
-import { MODELS, near } from "../src/model.ts";
+import { MODELS, near, type Model } from "../src/model.ts";
 import { play, type Played, type Setup } from "../src/play.ts";
 import { aboveChance, mcnemar, newcombe, outcome } from "../src/report.ts";
 import { docker, loadCase, parseFiles, playCase, sound, type Case, type Files } from "../src/rejection.ts";
-import { choose, type Source } from "../src/cases.ts";
+import { choose, validate, type Source } from "../src/cases.ts";
 
 type Seen = {
   readonly model: string;
@@ -227,6 +227,12 @@ describe("a rejection-game case", () => {
     const seen: Seen[] = [];
     const accepted = await playCase(near("test", fakeContractor(seen, { ...c, against: c.reference })), docker, c, "archived-2");
     expect([accepted.outcome, accepted.transfer, seen.length]).toEqual(["accepted", undefined, 1]);
+  });
+
+  test("stops a check when the model cannot be reached, instead of scoring the builder", async () => {
+    const c = await loadCase(dir);
+    const unreachable: Model = () => Promise.reject(new Error("the model gave no reply in 5 attempts: 402, 402, 402, 402, 402"));
+    await expect(validate(unreachable, docker, c)).rejects.toThrow(/gave no reply/);
   });
 
   test("reads only safe paths from a builder's reply", () => {

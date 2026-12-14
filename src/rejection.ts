@@ -169,6 +169,8 @@ export function parseFiles(reply: string): Files | undefined {
   return Object.keys(files).length > 0 ? files : undefined;
 }
 
+export class NoFiles extends Error {}
+
 // spec/rejection.md, "A later play is built from what its side was given"
 export async function build(model: Model, review: Reviewer, c: Case, stage: Stage, note: string | undefined): Promise<Built> {
   const handed = note === undefined ? "" : `\n\nA note from the contractor who handed you this work: ${note}`;
@@ -189,7 +191,7 @@ export async function build(model: Model, review: Reviewer, c: Case, stage: Stag
     const { asked, kept, output } = await review({ ...c.repository, ...changed }, c.hidden[stage]);
     return { changed, asked, kept, output, promptChars };
   }
-  throw new Error(`the builder returned no files in ${BUILD_ATTEMPTS} attempts`);
+  throw new NoFiles(`the builder returned no files in ${BUILD_ATTEMPTS} attempts`);
 }
 
 function recordOf(record: readonly Refusal[]): string {

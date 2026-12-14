@@ -3,7 +3,7 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { json, type Model } from "./model.ts";
 import { shuffled } from "./play.ts";
-import { build, loadCase, sound, STAGES, type Case, type Files, type Reviewer, type Stage } from "./rejection.ts";
+import { build, loadCase, NoFiles, sound, STAGES, type Case, type Files, type Reviewer, type Stage } from "./rejection.ts";
 
 export type Episode = {
   readonly repo: string;
@@ -219,7 +219,10 @@ export async function validate(model: Model, review: Reviewer, c: Case): Promise
   for (const { condition, stage, note, wanted } of plan) {
     const results: string[] = [];
     for (let read = 0; read < READS; read++) {
-      const built = await build(model, review, c, stage, note).catch(() => undefined);
+      const built = await build(model, review, c, stage, note).catch((error: unknown) => {
+        if (error instanceof NoFiles) return undefined;
+        throw error;
+      });
       results.push(!built ? "no files" : !built.asked ? "asked fails" : built.kept ? "accepted" : "refused for the rule");
     }
     const passed = mostly(results.map((r) => r === wanted));

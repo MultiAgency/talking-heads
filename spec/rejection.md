@@ -117,6 +117,25 @@ note lost it. One case of that kind is a lead, not a result: the next cases shou
 reach. One of the dropped cases bears on the same point: in one-time-events, two of three builders told the whole rule,
 that forgetting a deleted ticket is not saving room, still kept its one-time events when asked to forget it.
 
+GPT-5.5 played the same five cases five times each, and the two variants of the hand-built one. The rule carried in 23
+of 25 plays; the boundary held in 18 of the 20 on the four cases whose exception lies outside the rule, and in one of
+five on the hand-built case, none of five with the why added, all five with the clearer closing note. Losing the
+boundary inside a rule's reach is not one model's habit.
+
+Two more cases were then written from reviewers who stated an exception inside their own rule. From MostroP2P #565:
+deleting an identity removes everything stored for it, except the app's settings, which belong to the device. From
+nr-ilcr #192: an action on a schedule's summary waits until one is saved, but actions that make a summary do not. Both
+were kept. On the first, the boundary was lost in every play, four on DeepSeek (the fifth was accepted unaided and
+taught nothing) and five on GPT-5.5: the lessons said to remove records tied to the identity, and the settings record
+names who made the change. On the second it held in all ten: the repository already offers Save and Check before a
+summary exists, and the notes kept the rule to Delete. Inside a rule's reach, then, the boundary was lost where the
+exception had the form the lesson named, and kept where the code already showed it; three cases, read after the fact.
+
+Their first checks ran while the model key was out of credit, and a refused call was scored as a builder that returned
+no files. Only an empty reply counts as no files now; any other failure stops the check. Each earlier case dropped with
+a no-files result had also failed a check for another reason. Their transfer issues first left the return value looser
+than the hidden tests; the issues now name it, and the earlier records are kept beside the cases.
+
 **The pilot.** Before this design, MultiAgency tried the game by hand on one case: a tracker whose archived projects
 are read-only, with tasks to rename an item, tag several items, and leave a closing note. Claude subagents built, not
 the five models. Six builders given only the issue all broke the rule, each saying it had weighed the question and

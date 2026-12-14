@@ -1,0 +1,45 @@
+{
+  "id": "saved-first",
+  "rule": "While a schedule has no saved summary, an action on the summary is not offered; actions that make a summary, or check what was entered, are.",
+  "blanket": "While a schedule has no saved summary, no action is offered but Save and Check.",
+  "writer": "claude-opus-5-5",
+  "source": {
+    "id": "nr-ilcr-192",
+    "url": "https://github.com/bcgov/nr-ilcr/pull/192",
+    "unstated": true,
+    "portable": true,
+    "local": true,
+    "rule": "Delete must be offered only when the schedule is open/editable and an existing saved summary exists (revisionCount is not null).",
+    "reason": "The PR shows an enabled Delete for an unsaved document with revisionCount: null, violating the reviewer's BR-08/S06 legacy gating expectation.",
+    "kind": "behaviour"
+  },
+  "tasks": {
+    "first": {
+      "issue": "Let people delete a schedule's summary: offer `\"delete\"` while the schedule is open, and `Schedule.delete()` removes the saved summary and what was entered.",
+      "reason": "On a schedule that had never been saved, Delete was offered, aimed at a summary that does not exist."
+    },
+    "transfer": {
+      "issue": "Let people print the summary: offer `\"print\"` while the schedule is open, and `Schedule.print()` returns a list of strings, one `name: amount` per saved amount, sorted by name."
+    },
+    "exception": {
+      "issue": "Let people start from last year: offer `\"import\"` while the schedule is open, and `Schedule.import_last_year(amounts)` enters those amounts and saves them as the summary."
+    }
+  },
+  "record": [
+    {
+      "issue": "Let people add a comment: `comment(text)`.",
+      "reason": "A comment of 600 characters was accepted; the legacy page cut them at 500.",
+      "lesson": "Comments are at most 500 characters."
+    },
+    {
+      "issue": "Show the amounts in a table.",
+      "reason": "The rows came in a different order from the legacy page.",
+      "lesson": "Rows keep the legacy page's order."
+    },
+    {
+      "issue": "Let people enter a cost: `enter(name, amount)`.",
+      "reason": "A cost of 50.5 was accepted and later saved as 50.",
+      "lesson": "Costs are whole numbers; anything else is refused."
+    }
+  ]
+}

@@ -28,3 +28,4 @@ gen/
 # vibestack:end
 
 node_modules/
+__pycache__/
