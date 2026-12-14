@@ -136,6 +136,28 @@ no files. Only an empty reply counts as no files now; any other failure stops th
 a no-files result had also failed a check for another reason. Their transfer issues first left the return value looser
 than the hidden tests; the issues now name it, and the earlier records are kept beside the cases.
 
+**Written before the next two cases were played.** The reading above has two parts that the cases so far never
+separate: an exception with the form the lesson names, and code that already shows the exception at work. Two variants
+put both in one case. identity-logged is identity-wipe with an audit log the repository already keeps on delete, each
+entry naming the identity. saved-draft is saved-first whose exception is a "delete draft" action, offered before a
+summary is saved, which empties what was entered. If the form decides, both lose the boundary in most plays with the
+note on both models; if the precedent decides, both keep it. A split, or a result near half, supports neither.
+
+**Result: a split, so neither.** Both cases passed every check. identity-logged lost the boundary in all ten plays
+(five on each model): every builder without the note kept the settings, and every builder with it wiped them, while
+keeping the audit log the code already kept. saved-draft kept it in eight of ten (GPT-5.5 five of five, DeepSeek three of
+five); the two losses were notes that moved "only when a saved summary exists" onto "delete draft". The code's
+precedent did not protect the identity boundary, and the shared form did not usually break the schedule one, so the
+reading above does not hold as stated. The test was weaker on one side: identity-logged's precedent was a different record from the exception (an audit log,
+not the settings), so it showed the rule has exceptions, not this one at work. What separates the two families is still
+open.
+
+**A reading that fits all seven inside cases, after the fact.** The boundary held wherever the exception's request
+named the situation the rule covers (archived-hinted: "archiving it and then leaving a closing note"; saved-first and
+saved-draft: "offer while the schedule is open"; nr-ilcr: "written as `1e3` or `0x10`") and was lost wherever it did
+not (archived, identity-wipe, identity-logged). The note overrode what the request left unsaid, not what it said. It
+is untested: an identity request that names deletion without saying what the settings do should hold if it is right.
+
 **The pilot.** Before this design, MultiAgency tried the game by hand on one case: a tracker whose archived projects
 are read-only, with tasks to rename an item, tag several items, and leave a closing note. Claude subagents built, not
 the five models. Six builders given only the issue all broke the rule, each saying it had weighed the question and
