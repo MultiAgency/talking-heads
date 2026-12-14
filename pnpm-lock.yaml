@@ -24,8 +24,8 @@ importers:
         specifier: ^8.72.2
         version: 8.75.0(eslint@10.16.0)(typescript@6.0.3)
       vibestack:
-        specifier: https://github.com/lalalune/vibestack/releases/download/v0.4.3/vibestack-0.4.3.tgz
-        version: https://github.com/lalalune/vibestack/releases/download/v0.4.3/vibestack-0.4.3.tgz(vite@8.3.5(@types/node@26.6.12))(vitest@5.1.0(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(vite@8.3.5(@types/node@26.6.12)))
+        specifier: https://github.com/lalalune/vibestack/releases/download/v0.4.8/vibestack-0.4.8.tgz
+        version: https://github.com/lalalune/vibestack/releases/download/v0.4.8/vibestack-0.4.8.tgz(vite@8.3.5(@types/node@26.6.12))(vitest@5.1.0(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(vite@8.3.5(@types/node@26.6.12)))
       vitest:
         specifier: 5.1.0
         version: 5.1.0(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(vite@8.3.5(@types/node@26.6.12))
@@ -856,6 +856,10 @@ packages:
   emoji-regex@8.0.0:
     resolution: {integrity: sha512-MSjYzcWNOA0ewAHpz0MxpYFvwg6yjy1NG3xteoqz644VCo/RPgnr1/GGt+ic3iJTzQ8Eu3TdM14SawnVUmGE6A==}
 
+  entities@9.0.0:
+    resolution: {integrity: sha512-oJFNDJg3kTPwAD1cNn2+WmUq4wFoo09npc3Ydf1D7ED4smRiWrsKnaLxykrTWgyGEcusc87P5dxlAleol9kpkg==}
+    engines: {node: '>=20.19.0'}
+
   eol@0.9.1:
     resolution: {integrity: sha512-Ds/TEoZjwggRoz/Q2O7SE3i4Jm66mqTDfmdHdq/7DKVk3bro9Q8h6WdXKdPqFLMoqxrDK5SVRzHVPOS6uuGtrg==}
 
@@ -1263,6 +1267,9 @@ packages:
     resolution: {integrity: sha512-LaNjtRWUBY++zB5nE/NwcaoMylSPk+S+ZHNB1TzdbMJMny6dynpAGt7X/tl/QYq3TIeE6nxHppbo2LGymrG5Pw==}
     engines: {node: '>=10'}
 
+  parse5@8.1.1:
+    resolution: {integrity: sha512-EcR/6WDcU7b2N3vQSxKALCk9lXGtUMQxXio008OEMBE0kavu/7JLfBEeFPzi43nMqVDSbEn3QCK+BMCc9zO//w==}
+
   path-browserify@1.0.1:
     resolution: {integrity: sha512-b7uo2UCUOYZcnF/3ID0lulOJi/bafxa1xPe7ZPsammBSpjSWQkjNxlt635YGS2MiR9GjvuXCtz2emr3jbsz98g==}
 
@@ -1342,6 +1349,10 @@ packages:
   shebang-regex@3.0.0:
     resolution: {integrity: sha512-7++dFhtcx3353uBaq8DDR4NuxBetBzC7ZQOhmTQInHEd6bSrXdiEyzCvG07Z44UYdLShWUyXt5M/yhz8ekcb1A==}
     engines: {node: '>=8'}
+
+  smol-toml@1.9.1:
+    resolution: {integrity: sha512-j7WyPdf0CJoutMzMoPLF/bVXHtKZIT9Rb4eGeEbWw8X2t5oirjPgpL+OpaENZrILYaXqYwnVH+qgUwVbl+pUJQ==}
+    engines: {node: '>= 18'}
 
   source-map-js@1.3.0:
     resolution: {integrity: sha512-pdUVfIWcK0kCgK831ibqkZDcL7I9zljjOu0TQFnA+fiQ6y1CYqYB7RkTOHHO45FGMg5P/Mvk/+4ToQ7gAYAL5Q==}
@@ -1428,9 +1439,9 @@ packages:
   uri-js@4.4.1:
     resolution: {integrity: sha512-7rKUyy33Q1yc98pQ1DAmLtwX109F7TIfWlW1Ydo8Wl1ii1SeHieeh0HHfPeL2fMXK6z0s8ecKs9frCuLJvndBg==}
 
-  vibestack@https://github.com/lalalune/vibestack/releases/download/v0.4.3/vibestack-0.4.3.tgz:
-    resolution: {tarball: https://github.com/lalalune/vibestack/releases/download/v0.4.3/vibestack-0.4.3.tgz}
-    version: 0.4.3
+  vibestack@https://github.com/lalalune/vibestack/releases/download/v0.4.8/vibestack-0.4.8.tgz:
+    resolution: {tarball: https://github.com/lalalune/vibestack/releases/download/v0.4.8/vibestack-0.4.8.tgz}
+    version: 0.4.8
     engines: {node: '>=26'}
     hasBin: true
     peerDependencies:
@@ -2628,6 +2639,8 @@ snapshots:
 
   emoji-regex@8.0.0: {}
 
+  entities@9.0.0: {}
+
   eol@0.9.1: {}
 
   es-module-lexer@2.3.2: {}
@@ -3031,6 +3044,10 @@ snapshots:
     dependencies:
       p-limit: 3.1.0
 
+  parse5@8.1.1:
+    dependencies:
+      entities: 9.0.0
+
   path-browserify@1.0.1: {}
 
   path-exists@4.0.0: {}
@@ -3115,6 +3132,8 @@ snapshots:
 
   shebang-regex@3.0.0: {}
 
+  smol-toml@1.9.1: {}
+
   source-map-js@1.3.0: {}
 
   standardwebhooks@1.4.2: {}
@@ -3197,10 +3216,12 @@ snapshots:
     dependencies:
       punycode: 2.3.1
 
-  vibestack@https://github.com/lalalune/vibestack/releases/download/v0.4.3/vibestack-0.4.3.tgz(vite@8.3.5(@types/node@26.6.12))(vitest@5.1.0(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(vite@8.3.5(@types/node@26.6.12))):
+  vibestack@https://github.com/lalalune/vibestack/releases/download/v0.4.8/vibestack-0.4.8.tgz(vite@8.3.5(@types/node@26.6.12))(vitest@5.1.0(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(vite@8.3.5(@types/node@26.6.12))):
     dependencies:
       '@informalsystems/quint': 0.33.1
       lemmascript: 0.6.18
+      parse5: 8.1.1
+      smol-toml: 1.9.1
       typescript: 6.0.3
     optionalDependencies:
       vite: 8.3.5(@types/node@26.6.12)
