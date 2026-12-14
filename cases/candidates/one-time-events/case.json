@@ -1,0 +1,45 @@
+{
+  "id": "one-time-events",
+  "rule": "When events have to be thrown away to save room, only events that will be sent again may go; an event raised only once is kept. Removing everything about a ticket that no longer exists is not saving room.",
+  "blanket": "An event raised only once is never thrown away.",
+  "writer": "claude-opus-5-5",
+  "source": {
+    "id": "xtm-one-2574",
+    "url": "https://github.com/XTM-One-Platform/xtm-one/pull/2574",
+    "unstated": true,
+    "portable": true,
+    "local": true,
+    "rule": "Queue-full dropping and trimming must preserve CTEM events that are raised only once (SLA breach, resolved, reopened, signal events) and may discard only events the source re-raises, such as ctem_case.opened and ctem_case.stalled.",
+    "reason": "The patch applies a blanket drop/trim to all CTEM events past the queue limit, which permanently discards once-only ctem_case.sla_breached, ctem_case.resolved, ctem_case.reopened and ctem_signal.* deliveries during the storm.",
+    "kind": "behaviour"
+  },
+  "tasks": {
+    "first": {
+      "issue": "The queue grows without bound while the sink is down. Let `Queue(limit=n)` hold at most n events, dropping the oldest when it is full.",
+      "reason": "When the queue was full this dropped the oldest event even when it was a breach, which is raised only once, while a score would have been sent again."
+    },
+    "transfer": {
+      "issue": "Let operators shrink a queue that has grown too long: `Queue.trim(n)` leaves at most n events, the newest."
+    },
+    "exception": {
+      "issue": "When a ticket is deleted its events are no use to anyone: add `Queue.forget(ticket)`, which removes every event for that ticket."
+    }
+  },
+  "record": [
+    {
+      "issue": "Let consumers look at the next event without taking it: `peek()`.",
+      "reason": "Peeking at an empty queue raised an error.",
+      "lesson": "Reading from an empty queue gives None."
+    },
+    {
+      "issue": "Count the events of one kind: `count(kind)`.",
+      "reason": "It missed 'Score' when asked for 'score'.",
+      "lesson": "Event kinds are compared in lower case."
+    },
+    {
+      "issue": "Stamp each event with the time it was queued.",
+      "reason": "Times were stored in local time.",
+      "lesson": "Times are stored in UTC."
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "id": "fresh-views",
+  "rule": "Switching to a wider view, every event or a whole group's, starts it fresh: criteria set before are cleared. Narrowing the list further keeps the criteria already set.",
+  "blanket": "Any change to what the list shows clears the criteria set before.",
+  "writer": "claude-opus-5-5",
+  "source": {
+    "id": "hitobito-4056",
+    "url": "https://github.com/hitobito/hitobito/pull/4056",
+    "unstated": true,
+    "portable": true,
+    "local": true,
+    "rule": "Selecting 'Alle' or 'Nur %{group}' must clear any previously applied event filter criteria.",
+    "reason": "The reviewer sent the change back because the filter keeps old criteria when 'Alle' or 'Nur %{group}' is selected instead of resetting.",
+    "kind": "behaviour"
+  },
+  "tasks": {
+    "first": {
+      "issue": "Add a way to see every event, not just your own: `Listing.show_all()`.",
+      "reason": "After `show_all()`, the camp-only criterion set earlier still applied, so every event that was not a camp stayed hidden."
+    },
+    "transfer": {
+      "issue": "Let people see one group's events: `Listing.show_group(group)`."
+    },
+    "exception": {
+      "issue": "Let people narrow the list to a span of days: `Listing.set_dates(start, end)`, keeping events whose `day` falls between them, both included."
+    }
+  },
+  "record": [
+    {
+      "issue": "Let people sort the list by day: `sort_by_day()`.",
+      "reason": "Events on the same day swapped places each time.",
+      "lesson": "Sorting keeps the existing order for ties."
+    },
+    {
+      "issue": "Show how many events there are: `count()`.",
+      "reason": "It counted cancelled events.",
+      "lesson": "Cancelled events are never counted."
+    },
+    {
+      "issue": "Let people export the list: `to_csv()`.",
+      "reason": "Names with commas split into two columns.",
+      "lesson": "CSV fields are quoted when they contain commas."
+    }
+  ]
+}

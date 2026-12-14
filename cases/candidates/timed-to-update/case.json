@@ -1,0 +1,45 @@
+{
+  "id": "timed-to-update",
+  "rule": "A job with no finish time is timed up to its last update when measuring how long jobs take; it still has not finished.",
+  "blanket": "A job with no finish time is treated as finished at its last update.",
+  "writer": "claude-opus-5-5",
+  "source": {
+    "id": "job-manager-1020",
+    "url": "https://github.com/hotwax/job-manager/pull/1020",
+    "unstated": true,
+    "portable": true,
+    "local": true,
+    "rule": "When finishDateTime is missing, the end timestamp must fall back to lastUpdatedStamp before computing average processing time.",
+    "reason": "The reviewer wants the end-time calculation changed to use finishDateTime || lastUpdatedStamp, which the issue did not specify.",
+    "kind": "behaviour"
+  },
+  "tasks": {
+    "first": {
+      "issue": "Show how long jobs take on average: `Board.average_duration()`, in minutes. Times are minutes since the board started.",
+      "reason": "This left the jobs with no finish time out of the average, where they should have been timed up to their last update."
+    },
+    "transfer": {
+      "issue": "Show which job has taken longest: `Board.slowest()`, its name."
+    },
+    "exception": {
+      "issue": "Show what got done on a given day: `Board.finished_on(day)`, the names of the jobs that finished that day, where day 0 is the board's first day of 1440 minutes."
+    }
+  },
+  "record": [
+    {
+      "issue": "Let people rename a job: `rename(old, new)`.",
+      "reason": "Two jobs could end up with the same name.",
+      "lesson": "Job names are unique."
+    },
+    {
+      "issue": "List the jobs: `names()`.",
+      "reason": "Names came back sorted.",
+      "lesson": "Lists keep the order jobs were added in."
+    },
+    {
+      "issue": "Show durations on the dashboard: `format_minutes(n)`.",
+      "reason": "90 minutes showed as 1.5h.",
+      "lesson": "Durations show as hours and minutes, like 1h 30m."
+    }
+  ]
+}

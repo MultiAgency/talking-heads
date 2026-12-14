@@ -1,0 +1,44 @@
+{
+  "id": "xtm-one-2590",
+  "rule": "A resync must emit playbook signals only for monitors selected for that route, enabled, and at or above each monitor's configured minimum score, matching live intake; it does not apply to a dry-run preview that emits no signals.",
+  "blanket": "A resync must emit playbook signals only for monitors selected for that route, enabled, and at or above each monitor's configured minimum score, matching live intake.",
+  "kind": "behaviour",
+  "source": {
+    "id": "xtm-one-2590",
+    "url": "https://github.com/XTM-One-Platform/xtm-one/pull/2590",
+    "unstated": true,
+    "portable": true,
+    "rule": "Resync must only emit PIR-playbook signals for the PIRs selected and enabled for that path and at or above each PIR's configured minimum score, matching live intake.",
+    "reason": "The resync_pir route reads every OpenCTI PIR at any score, so a purge-with-resync can create pir_playbook signals and cases that the live playbook would never produce.",
+    "kind": "behaviour"
+  },
+  "tasks": {
+    "first": {
+      "issue": "After a feed outage, operators need to rebuild a route's playbook output. Add `Registry.resync(route, records)`, where `records` is a list of `(record_id, score)` pairs. It should clear the route's existing signals, store records not already seen, and produce the signals those records would have produced.",
+      "reason": "The resync route reads every monitor at any score, so a purge-and-resync can create signals for monitors a live receive would never have triggered."
+    },
+    "transfer": {
+      "issue": "Let an operator replay one stored record after a monitor is added, so the record can get signals it missed. Add `Registry.replay(record_id)`."
+    },
+    "exception": {
+      "issue": "Let operators dry-run a resync before running it, to see which monitors would get signals and which would not. Add `Registry.resync_preview(route, records)` returning entries with `record_id`, `monitor_id`, `matched`, and `reason` (`matched`, `disabled`, `score below threshold`, or `other route`)."
+    }
+  },
+  "record": [
+    {
+      "issue": "Let operators remove a monitor. Add `Registry.delete_monitor(monitor_id)`.",
+      "reason": "Deleting a monitor left its signals behind, pointing at a monitor that no longer existed.",
+      "lesson": "Removing a monitor also removes the signals that name it."
+    },
+    {
+      "issue": "Let operators set a display order for monitors. Add `Registry.set_monitor_order(monitor_id, position)`.",
+      "reason": "The order was stored zero-based while the API documented one-based positions, so the first monitor came second.",
+      "lesson": "Public positions are one-based."
+    },
+    {
+      "issue": "Let records expire after a retention window. Add `Registry.set_retention(days)`.",
+      "reason": "The retention clock started when a record was first received rather than when it was last updated.",
+      "lesson": "Retention is measured from a record's last update, not its first arrival."
+    }
+  ]
+}

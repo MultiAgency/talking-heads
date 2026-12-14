@@ -1,0 +1,45 @@
+{
+  "id": "hitobito-4081",
+  "rule": "An event's finish_at is the latest effective end among its dates, with a date that has no finish counting as ending at its start; this does not apply to an event explicitly marked ongoing, whose finish_at stays None.",
+  "blanket": "An event's finish_at is always the latest effective end among its dates, with a date that has no finish counting as ending at its start.",
+  "kind": "behaviour",
+  "source": {
+    "id": "hitobito-4081",
+    "url": "https://github.com/hitobito/hitobito/pull/4081",
+    "unstated": true,
+    "portable": true,
+    "local": true,
+    "rule": "Event#finish_at must fall back to start_at when a date's finish is nil and, across multiple Event::Date records, return the latest effective date.",
+    "reason": "The reviewer sent it back because finish_at can be nil and with a later start-only Event::Date the method would otherwise return an earlier date.",
+    "kind": "behaviour"
+  },
+  "tasks": {
+    "first": {
+      "issue": "Let an event span several dates. Please add `Event.add_date(start_at, finish_at=None)`, so an event can hold more than one date and `event.finish_at` reports the end of the last date added.",
+      "reason": "The later date had no finish, and finish_at came back empty instead of the later start."
+    },
+    "transfer": {
+      "issue": "Let people turn a dated block into a point-in-time block by clearing its finish. Please add `Event.clear_finish(start_at)`; after it, that date should have no finish."
+    },
+    "exception": {
+      "issue": "Let people schedule an ongoing drop-in session that has a start but no known end. Please add `Event.set_ongoing(start_at)`; the event should keep the start date and its `finish_at` should stay `None`."
+    }
+  },
+  "record": [
+    {
+      "issue": "Let people sort events by title. Please add `Schedule.list_events(sort=True)`.",
+      "reason": "The sort put lowercase titles after uppercase ones.",
+      "lesson": "Titles sort case-insensitively."
+    },
+    {
+      "issue": "Let people search events. Please add `Schedule.search(text)`.",
+      "reason": "The search matched titles only when the query case matched.",
+      "lesson": "Search is case-insensitive."
+    },
+    {
+      "issue": "Let people delete an event. Please add `Schedule.delete_event(event_id)`.",
+      "reason": "A deleted event's id was given to the next event added.",
+      "lesson": "Ids are never reused: a new event never takes the id of one that was deleted."
+    }
+  ]
+}

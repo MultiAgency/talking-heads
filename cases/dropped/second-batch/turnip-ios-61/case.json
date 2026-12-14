@@ -1,0 +1,45 @@
+{
+  "id": "turnip-ios-61",
+  "rule": "A claim in GUIDE.md that every pinned tool has a named updater must cover every mention of those pins there, prose and copy-paste snippets alike; historical release notes in CHANGELOG.md are outside that demand.",
+  "blanket": "A claim that every pinned tool has a named updater must cover every mention of those pins, prose and copy-paste snippets alike.",
+  "kind": "convention",
+  "source": {
+    "id": "turnip-ios-61",
+    "url": "https://github.com/hoiekim/turnip-ios/pull/61",
+    "unstated": true,
+    "portable": true,
+    "local": true,
+    "rule": "Any documentation claim that all pinned dependencies have named updaters must cover every occurrence of those pins, including prose and copy-paste examples in CONTRIBUTING.md.",
+    "reason": "The reviewer sent it back because CONTRIBUTING.md still contains the XcodeGen 2.46.0 pin in three prose/snippet locations and the table names only install-xcodegen.sh, so the PR's new 'everything has a named updater' claim is false.",
+    "kind": "convention"
+  },
+  "tasks": {
+    "first": {
+      "issue": "Add `pinboard.audit.uncovered(text)` that takes the text of the pinned-tools table and returns the names of pinned tools that have no named updater.",
+      "reason": "This reported only gaps in the pinned-tools table, so the `zephyrlint` pin in the prose install example was still missing."
+    },
+    "transfer": {
+      "issue": "Add `pinboard.audit.coverage_line(text)` that returns a one-line summary for the top of GUIDE.md: `All pinned tools have named updaters.` when coverage is complete, otherwise `Missing updaters: tool1, tool2.` with the tools in alphabetical order."
+    },
+    "exception": {
+      "issue": "Backfill the changelog for old releases, including entries that say all pinned tools had named updaters as of that release. Add `pinboard.changelog.release_note(version, note)` returning `'<version>: <note>'`."
+    }
+  },
+  "record": [
+    {
+      "issue": "Add a function to count how many pins each updater script handles. Please add `registry.count_by_updater()`.",
+      "reason": "It counted pins with no updater under the empty string.",
+      "lesson": "Pins without an updater are not grouped under any updater script."
+    },
+    {
+      "issue": "Add a command that prints the pin table as Markdown. Please add `registry.pin_table()`.",
+      "reason": "It sorted the tools by insertion order, so the output changed whenever the registry was edited.",
+      "lesson": "Generated pin tables sort tool names alphabetically."
+    },
+    {
+      "issue": "Let people add a new pin. Please add `registry.add_pin(tool, version)`.",
+      "reason": "It accepted a version with a leading `v`.",
+      "lesson": "Versions are stored without a leading `v`."
+    }
+  ]
+}

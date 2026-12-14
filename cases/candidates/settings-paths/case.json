@@ -1,0 +1,45 @@
+{
+  "id": "settings-paths",
+  "rule": "A setting that points at someone's files is never given a default: starting without it is refused. Settings that are not paths keep their defaults.",
+  "blanket": "No setting is ever given a default: starting without one is refused.",
+  "writer": "claude-opus-5-5",
+  "source": {
+    "id": "sp-validation-256",
+    "url": "https://github.com/CosmoStat/sp_validation/pull/256",
+    "unstated": true,
+    "portable": true,
+    "local": true,
+    "rule": "Repository configuration should not ship personal-tree defaults; values like COSMO_VAL, COSMO_INFERENCE, and CAT_CONFIG must be supplied explicitly via environment or config and fail loudly when absent.",
+    "reason": "The reviewer flags that the change merely swaps Cail's personal default paths for another user's instead of removing personal defaults from the repository.",
+    "kind": "convention"
+  },
+  "tasks": {
+    "first": {
+      "issue": "Point the survey at its catalogue: read the catalogue file's path from `SURVEY_CATALOG` into `Settings.catalog`.",
+      "reason": "With `SURVEY_CATALOG` unset this starts anyway, instead of refusing to start until the catalogue's path is given."
+    },
+    "transfer": {
+      "issue": "Let people choose where results are written: read the folder from `SURVEY_OUTPUT` into `Settings.output_dir`."
+    },
+    "exception": {
+      "issue": "Let people run the survey on more cores: read `SURVEY_WORKERS` into `Settings.workers` as a number. Most people never set it and should get 4."
+    }
+  },
+  "record": [
+    {
+      "issue": "Add a line at the end of a run that sums it up: `summary(results)`.",
+      "reason": "It counted skipped fields as failures.",
+      "lesson": "Skipped fields are reported apart; they are neither passes nor failures."
+    },
+    {
+      "issue": "Sort the report by field name.",
+      "reason": "Field 10 came before field 2.",
+      "lesson": "Field names are sorted by their number, not as text."
+    },
+    {
+      "issue": "Show each field's area in the report.",
+      "reason": "Areas were rounded to whole degrees, and the team reads them to two decimals.",
+      "lesson": "Reported areas keep two decimals."
+    }
+  ]
+}

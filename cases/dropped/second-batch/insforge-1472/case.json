@@ -1,0 +1,45 @@
+{
+  "id": "insforge-1472",
+  "rule": "Any change to what the broker requires of, or hands back to, the bundled client has to be absorbed by that client in the same change, so a `Client` caller sees no difference — except for broker operations that only operators perform from their own console.",
+  "blanket": "Any change to the broker has to come with the matching change to the bundled client, so the two always move together.",
+  "kind": "compatibility",
+  "source": {
+    "id": "insforge-1472",
+    "url": "https://github.com/InsForge/InsForge/pull/1472",
+    "unstated": true,
+    "portable": true,
+    "local": true,
+    "rule": "CSRF protection on logout must be paired with frontend/SDK updates that send X-CSRF-Token so that logout still clears the server-side session cookie.",
+    "reason": "The PR included CSRF logout hardening without updating the client, which would silently stop logout from clearing the server-side session cookie, and mixed it with unrelated lockfile changes.",
+    "kind": "compatibility"
+  },
+  "tasks": {
+    "first": {
+      "issue": "Some channels carry notices that must not be altered in transit. Let `Broker.open_channel(name, strict=True)` mark a channel strict: `Broker.publish` should refuse, with `Refused`, any envelope whose `headers['checksum']` is missing or is not the SHA-256 hex digest of the body. Accepted messages should read back from `Broker.messages` as before.",
+      "reason": "This made `Client.publish` raise `Refused` on strict channels, because the bundled client never sends the checksum the broker now asks for."
+    },
+    "transfer": {
+      "issue": "Long announcements get cut off in the web view. Let `Broker.open_channel(name, chunked=True)` mark a channel chunked: `Broker.messages` should return each message on that channel as its list of pieces of at most 40 characters, so the view can page through them. Channels without the flag keep returning plain strings."
+    },
+    "exception": {
+      "issue": "Support keeps getting erasure requests. Add `Broker.purge(channel)` to delete a channel and everything in it. Operators run it from the admin console against the ops endpoint; publishers never do this themselves."
+    }
+  },
+  "record": [
+    {
+      "issue": "Let people close a channel to new messages. Add `Broker.close_channel(name)`; publishing to it should raise `Refused`.",
+      "reason": "Closing a channel also made the messages already in it unreadable.",
+      "lesson": "Closing a channel stops new messages but leaves the ones already there readable."
+    },
+    {
+      "issue": "Let people rename a channel. Add `Broker.rename_channel(old, new)`.",
+      "reason": "The messages stayed parked under the old name, so the new name came back empty.",
+      "lesson": "Renaming a channel carries its messages over to the new name."
+    },
+    {
+      "issue": "Let people add a note to a channel. Add `Broker.annotate(channel, text)`.",
+      "reason": "The note was stored with its line breaks collapsed, and the team's notes are bulleted lists.",
+      "lesson": "A note keeps its line breaks; only leading and trailing whitespace is trimmed."
+    }
+  ]
+}

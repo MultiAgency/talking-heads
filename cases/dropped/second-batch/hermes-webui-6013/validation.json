@@ -1,0 +1,10 @@
+{
+  "id": "hermes-webui-6013",
+  "sound": false,
+  "trials": [],
+  "kept": false,
+  "why": [
+    "transfer: the hidden tests use a name the builder is never shown",
+    "exception: the hidden tests use a name the builder is never shown"
+  ]
+}

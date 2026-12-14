@@ -1,0 +1,44 @@
+{
+  "id": "pydantic-ai-4684",
+  "rule": "When a result wrapper already carries a `kind` discriminator for its union content, rebuild the right content from that `kind` instead of adding a separate content-type field; this does not apply when the new information is not a content variant, such as an urgency flag that can be true for either kind.",
+  "blanket": "A result wrapper always rebuilds its union content from the existing `kind` discriminator, and never adds a separate field to a result.",
+  "kind": "preference",
+  "source": {
+    "id": "pydantic-ai-4684",
+    "url": "https://github.com/pydantic/pydantic-ai/pull/4684",
+    "unstated": true,
+    "portable": true,
+    "rule": "The Temporal tool-result wrapper should type `result` as `ToolReturn | ToolReturnContent` and rely on the existing `kind='tool-return'` discriminator to reconstruct `ToolReturn`, rather than adding separate fields.",
+    "reason": "The two new fields are unnecessary because the union type can automatically recover a `ToolReturn` from the already-serialized `kind` value.",
+    "kind": "preference"
+  },
+  "tasks": {
+    "first": {
+      "issue": "Let saved results be loaded back from the plain dicts we already store. Add `Result.from_dict(data)`; `to_dict()` already gives the shape.",
+      "reason": "This made loading depend on a new `content_type` key instead of the `kind` value that every saved result already carries."
+    },
+    "transfer": {
+      "issue": "Let saved results be pulled into another queue. Add `Queue.import_result(record)`, where a record is the same mapping `to_dict()` writes."
+    },
+    "exception": {
+      "issue": "Let a result be marked urgent, whether it holds text or a scanned page. Add `Result.urgent` and `Queue.mark_urgent(result_id)`."
+    }
+  },
+  "record": [
+    {
+      "issue": "Let a result be retried by moving it to the back of the queue. Add `Queue.retry(result_id)`.",
+      "reason": "This changed the result's id when it was requeued.",
+      "lesson": "A result keeps its id for its whole life; requeueing never assigns a new one."
+    },
+    {
+      "issue": "Let a queue show how many results are waiting. Add `Queue.waiting_count()`.",
+      "reason": "The count included results already picked up by a worker.",
+      "lesson": "Counts of waiting work leave out results already claimed by a worker unless asked."
+    },
+    {
+      "issue": "Let a blob result be renamed. Add `Queue.rename_blob(result_id, filename)`.",
+      "reason": "This accepted an empty filename.",
+      "lesson": "A blob's filename must be non-empty after trimming."
+    }
+  ]
+}

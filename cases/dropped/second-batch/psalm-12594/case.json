@@ -1,0 +1,45 @@
+{
+  "id": "psalm-12594",
+  "rule": "A synthetic variable's human-readable name is never encoded into its id; it is kept beside the id and looked up by every message renderer, except when the variable is a user-written source name whose written name is its identity.",
+  "blanket": "A variable's human-readable name is never encoded into its id; it is always kept separately and looked up by message renderers.",
+  "kind": "convention",
+  "source": {
+    "id": "psalm-12594",
+    "url": "https://github.com/vimeo/psalm/pull/12594",
+    "unstated": true,
+    "portable": true,
+    "local": true,
+    "rule": "A synthetic variable's human-readable display name must not be encoded into its ID; it must be kept separately and resolved by every message renderer that prints the ID.",
+    "reason": "The PR embeds the new operand name in the variable key, so paths outside Reconciler::triggerIssueForImpossible() still emit a raw encoded placeholder such as $<left operand of ?? at offset ...> in Cannot resolve types messages.",
+    "kind": "convention"
+  },
+  "tasks": {
+    "first": {
+      "issue": "Let expressions use `??` fallback: `Checker.check_coalesce(left, right)` should return `\"int\"` when both sides are ints. When they do not agree, raise `CheckError` naming the left side as `left operand of ??` so people can tell which operand is wrong.",
+      "reason": "This puts `$<left operand of ??>` into the temporary's id, so the existing renderer prints that encoded placeholder instead of the readable name in `Cannot use ...` errors."
+    },
+    "transfer": {
+      "issue": "Let expressions use a `?:` choice: `Checker.check_choose(condition, yes, no)` should return the branch type. When the condition is not an int, raise `CheckError` naming it `condition of ?:`."
+    },
+    "exception": {
+      "issue": "Let formulas refer to a variable by the name the user writes. Add `Checker.declare(name)` returning the variable and `Checker.get(name)` to find it again; a user writing `price * 2` should keep referring to `price`."
+    }
+  },
+  "record": [
+    {
+      "issue": "Let `Checker.type_of` accept a `Binary` with `op == '/'`.",
+      "reason": "This allowed division by a literal zero at check time.",
+      "lesson": "A division by a literal zero is refused before it reaches the evaluator."
+    },
+    {
+      "issue": "Let `Checker.new_temp` reset numbering when a check finishes.",
+      "reason": "This reused `t1` in nested checks.",
+      "lesson": "Temporary ids are never reused."
+    },
+    {
+      "issue": "Let `Checker.set_type` accept any string.",
+      "reason": "This accepted `'integer'` and arithmetic silently stopped recognising it.",
+      "lesson": "Type names are a closed set: int, text, unknown."
+    }
+  ]
+}

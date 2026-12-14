@@ -1,0 +1,44 @@
+{
+  "id": "insforge-1494",
+  "rule": "When generating SQL for identifiers, reuse the existing quote_qualified_name helper rather than a new formatter so quoting and the SQL-injection test's exact assertion stay unchanged; this does not apply to values, which are passed as bind parameters.",
+  "blanket": "When generating SQL, reuse the existing quote_qualified_name helper for every piece of SQL text; do not introduce a different formatter.",
+  "kind": "compatibility",
+  "source": {
+    "id": "insforge-1494",
+    "url": "https://github.com/InsForge/InsForge/pull/1494",
+    "unstated": true,
+    "portable": true,
+    "rule": "Reuse the existing quoteQualifiedName helper for getTableSchema rather than switching to pgFormat('%I.%I'), preserving exact identifier quoting and the exact SQLi test assertion.",
+    "reason": "Replacing quoteQualifiedName with pgFormat('%I.%I') changed the generated SQL quoting enough that the SQLi test assertion had to be loosened to an either/or.",
+    "kind": "compatibility"
+  },
+  "tasks": {
+    "first": {
+      "issue": "Let people get a row count for a table without loading the rows. Add `QueryBuilder.count_rows(schema, table)` returning SQL that counts the table's rows.",
+      "reason": "This made count_rows build the table name with a new formatter, so a table name containing a quote could change the generated SQL instead of matching the existing escaping."
+    },
+    "transfer": {
+      "issue": "Let people empty a table after a test run. Add `QueryBuilder.truncate(schema, table)` returning SQL that empties the table."
+    },
+    "exception": {
+      "issue": "Let admins search for tables by a name pattern. Add `QueryBuilder.tables_like(pattern)` returning `(sql, params)` where `sql` selects `table_name` from `information_schema.tables` and `params` carries the pattern as a bind parameter. The pattern may contain `%` and `_` wildcards."
+    }
+  },
+  "record": [
+    {
+      "issue": "Let callers set a timeout on QueryBuilder. Add `QueryBuilder.timeout(seconds)`.",
+      "reason": "A zero timeout waited forever instead of returning immediately.",
+      "lesson": "A timeout must be positive; zero is refused."
+    },
+    {
+      "issue": "Let callers attach a short label to a query for logs. Add `QueryBuilder.label(text)`.",
+      "reason": "The label allowed a newline, which split one log line into two.",
+      "lesson": "Log labels are single-line; newlines are refused."
+    },
+    {
+      "issue": "Let callers merge two column lists. Add `QueryBuilder.merge_columns(*groups)`.",
+      "reason": "The merge dropped duplicate column names even when callers wanted them kept.",
+      "lesson": "Merging column lists keeps duplicates unless asked to remove them."
+    }
+  ]
+}

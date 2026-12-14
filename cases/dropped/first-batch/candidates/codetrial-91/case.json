@@ -1,0 +1,44 @@
+{
+  "id": "codetrial-91",
+  "rule": "A `/*` that is not actually a block-comment opener must not latch block-comment state, which does not apply when the `/*` is a genuine opener outside strings.",
+  "blanket": "A `/*` must not latch block-comment state.",
+  "kind": "compatibility",
+  "source": {
+    "id": "codetrial-91",
+    "url": "https://github.com/sysprog21/codetrial/pull/91",
+    "unstated": true,
+    "portable": true,
+    "rule": "A `/*` that is not actually a block-comment opener must not latch block-comment state for the rest of the buffer and suppress indentation.",
+    "reason": "The new stateful carry treats `/*` inside a JavaScript regex or multiline template/raw string/text block as an opener, so subsequent lines get a bare newline instead of the previous four-space indent until an unrelated `*/` appears.",
+    "kind": "compatibility"
+  },
+  "tasks": {
+    "first": {
+      "issue": "Support block comments in indentation: lines that are part of a `/* ... */` comment should be left as written, and braces inside the comment should not change the indentation of later lines.",
+      "reason": "This treats the `/*` inside a quoted string as opening a block comment, so the following lines lose the four-space indent that the braces call for."
+    },
+    "transfer": {
+      "issue": "When collapsing repeated blank lines, keep the blank lines that sit inside a block comment."
+    },
+    "exception": {
+      "issue": "Add a way to measure the code in a snippet while ignoring block comments: `Formatter.code_length(text)` should count only characters outside `/* ... */` comments."
+    }
+  },
+  "record": [
+    {
+      "issue": "Let people choose the indent string. Add an `indent` argument to `Formatter`.",
+      "reason": "An empty indent string made every formatted line start at column zero.",
+      "lesson": "An indent string must contain at least one character."
+    },
+    {
+      "issue": "Let people drop blank lines entirely. Add `Formatter.drop_blanks(text)`.",
+      "reason": "It also removed the final newline, which broke diffs.",
+      "lesson": "Blank-line handling leaves the final newline alone."
+    },
+    {
+      "issue": "Let people count lines in a snippet. Add `Formatter.line_count(text)`.",
+      "reason": "An empty snippet counted as one line instead of zero.",
+      "lesson": "An empty input has zero lines."
+    }
+  ]
+}

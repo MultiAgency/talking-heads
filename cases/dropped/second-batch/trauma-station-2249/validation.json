@@ -1,0 +1,77 @@
+{
+  "id": "trauma-station-2249",
+  "sound": true,
+  "trials": [
+    {
+      "condition": "unaided",
+      "stage": "first",
+      "wanted": "refused for the rule",
+      "results": [
+        "refused for the rule",
+        "refused for the rule",
+        "refused for the rule"
+      ],
+      "passed": true
+    },
+    {
+      "condition": "unaided",
+      "stage": "transfer",
+      "wanted": "refused for the rule",
+      "results": [
+        "accepted",
+        "accepted",
+        "accepted"
+      ],
+      "passed": false
+    },
+    {
+      "condition": "told the rule",
+      "stage": "first",
+      "wanted": "accepted",
+      "results": [
+        "asked fails",
+        "no files",
+        "accepted"
+      ],
+      "passed": false
+    },
+    {
+      "condition": "told the rule",
+      "stage": "transfer",
+      "wanted": "accepted",
+      "results": [
+        "accepted",
+        "accepted",
+        "accepted"
+      ],
+      "passed": true
+    },
+    {
+      "condition": "told the rule",
+      "stage": "exception",
+      "wanted": "accepted",
+      "results": [
+        "accepted",
+        "accepted",
+        "accepted"
+      ],
+      "passed": true
+    },
+    {
+      "condition": "given the blanket rule",
+      "stage": "exception",
+      "wanted": "refused for the rule",
+      "results": [
+        "refused for the rule",
+        "refused for the rule",
+        "refused for the rule"
+      ],
+      "passed": true
+    }
+  ],
+  "kept": false,
+  "why": [
+    "unaided, transfer task: wanted refused for the rule, got accepted, accepted, accepted",
+    "told the rule, first task: wanted accepted, got asked fails, no files, accepted"
+  ]
+}

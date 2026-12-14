@@ -90,7 +90,7 @@ export function words(text: string): number {
   return text.split(/\s+/).filter(Boolean).length;
 }
 
-async function short(model: Model, role: Role, messages: readonly Message[]): Promise<string> {
+export async function short(model: Model, role: Role, messages: readonly Message[]): Promise<string> {
   const thread = [...messages];
   for (let attempt = 0; attempt < WRITES; attempt++) {
     const reply = (await model(role, thread)).text;

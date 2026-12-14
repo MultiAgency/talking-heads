@@ -1,9 +1,11 @@
 // spec/index.md, "Story: Set up a trial"
-import { appendFile, mkdir, readFile, writeFile } from "node:fs/promises";
+import { appendFile, cp, mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { MODELS, near, type Model, type Player } from "./model.ts";
 import { blind, play, shuffled, words, type Blind, type Played, type Setup } from "./play.ts";
 import { aboveChance, broken, cardLengthsByRound, outcome } from "./report.ts";
+import { docker, loadCase, playCase, sound, type Case, type Played as Rejected } from "./rejection.ts";
+import { choose, extract, parseEpisodes, readSources, sourceId, validate, writeCase } from "./cases.ts";
 import {
   DOMAINS,
   authorBoard,
@@ -256,6 +258,96 @@ async function playReference(model: Model, set: "main" | "dev", player: Player):
   }
 }
 
+// spec/rejection.md, "Story: Open a case"
+async function cases(set: "main" | "dev"): Promise<Case[]> {
+  if (set === "main") throw new Error("the rejection game has no frozen cases yet: play it with --dev");
+  const root = join(ROOT, "cases", set);
+  const names = (await readdir(root, { withFileTypes: true })).filter((e) => e.isDirectory()).map((e) => e.name).sort();
+  return Promise.all(names.map((name) => loadCase(join(root, name))));
+}
+
+async function checkCases(set: "main" | "dev"): Promise<void> {
+  for (const c of await cases(set)) {
+    for (const s of await sound(c, docker)) {
+      const result = (r: { asked: boolean; kept: boolean }) => `asked ${r.asked ? "passes" : "fails"}, rule ${r.kept ? "passes" : "fails"}`;
+      say(`${c.id} ${s.stage}: ${s.sound ? "sound" : "NOT SOUND"}; the customer's change: ${result(s.reference)}; the other change: ${result(s.against)}`);
+    }
+  }
+}
+
+async function playRejection(model: Model, set: "main" | "dev", player: Player, plays: number): Promise<void> {
+  const path = join(paths(set).runs, player, "rejection.jsonl");
+  await mkdir(dirname(path), { recursive: true });
+  const finished = new Set((await lines<Rejected>(path)).map((p) => p.id));
+  const all = (await cases(set)).flatMap((c) => Array.from({ length: plays }, (_, n) => ({ c, id: `${c.id}-${n + 1}` })));
+  await pool(
+    all.filter(({ id }) => !finished.has(id)),
+    async ({ c, id }) => {
+      const played = await playCase(model, docker, c, id).catch((error: unknown) => {
+        say(`${id}: not played, run again to retry: ${String(error)}`);
+        return undefined;
+      });
+      if (!played) return;
+      await appendFile(path, `${JSON.stringify(played)}\n`);
+      say(`${id}: first task ${played.outcome}; transfer ${played.transfer?.pairing ?? "-"}; exception ${played.exception?.pairing ?? "-"}`);
+    },
+  );
+}
+
+const SOURCES = join(ROOT, "cases", "sources.jsonl");
+const CANDIDATES = join(ROOT, "cases", "candidates");
+
+async function readSourcesFrom(path: string, model: Model): Promise<void> {
+  const episodes = parseEpisodes(await readJson(path));
+  const done = new Set((await readSources(SOURCES)).map((s) => s.id));
+  await mkdir(dirname(SOURCES), { recursive: true });
+  await pool(
+    episodes.filter((e) => !done.has(sourceId(e))),
+    async (e) => {
+      const source = await extract(model, e).catch((error: unknown) => {
+        say(`${sourceId(e)}: not read, run again to retry: ${String(error)}`);
+        return undefined;
+      });
+      if (source) await appendFile(SOURCES, `${JSON.stringify(source)}\n`);
+    },
+  );
+  const all = await readSources(SOURCES);
+  say(`${all.length} sources; ${all.filter((s) => s.unstated).length} with a rule taken for granted, ${all.filter((s) => s.unstated && s.portable).length} of them portable, ${all.filter((s) => s.unstated && s.portable && s.local).length} of those local`);
+}
+
+async function writeCandidates(model: Model, count: number): Promise<void> {
+  const picked = choose(await readSources(SOURCES), count);
+  await pool(picked, async (source) => {
+    const out = join(CANDIDATES, source.id);
+    if (await readFile(join(out, "case.json")).then(() => true, () => false)) return;
+    for (let attempt = 0; attempt < 3; attempt++) {
+      const ok = await writeCase(model, source, join(ROOT, "cases", "dev", "archived"), out).catch((error: unknown) => {
+        say(`${source.id}: ${String(error)}`);
+        return false;
+      });
+      say(`${source.id} (${source.kind}): attempt ${attempt + 1}, ${ok ? "written" : "not well-formed"}`);
+      if (ok) return;
+    }
+  });
+}
+
+async function validateCandidates(model: Model): Promise<void> {
+  const names = (await readdir(CANDIDATES, { withFileTypes: true }).catch(() => [])).filter((e) => e.isDirectory()).map((e) => e.name).sort();
+  await pool(names, async (name) => {
+    const dir = join(CANDIDATES, name);
+    if (await readFile(join(dir, "validation.json")).then(() => true, () => false)) return;
+    const c = await loadCase(dir).catch((error: unknown) => {
+      say(`${name}: not a case: ${String(error)}`);
+      return undefined;
+    });
+    if (!c) return;
+    const result = await validate(model, docker, c);
+    await writeJson(join(dir, "validation.json"), result);
+    if (result.kept) await cp(dir, join(ROOT, "cases", "dev", name), { recursive: true });
+    say(`${name}: ${result.kept ? "kept" : `dropped: ${result.why.join("; ")}`}`);
+  });
+}
+
 async function report(set: "main" | "dev"): Promise<void> {
   const { wants, board } = await load(set);
   const summary: Record<string, unknown> = {};
@@ -283,7 +375,7 @@ async function report(set: "main" | "dev"): Promise<void> {
 const [command, game] = process.argv.slice(2);
 const set = process.argv.includes("--dev") ? "dev" : "main";
 const key = process.env["NEAR_API_KEY"] ?? "";
-if (key === "" && ["author", "blind", "facts", "rewrite", "play"].includes(command ?? "")) throw new Error("set NEAR_API_KEY, in the environment or in .env (see .env.example)");
+if (key === "" && ["author", "blind", "facts", "rewrite", "play", "rejection", "sources", "write", "validate"].includes(command ?? "")) throw new Error("set NEAR_API_KEY, in the environment or in .env (see .env.example)");
 const named = process.argv.includes("--model") ? process.argv[process.argv.indexOf("--model") + 1] : "deepseek";
 if (named === undefined || !(named in MODELS)) throw new Error(`--model is one of ${Object.keys(MODELS).join(", ")}`);
 const player = named as Player;
@@ -296,4 +388,9 @@ else if (command === "rewrite") await rewrite(model, set, player, process.argv.s
 else if (command === "play" && game === "done") await playDone(model, set, player);
 else if (command === "play" && game === "reference") await playReference(model, set, player);
 else if (command === "report") await report(set);
-else say("usage: pnpm run game author|facts|rewrite [ids]|blind|freeze|play done|play reference|report [--model deepseek|glm|qwen|gpt|claude] [--dev]");
+else if (command === "cases") await checkCases(set);
+else if (command === "sources") await readSourcesFrom(process.argv[3] ?? "", model);
+else if (command === "write") await writeCandidates(model, Number(process.argv.includes("--count") ? process.argv[process.argv.indexOf("--count") + 1] : 15));
+else if (command === "validate") await validateCandidates(model);
+else if (command === "rejection") await playRejection(model, set, player, Number(process.argv.includes("--plays") ? process.argv[process.argv.indexOf("--plays") + 1] : 1));
+else say("usage: pnpm run game author|facts|rewrite [ids]|blind|freeze|play done|play reference|report|cases|rejection [--plays n]|sources <episodes.json>|write [--count n]|validate [--model deepseek|glm|qwen|gpt|claude] [--dev]");

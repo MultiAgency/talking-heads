@@ -1,0 +1,45 @@
+{
+  "id": "coursia-11859",
+  "rule": "When an existing notebook is re-executed to refresh its committed outputs, every cell outside the intended change must keep its previously saved demonstration output, so a full run requires the whole service stack to be up; this does not apply to a preview run that never writes saved outputs or to a brand-new notebook.",
+  "blanket": "When a notebook is re-executed, every cell outside the intended change must keep its previously saved output, so a notebook is never run unless the full service stack is up.",
+  "kind": "workflow",
+  "source": {
+    "id": "coursia-11859",
+    "url": "https://github.com/jsboige/CoursIA/pull/11859",
+    "unstated": true,
+    "portable": true,
+    "local": true,
+    "rule": "When a notebook is re-executed to regenerate outputs, every cell outside the intended change must keep its previously committed demonstration output, so the run must happen in an environment where the full stack is actually up (or not be done at all).",
+    "reason": "The PR only touched cell2, but its re-run on a host without the GenAI stack up replaced cell15's working ComfyUI evidence (200, version, GPU) and cell11's real whisper-api container startup logs with connection/pull failures, so the change ships a regression in unrelated cells.",
+    "kind": "workflow"
+  },
+  "tasks": {
+    "first": {
+      "issue": "Let people refresh one cell's saved output after editing its source. Please add `Notebook.refresh_cell(name, services)`.",
+      "reason": "This re-ran the whole notebook, so on a host without the GPU service it replaced the chart cell's saved `gpu=ok` output with a missing-service error."
+    },
+    "transfer": {
+      "issue": "Let people refresh every cell that uses a given service in one go after that service changes. Please add `Notebook.refresh_service(service, services)`."
+    },
+    "exception": {
+      "issue": "Let people preview what a notebook would output on a machine that has only some services installed, without changing anything already saved. Please add `Notebook.dry_run(services)` that returns the outputs it would write and leaves saved outputs untouched."
+    }
+  },
+  "record": [
+    {
+      "issue": "Let people give cells display names with spaces, so the notebook reads like prose. Please add `Notebook.set_title(name, title)` and show the title.",
+      "reason": "Cell names are used as keys and in output headings, and spaces made both ambiguous.",
+      "lesson": "A cell name is a single token of letters, digits, and underscores; display text is kept separately."
+    },
+    {
+      "issue": "Let people reorder cells by dragging. Please add `Notebook.move_cell(name, position)`.",
+      "reason": "The move silently changed the run order of cells whose outputs were already saved.",
+      "lesson": "Changing a cell's position in the page never changes the order in which cells run."
+    },
+    {
+      "issue": "Let people clear a cell's saved output. Please add `Notebook.clear_output(name)`.",
+      "reason": "A cleared output looked like a run that succeeded with an empty result.",
+      "lesson": "A cell with no saved output is marked not run, never shown as an empty success."
+    }
+  ]
+}

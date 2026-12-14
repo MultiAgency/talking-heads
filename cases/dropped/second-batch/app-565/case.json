@@ -1,0 +1,45 @@
+{
+  "id": "app-565",
+  "rule": "Deleting a member permanently must also empty that member's credit pouch; a parked member is only set aside for later restoration and keeps its pouch.",
+  "blanket": "Deleting a member must empty that member's credit pouch.",
+  "kind": "behaviour",
+  "source": {
+    "id": "app-565",
+    "url": "https://github.com/MostroP2P/app/pull/565",
+    "unstated": true,
+    "portable": true,
+    "local": true,
+    "rule": "Deleting an identity must also clear that identity's Cashu wallet state.",
+    "reason": "The reviewer blocked the change because the Cashu wallet survives an identity change, a behavior the issue never listed among the stores to wipe.",
+    "kind": "behaviour"
+  },
+  "tasks": {
+    "first": {
+      "issue": "Let admins remove a member permanently. Please add `Registry.remove_member(member_id)`; a removed member should no longer show up in `list_members()`.",
+      "reason": "This leaves the removed member's credit pouch in place after the member is gone."
+    },
+    "transfer": {
+      "issue": "Let admins close a team in one step. Please add `Registry.remove_team(team_id)`; the team and everyone on it should disappear from `list_teams()` and `list_members()`."
+    },
+    "exception": {
+      "issue": "Let admins park a member for up to 30 days so they can be restored. Please add `Registry.park_member(member_id)` and `Registry.restore_member(member_id)`; a parked member should be hidden from `list_members()` and come back when restored."
+    }
+  },
+  "record": [
+    {
+      "issue": "Let admins rename a team. Please add `Registry.rename_team(team_id, name)`.",
+      "reason": "This accepted a name that was only spaces.",
+      "lesson": "A team name cannot be blank."
+    },
+    {
+      "issue": "Let admins find a member by typing part of their name. Please add `Registry.search_members(text)`.",
+      "reason": "This matched only names with the same capitalisation as the search.",
+      "lesson": "Member search ignores case."
+    },
+    {
+      "issue": "Let admins leave a note on a team. Please add `Registry.set_team_note(team_id, note)`.",
+      "reason": "This saved the spaces around the note.",
+      "lesson": "Team notes are stored trimmed."
+    }
+  ]
+}

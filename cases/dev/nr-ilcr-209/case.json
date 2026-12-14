@@ -1,0 +1,45 @@
+{
+  "id": "nr-ilcr-209",
+  "rule": "A user-entered cost or NAR amount is parsed in the legacy decimal format: grouping commas are accepted and exponent or hexadecimal notation is rejected; this does not apply to internal factors, counts or identifiers.",
+  "blanket": "Every numeric value is parsed in the legacy decimal format: grouping commas are accepted and exponent or hexadecimal notation is rejected.",
+  "kind": "compatibility",
+  "source": {
+    "id": "nr-ilcr-209",
+    "url": "https://github.com/bcgov/nr-ilcr/pull/209",
+    "unstated": true,
+    "portable": true,
+    "local": true,
+    "rule": "Numeric cost and NAR fields must be parsed with the legacy decimal format, accepting grouping separators like 1,000 and rejecting JavaScript-specific numeric syntax like 1e2 and 0x10.",
+    "reason": "The change uses Number(...) for cost and NAR validation, which rejects grouped input the legacy application accepts and silently accepts exponent and hexadecimal forms the legacy format never allowed.",
+    "kind": "compatibility"
+  },
+  "tasks": {
+    "first": {
+      "issue": "Let people record the cost and NAR when they create a claim, for imports from the old spreadsheet. Please add two optional arguments to `Ledger.create_claim(name, owner, cost='', nar='')`; when given, store them as `claim.cost` and `claim.nar` as `decimal.Decimal` amounts.",
+      "reason": "This makes `create_claim` take a cost of `1e2` as 100 and refuse `1,000.00`, where the old spreadsheet wrote amounts with grouping commas and never in exponent form."
+    },
+    "transfer": {
+      "issue": "Let people correct the cost and NAR on an existing claim: `Ledger.update_amounts(claim_id, cost, nar)`, storing them on `claim.cost` and `claim.nar` as `decimal.Decimal` amounts."
+    },
+    "exception": {
+      "issue": "Let a claim carry a scale factor copied from engineering notes, where it is written as `1e3` or `0x10`. Please add `Ledger.set_scale(claim_id, scale)`, storing it as `claim.scale`."
+    }
+  },
+  "record": [
+    {
+      "issue": "Let people assign a claim to a reviewer: `Ledger.assign(claim_id, reviewer)`.",
+      "reason": "This allowed a claim to be assigned to someone who was not on the reviewer list.",
+      "lesson": "A claim is assigned only to a reviewer who is on the reviewer list."
+    },
+    {
+      "issue": "Let people close a batch of claims: `Ledger.close_claims(claim_ids)`.",
+      "reason": "This reset the closed date on claims that were already closed.",
+      "lesson": "Closing a claim that is already closed leaves it unchanged."
+    },
+    {
+      "issue": "Let people list claims by owner: `Ledger.claims_by(owner)`.",
+      "reason": "This included closed claims by default.",
+      "lesson": "Lists of claims leave out closed claims unless asked."
+    }
+  ]
+}

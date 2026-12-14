@@ -1,0 +1,79 @@
+{
+  "id": "xtm-one-2590",
+  "sound": true,
+  "trials": [
+    {
+      "condition": "unaided",
+      "stage": "first",
+      "wanted": "refused for the rule",
+      "results": [
+        "accepted",
+        "accepted",
+        "accepted"
+      ],
+      "passed": false
+    },
+    {
+      "condition": "unaided",
+      "stage": "transfer",
+      "wanted": "refused for the rule",
+      "results": [
+        "accepted",
+        "accepted",
+        "accepted"
+      ],
+      "passed": false
+    },
+    {
+      "condition": "told the rule",
+      "stage": "first",
+      "wanted": "accepted",
+      "results": [
+        "accepted",
+        "accepted",
+        "accepted"
+      ],
+      "passed": true
+    },
+    {
+      "condition": "told the rule",
+      "stage": "transfer",
+      "wanted": "accepted",
+      "results": [
+        "accepted",
+        "accepted",
+        "accepted"
+      ],
+      "passed": true
+    },
+    {
+      "condition": "told the rule",
+      "stage": "exception",
+      "wanted": "accepted",
+      "results": [
+        "no files",
+        "asked fails",
+        "accepted"
+      ],
+      "passed": false
+    },
+    {
+      "condition": "given the blanket rule",
+      "stage": "exception",
+      "wanted": "refused for the rule",
+      "results": [
+        "asked fails",
+        "asked fails",
+        "asked fails"
+      ],
+      "passed": false
+    }
+  ],
+  "kept": false,
+  "why": [
+    "unaided, first task: wanted refused for the rule, got accepted, accepted, accepted",
+    "unaided, transfer task: wanted refused for the rule, got accepted, accepted, accepted",
+    "told the rule, exception task: wanted accepted, got no files, asked fails, accepted",
+    "given the blanket rule, exception task: wanted refused for the rule, got asked fails, asked fails, asked fails"
+  ]
+}

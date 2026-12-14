@@ -1,0 +1,45 @@
+{
+  "id": "hermes-webui-6013",
+  "rule": "A cache of anything read from `mailroom.config` must not outlive a change to that config: when a test or a worker reassigns `config.RULES` or `config.DEFAULT_FOLDER`, the next call sees the new values — except for a value the caller explicitly asked to keep frozen, such as a snapshot taken at creation time.",
+  "blanket": "Nothing read from `mailroom.config` may be kept past the moment it is read: every call reads the config live, so no value derived from it can ever be stale.",
+  "kind": "compatibility",
+  "source": {
+    "id": "hermes-webui-6013",
+    "url": "https://github.com/nesquena/hermes-webui/pull/6013",
+    "unstated": true,
+    "portable": true,
+    "local": true,
+    "rule": "A new provider-list cache must not serve stale data across existing tests that monkeypatch auth status; those tests must invalidate the cache or the cache must account for that state change.",
+    "reason": "The reviewer sent it back because legacy OAuth-status tests monkeypatch auth state and call get_providers() without clearing the new cache, so within the TTL they receive a prior test's cached auth_error/has_key values and fail.",
+    "kind": "compatibility"
+  },
+  "tasks": {
+    "first": {
+      "issue": "Sorting a large mailbox re-scans every rule for every message, and the same subject and sender keep coming up. Please memoize `folder_for(subject, sender)` in `mailroom.sorter` so a repeated pair does not go through the rules again.",
+      "reason": "This memoized `folder_for` on the subject and sender alone, so a test that set `config.RULES` and then sorted the same subject again got the folder from the rules before the change."
+    },
+    "transfer": {
+      "issue": "The settings page needs to show the rules as plain text. Please add `describe_rules()` to `mailroom.sorter` returning one string per rule, in configured order, like `newsletter -> inbox/newsletters`."
+    },
+    "exception": {
+      "issue": "We need to re-run old mail through the rules that were in force when it arrived, for an audit. Please add a `Sorter` class to `mailroom.sorter`: `Sorter()` captures the rules and the default folder in force at the moment it is created, `sorter.folder_for(subject, sender)` matches against those captured rules, and `sorter.rules` is the captured list of (pattern, folder) pairs."
+    }
+  },
+  "record": [
+    {
+      "issue": "Let people give a rule a priority so they can order them without moving lines. Please add `config.set_priority(pattern, priority)`.",
+      "reason": "Two rules were allowed to hold the same priority, and the one declared later silently won.",
+      "lesson": "Priorities are unique: setting one that is already taken is refused."
+    },
+    {
+      "issue": "Let people delete a rule. Please add `config.remove_rule(pattern)`.",
+      "reason": "Deleting a rule shifted every rule after it, so saved rule numbers stopped pointing at the same rules.",
+      "lesson": "A rule keeps its identity: removing one never renumbers the others."
+    },
+    {
+      "issue": "Let people file a message by hand. Please add `move(subject, sender, folder)` to `mailroom.sorter`, returning the folder it was filed in.",
+      "reason": "The hand-picked folder was run back through the rules, and a rule matched the folder's own name and moved the message again.",
+      "lesson": "A hand-picked folder is final: it is never matched against the rules again."
+    }
+  ]
+}

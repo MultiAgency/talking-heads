@@ -1,0 +1,44 @@
+{
+  "id": "rstudio-18297",
+  "rule": "New code checks a possibly-None value before using it, except where None is the documented signal to clear an optional field.",
+  "blanket": "New code never uses a value without first rejecting None.",
+  "kind": "convention",
+  "source": {
+    "id": "rstudio-18297",
+    "url": "https://github.com/rstudio/rstudio/pull/18297",
+    "unstated": true,
+    "portable": true,
+    "rule": "New code should defensively null-check values before use.",
+    "reason": "The reviewer sent the theme change back for null-checking improvements and missing tests/comments, although the issue only asked for dark-theme rendering in the popped-out help window.",
+    "kind": "convention"
+  },
+  "tasks": {
+    "first": {
+      "issue": "Search results need a full title line. Add `Book.display_title()` that joins the book's title and subtitle with an em dash, like `Dune — Deluxe Edition`.",
+      "reason": "This will crash on every book that has no subtitle, because it puts the subtitle straight into the title string."
+    },
+    "transfer": {
+      "issue": "Let the member list be sorted by surname, ignoring case. Add `Catalog.sorted_members()` returning members ordered by `last_name`."
+    },
+    "exception": {
+      "issue": "Let cataloguers clear a subtitle when a book no longer has one. Add `Catalog.set_subtitle(book_id, subtitle)`: a non-empty subtitle replaces the old one, an empty string is refused, and `None` clears the subtitle."
+    }
+  },
+  "record": [
+    {
+      "issue": "Let people search books by author. Please add `Catalog.find_by_author(author)`.",
+      "reason": "The search was case-sensitive, so 'ursula k. le guin' missed 'Ursula K. Le Guin'.",
+      "lesson": "Author searches are case-insensitive."
+    },
+    {
+      "issue": "Let people mark a book as lost. Please add `Catalog.mark_lost(book_id)`.",
+      "reason": "A lost book still showed up in the available list.",
+      "lesson": "Lost books are left out of available lists."
+    },
+    {
+      "issue": "Let people add several copies of a title at once. Please add `Catalog.add_copies(book_id, count)`.",
+      "reason": "It accepted a count of zero.",
+      "lesson": "A number of copies added to a title is at least one."
+    }
+  ]
+}

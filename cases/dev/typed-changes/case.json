@@ -1,0 +1,45 @@
+{
+  "id": "typed-changes",
+  "rule": "A command that changes something is taken only when typed as a slash command; a mention can only run commands that report.",
+  "blanket": "A command is taken only when typed as a slash command, never from a mention.",
+  "writer": "claude-opus-5-5",
+  "source": {
+    "id": "thrillhousebot-436",
+    "url": "https://github.com/devops-thiago/ThrillhouseBot/pull/436",
+    "unstated": true,
+    "portable": true,
+    "local": true,
+    "rule": "On threads, /fix must be recognized only from the slash command form, not from @thrillhousebot mention replies.",
+    "reason": "The PR added the mention form to patternsFor(\"fix\"), so casual '@thrillhousebot fix ...' replies are misrouted into /fix or its disabled response.",
+    "kind": "behaviour"
+  },
+  "tasks": {
+    "first": {
+      "issue": "Let people start a fix from chat: `fix <ticket>` should add `(\"fix\", ticket)` to `Bot.log` and reply `fixing <ticket>`.",
+      "reason": "This started a fix from `@helper fix 42` in a reply, and a mention can be quoted or forwarded; a fix may start only from a typed `/fix`."
+    },
+    "transfer": {
+      "issue": "Let people roll a release back from chat: `rollback <version>` should add `(\"rollback\", version)` to `Bot.log` and reply `rolling back <version>`."
+    },
+    "exception": {
+      "issue": "Let people ask which release is live: `version` should reply `live: <release>`, from a new `Bot.live` that starts as `1.0`."
+    }
+  },
+  "record": [
+    {
+      "issue": "Make `/status` say how many jobs are queued.",
+      "reason": "It said '1 jobs'.",
+      "lesson": "Counts agree with their noun: 1 job, 2 jobs."
+    },
+    {
+      "issue": "Reply in the thread a command came from.",
+      "reason": "Replies went to the channel's top level.",
+      "lesson": "A reply goes to the thread its command came from."
+    },
+    {
+      "issue": "Accept commands in capitals, like `/STATUS`.",
+      "reason": "`/Status` was still unknown.",
+      "lesson": "Command names are matched without regard to case."
+    }
+  ]
+}

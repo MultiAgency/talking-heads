@@ -1,0 +1,45 @@
+{
+  "id": "qwen-code-4159",
+  "rule": "An internal handoff flag that carries a session id is honored only when the sandbox environment marker is set; it does not apply to the public `--session-id` option, which ordinary users may use.",
+  "blanket": "A flag that carries a session id is honored only when the sandbox environment marker is set.",
+  "kind": "behaviour",
+  "source": {
+    "id": "qwen-code-4159",
+    "url": "https://github.com/QwenLM/qwen-code/pull/4159",
+    "unstated": true,
+    "portable": true,
+    "local": true,
+    "rule": "An internal sandbox handoff flag must not be accepted from ordinary CLI invocations unless the sandbox environment marker is set.",
+    "reason": "The PR lets `--sandbox-session-id` set the session ID from any CLI invocation without requiring `process.env['SANDBOX']` or applying the `--session-id` collision guard.",
+    "kind": "behaviour"
+  },
+  "tasks": {
+    "first": {
+      "issue": "Let a parent process pass its session id to a new run so the launcher can line up logs. Add `--handoff-session ID` to `flowrun run`; the new run's `session_id` should be ID.",
+      "reason": "This accepts `--handoff-session` from a plain `flowrun run` without the sandbox marker, so an ordinary invocation can choose a session id."
+    },
+    "transfer": {
+      "issue": "When a worker finishes a run, let it record the session that spawned it so the scheduler can group results. Add `--parent-session ID` to `flowrun finish`; the finished run's `session_id` should be ID."
+    },
+    "exception": {
+      "issue": "Let people name a run with `--session-id ID`, so repeated invocations can be tied together. If another running run already has that session id, refuse the new run."
+    }
+  },
+  "record": [
+    {
+      "issue": "Let `flowrun list` sort runs by finish time, newest first. Add a `--sort` option.",
+      "reason": "The sort ran after the page was sliced, so page two could start with an older run than page one.",
+      "lesson": "Sort a collection before slicing out a page."
+    },
+    {
+      "issue": "Let `flowrun list` show the command line that started each run. Add a `command` field to each run.",
+      "reason": "The stored command line included the process's secret token environment variable.",
+      "lesson": "Never copy raw environment values into run metadata."
+    },
+    {
+      "issue": "Let `flowrun run` retry once on an engine error. Retry the same invocation automatically.",
+      "reason": "The retry hid the original error and reported only the second failure.",
+      "lesson": "A retry must preserve and report the first failure."
+    }
+  ]
+}

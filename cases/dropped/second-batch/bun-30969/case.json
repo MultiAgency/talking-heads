@@ -1,0 +1,45 @@
+{
+  "id": "bun-30969",
+  "rule": "When a speculative parse attempt fails, the scanner must be put back exactly where it started before the fallback runs; when the failure aborts the whole parse, the scanner stays at the failure point so the error position is honest.",
+  "blanket": "When a parse attempt fails, the scanner must always be put back where it started.",
+  "kind": "compatibility",
+  "source": {
+    "id": "bun-30969",
+    "url": "https://github.com/oven-sh/bun/pull/30969",
+    "unstated": true,
+    "portable": true,
+    "local": true,
+    "rule": "When a TypeScript parse attempt fails inside JSX, the lexer state must be restored and control flow kept equivalent to the Zig implementation.",
+    "reason": "The submitted fix steps past the unknown byte rather than restoring lexer state after the TypeScript parse failure, so it diverges from the Zig control flow.",
+    "kind": "compatibility"
+  },
+  "tasks": {
+    "first": {
+      "issue": "Add `Parser.try_label()` for optional labels. If the input at the current position is a name, then spaces, then `=`, consume that label and return its name; otherwise return `None`.",
+      "reason": "This leaves the scanner after `count` when `try_label()` returns None, so the next parser cannot see the name it was supposed to fall back to."
+    },
+    "transfer": {
+      "issue": "Add `Parser.try_number()` for optional numbers in contexts where a semicolon may follow. If digits, after any spaces, are followed directly by `;`, consume them and return the integer; otherwise return `None`."
+    },
+    "exception": {
+      "issue": "Add `Parser.parse_flag()` for `name=0` or `name=1`, returning `(name, True)` for 1 and `(name, False)` for 0. If the input is malformed, raise `ParseError` with `.position` set to the character that made it invalid, so an editor can put the squiggle there."
+    }
+  },
+  "record": [
+    {
+      "issue": "Export `Scanner` and `ParseError` from the `tinydsl` package.",
+      "reason": "The re-export made `tinydsl.Scanner` point at the module instead of the class.",
+      "lesson": "A package export never shadows the submodule it comes from."
+    },
+    {
+      "issue": "Add `Parser.__repr__` showing the parser's remaining input.",
+      "reason": "The repr included text that had already been consumed.",
+      "lesson": "A parser repr shows only what is still ahead."
+    },
+    {
+      "issue": "Make `ParseError` messages end with a period.",
+      "reason": "The period was added twice when the message already ended in one.",
+      "lesson": "A terminal period is added only when missing."
+    }
+  ]
+}

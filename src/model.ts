@@ -14,7 +14,7 @@ const NO_REASONING_EFFORT: ReadonlySet<string> = new Set([MODELS.claude]);
 const MARKED_CACHE: ReadonlySet<string> = new Set([MODELS.claude]);
 const CACHE_MARKS = 3;
 
-export type Role = "author" | "customer" | "interviewer" | "builder";
+export type Role = "author" | "customer" | "interviewer" | "builder" | "contractor";
 export type Message = { readonly role: "system" | "user" | "assistant"; readonly content: string | readonly string[] };
 export type Reply = { readonly text: string; readonly tokens: number; readonly cached: number; readonly model: string };
 

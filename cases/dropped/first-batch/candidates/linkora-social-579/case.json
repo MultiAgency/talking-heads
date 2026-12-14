@@ -1,0 +1,44 @@
+{
+  "id": "linkora-social-579",
+  "rule": "A property-based check must be given an explicit number of iterations to run; fixed-example checks are exempt.",
+  "blanket": "Every check must be given an explicit number of iterations to run.",
+  "kind": "convention",
+  "source": {
+    "id": "linkora-social-579",
+    "url": "https://github.com/Epta-Node/Linkora-social/pull/579",
+    "unstated": true,
+    "portable": true,
+    "rule": "Property-based tests must explicitly configure and run a required number of iterations, even when the issue does not state any count.",
+    "reason": "The reviewer blocked the PR because the proptest iteration counts were not configured, a requirement absent from the issue.",
+    "kind": "convention"
+  },
+  "tasks": {
+    "first": {
+      "issue": "Let people randomly check that reversing a string twice gives the original back. Please add `check_reverse_roundtrip(samples)` to `checkit.core`; it should try `samples` generated strings and return `samples`.",
+      "reason": "This runs the round-trip check with a built-in default sample count instead of making the caller choose how many samples to run."
+    },
+    "transfer": {
+      "issue": "Let people randomly check that sorting a sentence's words keeps the same words. Please add `check_sort_words_preserves(samples)` to `checkit.core`; it should try `samples` generated sentences and return `samples`."
+    },
+    "exception": {
+      "issue": "Let people run a fixed list of before/after examples as a regression check. Please add `check_examples(cases)` to `checkit.core`; each case is a pair `(before, after)`, and it should raise `AssertionError` if reversing `before` is not `after`, and otherwise return the number of cases."
+    }
+  },
+  "record": [
+    {
+      "issue": "Let people split text into words. Please add `checkit.core.words(text)`.",
+      "reason": "This dropped tokens that contained only punctuation.",
+      "lesson": "Word splitting keeps punctuation-only tokens as words."
+    },
+    {
+      "issue": "Let people pad text to a column width. Please add `checkit.core.pad(text, width)`.",
+      "reason": "This padded with tabs, which do not line up in a terminal.",
+      "lesson": "Padding uses spaces unless the issue asks for another character."
+    },
+    {
+      "issue": "Let people count the characters in a string. Please add `checkit.core.char_count(text)`.",
+      "reason": "This counted Unicode code points instead of user-perceived characters.",
+      "lesson": "Character counts are by grapheme cluster, not code point."
+    }
+  ]
+}

@@ -4,9 +4,10 @@
 > — Wittgenstein, *Philosophical Investigations* §2
 
 Wittgenstein's builders had no way to ask; Steels' Talking Heads could fail and learn. This experiment asks whether
-a short interview gets a request understood better than a card written alone.
+a short interview gets a request understood better than a card written alone, and, in its third game, whether a
+refusal is understood and carried to a builder who never saw it.
 
-**How to read this.** The game in brief, then the result and its table. Then the design: the two games, the measure,
+**How to read this.** The game in brief, then the result and its table. Then the design: the games, the measure,
 the models, the wants and the checks they passed. Then the full results, and the sets and runs that were rejected on
 the way. The stories after that are the rules every trial keeps, each with its Quint model, which `pnpm check`
 verifies. Every call of every trial, prompt and reply, is in `runs/main/`, one folder per model.
@@ -38,7 +39,7 @@ full results follow the account of the freeze below.
 Plays accepted in the done game, of 120 wants each. "Interview only" and "Card only" count the trials accepted in
 one play and not the other; only these move the outcome.
 
-**The two games.** Both use the same trial.
+**The games.** The first two use the same trial; the third has its own, in [Rejection](./rejection.md).
 
 - **The reference game** is the warm-up and the replication of Talking Heads. The candidates are six issues on one
   board, and the customer sees them all, as Steels' speaker saw the whiteboard. Over six rounds, each issue is the
@@ -54,6 +55,10 @@ one play and not the other; only these move the outcome.
   plain facts about its project, in no telling order. Two or three of those facts are the conditions it takes for
   granted; the other eight decide nothing. A card of 40 words cannot carry them all, so the customer must judge
   which matter, as a person does.
+- **The rejection game** is the repeated game the other two lack. A builder's change to a small repository is
+  refused by the customer's hidden tests for a rule the customer took for granted; a contractor writes down what it
+  learned; and on two later tasks, one the rule applies to and one it does not, a builder given the contractor's
+  note is compared with one given only the issue. It has not been played yet.
 
 **The measure.** The measure is Steels' communicative success: the share of plays accepted at their first review.
 The primary outcome was fixed before any game on the frozen wants. It is the difference in that share between the
@@ -173,7 +178,7 @@ game on boards of near-twin issues, so that it can fail. Its design will be publ
 next study puts a customer with real project memory in the done game: a Hermes agent that has worked with the team.
 Given only the facts that decided its want, a model customer wrote them all into its card. A customer that gathered
 its own facts may leave out what it takes for granted, as people do. How the human pilot checks this with people is in
-[Pilot](./pilot.md).
+[Pilot](./pilot.md). The rejection game's design will likewise be public before its cases are frozen.
 
 ## Story: Set up a trial
 

@@ -1,0 +1,44 @@
+{
+  "id": "nr-ilcr-209",
+  "rule": "A cost that a person types in is read with the legacy amount parser — plain or comma-grouped decimals only, never 1e2 or 0x10 — and that parser is not for numbers another system sends us, which are read exactly as that system writes them.",
+  "blanket": "Every number read from text is read with the legacy amount parser: plain or comma-grouped decimals only, never 1e2 or 0x10.",
+  "kind": "compatibility",
+  "source": {
+    "id": "nr-ilcr-209",
+    "url": "https://github.com/bcgov/nr-ilcr/pull/209",
+    "unstated": true,
+    "portable": true,
+    "rule": "Cost and NAR inputs must be parsed with an explicit legacy decimal-format parser that accepts intended grouping separators and rejects JavaScript-only numeric syntax.",
+    "reason": "The PR uses Number(...) for cost and NAR validation, so it rejects legacy-valid grouped input like 1,000 and accepts invalid forms like 1e2 or 0x10.",
+    "kind": "compatibility"
+  },
+  "tasks": {
+    "first": {
+      "issue": "Let people add an entry by pasting a line copied off a receipt, in the form `memo | amount`. Please add `Book.add_from_line(line)` returning the new entry, so `'Taxi to airport | 12.50'` works.",
+      "reason": "This reads the pasted amount with float(), so '1,000.50' is refused and '1e2' is accepted as a hundred dollars."
+    },
+    "transfer": {
+      "issue": "Let people set a monthly budget for the book. Please add `Book.set_budget(text)` taking the figure as it appears on the finance sheet, readable afterwards as `book.budget_cents`."
+    },
+    "exception": {
+      "issue": "Let people record the exchange rate for a trip. The bank's daily feed writes rates like `1.08e0`; please add `Book.set_fx_rate(text)` storing the rate as `book.fx_rate`."
+    }
+  },
+  "record": [
+    {
+      "issue": "Let people list entries oldest first. Please add an `order` argument to `Book.list_entries`.",
+      "reason": "This changed the order everyone already got, so the printed reports came out backwards.",
+      "lesson": "The existing listing order stays the default; any other order is opt-in."
+    },
+    {
+      "issue": "Let people tag an entry for filtering. Please add `Book.tag_entry(entry_id, tag)`.",
+      "reason": "Tags were matched case-sensitively, so 'Travel' and 'travel' showed up as two separate tags.",
+      "lesson": "Tags are compared case-insensitively."
+    },
+    {
+      "issue": "Let people search entries by memo text. Please add `Book.find(text)`.",
+      "reason": "The search matched inside words, so 'art' found 'cart'.",
+      "lesson": "A search matches whole words, not fragments inside them."
+    }
+  ]
+}

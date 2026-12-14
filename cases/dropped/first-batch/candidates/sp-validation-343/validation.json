@@ -1,0 +1,11 @@
+{
+  "id": "sp-validation-343",
+  "sound": false,
+  "trials": [],
+  "kept": false,
+  "why": [
+    "first: the hidden tests use a name the builder is never shown",
+    "transfer: the hidden tests use a name the builder is never shown",
+    "exception: the hidden tests use a name the builder is never shown"
+  ]
+}

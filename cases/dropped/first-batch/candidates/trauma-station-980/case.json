@@ -1,0 +1,44 @@
+{
+  "id": "trauma-station-980",
+  "rule": "A damage bonus a fighter carries rides on every blow that fighter lands, strike and slam alike; it does not reach damage the fighter did not strike, such as a bomb's blast.",
+  "blanket": "A damage bonus a fighter carries rides on every damage number that fighter causes, blows and bombs alike.",
+  "kind": "behaviour",
+  "source": {
+    "id": "trauma-station-980",
+    "url": "https://github.com/Trauma-Station/Trauma-Station/pull/980",
+    "unstated": true,
+    "portable": true,
+    "rule": "Outgoing damage modifiers must apply to both light and heavy attacks, not only light attacks.",
+    "reason": "The change applied the outgoing modifier only in the light-attack path and directly mutated component.Damage, so the reviewer says heavy attacks are broken and shared component data may be overwritten.",
+    "kind": "behaviour"
+  },
+  "tasks": {
+    "first": {
+      "issue": "Let an ally rally a fighter before a push. Please add `Arena.rally(fighter_id, amount)`: from then on, every blow that fighter lands deals `amount` extra damage. Rallies stack.",
+      "reason": "This added the rally bonus only where `strike` computes damage, so a rallied fighter's slam still lands for the unbuffed amount."
+    },
+    "transfer": {
+      "issue": "Let a fighter swing at everything around them, for when they are surrounded. Please add `Arena.sweep(attacker_id)`: it hits every other fighter in the arena once and returns a dict mapping fighter id to the damage that fighter took."
+    },
+    "exception": {
+      "issue": "Let fighters throw a fire bomb at someone. Please add `Arena.throw_bomb(thrower_id, target_id)`: the target loses 6 health. Bomb crates are standard issue - every fighter throws the same bomb, and the encounter notes are written against that flat 6."
+    }
+  },
+  "record": [
+    {
+      "issue": "Let the roster show fighters in the order they joined, so the campaign log lines up. Please add `Arena.roster()`.",
+      "reason": "This sorted the roster by name, so the order changed every time a fighter was renamed.",
+      "lesson": "A listing's order comes from ids, never from names."
+    },
+    {
+      "issue": "Let a fighter be retired from the arena when a player leaves the campaign. Please add `Arena.retire(fighter_id)`.",
+      "reason": "This renumbered the fighters after the retired one, so old encounter notes pointed at the wrong fighter.",
+      "lesson": "Ids are permanent: removing one record never renumbers another."
+    },
+    {
+      "issue": "Let fighters be recruited with a nickname for the scoreboard. Please add a `nickname` argument to `Arena.recruit`.",
+      "reason": "This stored the nickname with its surrounding spaces, so `Bo ` and `Bo` showed up as two different fighters on the scoreboard.",
+      "lesson": "Free text is trimmed before it is stored."
+    }
+  ]
+}

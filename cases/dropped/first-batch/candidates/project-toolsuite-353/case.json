@@ -1,0 +1,44 @@
+{
+  "id": "project-toolsuite-353",
+  "rule": "Theme scripts that prevent a flash of unstyled content must be loaded in the document head, not at the end of the body, except for scripts that only run after the page has loaded and do not affect its initial appearance.",
+  "blanket": "Theme scripts that prevent a flash of unstyled content must be loaded in the document head, not at the end of the body.",
+  "kind": "convention",
+  "source": {
+    "id": "project-toolsuite-353",
+    "url": "https://github.com/Winter262005/Project-Toolsuite/pull/353",
+    "unstated": true,
+    "portable": true,
+    "rule": "Theme scripts that prevent FOUC must be loaded in the document head, not at the end of the body.",
+    "reason": "The reviewer sent the change back because the theme.js script was placed at the bottom of the body instead of in the head, which risks a white flash for dark-theme users.",
+    "kind": "convention"
+  },
+  "tasks": {
+    "first": {
+      "issue": "Add a dark theme. Please add `Page.use_dark_theme()` which includes the script `theme-dark.js` so the page can use dark colors.",
+      "reason": "This puts the theme script at the end of the body, so dark-theme users see a white flash before it runs."
+    },
+    "transfer": {
+      "issue": "Add a high-contrast mode for accessibility. Please add `Page.use_high_contrast()` which includes the script `contrast-high.js`."
+    },
+    "exception": {
+      "issue": "Add copy buttons to code blocks. Please add `Page.enable_copy_buttons()` which includes `copy-buttons.js`; the script only needs to attach click handlers to code blocks after the page has loaded."
+    }
+  },
+  "record": [
+    {
+      "issue": "Let people mark a page as a draft. Please add `Page.set_draft(True)`.",
+      "reason": "Draft pages were still included in the sitemap.",
+      "lesson": "Draft pages are excluded from generated indexes."
+    },
+    {
+      "issue": "Let pages have a custom 404 message. Please add `Page.set_not_found(text)`.",
+      "reason": "The 404 message was shown on every page, not just the 404 page.",
+      "lesson": "A 404 message belongs only on the not-found page."
+    },
+    {
+      "issue": "Add a `Page.summary()` that returns the first paragraph.",
+      "reason": "The summary included HTML tags.",
+      "lesson": "Summaries are plain text, with tags stripped."
+    }
+  ]
+}

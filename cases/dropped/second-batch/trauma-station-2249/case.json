@@ -1,0 +1,45 @@
+{
+  "id": "trauma-station-2249",
+  "rule": "A phone may become portable only from a rotary holder or from one of the person's actual hand container IDs (as listed in Person.hand_container_ids), not from arbitrary containers; the rule does not apply to items that are not phones.",
+  "blanket": "An item may become portable only from a rotary holder or from one of the person's actual hand container IDs, not from arbitrary containers.",
+  "kind": "behaviour",
+  "source": {
+    "id": "trauma-station-2249",
+    "url": "https://github.com/Trauma-Station/Trauma-Station/pull/2249",
+    "unstated": true,
+    "portable": true,
+    "local": true,
+    "rule": "A phone should become portable only from a rotary phone holder or from one of the owner's actual hand container IDs obtained via HandsComponent, not from arbitrary containers.",
+    "reason": "The current change would allow phones to be made portable from non-hand containers such as surgical implant slots and would miss alternate hand slots like middle hands or harmpack.",
+    "kind": "behaviour"
+  },
+  "tasks": {
+    "first": {
+      "issue": "Let people pick up a phone. Please add `Store.pick_up(item_id, person_id)`.",
+      "reason": "This would let someone pick up a phone from a surgical implant slot."
+    },
+    "transfer": {
+      "issue": "Let people hand a phone to another person. Please add `Store.hand_over(item_id, from_person_id, to_person_id)`."
+    },
+    "exception": {
+      "issue": "Let people pick up a radio. Please add `Store.pick_up_radio(item_id, person_id)`."
+    }
+  },
+  "record": [
+    {
+      "issue": "Let people rename a container. Please add `Store.rename_container(container_id, name)`.",
+      "reason": "This allowed a container to be renamed to an empty string.",
+      "lesson": "Container names must not be blank."
+    },
+    {
+      "issue": "Show how many items are in a container. Please add `Store.count_items(container_id)`.",
+      "reason": "The count included items that had been moved to another container.",
+      "lesson": "Counts only include items currently in the container."
+    },
+    {
+      "issue": "Let people delete an item. Please add `Store.delete_item(item_id)`.",
+      "reason": "A deleted item's id was reused for the next item.",
+      "lesson": "Ids are never reused: a new item never takes the id of one that was deleted."
+    }
+  ]
+}

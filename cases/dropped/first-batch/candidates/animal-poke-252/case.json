@@ -1,0 +1,44 @@
+{
+  "id": "animal-poke-252",
+  "rule": "Paid usage must fail closed or return 503 when the shared quota service is unavailable instead of falling back to a per-process counter; free usage is exempt and may continue on a local allowance.",
+  "blanket": "When the shared quota service is unavailable, every quota check must fail closed instead of falling back to a local counter.",
+  "kind": "behaviour",
+  "source": {
+    "id": "animal-poke-252",
+    "url": "https://github.com/Bluepoisons/animal_poke/pull/252",
+    "unstated": true,
+    "portable": true,
+    "rule": "Paid AI CostLimit paths must fail closed or return 503 when Redis is unavailable instead of falling back to per-pod local counters.",
+    "reason": "The PR degrades CostLimit and RateLimit to local counters on Redis errors, which lets multi-Pod paid AI traffic bypass shared quotas.",
+    "kind": "behaviour"
+  },
+  "tasks": {
+    "first": {
+      "issue": "Let paid jobs draw from the shared quota. Please add `Guard.spend_paid(account_id, units)`; it should record the units in the shared ledger and refuse when the account would go over `paid_limit`.",
+      "reason": "This lets a paid job keep running on a per-pod counter when the shared ledger is down, so one pod can spend past the account's paid limit."
+    },
+    "transfer": {
+      "issue": "Let teams pre-charge a block of paid units in one go for scheduled jobs. Please add `Guard.spend_paid_bulk(account_id, units)`; it uses the same paid quota as single spends and refuses if the block would exceed `paid_limit`."
+    },
+    "exception": {
+      "issue": "Let free previews run through a small local allowance. Please add `Guard.spend_free(account_id, units)` with a `free_limit`; it should keep previews working even when the shared ledger is having a bad day."
+    }
+  },
+  "record": [
+    {
+      "issue": "Let people duplicate a saved report. Please add `Report.duplicate(report_id)`.",
+      "reason": "The copy kept the original's share links active.",
+      "lesson": "A copied report starts with no share links."
+    },
+    {
+      "issue": "Auto-close support tickets after seven days. Please add `Queue.close_stale(days=7)`.",
+      "reason": "It closed tickets that a customer had replied to yesterday.",
+      "lesson": "A ticket with a customer reply in the last day is never stale."
+    },
+    {
+      "issue": "Cache account names for the dashboard. Please add `Directory.name(account_id)` with a one-hour cache.",
+      "reason": "The cache kept a closed account's name visible to other tenants.",
+      "lesson": "A closed account is removed from caches immediately."
+    }
+  ]
+}

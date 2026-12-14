@@ -1,0 +1,45 @@
+{
+  "id": "compozy-90",
+  "rule": "When a setup run suggests runtime defaults for a repo, the default IDE it proposes must be one of the agents selected in that same run; if no agents are selected, it may propose any IDE.",
+  "blanket": "The default IDE a setup run proposes must be one of the agents selected in that same run.",
+  "kind": "behaviour",
+  "source": {
+    "id": "compozy-90",
+    "url": "https://github.com/compozy/compozy/pull/90",
+    "unstated": true,
+    "portable": true,
+    "local": true,
+    "rule": "When setup suggests repo runtime defaults, the default IDE must be consistent with the agents selected in that same setup run.",
+    "reason": "The new defaults step falls back to Codex even when the user selected only Claude or Cursor, so accepting suggested defaults can save `defaults.ide = \"codex\"`.",
+    "kind": "behaviour"
+  },
+  "tasks": {
+    "first": {
+      "issue": "Let setup suggest repo runtime defaults. Add `Setup.suggest_defaults()` returning a dict with `python` as `'3.12'` and an `ide`.",
+      "reason": "This made the suggested editor Codex even though the run had selected Claude."
+    },
+    "transfer": {
+      "issue": "Let a setup run write a small JSON config for teammates to commit so they start with the same runtime. Add `Setup.write_config(path)` writing `python` as `'3.12'` and an `ide`."
+    },
+    "exception": {
+      "issue": "For repos where the team hasn't chosen any coding agents yet, let setup still suggest a first editor so people can open the repo. Add `Setup.suggest_editor()` returning an editor name; with selected agents it should return one of them."
+    }
+  },
+  "record": [
+    {
+      "issue": "Let setup give a repo a short label. Add `Setup.set_label(label)`.",
+      "reason": "This accepted a label with spaces in it.",
+      "lesson": "A repo label is a single word with no spaces."
+    },
+    {
+      "issue": "Let setup list the files it has touched. Add `Setup.touched_files()`.",
+      "reason": "The list included files outside the repo root.",
+      "lesson": "A setup run only reports files inside its own repo."
+    },
+    {
+      "issue": "Let setup remember when it last ran. Add `Setup.mark_run(day)`.",
+      "reason": "This stored the day as text, so two runs on the same day sorted differently.",
+      "lesson": "Run dates are stored as dates, not free text."
+    }
+  ]
+}

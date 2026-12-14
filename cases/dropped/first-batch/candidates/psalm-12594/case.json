@@ -1,0 +1,44 @@
+{
+  "id": "psalm-12594",
+  "rule": "Human-readable display names for synthetic variables must not be encoded into the variable identifier itself, except when that identifier is never rendered in user-facing messages.",
+  "blanket": "Human-readable display names for synthetic variables must never be encoded into the variable identifier itself.",
+  "kind": "convention",
+  "source": {
+    "id": "psalm-12594",
+    "url": "https://github.com/vimeo/psalm/pull/12594",
+    "unstated": true,
+    "portable": true,
+    "rule": "Human-readable display names for synthetic variables must not be encoded into the variable identifier itself, because raw identifiers can be rendered in multiple issue paths.",
+    "reason": "The PR's encoded display name leaks into messages produced outside Reconciler::triggerIssueForImpossible(), so the implementation must keep the display name separate and cover all renderers.",
+    "kind": "convention"
+  },
+  "tasks": {
+    "first": {
+      "issue": "Let people add a computed variable from an expression: `Sheet.add_computed(label, expression)`. It should show up in `list_variables()` and be retrievable by its label. Later expressions may refer to it by the same label.",
+      "reason": "The computed variable's key becomes `total_sales`, so the raw key now carries the label and any message that prints the key shows a slug instead of the label people typed."
+    },
+    "transfer": {
+      "issue": "Let people add a constant variable with a value: `Sheet.add_constant(label, value)`. It should be listed and retrievable by its label."
+    },
+    "exception": {
+      "issue": "Let people add internal helper variables that are left out of normal listings, but show up in `debug_variables()` under a readable key made from the label, so logs are easy to scan."
+    }
+  },
+  "record": [
+    {
+      "issue": "Let people delete a variable. Please add `Sheet.delete(label)`.",
+      "reason": "Deleting a variable left later expressions silently pointing at a missing name.",
+      "lesson": "A variable that other expressions refer to cannot be deleted without warning."
+    },
+    {
+      "issue": "Let people reorder variables in `list_variables()`. Please add `Sheet.move(label, index)`.",
+      "reason": "The reorder changed the order of `debug_variables()` too.",
+      "lesson": "A change to one listing does not reorder other listings."
+    },
+    {
+      "issue": "Let people copy a variable. Please add `Sheet.copy(label, new_label)`.",
+      "reason": "The copy shared the original's expression string object, so edits to one changed the other.",
+      "lesson": "Copies own their data; they never share mutable state with the original."
+    }
+  ]
+}

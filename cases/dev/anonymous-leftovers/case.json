@@ -1,0 +1,45 @@
+{
+  "id": "anonymous-leftovers",
+  "rule": "Anything kept after a device is deleted carries an anonymous id, never the device's own; records of a device that still exists carry its real id.",
+  "blanket": "A stored record carries an anonymous id, never a device's own.",
+  "writer": "claude-opus-5-5",
+  "source": {
+    "id": "animal-poke-259",
+    "url": "https://github.com/Bluepoisons/animal_poke/pull/259",
+    "unstated": true,
+    "portable": true,
+    "local": true,
+    "rule": "Retained exception records must anonymize personal identifiers such as device_id and disclose retained fields in deletion/export responses.",
+    "reason": "The delete flow leaves raw device_id on financially retained orders without anonymization or retention disclosure, so the reviewer requires at least hashing-anonymization follow-up and explicit response disclosure.",
+    "kind": "behaviour"
+  },
+  "tasks": {
+    "first": {
+      "issue": "Keep crash reports after a device is deleted, so we can still fix the bugs they show: `Store.delete` should leave them in `Store.reports`.",
+      "reason": "The crash reports kept after deleting `d-1` still carried `d-1`, so they still point back to the device."
+    },
+    "transfer": {
+      "issue": "Record purchases: `Store.buy(device_id, item)` adds `{\"device_id\", \"item\"}` to a new `Store.receipts`. Receipts are kept for the tax books, even after the device is deleted."
+    },
+    "exception": {
+      "issue": "Let support leave notes on a device: `Store.note(device_id, text)` adds `{\"device_id\", \"text\"}` to a new `Store.notes`, and `Store.notes_for(device_id)` reads them back."
+    }
+  },
+  "record": [
+    {
+      "issue": "Let people name a device: `rename(device_id, label)`.",
+      "reason": "Labels longer than 40 characters broke the device list.",
+      "lesson": "Device labels are at most 40 characters."
+    },
+    {
+      "issue": "List a user's devices: `devices_of(user)`.",
+      "reason": "The devices came back in a different order each time.",
+      "lesson": "Lists of devices are sorted by id."
+    },
+    {
+      "issue": "Let a device check in: `seen(device_id)`.",
+      "reason": "A check-in from a device that had never registered was accepted.",
+      "lesson": "Only registered devices may check in."
+    }
+  ]
+}

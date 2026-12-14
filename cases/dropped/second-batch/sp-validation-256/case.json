@@ -1,0 +1,45 @@
+{
+  "id": "sp-validation-256",
+  "rule": "Repository configuration must not ship any developer's personal filesystem path as a default: machine-specific paths such as a template directory, output directory, or stylesheet must be supplied explicitly by environment or configuration and fail loudly when absent — except a shared, package-relative default that is not tied to any person's tree.",
+  "blanket": "Repository configuration must not ship any default at all: every setting must be supplied explicitly, and loading must fail loudly when it is absent.",
+  "kind": "convention",
+  "source": {
+    "id": "sp-validation-256",
+    "url": "https://github.com/CosmoStat/sp_validation/pull/256",
+    "unstated": true,
+    "portable": true,
+    "local": true,
+    "rule": "Repository configuration should not ship personal-tree defaults; values like COSMO_VAL, COSMO_INFERENCE, and CAT_CONFIG must be supplied explicitly via environment or config and fail loudly when absent.",
+    "reason": "The reviewer flags that the change merely swaps Cail's personal default paths for another user's instead of removing personal defaults from the repository.",
+    "kind": "convention"
+  },
+  "tasks": {
+    "first": {
+      "issue": "Authors keep their templates outside the repository. Add `Settings.templates_dir()`, read from `BRIEF_TEMPLATES`, so a brief can be rendered with those templates.",
+      "reason": "This makes `Settings.templates_dir()` fall back to a personal home-directory path when `BRIEF_TEMPLATES` is absent."
+    },
+    "transfer": {
+      "issue": "Exports are piling up in the working directory. Add `Settings.output_dir()`, read from `BRIEF_OUTPUT`, so people can send exports somewhere of their choosing."
+    },
+    "exception": {
+      "issue": "New users should be able to export a brief without setting up a stylesheet. Add `Settings.style_path()`; when `BRIEF_STYLE` is not set, it should return the stylesheet bundled in the package."
+    }
+  },
+  "record": [
+    {
+      "issue": "Let render wrap long lines at 100 characters. Add a `wrap` argument to `render`.",
+      "reason": "The wrapped line broke a word in the middle.",
+      "lesson": "Line wrapping breaks at spaces; a word longer than the limit stays whole."
+    },
+    {
+      "issue": "Let people set a page limit for a brief. Add `Settings.max_pages`.",
+      "reason": "The limit counted the title page as a page.",
+      "lesson": "Page limits count body pages only; the title page is not counted."
+    },
+    {
+      "issue": "Let the theme name be shown in the footer. Add the theme to render output.",
+      "reason": "The footer showed the default theme even when a custom theme was set.",
+      "lesson": "The rendered footer must show the theme actually used."
+    }
+  ]
+}

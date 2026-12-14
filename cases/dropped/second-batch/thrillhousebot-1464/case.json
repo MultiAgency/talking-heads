@@ -1,0 +1,45 @@
+{
+  "id": "thrillhousebot-1464",
+  "rule": "Any name that comes from outside the digest — a task title, a tag — may appear in the rendered Markdown only as a scrubbed code span, so it can carry neither hidden or direction-changing characters nor an unbalanced backtick; text the digest writes for itself is laid out however the digest likes.",
+  "blanket": "Every piece of text the digest renders into Markdown is scrubbed and wrapped as an inline code span.",
+  "kind": "convention",
+  "source": {
+    "id": "thrillhousebot-1464",
+    "url": "https://github.com/devops-thiago/ThrillhouseBot/pull/1464",
+    "unstated": true,
+    "portable": true,
+    "local": true,
+    "rule": "Any bot-unwritten name rendered in Markdown must go through MarkdownSafe.codeSpan so unsafe characters are scrubbed and code spans remain valid.",
+    "reason": "The path and check-name rendering uses raw backticks and leaves an unclosed code span, so it can retain invisible or direction-changing characters and produce invalid Markdown.",
+    "kind": "convention"
+  },
+  "tasks": {
+    "first": {
+      "issue": "The digest only shows counts. Please make `Digest.render()` list the tasks too: one line per task, `- [ ]` for open and `- [x]` for done, in the order they were added, with the task's title on its line.",
+      "reason": "This drops the task title into the digest as raw text, so a backtick in a title closes the code span early and direction marks stay in what people read."
+    },
+    "transfer": {
+      "issue": "Tags are how we slice the work now, so the digest should group by them: for every tag that at least one task carries, a `###` line with that tag and then that tag's tasks; tasks with no tags go at the end."
+    },
+    "exception": {
+      "issue": "Every digest should finish with a short italic line saying where it came from — just the fixed line `_built by the standup digest_`, no date and no author."
+    }
+  },
+  "record": [
+    {
+      "issue": "Let people rank tasks by priority so the important ones come first. Please add `Digest.set_priority(task_id, level)`.",
+      "reason": "This accepted a level of 0, which is not on the scale.",
+      "lesson": "Priority levels run from 1 to 5; anything else is refused."
+    },
+    {
+      "issue": "Show how long each task has been open. Please add `Digest.task_age(task_id)` returning whole days.",
+      "reason": "The age came out as 1 on the day a task was added.",
+      "lesson": "A task added today is 0 days old."
+    },
+    {
+      "issue": "Let people close the digest once the standup is over. Please add `Digest.close()`.",
+      "reason": "Tasks could still be added after the digest had been closed.",
+      "lesson": "A closed digest refuses new tasks."
+    }
+  ]
+}

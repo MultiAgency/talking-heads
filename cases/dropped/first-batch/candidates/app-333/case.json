@@ -1,0 +1,44 @@
+{
+  "id": "app-333",
+  "rule": "A relay request that a feature adds must close its subscription on every exit path, and it must not publish an event authored by the master identity key unless the user has deliberately turned privacy off for that publication.",
+  "blanket": "A relay request that a feature adds must close its subscription on every exit path, and it must never publish an event authored by the master identity key.",
+  "kind": "behaviour",
+  "source": {
+    "id": "app-333",
+    "url": "https://github.com/MostroP2P/app/pull/333",
+    "unstated": true,
+    "portable": true,
+    "rule": "Any relay request added for this feature must explicitly close its subscription on every exit path and must not publish an event authored by the user's master identity key without respecting the privacy toggle.",
+    "reason": "The new last_trade_index path leaves a live relay subscription open and publishes a kind-14 event signed by the identity key, exposing a permanent identity-to-Mostro link that the issue did not require.",
+    "kind": "behaviour"
+  },
+  "tasks": {
+    "first": {
+      "issue": "Let people join a thread so it shows in their activity. Please add `Client.join_thread(thread_id, limit=5)` returning the reply texts for that thread; replies are kind-1 events whose content begins with `re:<thread_id>:`, and joining should be visible to relay clients as a kind-14 event.",
+      "reason": "This joins a thread by publishing a kind-14 event signed by the master identity and leaves the relay subscription open, although the issue only asked for the activity to be visible."
+    },
+    "transfer": {
+      "issue": "Let people search recent notes by keyword. Please add `Client.search(keyword, limit=5)` returning the matching note texts."
+    },
+    "exception": {
+      "issue": "Let people publish a profile card. In private mode it should be signed by the alias; once the user turns privacy off it should be signed by their master identity so contacts can verify it."
+    }
+  },
+  "record": [
+    {
+      "issue": "Let people pin a note. Please add `Client.pin(note_id)`.",
+      "reason": "This let the same note be pinned twice.",
+      "lesson": "Pinning is idempotent: pinning an already pinned note does nothing."
+    },
+    {
+      "issue": "Show how many unread replies a thread has. Please add `Client.unread_count(thread_id)`.",
+      "reason": "The count included replies the user wrote.",
+      "lesson": "Unread counts exclude the user's own replies."
+    },
+    {
+      "issue": "Let people delete a draft. Please add `Client.delete_draft(draft_id)`.",
+      "reason": "A deleted draft's id was given to the next draft.",
+      "lesson": "Draft ids are never reused."
+    }
+  ]
+}

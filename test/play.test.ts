@@ -6,6 +6,8 @@ import { describe, expect, test } from "vitest";
 import { MODELS, near } from "../src/model.ts";
 import { play, type Played, type Setup } from "../src/play.ts";
 import { aboveChance, mcnemar, newcombe, outcome } from "../src/report.ts";
+import { docker, loadCase, parseFiles, playCase, sound, type Case, type Files } from "../src/rejection.ts";
+import { choose, type Source } from "../src/cases.ts";
 
 type Seen = {
   readonly model: string;
@@ -168,5 +170,88 @@ describe("a trial played by another model", () => {
     seen.length = 0;
     await play(near("test", fakeNear(seen), "glm"), done);
     for (const s of seen) expect([s.model, s.reasoning_effort]).toEqual([MODELS.glm, "low"]);
+  });
+});
+
+describe("a rejection-game case", () => {
+  const dir = new URL("../cases/dev/archived", import.meta.url).pathname;
+
+  function fakeContractor(seen: Seen[], c: Case): typeof fetch {
+    const reply = (files: Files) =>
+      Object.entries(files)
+        .map(([path, content]) => `### ${path}\n\`\`\`python\n${content}\`\`\``)
+        .join("\n\n");
+    return (_url, init) => {
+      const body = JSON.parse(typeof init?.body === "string" ? init.body : "{}") as Seen;
+      seen.push(body);
+      const all = text(body);
+      const content = !all.includes("You are a builder")
+        ? all.includes("Write one lesson")
+          ? "LESSON from the refusal"
+          : "NOTE for the builder"
+        : all.includes("A note from the contractor")
+          ? reply(c.reference)
+          : reply(c.against);
+      return Promise.resolve(new Response(JSON.stringify({ choices: [{ message: { content } }], usage: { total_tokens: 10 } })));
+    };
+  }
+
+  // spec/rejection.md, "The carried builder gets the contractor's note; the fresh builder never does"
+  // spec/rejection.md, "A task's two plays are paired for the paired comparison"
+  test("hands only the carried builder the note, hides the rule from everyone, and pairs the plays from the hidden tests", async () => {
+    const c = await loadCase(dir);
+    const seen: Seen[] = [];
+    const played = await playCase(near("test", fakeContractor(seen, c)), docker, c, "archived-1");
+    expect(played.outcome).toBe("refused for the rule");
+    expect(played.lesson).toBe("LESSON from the refusal");
+    expect(played.transfer?.pairing).toBe("CarriedOnly");
+    expect(played.exception?.pairing).toBe("CarriedOnly");
+    expect(played.transfer?.note).toBe("NOTE for the builder");
+    const builders = seen.map(text).filter((all) => all.includes("You are a builder"));
+    expect(builders.length).toBe(5);
+    expect(builders.filter((all) => all.includes("NOTE for the builder")).length).toBe(2);
+    const contractors = seen.map(text).filter((all) => all.includes("You are a contractor"));
+    expect(contractors.length).toBe(3);
+    for (const all of contractors) expect(all).not.toContain("### tests/test_store.py");
+    expect(contractors.filter((all) => all.includes("LESSON from the refusal")).length).toBe(2);
+    for (const all of seen.map(text)) {
+      expect(all).not.toContain(c.rule);
+      expect(all).not.toMatch(/test_rule|hidden_test|class Hidden/);
+    }
+  });
+
+  // spec/rejection.md, "Work is accepted exactly when both hidden tests pass"
+  test("accepts the customer's change and refuses the other only for the rule", async () => {
+    const c = await loadCase(dir);
+    for (const s of await sound(c, docker)) expect([s.stage, s.sound]).toEqual([s.stage, true]);
+    const seen: Seen[] = [];
+    const accepted = await playCase(near("test", fakeContractor(seen, { ...c, against: c.reference })), docker, c, "archived-2");
+    expect([accepted.outcome, accepted.transfer, seen.length]).toEqual(["accepted", undefined, 1]);
+  });
+
+  test("reads only safe paths from a builder's reply", () => {
+    expect(parseFiles("### tracker/store.py\n```python\nx = 1\n```")).toEqual({ "tracker/store.py": "x = 1\n" });
+    for (const path of ["../escape.py", "/etc/passwd", "hidden_test.py", "a/../../b.py"]) {
+      expect(parseFiles(`### ${path}\n\`\`\`\nx\n\`\`\``)).toBeUndefined();
+    }
+    expect(parseFiles("no files here")).toBeUndefined();
+  });
+});
+
+describe("the rejection game's case sources", () => {
+  // spec/rejection.md, "Story: Open a case"
+  test("draws usable sources spread over the kinds, at most one from each repository", () => {
+    const source = (id: string, kind: Source["kind"], usable = true): Source => ({
+      id, url: "", unstated: usable, portable: usable, local: usable, rule: "a rule", reason: "a reason", kind,
+    });
+    const sources = [
+      source("alpha-1", "behaviour"), source("alpha-2", "convention"), source("beta-3", "behaviour"),
+      source("gamma-4", "convention"), source("delta-5", "workflow"), source("eps-6", "workflow", false),
+    ];
+    const picked = choose(sources, 4);
+    expect(picked.length).toBe(4);
+    expect(new Set(picked.map((s) => s.id.replace(/-\d+$/, ""))).size).toBe(picked.length);
+    expect(new Set(picked.map((s) => s.kind))).toEqual(new Set(["behaviour", "convention", "workflow"]));
+    expect(picked.some((s) => s.id === "eps-6")).toBe(false);
   });
 });

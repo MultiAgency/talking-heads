@@ -1,0 +1,44 @@
+{
+  "id": "sp-validation-343",
+  "rule": "Loading a star catalog must let the caller name that catalog's position columns; it does not apply to loading the package's own saved catalogs, whose x, y, name columns are fixed.",
+  "blanket": "Loading a star catalog must always require the caller to name the position columns; no loader may assume fixed column names.",
+  "kind": "compatibility",
+  "source": {
+    "id": "sp-validation-343",
+    "url": "https://github.com/CosmoStat/sp_validation/pull/343",
+    "unstated": true,
+    "portable": true,
+    "rule": "Catalog loading must remain configurable enough to support arbitrary FITS or HDF5 star catalogs with user-specified column-name conventions, rather than hardcoding UNIONS/ShapePipe v2 names.",
+    "reason": "The reviewer could not tell whether the new FITS-to-HDF5 loading branches hardcode UNIONS conventions and therefore break users whose star catalog is FITS or uses different HDF5 column names.",
+    "kind": "compatibility"
+  },
+  "tasks": {
+    "first": {
+      "issue": "Loading the old survey's whitespace-separated exports is still manual. Please add `read_ascii(path, ra_name, dec_name)` to `starload.io`, returning a `Table` with `x` and `y` columns copied as floats from the two named columns in the file's header.",
+      "reason": "This let `read_ascii` assume every old export names its position columns `RA` and `DEC` instead of using the names the caller passed."
+    },
+    "transfer": {
+      "issue": "Archive exports also arrive as JSON rows. Please add `read_json_catalog(path, ra_key, dec_key)` to `starload.io`, returning a `Table` with `x` and `y` columns taken as floats from the named keys in each row."
+    },
+    "exception": {
+      "issue": "Loading our own saved catalogs still means calling `read_csv` by hand. Please add `load_saved(path, columns=None)` to `starload.io`; when `columns` is omitted, it should use the fixed `x`, `y`, `name` columns that `save_catalog` writes."
+    }
+  },
+  "record": [
+    {
+      "issue": "Skip blank lines when reading CSV catalogs so stray separators do not become rows. Please make `read_csv` drop them.",
+      "reason": "It dropped a row whose fields were all empty strings, which was a real catalog entry with no name.",
+      "lesson": "Blank rows in a catalog are data and are never skipped."
+    },
+    {
+      "issue": "Make `Table.column` convert numeric-looking strings to floats automatically.",
+      "reason": "It turned a name like `007` into the number 7.",
+      "lesson": "`Table.column` returns stored values unchanged."
+    },
+    {
+      "issue": "Let `read_json` accept a single object as a one-row catalog.",
+      "reason": "The object was a column header map, not a row, so the table came out transposed.",
+      "lesson": "`read_json` only accepts a list of row objects."
+    }
+  ]
+}

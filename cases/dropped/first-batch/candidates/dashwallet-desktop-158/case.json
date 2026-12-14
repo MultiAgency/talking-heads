@@ -1,0 +1,44 @@
+{
+  "id": "dashwallet-desktop-158",
+  "rule": "An entry first seen in a newly appended batch at the tip while the watcher is still catching up further back is treated as live through a short near-tip grace period; an explicit scan of an older batch is not made live merely because a later sync reading places it near the tip.",
+  "blanket": "An entry whose batch is within the short near-tip grace period is treated as live.",
+  "kind": "behaviour",
+  "source": {
+    "id": "dashwallet-desktop-158",
+    "url": "https://github.com/PastaPastaPasta/dashwallet-desktop/pull/158",
+    "unstated": true,
+    "portable": true,
+    "rule": "A payment first seen in a new block at the tip while the wallet is still catching up further back must be announced as live via a short grace-period/near-tip bypass.",
+    "reason": "The reviewer sent the change back because the near-tip bypass admitted explicitly scanned entries when a later sync reading said near tip, rather than preserving a grace period only for genuinely new blocks.",
+    "kind": "behaviour"
+  },
+  "tasks": {
+    "first": {
+      "issue": "Let the dashboard react as entries arrive. Add `Watcher.subscribe(callback)`; the callback should receive each entry the watcher treats as live.",
+      "reason": "This announced an entry from an explicit backfill scan as live because a later sync reading made its batch look near the tip."
+    },
+    "transfer": {
+      "issue": "Let the main screen ask which entries are currently live so it can grey out the rest. Add `Watcher.live_entries()`."
+    },
+    "exception": {
+      "issue": "When a dashboard notification is dropped, let an operator replay the latest batch. Add `Watcher.replay(batch_index)`; it should announce that batch's entries through the same callbacks. The batch is the current head and the watcher has not finished catching up."
+    }
+  },
+  "record": [
+    {
+      "issue": "Let us remove a batch that was entered by mistake. Add `Watcher.delete_batch(batch_index)`.",
+      "reason": "This renumbered the batches that came after the deleted one.",
+      "lesson": "Batch indexes are stable; a batch is never removed or renumbered."
+    },
+    {
+      "issue": "Let entries carry labels. Add `Entry.labels`.",
+      "reason": "The labels were shared between every entry created from the same batch.",
+      "lesson": "Each entry owns its labels; labels are never shared between entries."
+    },
+    {
+      "issue": "Let people search entries by text. Add `Watcher.search(query)`.",
+      "reason": "This matched inside words instead of whole words.",
+      "lesson": "Search matches whole words unless the issue asks for substrings."
+    }
+  ]
+}

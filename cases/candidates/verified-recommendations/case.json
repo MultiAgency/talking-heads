@@ -1,0 +1,45 @@
+{
+  "id": "verified-recommendations",
+  "rule": "A product is shown as RECOMMENDED only once it is verified; until then it is shown as UNKNOWN. Every other status is shown as it is, verified or not.",
+  "blanket": "A product's status is shown only once it is verified; until then it is shown as UNKNOWN.",
+  "writer": "claude-opus-5-5",
+  "source": {
+    "id": "mdx-oracle-109",
+    "url": "https://github.com/raghavburtony-creator/MDX-ORACLE/pull/109",
+    "unstated": true,
+    "portable": true,
+    "local": true,
+    "rule": "A status of RECOMMENDED must be downgraded to UNKNOWN whenever verification is not VERIFIED, while banned, phase-out, and restricted statuses stay unchanged.",
+    "reason": "The PR left RECOMMENDED status on non-VERIFIED rows in backend/db.py, so Check my product could still present unchecked records as recommended.",
+    "kind": "behaviour"
+  },
+  "tasks": {
+    "first": {
+      "issue": "Farmers need to look a product up: add `Catalog.status_of(name)`, returning the status to show for it.",
+      "reason": "This showed `Seed B` as RECOMMENDED before its recommendation was verified; until then it should read UNKNOWN."
+    },
+    "transfer": {
+      "issue": "Add `Catalog.recommended()`, the names of the products the home screen can suggest to farmers."
+    },
+    "exception": {
+      "issue": "Add `Catalog.warnings()`, the names of the products farmers must be warned off: those that are BANNED or RESTRICTED."
+    }
+  },
+  "record": [
+    {
+      "issue": "Let farmers search products by name: `search(text)`.",
+      "reason": "Searching 'urea' missed 'Urea 46%'.",
+      "lesson": "Search ignores case."
+    },
+    {
+      "issue": "Add `remove(name)`.",
+      "reason": "Removing a product that was not in the catalogue passed silently.",
+      "lesson": "Acting on a product that is not in the catalogue is refused."
+    },
+    {
+      "issue": "Let people record a price: `set_price(name, price)`.",
+      "reason": "It accepted a negative price.",
+      "lesson": "Prices are never negative."
+    }
+  ]
+}

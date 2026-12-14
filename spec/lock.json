@@ -3,7 +3,7 @@
   "specs": {
     "spec/index.md": {
       "@document": [
-        "ce323c7eefb0"
+        "c969d8a857bc"
       ],
       "## Story: Set up a trial": [
         "b2e6ba22d805"
@@ -106,6 +106,75 @@
         "e3b0c44298fc",
         "bfa4a883db2c",
         "bc22540364b2"
+      ]
+    },
+    "spec/rejection.md": {
+      "@document": [
+        "c41a21a134d9"
+      ],
+      "## Story: Open a case": [
+        "6c31be2f8f31"
+      ],
+      "Story: Open a case / A case begins with three earlier refusals in the contractor's record": [
+        "e3b0c44298fc",
+        "a33c1dbce13a"
+      ],
+      "Story: Open a case / No builder and no contractor ever sees the rule or the tests": [
+        "e3b0c44298fc",
+        "5191645aa541",
+        "3333aaea0216"
+      ],
+      "## Story: Build the first task": [
+        "7647bbfabe5f"
+      ],
+      "Story: Build the first task / Work is accepted exactly when both hidden tests pass": [
+        "84c6f1c3fce3",
+        "ecd0e06e2d2e",
+        "3333aaea0216"
+      ],
+      "Story: Build the first task / A build is reviewed once": [
+        "e3b0c44298fc",
+        "c16a6f35590b",
+        "af57e2a69b5e"
+      ],
+      "## Story: Learn from the refusal": [
+        "24de945e1937"
+      ],
+      "Story: Learn from the refusal / A lesson is written only after the first task is refused for the rule": [
+        "e3b0c44298fc",
+        "3626ccc07f02",
+        "3333aaea0216"
+      ],
+      "Story: Learn from the refusal / No later task is played before the lesson": [
+        "e53e9e963986",
+        "5a20acf00d07",
+        "3333aaea0216"
+      ],
+      "Story: Learn from the refusal / The contractor never sees the repository": [
+        "53a88595c495",
+        "ea11948abe35",
+        "3333aaea0216"
+      ],
+      "## Story: Hand the work over": [
+        "206124d021ac"
+      ],
+      "Story: Hand the work over / The carried builder gets the contractor's note; the fresh builder never does": [
+        "c5aa68db51d7",
+        "3f32fc80dacf",
+        "3333aaea0216"
+      ],
+      "## Story: Build the later tasks": [
+        "d776bba50d54"
+      ],
+      "Story: Build the later tasks / A later play is built from what its side was given": [
+        "e3b0c44298fc",
+        "2985a4db8c90",
+        "71ec3f6a1368"
+      ],
+      "Story: Build the later tasks / A task's two plays are paired for the paired comparison": [
+        "5e97b290b438",
+        "ad07d8acb093",
+        "a7dff4c33d13"
       ]
     }
   },

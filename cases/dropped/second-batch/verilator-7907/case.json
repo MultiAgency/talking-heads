@@ -1,0 +1,45 @@
+{
+  "id": "verilator-7907",
+  "rule": "A frontend must not call the middle end directly just to set a flag on refs it has written; it should set the flag on those refs itself. This does not apply when the operation genuinely needs the middle end to compute something, such as a layout, rather than merely flipping a flag.",
+  "blanket": "A frontend never makes direct cross-calls to the middle end to change its refs; it does all such changes itself.",
+  "kind": "convention",
+  "source": {
+    "id": "verilator-7907",
+    "url": "https://github.com/verilator/verilator/pull/7907",
+    "unstated": true,
+    "portable": true,
+    "local": true,
+    "rule": "Do not couple the frontend to the middle end with direct cross-calls when only a flag needs to be set; iterate over the written refs and set it locally instead.",
+    "reason": "The reviewer rejected the change because it introduced a frontend-to-middle-end cross call just to set the continuously flag, which the issue did not ask for.",
+    "kind": "convention"
+  },
+  "tasks": {
+    "first": {
+      "issue": "Let writers mark the whole set of references they have written as continuous. The middle end already tracks those refs, so please add `Frontend.set_written_continuous()`; after it, every ref in `frontend.written_refs` should have `continuous` set to True.",
+      "reason": "This made the frontend call the middle end just to turn on the continuous flag on refs the frontend already held."
+    },
+    "transfer": {
+      "issue": "Let writers pin the whole set of references they have written. Please add `Frontend.set_written_pinned()`; after it, every ref in `frontend.written_refs` should have `pinned` set to True."
+    },
+    "exception": {
+      "issue": "Let a frontend refresh the layout of every ref it has written. Please add `Frontend.refresh_written_layout()`; it should ask `MiddleEnd` for the new layout, apply that layout to all written refs, and return the layout string."
+    }
+  },
+  "record": [
+    {
+      "issue": "Let a ref be written with a target that is already trimmed. Add `Frontend.write_trimmed(target)`, which stores the target exactly as given.",
+      "reason": "This stored a target with leading spaces when the caller passed one.",
+      "lesson": "Targets are trimmed before they are stored."
+    },
+    {
+      "issue": "Let `Frontend.remove` return the removed ref. Change it to return it instead of returning nothing.",
+      "reason": "This changed the return value for every existing caller of `remove`.",
+      "lesson": "Do not change an existing method's return value unless the issue asks for it."
+    },
+    {
+      "issue": "Let a frontend list its refs in newest-first order. Change `written_refs` to newest first.",
+      "reason": "This reordered refs that had already been written.",
+      "lesson": "Existing order is kept; a new ordering applies only to new output."
+    }
+  ]
+}
